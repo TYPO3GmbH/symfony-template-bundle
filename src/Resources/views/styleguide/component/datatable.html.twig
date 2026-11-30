@@ -119,4 +119,75 @@
         {% endexample %}
     {% endframe %}
 
+    {% frame %}
+        <h2>Wide DataTable</h2>
+        <p>Only the table scrolls horizontally, the page does not.</p>
+        {% example with { language: 'html' } %}
+<div class="card">
+    <div class="datatable">
+        <table class="datatable-table">
+            <thead>
+                <tr>
+                    {% for column in 1..12 %}
+                    <th>Column {{ column }}</th>
+                    {% endfor %}
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in 1..3 %}
+                <tr>
+                    {% for column in 1..12 %}
+                    <td>Lorem ipsum dolor</td>
+                    {% endfor %}
+                    <td data-type="actions" data-label="Actions">
+                        <a class="datatable-action" title="View" href="#">
+                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
+                            <span class="datatable-action-label datatable-visually-hidden">View</span>
+                        </a>
+                        <a class="datatable-action" title="Delete" href="#">
+                            <span class="datatable-action-icon">{{ icon('actions-delete') }}</span>
+                            <span class="datatable-action-label datatable-visually-hidden">Delete</span>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+        {% endexample %}
+    {% endframe %}
+
+    {% frame %}
+        <h2>Dropdown in a DataTable</h2>
+        <p>The menu opens fully outside the table. Fixed positioning keeps the scrolling table from clipping it.</p>
+        {% example with { language: 'html' } %}
+<div class="card">
+    <div class="datatable">
+        <table class="datatable-table">
+            <tbody>
+                <tr>
+                    <th data-type="title">Lorem ipsum sit amet.</th>
+                    <td data-type="fill"></td>
+                    <td data-type="actions" data-label="Actions">
+                        <div class="dropdown">
+                            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">
+                                Visibility
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Public</a></li>
+                                <li><a class="dropdown-item" href="#">Logged-in users</a></li>
+                                <li><a class="dropdown-item" href="#">Private</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+        {% endexample %}
+    {% endframe %}
+
 {% endblock %}
