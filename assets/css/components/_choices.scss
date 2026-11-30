@@ -39,7 +39,7 @@
     border-color: $input-color transparent transparent transparent;
 }
 .#{$choices-selector}[data-type*=select-one].is-open::after {
-    border-color: transparent transparent $input-color transparent;
+    border-color: transparent transparent $input-color;
 }
 .#{$choices-selector}__list--single {
     width: 100%;

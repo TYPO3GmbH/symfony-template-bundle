@@ -39,7 +39,7 @@
                 }
             } else {
                 // Nothing in localStorage, toggle first accordion
-                $(Selectors.aggregationContainer).find('[data-parent="' + Selectors.aggregationContainer + '"]:first').collapse('show');
+                $(Selectors.aggregationContainer).find('[data-parent="' + Selectors.aggregationContainer + '"]').first().collapse('show');
             }
         },
         getStorage: function() {

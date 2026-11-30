@@ -6,7 +6,6 @@ import '../css/app.scss';
 
 // Load the JS stuff
 import 'bootstrap';
-import 'bootstrap-tagsinput/dist/bootstrap-tagsinput';
 import './libs/alert';
 import './libs/popover';
 import './libs/navbar';

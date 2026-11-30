@@ -272,6 +272,7 @@ $card-link-hover-color: $link-hover-color !default;
 //
 .card-group-element {
     margin: -$card-group-margin;
+    // stylelint-disable-next-line declaration-block-no-redundant-longhand-properties -- !important differs from the shorthand
     margin-bottom: -$card-group-margin !important;
     display: flex;
     flex-wrap: wrap;
