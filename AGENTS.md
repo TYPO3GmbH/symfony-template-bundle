@@ -10,7 +10,7 @@ extensions, KnpMenu builders, PDF layouts, and the prebuilt CSS/JS. It is a
 library (`"type": "symfony-bundle"`), not an application. The `dev/` folder holds
 a small app that is used only to run the bundle on its own during development.
 
-Supported: PHP `^8.1`, Symfony `^5.4 || ^6.4 || ^7.4`. CI tests every
+Supported: PHP `^8.4`, Symfony `^6.4 || ^7.4`. CI tests every
 combination. Don't use APIs that exist only in newer Symfony or PHP versions
 without a fallback.
 
