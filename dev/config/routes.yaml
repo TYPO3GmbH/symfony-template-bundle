@@ -1,0 +1,10 @@
+template_bundle:
+  resource: '@TemplateBundle/Resources/config/routes.yaml'
+
+# The bundle links its brand to `app_index` by default.
+app_index:
+  path: /
+  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+  defaults:
+    route: _template_styleguide
+    permanent: false

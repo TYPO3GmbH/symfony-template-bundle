@@ -1,0 +1,5 @@
+framework:
+  secret: 'template-bundle-dev-only'
+  http_method_override: false
+  php_errors:
+    log: true

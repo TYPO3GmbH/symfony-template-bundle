@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php declare(strict_types=1);
+
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\ErrorHandler\Debug;
+use T3G\Bundle\TemplateBundle\Dev\Kernel;
+
+require dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+Debug::enable();
+
+$application = new Application(new Kernel('dev', true));
+$application->run(new ArgvInput());

@@ -67,5 +67,5 @@ return (new PhpCsFixer\Config())
     ])
     ->setFinder(
         PhpCsFixer\Finder::create()
-            ->in(['src', 'tests'])
+            ->in(['src', 'tests', 'dev/src'])
     );
