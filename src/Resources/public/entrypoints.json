@@ -2,7 +2,7 @@
   "entrypoints": {
     "app": {
       "css": [
-        "/bundles/template/app.74981bf1.css"
+        "/bundles/template/app.9444a7b3.css"
       ],
       "js": [
         "/bundles/template/app.f79c7598.js"
@@ -10,7 +10,7 @@
     },
     "webfont": {
       "css": [
-        "/bundles/template/webfont.a19d938e.css"
+        "/bundles/template/webfont.d4626740.css"
       ]
     }
   }
