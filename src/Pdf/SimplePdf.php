@@ -11,22 +11,18 @@ declare(strict_types=1);
 
 namespace T3G\Bundle\TemplateBundle\Pdf;
 
-use setasign\Fpdi\Tcpdf\Fpdi;
-use TCPDF_FONTS;
-
 class SimplePdf
 {
-    private Fpdi $pdf;
+    private AbstractLayoutPdf $pdf;
     private array $colors = [
         'text' => [50, 50, 50],
         'light' => [242, 242, 242],
     ];
-    private $fonts;
     private $fontSizeDefault = 10;
     private $fontSizeAddress = 8;
     private ?string $overlay = null;
 
-    public function __construct(?Fpdi $layout = null)
+    public function __construct(?AbstractLayoutPdf $layout = null)
     {
         $this->pdf = $layout ?? new GmbhLayoutPdf();
         $this->setUp();
@@ -44,16 +40,15 @@ class SimplePdf
 
     public function setUp(): void
     {
-        // Fonts
-        $this->fonts = [
-            'SourceSansPro-Light' => TCPDF_FONTS::addTTFfont(__DIR__ . '/../../assets/pdf/fonts/SourceSansPro-Light.ttf'),
-            'SourceSansPro-Bold' => TCPDF_FONTS::addTTFfont(__DIR__ . '/../../assets/pdf/fonts/SourceSansPro-Bold.ttf'),
-            'SourceSansPro-Regular' => TCPDF_FONTS::addTTFfont(__DIR__ . '/../../assets/pdf/fonts/SourceSansPro-Regular.ttf'),
-        ];
+        // Fonts, shipped with the bundle in src/Resources/fonts
+        $this->pdf->AddFont('sourcesanspro');
+        $this->pdf->AddFont('sourcesanspro', 'B');
+        $this->pdf->AddFont('sourcesanspro', 'I');
+        $this->pdf->AddFont('sourcesansprolight');
 
-        $this->pdf->setHeaderFont([$this->fonts['SourceSansPro-Regular'], '', 10]);
-        $this->pdf->setFooterFont([$this->fonts['SourceSansPro-Light'], '', 8]);
-        $this->pdf->SetFont($this->fonts['SourceSansPro-Regular'], 10);
+        $this->pdf->setHeaderFont(['sourcesanspro', '', 10]);
+        $this->pdf->setFooterFont(['sourcesansprolight', '', 8]);
+        $this->pdf->SetFont('sourcesanspro', '', 10);
         $this->pdf->setCellHeightRatio(1.25);
         $this->pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
         $this->pdf->SetLineStyle(['color' => $this->colors['light']]);
@@ -66,8 +61,9 @@ class SimplePdf
 
     public function setBadge(string $path)
     {
+        $this->pdf->allowPath($path);
         $this->pdf->ImageSVG(
-            $path,
+            (string) realpath($path),
             158,
             10,
             40,
@@ -82,12 +78,7 @@ class SimplePdf
 
     public function import(string $path)
     {
-        $pageCount = $this->pdf->setSourceFile($path);
-        for ($i = 1; $i <= $pageCount; ++$i) {
-            $template = $this->pdf->importPage($i, '/MediaBox');
-            $this->pdf->AddPage();
-            $this->pdf->useTemplate($template);
-        }
+        $this->pdf->importDocument($path);
     }
 
     public function setPrintHeader(bool $value)
@@ -141,7 +132,7 @@ class SimplePdf
         $this->pdf->writeHTML($html, false, false, true, false, '');
     }
 
-    public function getPdf(): Fpdi
+    public function getPdf(): AbstractLayoutPdf
     {
         return $this->pdf;
     }

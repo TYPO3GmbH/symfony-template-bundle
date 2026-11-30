@@ -1,0 +1,11 @@
+# PDF core fonts for tc-lib-pdf-font
+
+Font metrics of the 14 PDF core fonts, converted from the Adobe Core 14 AFM
+files (https://github.com/tecnickcom/tc-font-mirror, directory "core") with the
+importer of tecnickcom/tc-lib-pdf-font (Com\Tecnick\Pdf\Font\Import), using
+the same settings as its bulk_convert.php utility.
+
+The files contain font metrics converted from the AFM files, not the AFM files
+themselves. They are distributed under the terms in the LICENSE file.
+
+SPDX-License-Identifier: APAFML

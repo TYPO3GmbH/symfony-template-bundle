@@ -22,6 +22,9 @@ This package is used across various TYPO3 Symfony Applications to ensure a strea
     - [`email_plaintext`](#email_plaintext)
     - [`email_html_preview`](#email_html_preview)
     - [`email_html_body`](#email_html_body)
+- [PDF](#pdf)
+  - [Custom Layouts](#custom-layouts)
+  - [Upgrading from TCPDF 6 and FPDI](#upgrading-from-tcpdf-6-and-fpdi)
 - [Utilities](#utilities)
   - [AvatarUtility::getAvatar(string $email, int $size)](#avatarutilitygetavatarstring-email-int-size)
   - [AvatarUtility::getAvatarUrl(string $email, int $size)](#avatarutilitygetavatarurlstring-email-int-size)
@@ -379,6 +382,54 @@ You requested a password reset for your account.
 <p style="font-size: 12px;">If you don't want to reset your password, you can ignore this email.</p>
 {% endblock %}
 ```
+
+# PDF
+
+`SimplePdf` builds letters with the TYPO3 GmbH (`GmbhLayoutPdf`, default) or
+TYPO3 Association (`AssociationLayoutPdf`) layout. It is based on TCPDF 7; the
+fonts are shipped with the bundle, no font generation step is needed.
+
+```php
+use T3G\Bundle\TemplateBundle\Pdf\AssociationLayoutPdf;
+use T3G\Bundle\TemplateBundle\Pdf\SimplePdf;
+
+$pdf = new SimplePdf(new AssociationLayoutPdf());
+$pdf->addPage();
+$pdf->addAddressBlock("Jane Doe\nExample Street 1\n12345 Sample City");
+$pdf->addDate(new \DateTimeImmutable());
+$pdf->setBadge($projectDir . '/assets/badge.svg');
+$pdf->addHTML('<p>Dear Jane, ...</p>');
+$pdf->import($projectDir . '/var/attachment.pdf'); // append an existing PDF
+
+$content = (string) $pdf;                     // as string
+$pdf->output($projectDir . '/var/letter.pdf', 'F'); // to a file
+```
+
+In Twig, `{{ pdf|inlinePdf }}` embeds a `SimplePdf` as preview.
+
+## Custom Layouts
+
+Layouts extend `AbstractLayoutPdf` and may implement `setupPage()` and
+`getSenderAddress()`, which `SimplePdf` calls when present.
+
+TCPDF 7 only reads and writes files below allowed paths. `AbstractLayoutPdf`
+allows every file passed explicitly to `ImageSVG()`, `Image()`, `Output()` and
+the import methods. Use `allowPath()` for other files, for example images
+referenced from HTML markup.
+
+## Upgrading from TCPDF 6 and FPDI
+
+* Remove `setasign/fpdi` (unless used for other libraries) and require
+  `tecnickcom/tcpdf` `^7.0` if the application requires TCPDF directly.
+* Replace `extends \setasign\Fpdi\Tcpdf\Fpdi` and `extends \TCPDF` with
+  `extends \T3G\Bundle\TemplateBundle\Pdf\AbstractLayoutPdf`. It provides
+  `setSourceFile()`, `importPage()`, `getTemplateSize()` and `useTemplate()`
+  with the FPDI signatures. `useTemplate()` does not support `adjustPageSize`:
+  add the page with the size from `getTemplateSize()` instead.
+* Replace `\TCPDF_FONTS::addTTFfont($file)` with
+  `AbstractLayoutPdf::addTrueTypeFont($file)`.
+* Rendering differs slightly: table headers (`<th>`) are centered like in
+  browsers and long documents may break pages at other positions.
 
 # Utilities
 

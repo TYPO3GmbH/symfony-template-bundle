@@ -11,10 +11,9 @@ declare(strict_types=1);
 
 namespace T3G\Bundle\TemplateBundle\Pdf;
 
-use setasign\Fpdi\Tcpdf\Fpdi;
 use T3G\Bundle\TemplateBundle\ConfigurationSet\T3aConfigurationSet;
 
-class AssociationLayoutPdf extends Fpdi
+class AssociationLayoutPdf extends AbstractLayoutPdf
 {
     public function setupPage(): void
     {
@@ -69,7 +68,7 @@ class AssociationLayoutPdf extends Fpdi
         $logoWidth = 35;
         $logoHeight = $logoWidth / 3.70;
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/logo.svg',
+            self::getAssetPath('assets/pdf/images/logo.svg'),
             25,
             17,
             $logoWidth,
@@ -80,7 +79,7 @@ class AssociationLayoutPdf extends Fpdi
         $edgeWidth = 72;
         $edgeHeight = 34;
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/edge.svg',
+            self::getAssetPath('assets/pdf/images/edge.svg'),
             138,
             0,
             $edgeWidth,
@@ -91,14 +90,14 @@ class AssociationLayoutPdf extends Fpdi
         $markerWidth = 4;
         $markerHeight = 4;
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-caret-right.svg',
+            self::getAssetPath('assets/pdf/images/icon-caret-right.svg'),
             0.7,
             103.2,
             $markerWidth,
             $markerHeight
         );
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-caret-right.svg',
+            self::getAssetPath('assets/pdf/images/icon-caret-right.svg'),
             0.7,
             208.2,
             $markerWidth,
@@ -123,7 +122,7 @@ class AssociationLayoutPdf extends Fpdi
 
         // Address
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-marker.svg',
+            self::getAssetPath('assets/pdf/images/icon-marker.svg'),
             24.3,
             270,
             $iconWidth,
@@ -148,7 +147,7 @@ class AssociationLayoutPdf extends Fpdi
 
         // Contact
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-globe-alt.svg',
+            self::getAssetPath('assets/pdf/images/icon-globe-alt.svg'),
             58.7,
             270,
             $iconWidth,
@@ -172,7 +171,7 @@ class AssociationLayoutPdf extends Fpdi
 
         // Register
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-university.svg',
+            self::getAssetPath('assets/pdf/images/icon-university.svg'),
             95.6,
             270,
             $iconWidth,
@@ -196,7 +195,7 @@ class AssociationLayoutPdf extends Fpdi
 
         // Bank
         $this->ImageSVG(
-            __DIR__ . '/../../assets/pdf/images/icon-credit-card.svg',
+            self::getAssetPath('assets/pdf/images/icon-credit-card.svg'),
             144.5,
             270,
             $iconWidth,
