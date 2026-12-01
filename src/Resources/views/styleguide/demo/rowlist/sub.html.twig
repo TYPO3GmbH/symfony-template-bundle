@@ -1,0 +1,25 @@
+<ul class="row-list row-list-panel">
+    {% for row in backports %}
+        <li>
+            <a class="row-list-item row-accent-blue" href="#">
+                <span class="row-list-main">
+                    <span class="row-list-title"><span class="row-list-id">{{ icon('actions-code-pull-request') }}{{ row.change.id }}</span>{{ row.change.subject }}</span>
+                    <span class="row-list-meta">
+                        <span>{{ row.change.owner }}</span>
+                        <span>Merged {{ row.change.merged }}</span>
+                    </span>
+                </span>
+            </a>
+            <div class="row-list-sub">
+                <span class="fw-semibold text-muted">Backports</span>
+                {% for version in row.versions %}
+                    {% if version.state is null %}
+                        <span class="status-pill status-pill-danger">{{ version.version }} missing</span>
+                    {% else %}
+                        <a class="status-pill status-pill-{{ version.state.tone }}" href="#">{{ version.version }} {{ version.state.label }}</a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </li>
+    {% endfor %}
+</ul>

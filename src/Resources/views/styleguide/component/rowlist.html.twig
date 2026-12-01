@@ -48,6 +48,24 @@
         title: 'Kind and accent',
         description: '<code>.row-list-kind</code> names the kind of a row in the color of <code>.row-accent-&lt;blue|orange|purple|teal|red&gt;</code>.',
     }) }}
+    {{ styleguide_demo('rowlist/current', {
+        title: 'Current row',
+        description: '<code>.is-current</code> on the <code>li</code> (or on the <code>.row-list-item</code>) marks the row the page is about, for example this change in its relation chain, in the light blue of the states. Say it in words, too, and set <code>aria-current</code>.',
+    }) }}
+    {{ styleguide_demo('rowlist/lead', {
+        title: 'Lead column',
+        description: '<code>.row-list-lead</code> before the row in the <code>li</code> is a column of a fixed width (<code>--row-lead-width</code>, 7rem), for example the similarity of an issue: a figure, a <code>.meter</code> and a note below each other. On a phone it goes above the row, its parts beside each other; an empty lead leaves no gap there. A row with more than its link lights up as a whole while its link is under the pointer.',
+    }) }}
+    {{ styleguide_demo('rowlist/nested', {
+        title: 'Nested rows',
+        description: '<code>.row-list-nested</code> holds several rows in one <code>li</code>, for example both issues of a pair beside their similarity, a dashed line between them. Each row lights up on its own.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('rowlist/sub', {
+        title: 'Sub row',
+        description: '<code>.row-list-sub</code> after the row in the <code>li</code> is a line that belongs to it, for example the backports of a change: it starts where the row starts and takes small text, a label and <code>.status-pill</code>s. The whole <code>li</code> lights up with the link of the row.',
+        plain: true,
+    }) }}
     {{ styleguide_demo('rowlist/links', {
         title: 'Link list',
         description: '<code>ul.link-list</code> is a plain list of links without a frame, for example a few issues as a sample in a narrow column: each <code>a</code> may start with a <code>.link-list-id</code>, a <code>.link-list-meta</code> line follows it. The titles wrap. <code>.link-list-more</code> says how many more there are.',

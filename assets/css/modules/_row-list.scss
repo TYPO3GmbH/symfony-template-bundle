@@ -249,3 +249,126 @@ a.row-list-item {
         --row-accent: #{nth($accent, 2)};
     }
 }
+
+//
+// The current row, for example "this change" in the relation chain of a
+// change: the light blue of the states, on the `li` or on the row itself.
+// Say it in words, too, and set aria-current.
+//
+.row-list > li.is-current,
+.row-list-item.is-current {
+    background: tint-color($component-active-bg, 90%);
+}
+a.row-list-item.is-current:hover,
+a.row-list-item.is-current:focus-visible {
+    background: tint-color($component-active-bg, 85%);
+}
+
+//
+// A row with more than its link, such as a lead or a sub row: the whole
+// `li` lights up while its link is under the pointer or in focus
+//
+.row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible) {
+    background: $lighter;
+    &.is-current {
+        background: tint-color($component-active-bg, 85%);
+    }
+    > a.row-list-item {
+        background: none;
+    }
+}
+
+//
+// Lead: a column of a fixed width before the row, for example the
+// similarity of an issue as a figure, a meter and a note. `.row-list-lead`
+// goes before the row in the `li`; its parts stand below each other, the
+// first in line with the title of the row. --row-lead-width sets its width
+// (7rem). On a phone it goes above the row, its parts beside each other; an
+// empty lead leaves no gap there.
+//
+@mixin row-list-lead-space($space) {
+    padding: $space 1rem $space $space;
+    @include media-breakpoint-down(sm) {
+        padding: $space $space 0;
+    }
+}
+.row-list > li:has(> .row-list-lead) {
+    @include media-breakpoint-up(sm) {
+        display: grid;
+        grid-template-columns: var(--row-lead-width, 7rem) minmax(0, 1fr);
+        align-items: start;
+        > .row-list-item,
+        > .row-list-nested {
+            align-self: stretch;
+        }
+        // The lead keeps the room before the row
+        > .row-list-item,
+        > .row-list-sub,
+        > .row-list-nested > .row-list-item,
+        > .row-list-nested > .row-list-sub {
+            padding-left: 0;
+        }
+    }
+}
+.row-list-lead {
+    @include row-list-lead-space(1rem);
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+    @include media-breakpoint-down(sm) {
+        flex-flow: row wrap;
+        gap: .25rem 1rem;
+        align-items: center;
+        &:empty {
+            display: none;
+        }
+        // A meter has no width of its own beside the other parts
+        > .meter {
+            flex: 0 0 4rem;
+        }
+    }
+}
+:where(li:has(> .row-list-item-detailed, > .row-list-nested > .row-list-item-detailed)) > .row-list-lead {
+    @include row-list-lead-space(1.5rem);
+}
+.row-list-panel .row-list-lead {
+    @include row-list-lead-space(1.25rem);
+}
+
+//
+// Sub row: a line that belongs to the row above it, for example the
+// versions of a change with their state. `.row-list-sub` goes after the row
+// in the `li`, starts where the row starts and takes small text, such as a
+// label and a few `.status-pill`s.
+//
+.row-list-sub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    padding: 0 1rem 1rem;
+    font-size: $font-size-sm;
+}
+.row-list-item-detailed ~ .row-list-sub {
+    padding: 0 1.5rem 1.5rem;
+}
+.row-list-panel .row-list-sub {
+    padding: 0 1.25rem 1.25rem;
+}
+.row-list > li > .row-list-item:has(+ .row-list-sub),
+.row-list-nested > .row-list-item:has(+ .row-list-sub) {
+    padding-bottom: .5rem;
+}
+
+//
+// Nested rows: several rows in one `li`, for example both issues of a pair
+// beside their similarity. `.row-list-nested` holds them, a dashed line
+// parts them; each row lights up on its own.
+//
+.row-list-nested {
+    min-width: 0;
+    > .row-list-item + .row-list-item {
+        border-top: 1px dashed $gray-100;
+    }
+}

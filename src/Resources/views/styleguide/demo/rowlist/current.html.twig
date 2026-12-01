@@ -1,0 +1,21 @@
+<ol class="row-list">
+    {% for change in chain %}
+        <li{% if change.current %} class="is-current" aria-current="true"{% endif %}>
+            {% if change.current %}
+                <span class="row-list-item">
+                    <span class="row-list-main">
+                        <span class="row-list-title"><span class="row-list-id">{{ change.id }}</span>{{ change.subject }}</span>
+                        <span class="row-list-meta">{{ change.relation }}</span>
+                    </span>
+                </span>
+            {% else %}
+                <a class="row-list-item" href="#">
+                    <span class="row-list-main">
+                        <span class="row-list-title"><span class="row-list-id">{{ change.id }}</span>{{ change.subject }}</span>
+                        <span class="row-list-meta">{{ change.relation }}</span>
+                    </span>
+                </a>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ol>

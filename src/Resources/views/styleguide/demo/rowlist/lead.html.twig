@@ -1,0 +1,21 @@
+<ul class="row-list">
+    {% for issue in similar %}
+        <li>
+            <span class="row-list-lead">
+                <strong class="fs-5">{{ issue.similarity }} %</strong>
+                <span class="meter meter-sm" aria-hidden="true"><span style="width: {{ issue.similarity }}%"></span></span>
+                <span class="small text-muted text-nowrap" title="Seen from each issue">{{ issue.forward }} % · {{ issue.backward }} %</span>
+            </span>
+            <a class="row-list-item row-list-item-detailed row-accent-orange" href="#">
+                <span class="row-list-main">
+                    <span class="row-list-title"><span class="row-list-id">{{ icon('actions-list') }}{{ issue.id }}</span>{{ issue.subject }}</span>
+                    <span class="row-list-meta">
+                        <span>{{ issue.tracker }}</span>
+                        <span class="status-pill status-pill-{{ issue.status.tone }}">{{ issue.status.label }}</span>
+                    </span>
+                </span>
+                <span class="row-list-column"><span>{{ issue.updated }}</span></span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

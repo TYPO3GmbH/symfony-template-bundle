@@ -89,6 +89,40 @@ final class RowlistDataProvider implements DemoDataProviderInterface
                 ['name' => 'teal', 'kind' => 'Guide', 'icon' => 'actions-document'],
                 ['name' => 'red', 'kind' => 'Report', 'icon' => 'actions-chart-bar'],
             ],
+            'chain' => [
+                ['id' => 91262, 'subject' => '[TASK] Use the new cache API in the page tree', 'relation' => 'Based on this change', 'current' => false],
+                ['id' => 91240, 'subject' => '[TASK] Make DataHandler cache clearing configurable per table', 'relation' => 'This change', 'current' => true],
+                ['id' => 91221, 'subject' => '[TASK] Add a cache API for the DataHandler', 'relation' => 'This change is based on it', 'current' => false],
+            ],
+            'similar' => [
+                ['id' => 105211, 'subject' => 'Page tree shows a moved page at its old place until the cache is flushed', 'similarity' => 87, 'forward' => 84, 'backward' => 90, 'tracker' => 'Bug', 'status' => ['label' => 'New', 'tone' => 'danger'], 'updated' => '3 weeks ago'],
+                ['id' => 104988, 'subject' => 'Cache of the page tree is not cleared after a page was moved', 'similarity' => 64, 'forward' => 70, 'backward' => 58, 'tracker' => 'Bug', 'status' => ['label' => 'Needs Feedback', 'tone' => 'warning'], 'updated' => '2 months ago'],
+            ],
+            'pairs' => [
+                [
+                    'similarity' => 91, 'fromNewer' => 93, 'fromOlder' => 89,
+                    'issues' => [
+                        ['id' => 105902, 'subject' => 'Form Framework: the date picker ignores the first day of the week', 'tracker' => 'Bug', 'status' => ['label' => 'New', 'tone' => 'danger'], 'updated' => '2 days ago'],
+                        ['id' => 104311, 'subject' => 'Datepicker of the form framework always starts the week on Sunday', 'tracker' => 'Bug', 'status' => ['label' => 'Accepted', 'tone' => 'teal'], 'updated' => '5 months ago'],
+                    ],
+                ],
+            ],
+            'backports' => [
+                [
+                    'change' => ['id' => 91234, 'subject' => '[BUGFIX] Respect language overlay in Indexed Search result links', 'owner' => 'Lukas Berger', 'merged' => '3 days ago'],
+                    'versions' => [
+                        ['version' => '13.4', 'state' => ['label' => 'in review', 'tone' => 'info'], 'id' => 91301],
+                        ['version' => '12.4', 'state' => null, 'id' => null],
+                    ],
+                ],
+                [
+                    'change' => ['id' => 91188, 'subject' => '[BUGFIX] Keep the sorting of the file list after an upload', 'owner' => 'Jane Doe', 'merged' => '1 week ago'],
+                    'versions' => [
+                        ['version' => '13.4', 'state' => ['label' => 'merged', 'tone' => 'success'], 'id' => 91190],
+                        ['version' => '12.4', 'state' => ['label' => 'in review', 'tone' => 'info'], 'id' => 91192],
+                    ],
+                ],
+            ],
             'sorts' => ['Last update', 'Created', 'Relevance'],
             'pages' => ['current' => 2, 'last' => 13],
             'links' => [
