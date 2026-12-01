@@ -415,6 +415,13 @@ $choices-border-radius: $border-radius;
 // --------------------------------------------------
 // The chevron as large as the text beside it, like the other chevrons
 $accordion-icon-width:              1rem;
+// Open is a state: its header takes the blue tint of the active entry of
+// a dropdown, not the orange of the brand. The focus shows as the ring of
+// the bundle (modules/_focus.scss), so the shadow of Bootstrap goes.
+$accordion-button-active-color:     shade-color($blue, 45%);
+$accordion-button-active-bg:        tint-color($blue, 85%);
+$accordion-icon-active-color:       $accordion-button-active-color;
+$accordion-button-focus-box-shadow: none;
 
 //
 // Dropdown

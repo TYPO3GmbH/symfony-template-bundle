@@ -21,9 +21,9 @@
 .btn-check:focus-visible + .btn {
     @include focus-ring();
 }
+// Inside the header, as the item cuts off what leaves it
 .accordion-button:focus-visible {
     z-index: 3;
-    box-shadow: none;
     outline-offset: -2px;
 }
 .btn-close:focus-visible,
