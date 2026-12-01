@@ -8,7 +8,9 @@
                     <h2 class="info-card-name" id="info-card-action-name">{{ person.name }}</h2>
                     <span class="info-card-meta">{{ person.meta }}</span>
                 </span>
-                <a class="btn btn-default btn-sm" href="#">Manage</a>
+                <form class="info-card-action" action="#" method="post">
+                    <button type="submit" class="btn btn-default btn-sm">Follow</button>
+                </form>
             </div>
             <p class="info-card-text">{{ person.text }}</p>
         </section>
