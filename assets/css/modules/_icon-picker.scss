@@ -1,0 +1,105 @@
+//
+// Icon picker
+//
+// Picks one of many icons or symbols in a form, without JavaScript: a
+// `fieldset.icon-picker` with a `legend.form-label`, a `.icon-picker-grid`
+// of `label.icon-picker-option`, each with a radio, the icon and its name
+// hidden. Optional: a `.icon-picker-head` above the grid with the
+// `.icon-picker-preview` of the picked one (`.icon-picker-preview-icon`
+// and its name) and an `input.form-control.icon-picker-search`, and a
+// muted `.icon-picker-empty` below it when a search matches nothing. An
+// application's script filters the options and updates the preview.
+//
+.icon-picker {
+    min-width: 0;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+    // As large as the labels of the other fields
+    > legend {
+        float: none;
+        margin-bottom: .5rem;
+        font-size: inherit;
+    }
+}
+.icon-picker-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    margin-bottom: .75rem;
+}
+.icon-picker-search {
+    flex: 1 1 14rem;
+    width: auto;
+}
+.icon-picker-preview {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    min-width: 12rem;
+    color: $gray-800;
+    font-family: $font-family-monospace;
+    font-size: $font-size-sm;
+}
+// The picked icon, tinted like a selected option
+.icon-picker-preview-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: $border-radius;
+    background: tint-color($component-active-bg, 90%);
+    color: $body-color;
+    font-size: 1.25rem;
+}
+.icon-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    gap: .375rem;
+    max-height: 18rem;
+    padding: .5rem;
+    overflow-y: auto;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
+    background: $white;
+}
+.icon-picker-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    border: 1px solid transparent;
+    border-radius: $border-radius;
+    color: $gray-800;
+    font-size: 1.125rem;
+    cursor: pointer;
+    &[hidden] {
+        display: none;
+    }
+    // The radio stays for the keyboard and the form, out of sight
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+    &:hover {
+        background: $lighter;
+    }
+    &:has(input:focus-visible) {
+        @include focus-ring(1px);
+    }
+    &:has(input:checked) {
+        border-color: $component-active-bg;
+        background: tint-color($component-active-bg, 90%);
+        color: $body-color;
+    }
+}
+.icon-picker-empty {
+    margin: .5rem 0 0;
+    color: $gray-600;
+    font-size: $font-size-base;
+}

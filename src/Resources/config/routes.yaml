@@ -328,6 +328,10 @@ _template_styleguide_component_formlayout:
   path: /styleguide/component/formlayout
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFormLayout
 
+_template_styleguide_component_iconpicker:
+  path: /styleguide/component/iconpicker
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentIconPicker
+
 _template_styleguide_component_chipselect:
   path: /styleguide/component/chipselect
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChipSelect

@@ -56,6 +56,7 @@ final class Usage
         'titlefield' => ['bundle' => ['title-field', 'title-field-text', 'title-field-edit', 'title-field-input'], 'own' => ['sprint-board-name', 'sprint-board-name-field', 'board-form-name']],
         'optionswitch' => ['bundle' => ['optionswitch']],
         'chip' => ['bundle' => ['chips', 'chip', 'chip-choices', 'chip-filter', 'chip-filter-head', 'chip-filter-label', 'chip-filter-summary'], 'own' => ['effort-chip', 'rst-chips', 'task-card-chips', 'board-form-chips', 'board-form-trackers', 'board-form-trackers-head', 'board-form-label', 'board-form-trackers-summary']],
+        'iconpicker' => ['bundle' => ['icon-picker', 'icon-picker-grid', 'icon-picker-option', 'icon-picker-preview', 'icon-picker-search']],
         'chipselect' => ['bundle' => ['chip-select', 'chip-select-chips', 'chip-select-chip', 'chip-select-field', 'chip-select-remove', 'chip-select-menu', 'chip-select-option']],
         'daypicker' => ['bundle' => ['daypicker'], 'own' => ['stream-daypicker', 'stream-calendar']],
         'personsearch' => ['bundle' => ['person-search', 'person-search-results', 'person-picker', 'person-picked', 'person-picked-item', 'person-picked-remove', 'person-picked-title', 'person-picked-empty', 'person-picked-hint'], 'own' => ['board-members', 'board-members-list', 'board-members-item', 'board-members-remove', 'board-members-title', 'board-members-empty', 'board-members-hint', 'board-owners']],

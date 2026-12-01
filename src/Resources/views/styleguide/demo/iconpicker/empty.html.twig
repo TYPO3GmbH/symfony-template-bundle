@@ -1,0 +1,16 @@
+<fieldset class="icon-picker">
+    <legend class="form-label">Icon</legend>
+    <div class="icon-picker-head">
+        <input type="search" class="form-control icon-picker-search" value="spaceship" aria-label="Search the icons">
+    </div>
+    <div class="icon-picker-grid" role="radiogroup" aria-label="Icons">
+        {% for identifier in icons %}
+            <label class="icon-picker-option" title="{{ identifier|slice(8) }}" hidden>
+                <input type="radio" name="styleguide-icon-empty" value="{{ identifier }}">
+                {{ icon(identifier) }}
+                <span class="visually-hidden">{{ identifier|slice(8) }}</span>
+            </label>
+        {% endfor %}
+    </div>
+    <p class="icon-picker-empty">No icon matches.</p>
+</fieldset>

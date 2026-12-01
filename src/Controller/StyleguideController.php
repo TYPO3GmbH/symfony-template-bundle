@@ -516,6 +516,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentIconPicker(): Response
+    {
+        return $this->render('@Template/styleguide/component/iconpicker.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentChipSelect(): Response
     {
         return $this->render('@Template/styleguide/component/chipselect.html.twig');

@@ -11854,6 +11854,21 @@
                 }
             ]
         },
+        "iconpicker": {
+            "Forger": [
+                {
+                    "file": "templates/sprintcategory/form.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "icon-picker",
+                        "icon-picker-grid",
+                        "icon-picker-option",
+                        "icon-picker-preview",
+                        "icon-picker-search"
+                    ]
+                }
+            ]
+        },
         "icontoolbar": {
             "Forger": [
                 {

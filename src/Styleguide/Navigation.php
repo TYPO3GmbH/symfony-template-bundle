@@ -50,6 +50,7 @@ final class Navigation
             'optionswitch' => ['label' => 'Optionswitch'],
             'chip' => ['label' => 'Chip', 'since' => '7.2'],
             'chipselect' => ['label' => 'Chip select', 'since' => '7.2'],
+            'iconpicker' => ['label' => 'Icon picker', 'since' => '7.2'],
             'daypicker' => ['label' => 'Day picker', 'since' => '7.2'],
             'personsearch' => ['label' => 'Person search', 'since' => '7.2'],
             'searchfield' => ['label' => 'Search field', 'since' => '7.2'],
