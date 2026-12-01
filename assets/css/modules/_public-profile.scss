@@ -50,7 +50,7 @@
 .public-profile__header {
     padding: 1.5rem 1.75rem;
     color: $white;
-    background: $secondary;
+    background: linear-gradient(45deg, $secondary 0%, mix($white, $secondary, 18%) 100%);
 }
 .public-profile__header-panel {
     display: grid;
@@ -87,7 +87,7 @@
 }
 .public-profile__subtitle {
     margin: .125rem 0 0;
-    color: rgba($white, .72);
+    color: $primary;
 }
 .public-profile__header-membership {
     justify-self: end;
@@ -497,6 +497,9 @@
     }
 }
 @include media-breakpoint-down(lg) {
+    .public-profile__header {
+        background: linear-gradient(180deg, $secondary 0%, mix($white, $secondary, 18%) 100%);
+    }
     .public-profile__header-panel {
         grid-template-columns: 1fr;
         justify-items: center;
