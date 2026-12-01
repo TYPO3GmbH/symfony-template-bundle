@@ -20,7 +20,7 @@ $view-tab-accents: (
 }
 .view-tab {
     --view-tab-accent: #{$primary};
-    --view-tab-accent-strong: #{shade-color($primary, 20%)};
+    --view-tab-accent-strong: #{$primary};
     display: inline-flex;
     gap: .55rem;
     align-items: center;

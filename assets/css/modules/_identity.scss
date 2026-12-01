@@ -85,7 +85,7 @@ a.identity-name {
         color: #b42318;
     }
     &.is-new {
-        color: shade-color($primary, 20%);
+        color: $primary;
         font-weight: 600;
     }
 }

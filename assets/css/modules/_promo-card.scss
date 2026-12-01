@@ -27,7 +27,7 @@
     --promo-card-background: #243746;
 }
 .promo-card-primary {
-    --promo-card-background: #{shade-color($primary, 25%)};
+    --promo-card-background: #{$primary};
 }
 .promo-card-info {
     --promo-card-background: #{nth(map-get($tones, "info"), 1)};

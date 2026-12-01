@@ -67,10 +67,11 @@ npm run stylelint                 # lint SCSS
 - **Contrast:** measure it in the browser with a script on the computed
   colours. Text needs at least 4.5:1, UI parts at least 3:1, including
   disabled states the user can see. The one exception is the orange of
-  the brand (`$primary`, `#ed6d05`) with white text, 3.1:1, as on
-  typo3.com: `.btn-primary`, `.btn-outline-primary`, the current page
-  of the pagination and the timer. Don't darken these, and don't take
-  them as a reason for exceptions with other colours.
+  the brand (`$primary`, `#ed6d05`): use it as it is set, with white
+  text on it or as text on white (3.1:1), as on typo3.com. Don't darken
+  it for the contrast, and don't take it as a reason for exceptions
+  with other colours. A darker shade is for its states only, such as a
+  pressed button.
 - **Demos:** every new class or modifier gets a demo in the styleguide,
   not just a mention in a description.
 - **Frontend changes:** edit `assets/` and then run `npm run build`. Commit the

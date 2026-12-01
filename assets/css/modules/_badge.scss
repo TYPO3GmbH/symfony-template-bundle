@@ -3,12 +3,13 @@
 //
 // A small filled label. The text must stay readable at its small size, so
 // colors keep white text and are darkened until they reach a contrast of
-// 4.5:1. Light colors such as warning keep dark text.
+// 4.5:1. Light colors such as warning keep dark text. The orange of the
+// brand is the exception: it stays as it is set (see AGENTS.md).
 //
 $badge-min-contrast-ratio: 4.5;
 $badge-light-luminance: .42;
 @function badge-background($color) {
-    @if luminance($color) > $badge-light-luminance {
+    @if $color == $primary or luminance($color) > $badge-light-luminance {
         @return $color;
     }
     $background: $color;
