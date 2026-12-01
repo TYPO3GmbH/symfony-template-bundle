@@ -8501,6 +8501,13 @@
         "form": {
             "Forger": [
                 {
+                    "file": "assets/js/rst.js",
+                    "via": "own",
+                    "matches": [
+                        "rst-attention"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/person-search.ts",
                     "via": "bundle",
                     "matches": [
