@@ -291,6 +291,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentBadgeImage(): Response
+    {
+        return $this->render('@Template/styleguide/component/badgeimage.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentChangeList(): Response
     {
         return $this->render('@Template/styleguide/component/changelist.html.twig');

@@ -1,0 +1,11 @@
+<ul class="award-tiles">
+    {% for type, title in certifications %}
+        <li>
+            <div class="award-tile is-active">
+                <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ type ~ '.svg', 'template') }}" alt="">
+                <span class="award-tile-title">{{ title }}</span>
+                <span class="award-tile-meta">certifications/{{ type }}.svg</span>
+            </div>
+        </li>
+    {% endfor %}
+</ul>

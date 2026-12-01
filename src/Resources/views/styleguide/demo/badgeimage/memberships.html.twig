@@ -1,0 +1,14 @@
+{% for type, membership in memberships %}
+    <h3 class="h5{{ not loop.first ? ' mt-4' }}">{{ membership.label }}</h3>
+    <ul class="award-tiles">
+        {% for level, label in membership.badges %}
+            <li>
+                <div class="award-tile is-active">
+                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/memberships/' ~ type ~ '/' ~ level ~ '.svg', 'template') }}" alt="">
+                    <span class="award-tile-title">{{ label }}</span>
+                    <span class="award-tile-meta">memberships/{{ type }}/{{ level }}.svg</span>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% endfor %}
