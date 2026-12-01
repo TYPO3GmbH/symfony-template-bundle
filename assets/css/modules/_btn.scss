@@ -60,6 +60,10 @@ $btn-default-selector: ".btn";
 }
 .btn:not(.btn-link) {
     align-items: center;
+    // Source Sans sits high in its line: a pixel more above and less below
+    // centers the capitals in the button and keeps its height
+    padding-top: calc(var(--#{$prefix}btn-padding-y) + 1px);
+    padding-bottom: calc(var(--#{$prefix}btn-padding-y) - 1px);
     &:not(.btn-sm):not(.btn-lg) {
         min-height: $input-height;
     }
