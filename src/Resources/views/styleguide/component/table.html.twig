@@ -11,6 +11,10 @@
         title: 'Sorted column',
         description: '<code>.is-sorted</code> on the head and the cells marks the column a count table is sorted by, as in a <code>.data-table</code>; <code>aria-sort</code> on the head says the direction.',
     }) }}
+    {{ styleguide_demo('table/groups', {
+        title: 'Compact, with groups of columns',
+        description: '<code>.count-table.is-compact</code> has tight cells and small heads, so many rows fit on a screen. <code>th.is-group</code> with <code>scope="colgroup"</code> heads a group of columns with a line below it in the color of <code>--group-color</code>, for example <code>style="--group-color: var(--chart-1)"</code> for a series of a chart; without it the line is gray. <code>.is-group-start</code> on the first column of a group draws a line before it.',
+    }) }}
     {{ styleguide_demo('table/dots', {
         title: 'Color dots',
         description: '<code>.color-dot-&lt;color&gt;</code> marks a type before its name; <code>.color-dot</code> alone is gray.',

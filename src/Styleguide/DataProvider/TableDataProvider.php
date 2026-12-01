@@ -27,6 +27,17 @@ final class TableDataProvider implements DemoDataProviderInterface
                 ['account' => ['name' => 'Mira Svensson', 'key' => 'forge:52210', 'did' => 'no events'], 'person' => ['name' => 'Mira Svensson', 'key' => 'msvensson'], 'same' => true],
             ],
             'calendar' => $this->calendar(),
+            'groups' => [
+                ['label' => 'Forge', 'color' => 'var(--chart-2)', 'columns' => ['Issues', 'Notes']],
+                ['label' => 'Gerrit', 'color' => 'var(--chart-1)', 'columns' => ['Changes', 'Reviews', 'Merged']],
+                ['label' => 'Lines', 'columns' => ['Added', 'Removed']],
+            ],
+            'leaders' => [
+                ['name' => 'Lina Wolf', 'events' => 679, 'counts' => [[412, 38], [96, 21, 112], [18402, 9310]]],
+                ['name' => 'Jörg Velletti', 'events' => 499, 'counts' => [[287, 12], [51, 9, 140], [5120, 2210]]],
+                ['name' => 'Benni Mack', 'events' => 487, 'counts' => [[251, 4], [19, 17, 196], [2210, 4870]]],
+                ['name' => 'Mira Svensson', 'events' => 117, 'counts' => [[96, 21], [0, 0, 0], [0, 0]]],
+            ],
             'trackers' => ['Bug', 'Feature', 'Task'],
             'categories' => [
                 ['name' => 'Backend', 'counts' => [12, 4, 0], 'muted' => false],

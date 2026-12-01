@@ -5,6 +5,12 @@
 // link over its whole area. .heat-1 to .heat-5 shade a cell like a
 // heatmap, .heat-legend explains the shades.
 //
+// Groups of columns: th.is-group (scope="colgroup") heads a group with a
+// line below it in the color of --group-color, for example
+// style="--group-color: var(--chart-1)" for the series of a chart;
+// .is-group-start on the first column of a group draws a line before it.
+// .is-compact makes the cells tight, so many rows fit on a screen.
+//
 .count-table-frame {
     position: relative;
     overflow-x: auto;
@@ -63,6 +69,14 @@
         border-left: 1px solid $gray-100;
         font-weight: 700;
     }
+    .is-group-start,
+    thead th.is-group {
+        border-left: 1px solid $gray-100;
+    }
+    thead th.is-group {
+        border-bottom: 2px solid var(--group-color, #{$gray-600});
+        text-align: center;
+    }
     .is-muted th,
     .is-muted th a {
         color: $gray-700;
@@ -90,6 +104,18 @@
     tbody td.is-count[class*="heat-"]:has(> a) > a:hover,
     tbody td.is-count[class*="heat-"]:has(> a) > a:focus-visible {
         background: rgba(0, 0, 0, .08);
+    }
+    &.is-compact {
+        font-size: $font-size-sm;
+        th,
+        td,
+        tbody td.is-count:has(> a) > a {
+            padding: .375rem .625rem;
+        }
+        thead th {
+            font-size: $font-size-base * .75;
+            vertical-align: bottom;
+        }
     }
 }
 .count-table-none {

@@ -1,0 +1,35 @@
+<div class="count-table-frame">
+    <table class="count-table is-compact">
+        <thead>
+            <tr>
+                <th scope="col" rowspan="2" class="is-count">#</th>
+                <th scope="col" rowspan="2">Person</th>
+                <th scope="col" rowspan="2" class="is-count is-sorted" aria-sort="descending"><a href="#">Events</a></th>
+                {% for group in groups %}
+                    <th scope="colgroup" colspan="{{ group.columns|length }}" class="is-group"{% if group.color is defined %} style="--group-color: {{ group.color }}"{% endif %}>{{ group.label }}</th>
+                {% endfor %}
+            </tr>
+            <tr>
+                {% for group in groups %}
+                    {% for column in group.columns %}
+                        <th scope="col" class="is-count{{ loop.first ? ' is-group-start' }}"><a href="#">{{ column }}</a></th>
+                    {% endfor %}
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for leader in leaders %}
+                <tr>
+                    <td class="is-count">{{ loop.index }}</td>
+                    <th scope="row">{{ leader.name }}</th>
+                    <td class="is-count is-sorted">{{ leader.events|number_format(0, '.', ',') }}</td>
+                    {% for counts in leader.counts %}
+                        {% for count in counts %}
+                            <td class="is-count{{ loop.first ? ' is-group-start' }}">{% if count %}<a href="#">{{ count|number_format(0, '.', ',') }}</a>{% else %}<span class="count-table-none" aria-label="none">–</span>{% endif %}</td>
+                        {% endfor %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
