@@ -41,6 +41,22 @@
 // .timeline-with-hidden shows a number while the checkbox is checked, .timeline-without-hidden
 // while it is not. All in CSS with :has(), no JavaScript.
 //
+// What happened to a thing, such as the steps of an approval, takes a .timeline-icon in place of
+// the avatar: .timeline-icon-<tone> tints it in a tone of $tones and holds an icon that says the
+// same. .timeline-text is a sentence below the line, without the box of a comment.
+//
+//   <li class="timeline-entry">
+//     <span class="timeline-icon timeline-icon-success">{{ icon('actions-check') }}</span>
+//     <div class="timeline-body">
+//       <p class="timeline-line">
+//         <strong class="timeline-name">Approved</strong>
+//         <span class="timeline-event">by Name</span>
+//         <time class="timeline-time">Nov 28, 2026, 16:05</time>
+//       </p>
+//       <p class="timeline-text">Text</p>
+//     </div>
+//   </li>
+//
 $timeline-line: $gray-50;
 .timeline-header {
     display: flex;
@@ -227,6 +243,7 @@ a.timeline-time {
 }
 .timeline-icon {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
     width: 32px;
@@ -239,6 +256,22 @@ a.timeline-time {
         width: 1rem;
         height: 1rem;
     }
+}
+// The tone of what happened: the icon in the text color of the tone on
+// its background, the white ring parts it from the line
+@each $name, $tone in $tones {
+    .timeline-icon-#{$name} {
+        border-color: $white;
+        background: nth($tone, 2);
+        color: nth($tone, 1);
+    }
+}
+// A sentence about the entry, below its line
+.timeline-text {
+    margin: .125rem 0 0;
+    color: $gray-800;
+    font-size: $font-size-base;
+    overflow-wrap: anywhere;
 }
 .timeline-earlier-label {
     padding: .125rem .625rem;

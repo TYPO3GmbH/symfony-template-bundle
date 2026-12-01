@@ -97,7 +97,6 @@ final class Navigation
         'Lists & data' => [
             'rowlist' => ['label' => 'Row list', 'since' => '7.2'],
             'timeline' => ['label' => 'Timeline', 'since' => '7.2'],
-            'message' => ['label' => 'Message', 'since' => '7.2'],
             'changelist' => ['label' => 'Change list', 'since' => '7.2'],
             'table' => ['label' => 'Table', 'since' => '7.2'],
             'datatable' => ['label' => 'DataTable'],

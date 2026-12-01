@@ -7,6 +7,10 @@
         title: 'History',
         description: '<code>.timeline-entry</code> is one line with an avatar, <code>.timeline-change</code> a changed field with the value before and after, <code>.timeline-comment</code> the text of a person. Earlier entries open on a click in <code>details.timeline-earlier</code>.',
     }) }}
+    {{ styleguide_demo('timeline/steps', {
+        title: 'What happened',
+        description: 'The steps of a thing, newest first, for example the history of a reimbursement: a <code>.timeline-icon</code> stands in place of the avatar, <code>.timeline-icon-{tone}</code> tints it in a tone (<code>success</code>, <code>info</code>, <code>warning</code>, <code>danger</code>, <code>neutral</code>) and its icon says the same as the colour. The line holds what happened, who did it and when; <code>.timeline-text</code> is a sentence below it.',
+    }) }}
     {{ styleguide_demo('timeline/folded', {
         title: 'Hide minor entries',
         description: '<code>.timeline.is-folded</code> hides the entries marked <code>.is-minor</code>, for example those of automated systems, until the checkbox in <code>.timeline-toggle</code> is checked. <code>:has()</code> does it, without JavaScript.',

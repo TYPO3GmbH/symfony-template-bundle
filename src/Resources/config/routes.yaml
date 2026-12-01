@@ -304,10 +304,6 @@ _template_styleguide_component_contentsection:
   path: /styleguide/component/contentsection
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentContentSection
 
-_template_styleguide_component_message:
-  path: /styleguide/component/message
-  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentMessage
-
 _template_styleguide_component_switchto:
   path: /styleguide/component/switchto
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSwitchTo

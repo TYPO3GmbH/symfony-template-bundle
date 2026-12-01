@@ -12374,18 +12374,6 @@
                 }
             ]
         },
-        "message": {
-            "Reimbursement": [
-                {
-                    "file": "templates/reimbursement/view.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "message-list",
-                        "message"
-                    ]
-                }
-            ]
-        },
         "meter": {
             "Forger": [
                 {
@@ -13627,6 +13615,15 @@
                     "via": "own",
                     "matches": [
                         "comments"
+                    ]
+                }
+            ],
+            "Reimbursement": [
+                {
+                    "file": "templates/reimbursement/view.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "message-list"
                     ]
                 }
             ]

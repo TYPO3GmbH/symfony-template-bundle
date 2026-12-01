@@ -260,14 +260,6 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
-    public function componentMessage(): Response
-    {
-        return $this->render('@Template/styleguide/component/message.html.twig');
-    }
-
-    /**
-     * @return Response
-     */
     public function componentSwitchTo(): Response
     {
         return $this->render('@Template/styleguide/component/switchto.html.twig');
