@@ -62,8 +62,9 @@
 }
 // Tinted in its tone with a border in the tone color, smaller and without
 // a shadow: a message inside a table or a card. The default notice stays white.
+// The box is as wide as its place, like a log beside it; its text keeps a
+// width that reads well.
 .notice.is-tinted {
-    max-width: 90ch;
     margin: .25rem 0 .35rem;
     padding: .6rem .85rem;
     border-color: var(--notice-strong, var(--notice-border));
@@ -82,6 +83,11 @@
     }
     li + li {
         margin-top: .15rem;
+    }
+    // The whole text of an error in its `pre` takes the width of the box
+    .notice-body > :not(details),
+    .notice-detail > summary {
+        max-width: 90ch;
     }
 }
 // The type of an error before the title, a step darker than the ground
