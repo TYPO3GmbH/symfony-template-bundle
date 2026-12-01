@@ -32,6 +32,7 @@ final class Usage
         'my.typo3.org' => 'site-my-typo3-org',
         'Exam' => 'site-exam',
         'get.typo3.org' => 'get.typo3.org',
+        'Reimbursement' => 'site-reimbursement-tool',
     ];
 
     /**
