@@ -1,8 +1,9 @@
 //
 // List toolbar
 //
-// The bar above a list: a count or a search on the left, the sort field
-// on the right.
+// The bar above a list: a count, a search or a row of `.chips` on the
+// left, the sort field or `.list-toolbar-actions` on the right. When the
+// room runs out, the right part goes to the next line.
 //
 .list-toolbar {
     display: flex;
@@ -20,6 +21,15 @@
 .list-toolbar > .pagination-section {
     flex: 1 1 auto;
     margin: 0;
+}
+// A few links or buttons at the end of the bar, for example
+// `.section-action`s that change what the chips pick: they wrap among
+// themselves on a phone
+.list-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: center;
 }
 .list-sort {
     display: inline-flex;

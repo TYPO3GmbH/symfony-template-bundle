@@ -28,6 +28,13 @@ final class ChipDataProvider implements DemoDataProviderInterface
                 ['label' => 'Needs Feedback', 'count' => 3, 'active' => true, 'closed' => false],
                 ['label' => 'Closed', 'count' => 128, 'active' => false, 'closed' => true],
             ],
+            'interests' => [
+                ['label' => 'My interests', 'count' => 3, 'active' => false],
+                ['label' => 'Documentation', 'count' => null, 'active' => true],
+                ['label' => 'Fluid', 'count' => null, 'active' => false],
+                ['label' => 'Page tree', 'count' => null, 'active' => false],
+                ['label' => 'Everything', 'count' => null, 'active' => false],
+            ],
             'trackers' => ['Bug', 'Feature', 'Task', 'Story', 'Epic'],
             'facts' => [
                 ['label' => '1 hour', 'time' => true],
