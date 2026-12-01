@@ -7,8 +7,10 @@
 // `.is-upcoming` (segments also `.is-indeterminate`).
 //
 $step-list-accent: $component-active-bg;
-$step-list-green: #3f8f5b;
-$step-list-red: #b42318;
+// Done and stopped take the text colors of the success and danger tones,
+// dark enough for a white icon on them
+$step-list-green: nth(map-get($tones, "success"), 1);
+$step-list-red: nth(map-get($tones, "danger"), 1);
 .progress-segments {
     display: flex;
     gap: 4px;
@@ -21,7 +23,7 @@ $step-list-red: #b42318;
     border-radius: $border-radius-pill;
     background: tint-color($component-active-bg, 90%);
     &.is-skipped {
-        background: repeating-linear-gradient(135deg, #eef0f2 0 4px, #e2e5e9 4px 8px);
+        background: repeating-linear-gradient(135deg, $gray-50 0 4px, $gray-100 4px 8px);
     }
     // Without a total the segment only shows that something happens
     &.is-indeterminate .progress-segment-fill {
@@ -78,7 +80,7 @@ $step-list-red: #b42318;
         background: $gray-100;
     }
     &.is-done:not(:last-child):before {
-        background: #bfe0ca;
+        background: tint-color(map-get($tone-colors, "success"), 60%);
     }
 }
 .step-list-marker {
@@ -103,18 +105,18 @@ $step-list-red: #b42318;
     .is-done > & {
         border-color: $step-list-green;
         background: $step-list-green;
-        color: #ffffff;
+        color: $white;
     }
     .is-current > & {
         border-color: $step-list-accent;
         background: $step-list-accent;
-        color: #ffffff;
+        color: $white;
         box-shadow: 0 0 0 4px tint-color($component-active-bg, 90%);
     }
     .is-stopped > & {
         border-color: $step-list-red;
         background: $step-list-red;
-        color: #ffffff;
+        color: $white;
     }
     .is-skipped > & {
         border-style: dashed;
@@ -165,8 +167,8 @@ $step-list-red: #b42318;
     margin-top: .35rem;
     padding: .15rem .5rem;
     border-radius: $border-radius-sm;
-    background: #fff3dc;
-    color: #a15c07;
+    background: nth(map-get($tones, "warning"), 2);
+    color: nth(map-get($tones, "warning"), 1);
     font-size: $font-size-sm;
     .icon {
         width: .75rem;
