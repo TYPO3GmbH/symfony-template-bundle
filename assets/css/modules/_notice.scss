@@ -20,7 +20,8 @@
     background: $white;
     box-shadow: $box-shadow-card;
     font-size: $font-size-base;
-    p {
+    // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
+    :where(p) {
         margin: 0;
     }
     .text-muted {
@@ -95,7 +96,7 @@
     min-width: 0;
 }
 .notice-title {
-    margin: 0 0 .35rem;
+    margin: 0;
     color: $gray-900;
     font-size: $font-size-base;
     font-weight: 600;
@@ -103,9 +104,6 @@
     .text-muted {
         margin-left: .35rem;
         font-weight: 400;
-    }
-    :last-child > & {
-        margin-bottom: 0;
     }
 }
 // The thing left, its details in one column beside it
@@ -117,6 +115,9 @@
     padding: 0;
     font-size: $font-size-base;
     list-style: none;
+    .notice-title + & {
+        margin-top: .5rem;
+    }
     li {
         display: contents;
     }
