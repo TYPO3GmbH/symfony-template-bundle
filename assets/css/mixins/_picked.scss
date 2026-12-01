@@ -1,0 +1,41 @@
+//
+// Picked value
+//
+// A value picked in a field, as a small blue pill with a round button that
+// takes it away: the look of the chips in a `.chip-select`, a Choices
+// select and a tag input.
+//
+$picked-tone: map-get($tones, "info");
+@mixin picked-chip() {
+    display: inline-flex;
+    gap: .125rem;
+    align-items: center;
+    padding: .125rem .125rem .125rem .5rem;
+    border: 0;
+    border-radius: $border-radius-pill;
+    background: nth($picked-tone, 2);
+    color: nth($picked-tone, 1);
+    font-size: $font-size-sm;
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+@mixin picked-remove() {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: $font-size-base * .75;
+    cursor: pointer;
+    &:hover,
+    &:focus-visible {
+        background: tint-color($component-active-bg, 70%);
+        color: shade-color($component-active-bg, 60%);
+    }
+}

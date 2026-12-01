@@ -349,6 +349,8 @@ $alert-border-radius:       $border-radius-lg;
 // A smaller X than Bootstrap's, in a box that still has 1.5em (24px) to
 // click on.
 $btn-close-width:           .75em;
+// The cross of @typo3/icons (actions-close), trimmed to its lines
+$btn-close-bg:              url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 10 10' fill='#{$black}'><path d='M11.9 5.5 9.4 8l2.5 2.5c.2.2.2.5 0 .7l-.7.7c-.2.2-.5.2-.7 0L8 9.4l-2.5 2.5c-.2.2-.5.2-.7 0l-.7-.7c-.2-.2-.2-.5 0-.7L6.6 8 4.1 5.5c-.2-.2-.2-.5 0-.7l.7-.7c.2-.2.5-.2.7 0L8 6.6l2.5-2.5c.2-.2.5-.2.7 0l.7.7c.2.2.2.5 0 .7'/></svg>");
 $btn-close-padding-x:       .375em;
 
 //

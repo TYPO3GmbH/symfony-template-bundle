@@ -319,3 +319,20 @@ label {
         }
     }
 }
+
+//
+// The cross that empties a search input
+//
+// The browser draws one of its own; it takes the cross of the icons, in
+// the gray of an icon in a field.
+//
+input[type="search"]::-webkit-search-cancel-button {
+    @include icon-close(1rem);
+    margin: 0 0 0 .5rem;
+    appearance: none;
+    color: $gray-600;
+    cursor: pointer;
+    &:hover {
+        color: $body-color;
+    }
+}

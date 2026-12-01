@@ -21,7 +21,6 @@
 // `.is-active` marks the suggestion the arrow keys are on; `hidden` on the
 // menu closes it. Empty, the frame is as high as a `.form-control`.
 //
-$chip-select-tone: map-get($tones, "info");
 .chip-select {
     position: relative;
     padding: .25rem;
@@ -45,6 +44,10 @@ $chip-select-tone: map-get($tones, "info");
         &:focus {
             box-shadow: none;
         }
+        // The chips are what the field holds; the words typed need no cross
+        &::-webkit-search-cancel-button {
+            display: none;
+        }
     }
 }
 .chip-select-chips {
@@ -59,33 +62,10 @@ $chip-select-tone: map-get($tones, "info");
     }
 }
 .chip-select-chip {
-    display: inline-flex;
-    gap: .125rem;
-    align-items: center;
-    padding: .125rem .125rem .125rem .5rem;
-    border-radius: $border-radius-pill;
-    background: nth($chip-select-tone, 2);
-    color: nth($chip-select-tone, 1);
-    font-size: $font-size-sm;
-    font-weight: 600;
+    @include picked-chip();
 }
 .chip-select-remove {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.25rem;
-    height: 1.25rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: inherit;
-    font-size: $font-size-base * .75;
-    &:hover,
-    &:focus-visible {
-        background: tint-color($component-active-bg, 70%);
-        color: shade-color($component-active-bg, 60%);
-    }
+    @include picked-remove();
 }
 .chip-select-menu {
     position: absolute;

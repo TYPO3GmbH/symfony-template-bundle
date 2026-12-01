@@ -83,3 +83,43 @@
         opacity: 1;
     }
 }
+
+// The values picked in a select multiple, as in a `.chip-select`
+.#{$choices-selector}__list--multiple {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    .#{$choices-selector}__item,
+    .#{$choices-selector}__item.is-highlighted,
+    .#{$choices-selector}__item[data-deletable] {
+        @include picked-chip();
+        margin: 0;
+        word-break: normal;
+    }
+    .#{$choices-selector}__button {
+        @include picked-remove();
+        position: relative;
+        margin: 0;
+        border-radius: 50%;
+        background-image: none;
+        opacity: 1;
+        // The words of the button stay for screen readers, out of sight
+        overflow: hidden;
+        text-indent: -9999px;
+        &:before {
+            @include icon-close(.75rem);
+            content: "";
+            position: absolute;
+            inset: 0;
+            margin: auto;
+        }
+    }
+}
+.#{$choices-selector}:is([data-type*='select-multiple'], [data-type*='text']) .#{$choices-selector}__button {
+    width: 1.25rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-image: none;
+    opacity: 1;
+}

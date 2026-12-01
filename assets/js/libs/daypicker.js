@@ -38,8 +38,17 @@
         return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : '';
     }
 
+    // The icons of @typo3/icons: actions-close and the chevrons
+    const ICONS = {
+        close: 'M11.9 5.5 9.4 8l2.5 2.5c.2.2.2.5 0 .7l-.7.7c-.2.2-.5.2-.7 0L8 9.4l-2.5 2.5c-.2.2-.5.2-.7 0l-.7-.7c-.2-.2-.2-.5 0-.7L6.6 8 4.1 5.5c-.2-.2-.2-.5 0-.7l.7-.7c.2-.2.5-.2.7 0L8 6.6l2.5-2.5c.2-.2.5-.2.7 0l.7.7c.2.2.2.5 0 .7',
+        'chevron-start': 'M6.414 8 9.95 4.464l-.707-.707L5 8l4.243 4.243.707-.707z',
+        'chevron-end': 'M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z',
+        'chevron-down': 'm4.464 6.05-.707.707L8 11l4.243-4.243-.707-.707L8 9.586z'
+    };
+
     function icon(name) {
-        return '<i class="fas fa-' + name + '" aria-hidden="true"></i>';
+        return '<svg class="daypicker-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">' +
+            '<path fill="currentColor" d="' + ICONS[name] + '"/></svg>';
     }
 
     function init(root) {
@@ -107,7 +116,7 @@
             const active = state.end === end;
             const clear = key === '' ? '' :
                 '<button type="button" class="daypicker-clear" data-clear="' + end + '" title="Empty: ' +
-                open.toLowerCase() + '" aria-label="Empty ' + label.toLowerCase() + '">' + icon('xmark') + '</button>';
+                open.toLowerCase() + '" aria-label="Empty ' + label.toLowerCase() + '">' + icon('close') + '</button>';
             return '<div class="daypicker-end' + (active ? ' is-active' : '') + '" data-end="' + end + '">' +
                 '<button type="button" class="daypicker-end-button" data-end-button="' + end + '" aria-pressed="' + active + '">' +
                 '<span>' + label + '</span>' +
@@ -186,12 +195,12 @@
                 '</div>' +
                 '<div class="daypicker-head">' +
                     '<button type="button" class="daypicker-turn" data-turn="' + -step + '" title="' +
-                        (days ? 'The month before' : 'The year before') + '"' + (years || atStart ? ' disabled' : '') + '>' + icon('chevron-left') + '</button>' +
+                        (days ? 'The month before' : 'The year before') + '"' + (years || atStart ? ' disabled' : '') + '>' + icon('chevron-start') + '</button>' +
                     '<button type="button" class="daypicker-title" data-title title="' + (days ? 'Pick a month' : 'Pick a year') + '"' +
                         (years ? ' disabled' : '') + ' aria-live="polite">' +
                         (years ? 'Pick a year' : title + ' ' + icon('chevron-down')) + '</button>' +
                     '<button type="button" class="daypicker-turn" data-turn="' + step + '" title="' +
-                        (days ? 'The next month' : 'The next year') + '"' + (years || atEnd ? ' disabled' : '') + '>' + icon('chevron-right') + '</button>' +
+                        (days ? 'The next month' : 'The next year') + '"' + (years || atEnd ? ' disabled' : '') + '>' + icon('chevron-end') + '</button>' +
                 '</div>' +
                 (days ? daysHtml() : state.view === 'months' ? monthsHtml() : yearsHtml()) +
                 '<div class="daypicker-foot">' +

@@ -70,14 +70,20 @@
 .toast-note-close {
     flex-shrink: 0;
     margin: -.125rem 0;
-    padding: .125rem .375rem;
+    padding: .25rem;
     border: 0;
     border-radius: $border-radius;
     background: none;
     color: $gray-600;
-    font-size: $font-size-base * 1.125;
+    // The cross of the icons, whatever sign the button holds
+    font-size: 0;
     line-height: 1;
     transition: background-color .15s, color .15s;
+    &:before {
+        @include icon-close(1rem);
+        content: "";
+        display: block;
+    }
     &:hover,
     &:focus-visible {
         background: $gray-50;

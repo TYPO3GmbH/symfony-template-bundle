@@ -138,6 +138,13 @@
     font-size: $font-size-sm;
     font-weight: 600;
 }
+// An icon the script draws: the cross and the chevrons of @typo3/icons
+.daypicker-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -.2em;
+}
 .daypicker-grid {
     display: grid;
     grid-template-columns: repeat(7, var(--day));
