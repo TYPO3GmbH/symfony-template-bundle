@@ -218,6 +218,12 @@ _template_styleguide_status:
   path: /styleguide/status
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::status
 
+_template_styleguide_example:
+  path: /styleguide/example/{name}
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::example
+  requirements:
+    name: '[a-z0-9-]+'
+
 _template_styleguide_component_pdf_gmbh:
   path: /styleguide/component/pdf/gmbh
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPdfGmbH

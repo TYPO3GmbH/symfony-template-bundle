@@ -1,0 +1,129 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Report an issue{% endblock %}
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Report an issue'}], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block body %}
+    {# The steps of the page: the first without words, the second once the matches are shown #}
+    {% frame %}
+        <section class="hero-layout" aria-labelledby="report-issue-title">
+            <div class="hero">
+                <h1 class="hero-title" id="report-issue-title">Report an issue</h1>
+                <p class="hero-lead">
+                    Found a bug in the TYPO3 Core, or have an idea? Tell us in a few words.
+                    We first look for a known issue: a comment there helps more than a second report.
+                </p>
+                <ol class="steps">
+                    {% for step in steps %}
+                        {% set state = loop.index < current ? 'is-done' : (loop.index == current ? 'is-current') %}
+                        <li class="step {{ state }}"{{ state == 'is-current' ? ' aria-current="step"' }}>
+                            <span class="step-number" aria-hidden="true">
+                                {{- state == 'is-done' ? icon('actions-check') : loop.index -}}
+                            </span>
+                            {{ step }}
+                        </li>
+                    {% endfor %}
+                </ol>
+                <form action="#" method="get">
+                    <fieldset class="choice-cards mb-3">
+                        <legend class="visually-hidden">What is it?</legend>
+                        {% for item in kinds %}
+                            <label class="choice-card">
+                                <input type="radio" name="kind" value="{{ item.value }}"{{ item.value == kind ? ' checked' }}>
+                                <span class="choice-card-tile" aria-hidden="true">{{ icon(item.icon) }}</span>
+                                <span class="choice-card-text">
+                                    <strong>{{ item.label }}</strong>
+                                    <small>{{ item.text }}</small>
+                                </span>
+                                <span class="choice-card-check" aria-hidden="true">{{ icon('actions-check') }}</span>
+                            </label>
+                        {% endfor %}
+                    </fieldset>
+                    <label class="form-label" for="report-issue-query">In a few words</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <input
+                            class="form-control flex-grow-1 w-auto"
+                            id="report-issue-query"
+                            type="text"
+                            name="query"
+                            value="{{ query }}"
+                            placeholder="For example: Image crop fails in the file list"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">
+                            {{- icon('actions-search') }} Look for known issues
+                        </button>
+                    </div>
+                </form>
+            </div>
+            {# A security issue must not reach the public Forge, so its way stands beside the form #}
+            <aside class="info-card" aria-labelledby="report-issue-security">
+                <span class="info-card-tile" aria-hidden="true">{{ icon('actions-shield') }}</span>
+                <h2 class="info-card-title" id="report-issue-security">Found a security issue?</h2>
+                <p class="info-card-text">
+                    Do not report it in Forge: everybody can read it there.
+                    Write to the TYPO3 Security Team instead. They answer in confidence.
+                </p>
+                <a class="btn btn-default align-self-start" href="#">
+                    {{- icon('actions-envelope') }} security@typo3.org
+                </a>
+                <a class="info-card-link" href="#">
+                    About the Security Team {{ icon('actions-arrow-right') -}}
+                </a>
+            </aside>
+        </section>
+    {% endframe %}
+
+    {% frame with {color: 'white'} %}
+        <section aria-labelledby="report-issue-matches">
+            <header class="section-heading has-action">
+                <div>
+                    <h2 class="section-title" id="report-issue-matches">Is it one of these?</h2>
+                    <p class="section-lead">If so, comment there: on which TYPO3 version, and how to reproduce it.</p>
+                </div>
+                <a class="section-action" href="#">Show all {{ total }} {{ icon('actions-arrow-right') }}</a>
+            </header>
+            <ul class="row-list row-list-panel">
+                {% for issue in matches %}
+                    <li>
+                        <a class="row-list-item row-list-item-detailed" href="#">
+                            <span class="row-list-main">
+                                <span class="row-list-title">{{ issue.subject }}</span>
+                                <span class="row-list-meta">
+                                    <span class="tag-label tag-label-{{ issue.tracker_tone }}">{{ issue.tracker }}</span>
+                                    <span class="row-list-id">{{ icon('actions-debug') }}#{{ issue.id }}</span>
+                                    <span>{{ issue.category }}</span>
+                                    <span>{{ issue.author }}</span>
+                                </span>
+                            </span>
+                            <span class="row-list-column">
+                                <span class="status-pill status-pill-{{ issue.tone }}">{{ issue.status }}</span>
+                                <span>{{ issue.version }} &middot; {{ issue.updated }}</span>
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {# The way to Forge after the matches: what to write on the left, the button on the right #}
+            <div class="notice notice-info mt-4">
+                <span class="notice-icon" aria-hidden="true">{{ icon('actions-info-circle') }}</span>
+                <div class="notice-body">
+                    <h3 class="notice-title">None of them? Report it in Forge</h3>
+                    <p>The form opens with your words as the subject. Add to them:</p>
+                    <ul class="notice-list">
+                        {% for item in checklist %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <a class="btn btn-primary notice-action" href="#" target="_blank" rel="noopener">
+                    {{- icon('actions-window-open') }} Report it in Forge
+                </a>
+            </div>
+            <p class="text-muted small mt-2">With your TYPO3 account</p>
+        </section>
+    {% endframe %}
+{% endblock %}

@@ -104,7 +104,19 @@ final class Navigation
     /**
      * @var array<string, array{label: string, since?: string}>
      */
-    private const array EXAMPLES = [];
+    private const array EXAMPLES = [
+        'dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
+        'mywork' => ['label' => 'My work', 'since' => '7.2'],
+        'issues' => ['label' => 'Issue list', 'since' => '7.2'],
+        'issue' => ['label' => 'Issue detail', 'since' => '7.2'],
+        'bycategory' => ['label' => 'Issues by category', 'since' => '7.2'],
+        'bymonth' => ['label' => 'Issues by month', 'since' => '7.2'],
+        'yearreview' => ['label' => 'Year in review', 'since' => '7.2'],
+        'system' => ['label' => 'System', 'since' => '7.2'],
+        'getinvolved' => ['label' => 'Get involved', 'since' => '7.2'],
+        'reportissue' => ['label' => 'Report an issue', 'since' => '7.2'],
+        'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2'],
+    ];
 
     /**
      * @return array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}>>

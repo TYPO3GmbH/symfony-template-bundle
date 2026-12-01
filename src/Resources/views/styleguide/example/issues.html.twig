@@ -1,0 +1,127 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+
+{% block title %}Search issues{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Search'}], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block page_title %}Search{% endblock %}
+{% block page_summary %}Issues and reviews of the TYPO3 Core, found by words or by number.{% endblock %}
+
+{% block body %}
+    {% set avatar = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
+    {% frame with { size: 'small' } %}
+        <form class="mb-4" action="#" method="get" role="search">
+            <label class="visually-hidden" for="search-form-query">Search words</label>
+            <div class="input-group">
+                <input type="search" id="search-form-query" name="query" value="{{ query }}" class="form-control" placeholder="Issue or change number, or search words">
+                <label class="input-group-text">
+                    <input class="form-check-input me-2" type="checkbox" name="searchClosed" value="1">
+                    Include closed
+                </label>
+                <button type="submit" class="btn btn-default" title="Search">{{ icon('actions-search') }}</button>
+            </div>
+        </form>
+
+        <nav class="view-tabs" aria-label="What to search">
+            <a class="view-tab view-tab-blue" href="#">
+                {{ icon('actions-code-pull-request') }}
+                <span class="view-tab-long">Reviews</span><span class="view-tab-short">Reviews</span>
+                <span class="view-tab-count" title="Gerrit changes found">{{ tabs.changes }}</span>
+            </a>
+            <a class="view-tab view-tab-orange is-active" href="#" aria-current="page">
+                {{ icon('actions-list') }}
+                <span class="view-tab-long">Issues</span><span class="view-tab-short">Issues</span>
+                <span class="view-tab-count" title="Issues found">{{ tabs.issues }}</span>
+            </a>
+        </nav>
+
+        <div class="chips mb-4">
+            {% for filter in filters %}
+                <a class="chip{{ filter.active ? ' is-active' }}" href="#"{% if filter.active %} aria-pressed="true"{% endif %}>
+                    {{ filter.label }} <span class="chip-count">{{ filter.count }}</span>
+                </a>
+            {% endfor %}
+        </div>
+
+        <div class="list-toolbar">
+            <p class="pagination-count">Showing <strong>{{ from }}</strong>–<strong>{{ to }}</strong> of <strong>{{ total }}</strong></p>
+            <form class="list-sort" action="#" method="get">
+                <label class="list-sort-label" for="list-sort">Sort by</label>
+                <select id="list-sort" name="sort" class="form-select form-select-sm list-sort-select">
+                    {% for option in sortOptions %}
+                        <option{{ loop.first ? ' selected' }}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+
+        <ul class="row-list row-list-panel">
+            {% for issue in issues %}
+                <li>
+                    <a class="row-list-item row-list-item-detailed row-accent-orange" href="#" title="{{ issue.subject }}">
+                        <span class="row-list-main">
+                            <span class="row-list-title">
+                                <span class="row-list-id" title="Issue">{{ icon('actions-list') }}#{{ issue.id }}</span>
+                                {{ issue.subject }}
+                            </span>
+                            {% if issue.teaser %}
+                                <span class="row-list-teaser">{{ issue.teaser }}</span>
+                            {% endif %}
+                            <span class="row-list-meta">
+                                <span class="tag-label tag-label-{{ issue.tracker.tag }}">{{ issue.tracker.label }}</span>
+                                <span class="status-pill status-pill-{{ issue.status.tone }}" title="Forge status">{{ issue.status.label }}</span>
+                                <span class="user" title="Author: {{ issue.author }}">
+                                    <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
+                                    <span class="user-name">{{ issue.author }}</span>
+                                </span>
+                                <span title="Category">{{ issue.category }}</span>
+                                {% if issue.version %}<span title="TYPO3 version">v{{ issue.version }}</span>{% endif %}
+                                {% if issue.target %}<span title="Target version">→ {{ issue.target }}</span>{% endif %}
+                                {% if issue.activity %}
+                                    <span class="status-pill status-pill-{{ issue.activity.tone }}">{{ issue.activity.label }}</span>
+                                {% endif %}
+                                {% for mark in issue.marks %}
+                                    <span class="status-pill status-pill-{{ mark.tone }}">{{ icon(mark.icon) }}{{ mark.label }}</span>
+                                {% endfor %}
+                            </span>
+                        </span>
+                        <span class="row-list-column">
+                            <time datetime="{{ issue.updatedAt }}" title="Updated {{ issue.updatedAt }}">{{ issue.updated }}</time>
+                            {% if issue.assignee %}
+                                <span class="user" title="Assigned to: {{ issue.assignee }}">
+                                    <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
+                                    <span class="user-name">{{ issue.assignee }}</span>
+                                </span>
+                            {% endif %}
+                        </span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <div class="pagination-section">
+            <nav aria-label="Pages">
+                <ul class="pagination">
+                    <li class="page-item page-edge disabled"><span class="page-link" aria-label="First page">{{ icon('actions-chevron-double-start') }}</span></li>
+                    <li class="page-item disabled"><span class="page-link" aria-label="Previous page">{{ icon('actions-chevron-start') }}</span></li>
+                    {% for page in pages %}
+                        <li class="page-item{{ page == current ? ' active' }}">
+                            <a class="page-link" href="#"{% if page == current %} aria-current="page"{% endif %}>{{ page }}</a>
+                        </li>
+                    {% endfor %}
+                    <li class="page-item page-gap disabled" aria-hidden="true"><span class="page-link">…</span></li>
+                    <li class="page-item"><a class="page-link" href="#" aria-label="Next page" title="Next page">{{ icon('actions-chevron-end') }}</a></li>
+                    <li class="page-item page-edge"><a class="page-link" href="#" aria-label="Last page" title="Last page ({{ last }})">{{ icon('actions-chevron-double-end') }}</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <p class="text-muted mt-3">
+            {{ icon('actions-debug') }} Not what you look for?
+            <a href="#">Report an issue</a>
+        </p>
+    {% endframe %}
+{% endblock %}

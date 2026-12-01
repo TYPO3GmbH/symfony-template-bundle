@@ -1,0 +1,58 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+
+{% block title %}Issues by month{% endblock %}
+
+{% block breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Reports', url: '#'}, {label: 'Issues by month'}], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block page_title %}Issues by month{% endblock %}
+
+{% block page_summary %}<strong>{{ total|number_format }}</strong> open issues by the month they were created: how old the open issues are.{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'lighter', size: 'small' } %}
+        <nav class="chips mb-3" aria-label="Trackers">
+            {% for tracker in trackers %}
+                <a href="#" class="chip{{ tracker.included ? ' is-active' }}" aria-pressed="{{ tracker.included ? 'true' : 'false' }}" title="{{ tracker.included ? 'Leave out' : 'Take in' }} the {{ tracker.label|lower }}">{{ tracker.label }}</a>
+            {% endfor %}
+        </nav>
+
+        <div class="count-table-frame">
+            <table class="count-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Year</th>
+                        {% for name in monthNames %}
+                            <th scope="col" class="is-count">{{ name }}</th>
+                        {% endfor %}
+                        <th scope="col" class="is-count is-total">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <th scope="row"><a href="#" title="Show the open issues created in {{ row.year }}">{{ row.year }}</a></th>
+                            {% for month in row.months %}
+                                <td class="is-count{{ month.heat ? ' heat-' ~ month.heat }}">
+                                    {%- if month.total > 0 -%}
+                                        <a href="#" title="{{ month.title }}">{{ month.total }}</a>
+                                    {%- else -%}
+                                        <span class="count-table-none" aria-label="none">–</span>
+                                    {%- endif -%}
+                                </td>
+                            {% endfor %}
+                            <td class="is-count is-total"><a href="#" title="Show the open issues created in {{ row.year }}">{{ row.total }}</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="heat-legend" aria-hidden="true">
+            Fewer
+            {% for step in shades %}<span class="heat-legend-step heat-{{ step }}"></span>{% endfor %}
+            More
+        </p>
+    {% endframe %}
+{% endblock %}

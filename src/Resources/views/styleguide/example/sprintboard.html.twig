@@ -1,0 +1,148 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Sprint board{% endblock %}
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([
+        {label: 'Boards', url: '#'},
+        {label: board.category, url: '#'},
+        {label: board.title},
+    ], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block body %}
+    {# The head and the columns on one white ground, below the gray band of the breadcrumb #}
+    {% frame with {color: 'white'} %}
+        <header class="page-intro-bar">
+            <div class="page-intro">
+                <h1 class="page-intro-title">
+                    {{ board.title }}
+                    {% if board.restricted %}
+                        <span class="notice notice-warning is-compact is-inline" title="Only {{ board.members }} people, the managers and the admins see this board.">
+                            <span class="notice-icon" aria-hidden="true">{{ icon('actions-lock') }}</span>
+                            <span class="notice-body">Restricted</span>
+                        </span>
+                    {% endif %}
+                </h1>
+                <div class="page-intro-actions">
+                    <span class="live-indicator">{{ board.updated }}</span>
+                    <nav class="view-tabs" aria-label="What the board shows">
+                        {% for view in views %}
+                            <a href="#" class="view-tab{{ view.active ? ' is-active' }}"{{ view.active ? ' aria-current="page"' }}>{{ view.label }}</a>
+                        {% endfor %}
+                    </nav>
+                    <form action="#" method="get">
+                        <label class="visually-hidden" for="sprint-board-sort">Order of the cards</label>
+                        <select id="sprint-board-sort" name="sort" class="form-select form-select-sm" title="Order of the cards">
+                            {% for sort in sorts %}
+                                <option{{ sort.selected ? ' selected' }}>{{ sort.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                    <details class="details-menu details-menu-end">
+                        <summary class="details-menu-button is-active">{{ icon('actions-filter') }} Trackers</summary>
+                        <div class="details-menu-panel">
+                            <span class="details-menu-label">Show only these</span>
+                            {% for tracker in trackers %}
+                                <a class="details-menu-item{{ tracker.active ? ' is-active' }}" href="#">
+                                    <span class="details-menu-text">{{ tracker.label }}</span>
+                                    <span class="details-menu-count">{{ tracker.count }}</span>
+                                    {% if tracker.active %}<span class="details-menu-check">{{ icon('actions-check') }}</span>{% endif %}
+                                </a>
+                            {% endfor %}
+                        </div>
+                    </details>
+                    <a class="btn btn-sm btn-default" href="#" title="Edit the board">{{ icon('actions-open') }}<span class="visually-hidden">Edit the board</span></a>
+                </div>
+                <p class="page-intro-summary">
+                    <strong>{{ (done * 100 / total)|round }}%</strong> done &middot; {{ done }} of {{ total }} issues
+                </p>
+            </div>
+        </header>
+
+        <div class="segment-bar" aria-hidden="true">
+            {% for column in columns|filter(column => column.cards|length > 0) %}
+                <span class="segment segment-{{ column.color }}" style="flex-grow: {{ column.cards|length }}"></span>
+            {% endfor %}
+        </div>
+
+        <div class="kanban">
+            {% for column in columns %}
+                <section class="kanban-column" aria-labelledby="sprint-board-column-{{ column.key }}">
+                    <h2 class="kanban-column-title{{ column.stuck ? ' is-stuck' }}" id="sprint-board-column-{{ column.key }}">
+                        <span class="legend-swatch segment-{{ column.color }}" aria-hidden="true"></span>
+                        {{ column.title }}
+                        <span class="kanban-column-count">{{ column.cards|length }}</span>
+                    </h2>
+                    {% if column.cards is empty %}
+                        <p class="kanban-column-empty">Nothing here.</p>
+                    {% else %}
+                        <ul class="kanban-cards">
+                            {% for card in column.cards %}
+                                <li>
+                                    <article class="kanban-card">
+                                        <p class="kanban-card-head">
+                                            <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
+                                            <span>#{{ card.id }}</span>
+                                            <span title="Category">{{ card.category }}</span>
+                                        </p>
+                                        <h3 class="kanban-card-title"><a href="#" title="{{ card.subject }}">{{ card.subject }}</a></h3>
+                                        <p class="kanban-card-meta">
+                                            <span class="status-pill status-pill-{{ card.tone }}">{{ card.status }}</span>
+                                            {% if card.assignee %}
+                                                <span class="user" title="Assigned to {{ card.assignee }}">
+                                                    <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24"></span>
+                                                    <span class="user-name">{{ card.assignee }}</span>
+                                                </span>
+                                            {% endif %}
+                                        </p>
+                                        {% if card.change %}
+                                            <a class="kanban-card-foot" href="#" title="Change {{ card.change.id }}">
+                                                <span><span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span> {{ card.change.state }}</span>
+                                                <span class="status-pills">
+                                                    <span class="status-pill status-pill-{{ card.change.cr_tone }} is-plain is-fixed" title="Code review">CR {{ card.change.cr }}</span>
+                                                    <span class="status-pill status-pill-{{ card.change.v_tone }} is-plain is-fixed" title="Verified">V {{ card.change.v }}</span>
+                                                </span>
+                                                <span>{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}{% if card.change.branch != 'main' %} &middot; {{ card.change.branch }}{% endif %}</span>
+                                            </a>
+                                        {% endif %}
+                                    </article>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+    {# The overview of the other boards, as cards that lead to them #}
+    {% frame %}
+        <section aria-labelledby="sprint-overview">
+            <header class="section-heading">
+                <div>
+                    <h2 class="section-title" id="sprint-overview">Other boards</h2>
+                    <p class="section-lead">How far the issues of each sprint and initiative have got.</p>
+                </div>
+            </header>
+            <div class="card-grid" data-grid-columns="2">
+                {% for other in others %}
+                    <a class="info-card" href="#">
+                        <span class="info-card-title">{{ other.name }}</span>
+                        <span class="info-card-text">{{ other.done }} of {{ other.total }} issues done</span>
+                        <span class="segment-bar" aria-hidden="true">
+                            {% for segment in other.segments|filter(segment => segment.n > 0) %}
+                                <span class="segment segment-{{ segment.color }}" style="flex-grow: {{ segment.n }}"></span>
+                            {% endfor %}
+                        </span>
+                        {% if other.restricted %}
+                            <span class="notice notice-warning is-compact">
+                                <span class="notice-icon" aria-hidden="true">{{ icon('actions-lock') }}</span>
+                                <span class="notice-body">Restricted &middot; shared with 5 people</span>
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endframe %}
+{% endblock %}

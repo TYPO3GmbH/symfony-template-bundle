@@ -11,9 +11,11 @@ namespace T3G\Bundle\TemplateBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use T3G\Bundle\TemplateBundle\Pdf\AssociationLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\GmbhLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\SimplePdf;
+use T3G\Bundle\TemplateBundle\Styleguide\Navigation;
 use T3G\Bundle\TemplateBundle\Styleguide\Status;
 use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
 
@@ -36,6 +38,22 @@ class StyleguideController extends AbstractController
             'pages' => $status->getPages($styleguide->hasData(...)),
             'open' => Status::OPEN,
         ]);
+    }
+
+    /**
+     * A whole page as an application builds it, with the data of the
+     * provider "example/<name>".
+     */
+    public function example(string $name, StyleguideExtension $styleguide): Response
+    {
+        if (!Navigation::hasExample($name)) {
+            throw new NotFoundHttpException(sprintf('The styleguide has no example "%s".', $name));
+        }
+
+        return $this->render('@Template/styleguide/example/' . $name . '.html.twig', array_merge(
+            $styleguide->getData('example/' . $name),
+            ['exampleName' => $name]
+        ));
     }
 
     /**

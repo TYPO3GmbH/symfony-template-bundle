@@ -1,0 +1,75 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+
+{% block title %}Issues by category{% endblock %}
+
+{% block breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Reports', url: '#'}, {label: 'Issues by category'}], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block page_title %}Issues by category{% endblock %}
+
+{% block page_summary %}<strong>{{ sums.total|number_format }}</strong> open issues in <strong>{{ categoryCount }}</strong> categories, the most open first.{% endblock %}
+
+{#
+ # A count is a link to its issues, a zero a dash. The "Without category" row has no links
+ # in the original, as the search has no filter for it.
+ #}
+{% macro count(count, title = null) %}
+    {%- if count > 0 and title is not null -%}
+        <a href="#" title="{{ title }}">{{ count }}</a>
+    {%- elseif count > 0 -%}
+        {{ count }}
+    {%- else -%}
+        <span class="count-table-none" aria-label="none">–</span>
+    {%- endif -%}
+{% endmacro %}
+
+{% block body %}
+    {% frame with { color: 'lighter', size: 'small' } %}
+        <div class="count-table-frame">
+            <table class="count-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        {% for tracker in trackers %}
+                            <th scope="col" class="is-count"><span class="color-dot color-dot-{{ tracker.dot }}" aria-hidden="true"></span>{{ tracker.label }}</th>
+                        {% endfor %}
+                        <th scope="col" class="is-count" title="Support, Suggestion, Topic and the other trackers"><span class="color-dot" aria-hidden="true"></span>Other</th>
+                        <th scope="col" class="is-count is-total">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <th scope="row"><a href="#" title="Show the open issues of {{ row.name }}">{{ row.name }}</a></th>
+                            {% for count in row.counts %}
+                                <td class="is-count">{{ _self.count(count, 'Show the open ' ~ trackers[loop.index0].label|lower ~ ' of ' ~ row.name) }}</td>
+                            {% endfor %}
+                            <td class="is-count">{{ _self.count(row.other, 'Show the other open issues of ' ~ row.name) }}</td>
+                            <td class="is-count is-total">{{ _self.count(row.total, 'Show the open issues of ' ~ row.name) }}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr class="is-muted">
+                        <th scope="row"><a href="#" title="Show the open issues without category">{{ withoutCategory.name }}</a></th>
+                        {% for count in withoutCategory.counts %}
+                            <td class="is-count">{{ _self.count(count, 'Show the open ' ~ trackers[loop.index0].label|lower ~ ' without category') }}</td>
+                        {% endfor %}
+                        <td class="is-count">{{ _self.count(withoutCategory.other, 'Show the other open issues without category') }}</td>
+                        <td class="is-count is-total">{{ _self.count(withoutCategory.total, 'Show the open issues without category') }}</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th scope="row">All open issues</th>
+                        {% for count in sums.counts %}
+                            <td class="is-count">{{ count }}</td>
+                        {% endfor %}
+                        <td class="is-count">{{ sums.other }}</td>
+                        <td class="is-count is-total">{{ sums.total }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    {% endframe %}
+{% endblock %}

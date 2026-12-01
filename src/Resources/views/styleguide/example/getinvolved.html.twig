@@ -1,0 +1,119 @@
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Get involved{% endblock %}
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Get involved'}], {label: 'Dashboard', url: '#'}) }}
+{% endblock %}
+
+{% block body %}
+    {# The hero on the gray of the page, the steps in a white band, the tasks on gray again #}
+    {% frame %}
+        <section class="hero-layout" aria-labelledby="get-involved-title">
+            <div class="hero">
+                <h1 class="hero-title" id="get-involved-title">Help build TYPO3</h1>
+                <p class="hero-lead">
+                    Thousands of websites run on what people like you write, test and review.
+                    You do not need to be an expert: a test of a small change helps already.
+                </p>
+                <p class="hero-actions">
+                    <a class="btn btn-primary" href="#get-involved-tasks">
+                        {{- icon('actions-arrow-down') }} Find a task
+                    </a>
+                    <a class="btn btn-default" href="#">
+                        {{- icon('actions-book') }} Read the quick start
+                    </a>
+                    <a class="btn btn-default" href="#">
+                        {{- icon('actions-debug') }} Report an issue
+                    </a>
+                </p>
+            </div>
+            <figure class="hero-people">
+                <ul class="avatar-stack">
+                    {% for person in people %}
+                        <li>
+                            <a href="#" title="{{ person.deed }}">
+                                <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="64" height="64">
+                                <span class="visually-hidden">{{ person.deed }}</span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <figcaption>The people behind the last merges</figcaption>
+            </figure>
+        </section>
+    {% endframe %}
+
+    {% frame with {color: 'white'} %}
+        <section aria-labelledby="get-involved-steps">
+            <header class="section-heading">
+                <div>
+                    <h2 class="section-title" id="get-involved-steps">Your first contribution in four steps</h2>
+                </div>
+            </header>
+            <ol class="step-cards">
+                {% for step in steps %}
+                    <li class="info-card">
+                        <span class="info-card-tile is-number" aria-hidden="true">{{ loop.index }}</span>
+                        <h3 class="info-card-title">{{ step.title }}</h3>
+                        <p class="info-card-text">{{ step.text }}</p>
+                        <a class="info-card-link" href="{{ step.url }}"{% if step.url starts with 'http' %} target="_blank" rel="noopener"{% endif %}>
+                            {{- step.action }} {{ icon(step.url starts with 'http' ? 'actions-window-open' : 'actions-arrow-down') -}}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ol>
+        </section>
+    {% endframe %}
+
+    {% frame %}
+        <section aria-labelledby="get-involved-tasks">
+            <header class="section-heading">
+                <div>
+                    <h2 class="section-title" id="get-involved-tasks">What do you want to do?</h2>
+                    <p class="section-lead">Your first contribution does not have to be code. A good test counts just as much.</p>
+                </div>
+            </header>
+            <div class="card-grid" data-grid-columns="3">
+                {% for task in tasks %}
+                    <section class="info-card" aria-labelledby="{{ task.id }}">
+                        <span class="info-card-tile" aria-hidden="true">{{ icon(task.icon) }}</span>
+                        <h3 class="info-card-title" id="{{ task.id }}">{{ task.title }}</h3>
+                        <p class="info-card-text">
+                            {{ task.text }}
+                            {% if task.guide %}
+                                <a href="{{ task.guide.url }}" target="_blank" rel="noopener">{{ task.guide.label }}</a>
+                            {% endif %}
+                        </p>
+                        <p class="chips">
+                            <span class="chip" title="What it takes">{{ task.time }}</span>
+                            <span class="chip" title="What you need">{{ task.skill }}</span>
+                        </p>
+                        {% if task.items is empty %}
+                            <p class="row-list-note">{{ task.empty }}</p>
+                        {% else %}
+                            <ul class="row-list">
+                                {% for item in task.items %}
+                                    <li>
+                                        <a class="row-list-item is-compact" href="#" title="{{ item.subject }}">
+                                            <span class="row-list-main">
+                                                <span class="row-list-title">{{ item.subject }}</span>
+                                                <span class="row-list-meta">
+                                                    <span class="row-list-id">{{ icon(item.icon) }}#{{ item.id }}</span>
+                                                    <span>{{ item.category }}</span>
+                                                </span>
+                                            </span>
+                                            <span class="row-list-aside"><span class="status-pill status-pill-{{ item.tone }}">{{ item.status }}</span></span>
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        <a class="info-card-link" href="#">
+                            {{- task.total > 0 ? 'Show all ' ~ task.total : 'Show the list' }} {{ icon('actions-arrow-right') -}}
+                        </a>
+                    </section>
+                {% endfor %}
+            </div>
+        </section>
+    {% endframe %}
+{% endblock %}

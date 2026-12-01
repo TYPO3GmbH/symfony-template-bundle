@@ -1,0 +1,32 @@
+{#
+ # The examples of the styleguide: whole pages as an application builds them
+ # from the components, with the data of the provider "example/<name>". They
+ # use the page layout as it is, with their own breadcrumb and title. A bar
+ # above says it is an example, the source and the data follow at the end.
+ #}
+{% extends '@Template/layout.html.twig' %}
+
+{% block subnavigation %}
+    <div class="styleguide-example-bar">
+        <div class="frame-container frame-container-default">
+            <span class="status-pill status-pill-info is-plain">Example</span>
+            <span class="styleguide-example-bar-text">{{ block('title') }} with made-up data</span>
+            <a href="#example-source">{{ icon('actions-code') }} Source</a>
+            <a href="{{ path('_template_styleguide') }}">{{ icon('actions-arrow-left') }} Styleguide</a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block footer %}
+    {% frame with { color: 'lighter', rulerBefore: true } %}
+        <div id="example-source">
+            {{ styleguide_demo('example/' ~ exampleName, {
+                title: 'Source of this example',
+                description: 'The Twig template of this page and the data of its provider.',
+                template: '@Template/styleguide/example/' ~ exampleName ~ '.html.twig',
+                key: 'example/' ~ exampleName,
+                preview: false,
+            }) }}
+        </div>
+    {% endframe %}
+{% endblock %}

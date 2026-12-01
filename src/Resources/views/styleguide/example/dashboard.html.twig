@@ -1,0 +1,299 @@
+{#
+ # The dashboard of a Forge and Gerrit tool: the key figures, what waits for
+ # the user, the latest merges, new people and activity, and what needs
+ # attention. All data comes from the provider "example/dashboard".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([], {label: 'Forger', url: '#'}) }}
+{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_actions %}<a class="btn btn-default" href="#">{{ icon('actions-history') }} Statistics</a>{% endblock %}
+{% block page_summary %}Where the contribution to the TYPO3 Core stands today.{% endblock %}
+
+{#
+ # A person inline with the small avatar.
+ #}
+{% macro person(name) %}
+    <span class="user" title="{{ name }}">
+        <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="20" height="20"></span>
+        <span class="user-name">{{ name }}</span>
+    </span>
+{% endmacro %}
+
+{#
+ # A vote as a fixed pill: +2 and -2 are solid.
+ #}
+{% macro vote(vote) %}
+    {% set tone = vote.value starts with '+' ? 'success' : (vote.value starts with '-' ? 'danger' : 'neutral') %}
+    <span class="status-pill status-pill-{{ tone }} is-plain is-fixed{{ vote.value in ['+2', '-2'] ? ' is-solid' }}" title="{{ vote.label }}">{{ vote.abbreviation }} {{ vote.value }}</span>
+{% endmacro %}
+
+{#
+ # One row of a card: a Gerrit change or a Forge issue, two lines.
+ # known: what every row of the list has in common, left out of the row
+ #}
+{% macro row(item, known = []) %}
+    {% import _self as ui %}
+    {% if item.kind == 'change' %}
+        <a class="row-list-item is-compact row-accent-blue" href="#">
+            <span class="row-list-main">
+                <span class="row-list-title"><span class="row-list-id" title="Review">{{ icon('actions-code-pull-request') }}{{ item.id }}</span> {{ item.subject }}</span>
+                <span class="row-list-meta">
+                    {% if 'owner' not in known %}{{ ui.person(item.owner) }}{% endif %}
+                    <span title="Branch and target releases">&rarr;
+                        {% if item.branch != 'main' %}<span class="tag-label is-backport">{{ item.branch }}</span>{% else %}main{% endif %}
+                        {%- if item.releases %}, {{ item.releases|join(', ') }}{% endif %}</span>
+                    {% for vote in item.votes %}{{ ui.vote(vote) }}{% endfor %}
+                    {% if item.conflict %}<span class="status-pill status-pill-danger" title="Gerrit cannot merge it, it needs a rebase">Merge conflict</span>{% endif %}
+                    {% if item.unresolved %}<span class="status-pill status-pill-warning">{{ item.unresolved }} unresolved</span>{% endif %}
+                </span>
+            </span>
+            <span class="row-list-aside"><time>{{ item.updated }}</time></span>
+        </a>
+    {% else %}
+        <a class="row-list-item is-compact row-accent-orange" href="#">
+            <span class="row-list-main">
+                <span class="row-list-title"><span class="row-list-id" title="Issue">{{ icon('actions-list') }}#{{ item.id }}</span> {{ item.subject }}</span>
+                <span class="row-list-meta">
+                    <span class="tag-label tag-label-{{ item.tracker.severity }}">{{ item.tracker.label }}</span>
+                    <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
+                    {% for mark in item.marks %}<span class="status-pill status-pill-orange is-plain">{{ mark }}</span>{% endfor %}
+                    {{ ui.person(item.author) }}
+                    <span class="is-shrinkable" title="Category">{{ item.category }}</span>
+                    <span title="TYPO3 version">v{{ item.version }}</span>
+                </span>
+            </span>
+            <span class="row-list-aside"><time>{{ item.created }}</time></span>
+        </a>
+    {% endif %}
+{% endmacro %}
+
+{#
+ # A card with a list of rows, a count and a link to all of them.
+ #}
+{% macro card(title, items, total, empty, tone = null, known = []) %}
+    {% import _self as ui %}
+    <section class="panel-card{{ tone ? ' panel-card-' ~ tone }}">
+        <header class="panel-card-head">
+            <h3 class="panel-card-title">{{ title }} <span class="panel-card-count">{{ total }}</span></h3>
+            <a class="panel-card-action" href="#">Show all</a>
+        </header>
+        {% if items is empty %}
+            <div class="panel-card-empty"><p>{{ icon('actions-check') }} {{ empty }}</p></div>
+        {% else %}
+            <div class="panel-card-body">
+                <ul class="row-list">
+                    {% for item in items %}
+                        <li>{{ ui.row(item, known) }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </section>
+{% endmacro %}
+
+{% block body %}
+    {% import _self as ui %}
+
+    {% frame %}
+        <form class="mb-4" action="#" method="get" role="search">
+            <label class="visually-hidden" for="dashboard-search">Search words</label>
+            <div class="input-group input-group-lg">
+                <input type="search" id="dashboard-search" name="query" class="form-control" placeholder="{{ search.placeholder }}">
+                <label class="input-group-text" title="{{ search.closedTitle }}">
+                    <input class="form-check-input me-2" type="checkbox" name="searchClosed" value="1"> Include closed
+                </label>
+                <button type="submit" class="btn btn-default" title="Search">{{ icon('actions-search') }}</button>
+            </div>
+        </form>
+
+        <header class="section-heading has-action">
+            <div>
+                <h2 class="section-title">Key figures</h2>
+            </div>
+            <a class="section-action" href="#">Statistics {{ icon('actions-arrow-right') }}</a>
+        </header>
+        <div class="stat-tiles stat-tiles-3">
+            <a class="stat-tile" href="#">
+                <span class="stat-tile-label">Open issues</span>
+                <span class="stat-tile-value stat-tile-accent-primary">{{ figures.openIssues|number_format }}</span>
+                <span class="stat-tile-note">+{{ figures.openedIssues }} opened, {{ figures.resolvedIssues }} resolved in 30 days</span>
+            </a>
+            <a class="stat-tile stat-tile-wide" href="#">
+                <span class="stat-tile-label">Open Gerrit changes</span>
+                <span class="stat-tile-value stat-tile-accent-info">{{ figures.changesTotal }}</span>
+                <span class="segment-bar" aria-hidden="true">
+                    {% for part in figures.changes %}
+                        <span class="segment segment-{{ part.state }}" style="flex-grow: {{ part.count }}"></span>
+                    {% endfor %}
+                </span>
+                <span class="legend">
+                    {% for part in figures.changes %}
+                        <span class="legend-item"><span class="legend-swatch segment-{{ part.state }}"></span>{{ part.label }} <strong>{{ part.count }}</strong></span>
+                    {% endfor %}
+                </span>
+            </a>
+            <a class="stat-tile" href="#">
+                <span class="stat-tile-label">Waiting over a month</span>
+                <span class="stat-tile-value stat-tile-accent-warning">{{ figures.waiting }}</span>
+                <span class="stat-tile-note">Changes ready for review without activity for 30 days</span>
+            </a>
+        </div>
+    {% endframe %}
+
+    {% frame with {color: 'white', rulerAfter: true} %}
+        <header class="section-heading has-action">
+            <div>
+                <h2 class="section-title">For you</h2>
+                <p class="section-lead">What you can do next.</p>
+            </div>
+            <a class="section-action" href="#">My Work {{ icon('actions-arrow-right') }}</a>
+        </header>
+        <div class="panel-cards">
+            {% for card in personal.cards %}
+                <section class="panel-card panel-card-{{ card.tone }}">
+                    <header class="panel-card-head">
+                        <h3 class="panel-card-title">{{ card.title }}{% if not card.start %} <span class="panel-card-count">{{ card.count }}</span>{% endif %}</h3>
+                        <a class="panel-card-action" href="#">Show all</a>
+                    </header>
+                    {% if card.start %}
+                        <div class="panel-card-empty">
+                            <p>{{ card.start.text }}</p>
+                            <a class="btn btn-default btn-sm" href="#">{{ icon('actions-plus') }} {{ card.start.label }}</a>
+                        </div>
+                    {% elseif card.rows is empty %}
+                        <div class="panel-card-empty"><p>{{ icon('actions-check') }} {{ card.empty }}</p></div>
+                    {% else %}
+                        <div class="panel-card-body">
+                            <ul class="row-list">
+                                {% for row in card.rows %}
+                                    <li>{{ ui.row(row, card.known) }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    <footer class="panel-card-foot">{{ card.facts|join(' · ') }}</footer>
+                </section>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+    {% frame with {color: 'white'} %}
+        <header class="section-heading">
+            <h2 class="section-title">Recently merged</h2>
+            <p class="section-lead">Every merge is the work of the people who wrote, tested and reviewed it.</p>
+        </header>
+        <div class="card-grid" data-grid-columns="3">
+            {% for change in recentlyMerged %}
+                <a class="info-card" href="#" title="{{ change.title }}">
+                    <span class="d-flex gap-3 align-items-center">
+                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40">
+                        <span class="d-flex flex-column flex-grow-1">
+                            <strong>{{ change.owner }}</strong>
+                            <small class="text-muted">merged {{ change.merged }}</small>
+                        </span>
+                        <span class="tag-label tag-label-{{ change.type.severity }}">{{ change.type.label }}</span>
+                    </span>
+                    <span class="info-card-title">{{ change.title }}</span>
+                    <span class="d-flex gap-3 align-items-center justify-content-between mt-auto pt-3 text-muted small">
+                        <span class="d-flex gap-2 align-items-center" title="Reviewed by {{ change.reviewers|join(', ') }}">
+                            {% if change.reviewers %}
+                                <span class="avatar-stack" aria-hidden="true">
+                                    {% for reviewer in change.reviewers|slice(0, 4) %}
+                                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24">
+                                    {% endfor %}
+                                    {% if change.reviewers|length > 4 %}<span class="avatar-stack-more">+{{ change.reviewers|length - 4 }}</span>{% endif %}
+                                </span>
+                                <span class="visually-hidden">Reviewed by</span> {{ change.reviewers|first }}{% if change.reviewers|length > 1 %} and {{ change.reviewers|length - 1 }} more{% endif %}
+                            {% endif %}
+                        </span>
+                        <span class="d-flex gap-2 align-items-center">
+                            <span class="tag-label{{ change.branch != 'main' ? ' is-backport' }}" title="Branch">{{ change.branch }}</span>
+                            {% if change.resolves %}<span title="The issues it resolves">{% for number in change.resolves %}#{{ number }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+                        </span>
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+        <div class="link-tiles mt-4">
+            <a class="link-tile" href="#">
+                <span class="link-tile-icon">{{ icon('actions-heart') }}</span>
+                <span class="link-tile-body">
+                    <span class="link-tile-title">{{ invite.strong }}</span>
+                    <span class="link-tile-text">{{ invite.text }}</span>
+                </span>
+                <span>{{ invite.action }} {{ icon('actions-arrow-right') }}</span>
+            </a>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <header class="section-heading">
+            <h2 class="section-title">Happening now</h2>
+            <p class="section-lead">New people, and the latest on Forge and in Gerrit.</p>
+        </header>
+        <div class="panel-cards">
+            <section class="panel-card panel-card-teal">
+                <header class="panel-card-head">
+                    <h3 class="panel-card-title" title="Their first issue, change or merge in the last 30 days">New contributors</h3>
+                    <a class="panel-card-action" href="#">Show all</a>
+                </header>
+                <div class="panel-card-body">
+                    <ul class="row-list">
+                        {% for person in newcomers %}
+                            <li>
+                                <a class="row-list-item is-compact {{ person.kind == 'change' ? 'row-accent-blue' : 'row-accent-orange' }}" href="#">
+                                    <span class="row-list-main">
+                                        <span class="row-list-title">{{ person.title }}</span>
+                                        <span class="row-list-meta">
+                                            {{ ui.person(person.name) }}
+                                            <span class="status-pill status-pill-{{ person.waiting ? 'info' : 'success' }}">{{ person.what }}</span>
+                                            {% if person.waiting %}<span>Waits for a welcome</span>{% endif %}
+                                        </span>
+                                    </span>
+                                    <span class="row-list-aside"><time>{{ person.time }}</time></span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+            <section class="panel-card">
+                <header class="panel-card-head">
+                    <h3 class="panel-card-title">Latest activity <span class="live-indicator">live</span></h3>
+                    <a class="panel-card-action" href="#">Show all</a>
+                </header>
+                <div class="panel-card-body">
+                    <ol class="activity-events">
+                        {% for event in activity %}
+                            <li class="activity-event {{ event.state }}">
+                                <span class="activity-event-icon">{{ icon(event.icon) }}</span>
+                                <span class="activity-event-who">{{ event.who }}</span>
+                                <span class="activity-event-what">{{ event.what }}</span>
+                                <a class="activity-event-title" href="#">{{ event.title }}</a>
+                                <span class="activity-event-meta">{{ event.meta }}</span>
+                                <time class="activity-event-time">{{ event.time }}</time>
+                            </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </section>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <header class="section-heading">
+            <h2 class="section-title">What needs attention</h2>
+        </header>
+        <div class="panel-cards">
+            {{ ui.card('Ready to merge', readyToMerge.items, readyToMerge.total, 'No changes are ready to merge.', 'blue') }}
+            {{ ui.card('Waiting over a month', waiting.items, waiting.total, 'No change ready for review waits for a month.', 'orange') }}
+            {{ ui.card('Open regressions', regressions.items, regressions.total, 'There is no open regression.', 'red') }}
+            {{ ui.card('New issues', newIssues.items, newIssues.total, 'There are no open issues.') }}
+        </div>
+    {% endframe %}
+{% endblock %}
