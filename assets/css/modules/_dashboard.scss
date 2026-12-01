@@ -75,16 +75,20 @@ $dashboard-grid-rowstart-fallbacks: (
         }
     }
 }
+// One line, so the headers of a row are equally high: a title too long
+// for it ends with an ellipsis
 .dashboard-item-title {
     font-size: 1.125rem;
     padding: var(--dashboard-padding);
     padding-bottom: 0;
     margin-bottom: 0;
-    display: flex;
-    gap: .5rem;
-    align-items: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     .icon {
         --icon-color-primary: var(--dashboard-item-title-icon-color);
+        margin-right: .5rem;
+        vertical-align: middle;
     }
 }
 .dashboard-item-body {
@@ -171,6 +175,61 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 
 //
+// Aligned
+//
+// `.dashboard-aligned` lines up the items of a row: every item takes three
+// rows of the grid (title, body, footer) and passes them on to its parts
+// with a subgrid, so the titles, bodies and footers of a row are equally
+// high. A title may wrap then. Items without a title of their own, for
+// example a promotion, keep their layout and fill all three rows. Row
+// starts are ignored here; row spans take three rows each.
+//
+.dashboard-aligned {
+    row-gap: 0;
+    margin-bottom: calc(var(--dashboard-gutter) * -1);
+    // The grid stretches the items; a height of 100% would cover the gutter
+    > * {
+        grid-row: auto / span calc(var(--dashboard-rowspan-base, 1) * 3);
+        height: auto;
+        margin-bottom: var(--dashboard-gutter);
+    }
+    > .dashboard-item:has(> .dashboard-item-title) {
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        > * {
+            grid-row: 2 / -2;
+        }
+        > .dashboard-item-title {
+            grid-row: 1;
+        }
+        > .dashboard-item-footer {
+            grid-row: -2 / -1;
+        }
+        &:not(:has(> .dashboard-item-footer)) > .dashboard-item-body {
+            grid-row-end: -1;
+        }
+    }
+    // The title wraps, its second line starts below the text, not the
+    // icon: the indent is the icon, its margin and the space after it
+    .dashboard-item-title {
+        --dashboard-item-title-indent: calc(1em + .5rem + .2em);
+        padding-left: calc(var(--dashboard-padding) + var(--dashboard-item-title-indent));
+        text-indent: calc(var(--dashboard-item-title-indent) * -1);
+        white-space: normal;
+        text-wrap: balance;
+    }
+}
+@each $breakpoint in map-keys(map-remove($grid-breakpoints, xs)) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    @include media-breakpoint-up($breakpoint, $grid-breakpoints) {
+        .dashboard-aligned > * {
+            grid-row: auto / span calc(var(--dashboard-rowspan#{$infix}, #{map-get($dashboard-grid-rowspan-fallbacks, $breakpoint)}) * 3);
+        }
+    }
+}
+
+//
 // Columns
 //
 .dashboard-item-row {
@@ -231,29 +290,42 @@ $dashboard-grid-rowstart-fallbacks: (
 //
 // Shop entry
 //
-// A product in a dashboard list: a square image (or a placeholder), the
-// name with a line below and the price. The arrow at the end points
-// right instead of out of the page.
+// A product in a dashboard list, like any other entry: the thumbnail of
+// a news entry, the name, a small line below and the price. It leads to
+// a page of the shop, so it has the arrow of an entry, not the one of an
+// external link.
 //
-$dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-color}"><path d="M7.843 3.05a.999.999 0 0 0 0 1.414L10.379 7H3a1 1 0 0 0 0 2h7.379l-2.536 2.536a1 1 0 0 0 1.414 1.414l3.536-3.536.707-.707a.999.999 0 0 0 0-1.414l-.707-.707L9.257 3.05a1 1 0 0 0-1.414 0z"/></g></svg>';
 .simple-product-widget {
     align-items: center;
     &.dashboard-list-entry-external:after {
-        background-image: url(svg-inline($dashboard-list-icon-forward));
+        background-image: url(svg-inline($dashboard-list-icon-show));
+        margin-right: -.3rem;
+    }
+    small {
+        display: block;
+    }
+    .pricing-item-main {
+        font-size: 1em;
+    }
+    .pricing-item .pricing-item-addition {
+        display: inline;
+        margin: 0 0 0 .25rem;
+        color: $gray-600;
+        font-size: $small-font-size;
+        font-weight: $font-weight-normal;
+        opacity: 1;
     }
 }
-.simple-product-widget-title {
-    font-weight: $font-weight-semibold;
-}
 .simple-product-widget-footer {
-    margin-top: .5rem;
+    margin-top: .25rem;
 }
 .simple-product-widget-image-wrap {
-    width: 5rem;
-    min-width: 5rem;
-    aspect-ratio: 1 / 1;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
     overflow: hidden;
     border-radius: $border-radius-sm;
+    background: $gray-50;
 }
 .simple-product-widget-image {
     width: 100%;
@@ -263,6 +335,9 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
 .simple-product-widget-image-placeholder {
     display: grid;
     place-items: center;
+    font-size: .75rem;
+    font-weight: $font-weight-normal;
+    white-space: nowrap;
     color: $gray-600;
     background: $gray-100;
 }
@@ -362,10 +437,39 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
 }
 .dashboard-list-entry-content {
     flex-grow: 1;
+    font-weight: $font-weight-semibold;
+    text-wrap: pretty;
 }
+// Every entry of a list or of the actions reads the same, whatever the
+// widget puts in: the main line semibold in the size of the text, the
+// lines around it small and muted
+.dashboard-list-entry,
+.dashboard-actions-entry {
+    --bs-secondary-color: #{$gray-600};
+    strong {
+        font-weight: $font-weight-semibold;
+    }
+    small {
+        color: $gray-600;
+        font-size: $small-font-size;
+        font-weight: $font-weight-normal;
+    }
+    // The utility makes text half transparent; here it is the same gray
+    // as every other small line
+    .text-muted {
+        color: $gray-600 !important;
+        opacity: 1;
+    }
+}
+.dashboard-list-entry-title {
+    font-weight: $font-weight-semibold;
+}
+// The same width in every entry, so the summaries line up; wide enough
+// for a date or a price on one line
 .dashboard-list-entry-summary {
-    width: 74px;
-    flex-shrink: 0;
+    flex: none;
+    width: 6.5rem;
+    text-wrap: balance;
 }
 .dashboard-list-entry-badge {
     margin-left: .5rem;
@@ -393,7 +497,7 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
 .dashboard-actions-entry {
     position: relative;
     display: flex;
-    padding: var(--dashboard-padding);
+    padding: calc(var(--dashboard-padding) / 2) var(--dashboard-padding);
     align-items: center;
     color: inherit;
     line-height: 1.2;
@@ -410,6 +514,12 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
         color: $dashboard-list-hover-color;
     }
 }
+// An entry with sections (head, body, footer) keeps its icon at the top,
+// next to the title, instead of in the middle of all sections
+.dashboard-actions-entry:has(.dashboard-actions-entry-content-section) {
+    align-items: flex-start;
+    padding-block: calc(var(--dashboard-padding) * .75);
+}
 .dashboard-actions-entry-content {
     flex-grow: 1;
     min-width: 0;
@@ -423,13 +533,29 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
 .dashboard-actions-entry-content-section {
     margin: .75rem 0;
 }
+// The buttons keep their distance when they wrap
+.dashboard-actions-entry-content-section--footer {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: .5rem;
+}
+// The connected account: an avatar beside the name
+.dashboard-actions-entry-content-section--body .d-flex {
+    gap: .25rem;
+    line-height: 1.25;
+}
 .dashboard-actions-entry-title {
-    font-size: 1rem;
     margin-bottom: 0;
+    font-size: inherit;
+    font-weight: $font-weight-semibold;
+    line-height: inherit;
 }
 .dashboard-actions-entry-subtitle {
-    font-size: .85rem;
+    margin-top: .125rem;
     margin-bottom: 0;
+    color: $gray-600;
+    font-size: $small-font-size;
+    text-wrap: balance;
 }
 .dashboard-actions-entry-icon,
 .dashboard-actions-entry-actions {

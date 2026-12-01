@@ -13,7 +13,7 @@
 
 {% block body %}
     {% frame %}
-        <div class="dashboard">
+        <div class="dashboard dashboard-aligned">
             <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-4 dashboard-span-xl-4">
                 <h3 class="dashboard-item-title">{{ icon('actions-user') }} Personal Profile</h3>
                 <div class="dashboard-item-body">
@@ -125,8 +125,7 @@
                         </div>
                     </div>
                     <div class="dashboard-promotion-image">
-                        {# Stands in for the infographic of the Suite, which is 640 x 218 #}
-                        <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid" style="aspect-ratio: 640 / 218; object-fit: cover">
+                        <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid">
                     </div>
                 </article>
             </div>

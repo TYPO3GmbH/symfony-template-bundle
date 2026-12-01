@@ -5,7 +5,9 @@
 // a button, next to an image. `.dashboard-promotion-widget` on the
 // `.dashboard-item` lets the promotion put the image beside the text once
 // the item is wide enough. `.dashboard-promotion-analytics` is the navy
-// variant, `.dashboard-promotion-suite` keeps an infographic uncropped.
+// variant. The text takes the free height, so in a row of promotions the
+// buttons and the images line up. Every image has the same size, 10rem
+// high and 14rem beside the text, and is cropped to it.
 //
 .dashboard-promotion-widget {
     container-type: inline-size;
@@ -13,6 +15,7 @@
 .dashboard-promotion {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
     gap: 0;
     min-height: 100%;
     overflow: hidden;
@@ -66,13 +69,6 @@
         height: 100%;
         border-radius: $border-radius;
         object-fit: cover;
-    }
-}
-// The infographic is labelled up to its edges and must not be cropped
-.dashboard-promotion-suite .dashboard-promotion-image {
-    &,
-    img {
-        height: auto;
     }
 }
 @container (min-width: 540px) {

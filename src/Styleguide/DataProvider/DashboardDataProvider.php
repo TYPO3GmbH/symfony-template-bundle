@@ -55,6 +55,11 @@ final class DashboardDataProvider implements DemoDataProviderInterface
                 ['badge' => 'tcce', 'title' => 'TYPO3 CMS Certified Editor', 'active' => false, 'meta' => null],
                 ['badge' => 'tcci', 'title' => 'TYPO3 CMS Certified Integrator', 'active' => false, 'meta' => 'Expired 29.06.24'],
             ],
+            'alignedCards' => [
+                ['icon' => 'actions-brand-typo3', 'title' => 'Releases', 'text' => 'TYPO3 13.4.3 is out.', 'link' => 'Read the release notes'],
+                ['icon' => 'actions-marker', 'title' => 'Upcoming On-Site Certification Events', 'text' => 'Take your exam at the TYPO3 Developer Days in Karlsruhe.', 'link' => 'See all events'],
+                ['icon' => 'actions-rss', 'title' => 'News', 'text' => 'The latest posts from the TYPO3 community, the release team and the TYPO3 Association.', 'link' => 'All news'],
+            ],
             'severities' => ['primary', 'secondary', 'success', 'info', 'warning', 'danger'],
             'columns' => [
                 ['icon' => 'actions-brand-typo3', 'title' => 'Contribution', 'text' => 'Fix a bug, write documentation or review a change on Gerrit.', 'width' => 'dashboard-item-col-lg-w4'],

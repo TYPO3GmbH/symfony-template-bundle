@@ -1,0 +1,13 @@
+<div class="dashboard dashboard-aligned">
+    {% for card in alignedCards %}
+        <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-4">
+            <h3 class="dashboard-item-title">{{ icon(card.icon) }} {{ card.title }}</h3>
+            <div class="dashboard-item-body">
+                <p>{{ card.text }}</p>
+            </div>
+            <div class="dashboard-item-footer">
+                <a href="#" class="dashboard-item-footer-link">{{ card.link }}</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
