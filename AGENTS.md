@@ -60,6 +60,10 @@ npm run stylelint                 # lint SCSS
 
 ## Conventions
 
+- **Fix at framework level:** fix a problem in the framework (a token, a
+  base rule, a shared placeholder or component), never with a selector
+  that patches one component inside another or a one-off exception for
+  one page or app.
 - **Frontend changes:** edit `assets/` and then run `npm run build`. Commit the
   regenerated `src/Resources/public/` files, including `manifest.json` and
   `entrypoints.json`. Never edit built files by hand. CI rebuilds them and
