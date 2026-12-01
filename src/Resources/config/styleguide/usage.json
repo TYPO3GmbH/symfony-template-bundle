@@ -1815,6 +1815,13 @@
                     ]
                 },
                 {
+                    "file": "assets/ts/activity/filter.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "btn"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/stream.ts",
                     "via": "bundle",
                     "matches": [
@@ -6289,6 +6296,24 @@
                     "matches": [
                         "change-size"
                     ]
+                },
+                {
+                    "file": "templates/management/leaderboard.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "change-size"
+                    ]
+                }
+            ]
+        },
+        "chart": {
+            "Forger": [
+                {
+                    "file": "assets/ts/activity/tooltip.ts",
+                    "via": "own",
+                    "matches": [
+                        "stream-tooltip"
+                    ]
                 }
             ]
         },
@@ -6298,7 +6323,8 @@
                     "file": "assets/js/rst.js",
                     "via": "bundle",
                     "matches": [
-                        "chips"
+                        "chips",
+                        "chip"
                     ]
                 },
                 {
@@ -8351,16 +8377,25 @@
         "factlist": {
             "Forger": [
                 {
-                    "file": "templates/change/show.html.twig",
-                    "via": "own",
+                    "file": "templates/_macros/copy.html.twig",
+                    "via": "bundle",
                     "matches": [
+                        "fact-list"
+                    ]
+                },
+                {
+                    "file": "templates/change/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "fact-list",
                         "detail-facts"
                     ]
                 },
                 {
                     "file": "templates/issue/show.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
+                        "fact-list",
                         "detail-facts"
                     ]
                 },
@@ -8492,7 +8527,9 @@
                     "via": "bundle",
                     "matches": [
                         "form-control",
-                        "form-check-input"
+                        "form-check",
+                        "form-check-input",
+                        "form-check-label"
                     ]
                 },
                 {
@@ -8553,6 +8590,14 @@
                     "via": "bundle",
                     "matches": [
                         "form_start("
+                    ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "form-control",
+                        "form-select"
                     ]
                 }
             ],
@@ -9778,6 +9823,13 @@
                         "form-grid",
                         "form-compact",
                         "form-no-optional"
+                    ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "form-compact"
                     ]
                 }
             ]
@@ -11709,6 +11761,8 @@
                     "file": "templates/management/people/index.html.twig",
                     "via": "bundle",
                     "matches": [
+                        "section-heading",
+                        "section-title",
                         "page-intro"
                     ]
                 },
@@ -11716,6 +11770,8 @@
                     "file": "templates/management/people/show.html.twig",
                     "via": "bundle",
                     "matches": [
+                        "section-heading",
+                        "section-title",
                         "page-intro"
                     ]
                 },
@@ -11733,6 +11789,49 @@
                     "via": "bundle",
                     "matches": [
                         "page-intro"
+                    ]
+                },
+                {
+                    "file": "templates/my/changes.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/following.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/interest.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-intro"
+                    ]
+                },
+                {
+                    "file": "templates/my/issues.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/overview.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/people.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "page-intro",
+                        "page-section"
                     ]
                 },
                 {
@@ -12361,6 +12460,13 @@
                     ]
                 },
                 {
+                    "file": "templates/bundles/NelmioApiDocBundle/SwaggerUi/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "panel-card"
+                    ]
+                },
+                {
                     "file": "templates/dashboard/_activity.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -12970,7 +13076,8 @@
                     "file": "assets/ts/activity/exchange.ts",
                     "via": "bundle",
                     "matches": [
-                        "stat-tile"
+                        "stat-tile",
+                        "stream-exchange"
                     ]
                 },
                 {
@@ -13074,6 +13181,13 @@
                         "status-pill",
                         "status-pills"
                     ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "status-pill"
+                    ]
                 }
             ]
         },
@@ -13126,21 +13240,24 @@
                     "via": "bundle",
                     "matches": [
                         "data-table",
-                        "calendar-heatmap"
+                        "calendar-heatmap",
+                        "stream-table-scroll"
                     ]
                 },
                 {
                     "file": "assets/ts/activity/closed-years.ts",
                     "via": "bundle",
                     "matches": [
-                        "data-table"
+                        "data-table",
+                        "stream-table-scroll"
                     ]
                 },
                 {
                     "file": "assets/ts/activity/flow.ts",
                     "via": "bundle",
                     "matches": [
-                        "data-table"
+                        "data-table",
+                        "stream-table-scroll"
                     ]
                 },
                 {
@@ -13154,7 +13271,8 @@
                     "file": "assets/ts/activity/timeline.ts",
                     "via": "bundle",
                     "matches": [
-                        "data-table"
+                        "data-table",
+                        "stream-table-scroll"
                     ]
                 },
                 {
@@ -13190,7 +13308,7 @@
                     "file": "templates/management/people/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "count-table"
+                        "data-table"
                     ]
                 },
                 {
@@ -13489,10 +13607,10 @@
                 },
                 {
                     "file": "templates/utility/rst.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "rst-segmented",
-                        "rst-switch"
+                        "toggle-group",
+                        "toggle-item"
                     ]
                 }
             ]
