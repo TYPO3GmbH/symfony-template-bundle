@@ -198,6 +198,10 @@ $activity-change: #2a78d6;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         column-gap: 2rem;
+        // The first row of the right column starts at the top as the left
+        > .activity-row:nth-child(2) {
+            border-top: 0;
+        }
     }
 }
 .activity-row-avatar {
