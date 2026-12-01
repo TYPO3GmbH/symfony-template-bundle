@@ -105,6 +105,22 @@ $panel-card-tones: (
     font-size: $font-size-sm;
     font-weight: 600;
 }
+// A short line about the card below its head, as the first child of
+// .panel-card-body: muted, with an inline link or a few .chip.is-meta
+.panel-card-intro {
+    margin: 0;
+    padding: .75rem var(--panel-space);
+    border-bottom: 1px solid $gray-50;
+    color: $gray-700;
+    font-size: $font-size-sm;
+    a {
+        font-weight: 600;
+    }
+    .chip {
+        margin-left: .25rem;
+        vertical-align: baseline;
+    }
+}
 .panel-card-body {
     min-width: 0;
     // The rows have no frame of their own, the card is the frame

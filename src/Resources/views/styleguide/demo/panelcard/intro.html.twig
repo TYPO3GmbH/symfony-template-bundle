@@ -1,0 +1,27 @@
+<section class="panel-card" aria-labelledby="panelcard-intro">
+    <header class="panel-card-head">
+        <h3 class="panel-card-title" id="panelcard-intro">Good first issues</h3>
+        <a class="panel-card-action" href="#">Show all</a>
+    </header>
+    <div class="panel-card-body">
+        <p class="panel-card-intro">Small issues to start with, checked by the team. <a href="#">How to pick one</a> <span class="chip is-meta is-time">1–2 hours</span> <span class="chip is-meta">PHP</span></p>
+        <ul class="row-list">
+            {% for row in changes %}
+                <li>
+                    <a class="row-list-item" href="#">
+                        <span class="row-list-main">
+                            <span class="row-list-title">{{ row.title }}</span>
+                            <span class="row-list-meta">
+                                <span class="row-list-id row-accent-{{ row.kind == 'change' ? 'blue' : 'orange' }}">{{ icon(row.kind == 'change' ? 'actions-code-pull-request' : 'actions-debug') }}#{{ row.id }}</span>
+                                <span class="status-pill status-pill-{{ row.status.tone }}">{{ row.status.label }}</span>
+                                <span class="user"><span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span><span class="user-name">{{ row.user }}</span></span>
+                            </span>
+                        </span>
+                        <span class="row-list-aside">{{ row.time }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <footer class="panel-card-foot"><a href="#">Show all 12 changes</a></footer>
+</section>
