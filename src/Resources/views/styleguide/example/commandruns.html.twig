@@ -214,7 +214,7 @@ Caused by {{ _self.exception(exception.previous) }}{% endif %}
                 {% if current and steps|length > 1 %}<span class="step-progress-caption">Step {{ number }} of {{ steps|length }}</span>{% endif %}
                 {{ current ? current.name : 'Starting' }}
             </span>
-            <span class="text-end">{{ _self.stepCount(current) }}</span>
+            <span class="is-numeric">{{ _self.stepCount(current) }}</span>
         </div>
         {{ _self.segments(steps) }}
     </div>
@@ -397,7 +397,7 @@ Caused by {{ _self.exception(exception.previous) }}{% endif %}
                                     {% if pauses[queuedJob.job] is defined %}
                                         {{ runs.action('resume', 'Resume', queuedJob.job, 'Paused ' ~ pauses[queuedJob.job].reason) }}
                                     {% elseif pauseAll %}
-                                        <span class="text-muted">All paused</span>
+                                        <span class="text-muted text-nowrap">All paused</span>
                                     {% endif %}
                                 </td>
                             </tr>
@@ -490,11 +490,11 @@ Caused by {{ _self.exception(exception.previous) }}{% endif %}
                                     </header>
                                     {{ runs.steps(run, now, usualDurations[run.job] ?? null) }}
                                     {{ runs.log(run) }}
-                                    <dl class="fact-list is-small fact-list-4">
-                                        <div><dt>Started</dt><dd class="text-nowrap">{{ runs.ago(run.startedAt, now) }} <span class="text-muted">at {{ run.startedAt|date('H:i') }}</span></dd></div>
-                                        <div><dt>Heartbeat</dt><dd class="text-nowrap">{{ runs.ago(run.heartbeatAt, now) }}</dd></div>
-                                        <div><dt>Documents</dt><dd class="text-nowrap">{% if run.documents > 0 %}{{ run.documents|number_format(0, '.', ',') }}{% else %}–<span class="text-muted"> none written yet</span>{% endif %}</dd></div>
-                                        <div><dt>Warnings</dt><dd class="text-nowrap">{{ run.warnings }}</dd></div>
+                                    <dl class="fact-list is-small fact-list-fit">
+                                        <div><dt>Started</dt><dd>{{ runs.ago(run.startedAt, now) }} <span class="text-muted">at {{ run.startedAt|date('H:i') }}</span></dd></div>
+                                        <div><dt>Heartbeat</dt><dd>{{ runs.ago(run.heartbeatAt, now) }}</dd></div>
+                                        <div><dt>Documents</dt><dd>{% if run.documents > 0 %}{{ run.documents|number_format(0, '.', ',') }}{% else %}–<span class="text-muted"> none written yet</span>{% endif %}</dd></div>
+                                        <div><dt>Warnings</dt><dd>{{ run.warnings }}</dd></div>
                                     </dl>
                                     <footer class="record-card-foot">
                                         {% if run.stopping %}
@@ -545,7 +545,7 @@ Caused by {{ _self.exception(exception.previous) }}{% endif %}
                     </div>
                 </section>
 
-                <section class="page-section" id="runs">
+                <section class="page-section live-region" id="runs">
                     <header class="section-heading is-small has-action">
                         <h2 class="section-title">
                             {% if job %}Runs of “{{ labels[job] ?? job }}”{% else %}Latest runs{% endif %}
