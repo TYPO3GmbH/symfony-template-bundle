@@ -68,7 +68,8 @@
                             <div class="card-header-info">
                                 {% for runtime in plan.runtimes %}
                                     <div>
-                                        <span>{{ runtime.from }} - {{ runtime.to }}</span>
+                                        {# A past runtime is struck through, as on my.typo3.org #}
+                                        {% if runtime.past %}<s>{{ runtime.from }} - {{ runtime.to }}</s>{% else %}<span>{{ runtime.from }} - {{ runtime.to }}</span>{% endif %}
                                         <small>Order No.: {{ runtime.order }} <span class="status-pill status-pill-{{ runtime.status[1] }}">{{ runtime.status[0] }}</span></small>
                                     </div>
                                 {% endfor %}

@@ -75,7 +75,6 @@ final class Status
         ['type' => 'task', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'Images are missing', 'note' => 'The key visual of the hero, the AWS and GitLab images and the ELTS logo.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releasenotes', 'title' => 'The types of the changes are tag labels', 'note' => 'get.typo3.org writes them as text: "[TASK] ...".'],
         ['type' => 'check', 'area' => 'Examples', 'page' => 'example/get-sitepackage-success', 'title' => 'Compare with get.typo3.org', 'note' => 'The page needs a form post; not in the visual comparison.'],
-        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/mytypo3-elts-plans', 'title' => 'Past runtimes are no longer struck through', 'note' => 'Lost when the header moved to .card-header-info.'],
         // Examples: Reimbursement
         ['type' => 'task', 'area' => 'Examples', 'page' => 'example/reimbursement-budgets', 'title' => 'The report of the year is empty', 'note' => 'The Reimbursement Tool draws the chart into the canvas with its own JavaScript from an API. The same on the budget and the purpose.'],
         ['type' => 'task', 'area' => 'Examples', 'page' => 'example/reimbursement-budget', 'title' => 'The report of the budget is empty', 'note' => 'The Reimbursement Tool draws the chart into the canvas with its own JavaScript from an API.'],
