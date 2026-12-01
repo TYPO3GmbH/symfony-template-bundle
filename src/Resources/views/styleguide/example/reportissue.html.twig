@@ -15,7 +15,7 @@
                     Found a bug in the TYPO3 Core, or have an idea? Tell us in a few words.
                     We first look for a known issue: a comment there helps more than a second report.
                 </p>
-                <ol class="steps">
+                <ol class="steps mt-4">
                     {% for step in steps %}
                         {% set state = loop.index < current ? 'is-done' : (loop.index == current ? 'is-current') %}
                         <li class="step {{ state }}"{{ state == 'is-current' ? ' aria-current="step"' }}>
@@ -26,8 +26,8 @@
                         </li>
                     {% endfor %}
                 </ol>
-                <form action="#" method="get">
-                    <fieldset class="choice-cards mb-3">
+                <form class="mt-4" action="#" method="get">
+                    <fieldset class="choice-cards choice-cards-primary mb-4">
                         <legend class="visually-hidden">What is it?</legend>
                         {% for item in kinds %}
                             <label class="choice-card">
@@ -42,7 +42,7 @@
                         {% endfor %}
                     </fieldset>
                     <label class="form-label" for="report-issue-query">In a few words</label>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="d-flex flex-column flex-sm-row gap-2">
                         <input
                             class="form-control flex-grow-1 w-auto"
                             id="report-issue-query"
@@ -57,13 +57,14 @@
                         </button>
                     </div>
                 </form>
-                <p class="text-muted small mt-3">
+                {# On a phone the card beside would push the matches down, so a line stands in for it #}
+                <p class="d-flex d-sm-none gap-2 align-items-start text-muted small mt-3 mb-0">
                     {{ icon('actions-shield') }}
                     <span>A security issue? Do not report it in public. <a href="#">Write to the Security Team</a></span>
                 </p>
             </div>
             {# A security issue must not reach the public Forge, so its way stands beside the form #}
-            <aside class="info-card" aria-labelledby="report-issue-security">
+            <aside class="info-card d-none d-sm-flex h-auto align-self-start" aria-labelledby="report-issue-security">
                 <span class="info-card-tile" aria-hidden="true">{{ icon('actions-shield') }}</span>
                 <h2 class="info-card-title" id="report-issue-security">Found a security issue?</h2>
                 <p class="info-card-text">

@@ -4,7 +4,28 @@
 // Big cards to choose one option, in a grid: `.choice-cards` > `label.choice-card` with a
 // hidden radio, `.choice-card-tile` (icon), `.choice-card-text` and `.choice-card-check`.
 // Use `a.choice-card.is-active` for links, `.is-fixed` for a choice that is shown, not made.
+// `.choice-cards-primary` marks the chosen card in the primary colour, for
+// the main choice of a page.
 //
+@mixin choice-card-chosen($color) {
+    .choice-card:has(input:checked),
+    .choice-card.is-active {
+        border-color: $color;
+        background: tint-color($color, 95%);
+        box-shadow: 0 0 0 1px $color;
+    }
+    :checked ~ .choice-card-tile,
+    .is-active > .choice-card-tile {
+        background: tint-color($color, 90%);
+        color: $body-color;
+    }
+    :checked ~ .choice-card-check,
+    .is-active > .choice-card-check {
+        border-color: $color;
+        background: $color;
+        color: #ffffff;
+    }
+}
 .choice-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,12 +57,6 @@
     }
     &:has(input:focus-visible) {
         @include focus-ring(2px);
-    }
-    &:has(input:checked),
-    &.is-active {
-        border-color: $component-active-bg;
-        background: tint-color($component-active-bg, 95%);
-        box-shadow: 0 0 0 1px $component-active-bg;
     }
     // A choice that is shown, not made
     &.is-fixed {
@@ -76,11 +91,6 @@ a.choice-card {
     background: #f3f4f6;
     color: $gray-800;
     font-size: $font-size-base * 1.125;
-    :checked ~ &,
-    .is-active > & {
-        background: tint-color($component-active-bg, 90%);
-        color: $body-color;
-    }
 }
 .choice-card-text {
     display: flex;
@@ -105,12 +115,10 @@ a.choice-card {
     border-radius: 50%;
     color: transparent;
     font-size: $font-size-sm;
-    :checked ~ &,
-    .is-active > & {
-        border-color: $component-active-bg;
-        background: $component-active-bg;
-        color: #ffffff;
-    }
+}
+@include choice-card-chosen($component-active-bg);
+.choice-cards-primary {
+    @include choice-card-chosen($primary);
 }
 @media (prefers-reduced-motion: reduce) {
     .choice-card {
