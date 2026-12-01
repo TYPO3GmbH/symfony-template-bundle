@@ -15,9 +15,10 @@
     align-items: flex-start;
     margin-bottom: 1rem;
     padding: .875rem 1rem;
-    border: 1px solid $gray-100;
+    // A light wash of the tone, so the kind of message shows at a glance
+    border: 1px solid color-mix(in srgb, var(--notice-color) 12%, #{$white});
     border-radius: $border-radius;
-    background: $white;
+    background: color-mix(in srgb, var(--notice-background) 45%, #{$white});
     box-shadow: $box-shadow-card;
     font-size: $font-size-base;
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
