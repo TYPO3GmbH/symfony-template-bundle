@@ -8502,9 +8502,9 @@
             "Forger": [
                 {
                     "file": "assets/js/rst.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "rst-attention"
+                        "is-attention"
                     ]
                 },
                 {
