@@ -5,7 +5,9 @@
 // `.award-tile`s, one per certification. Below xl the tiles go under the
 // intro two in a row, from xl on they sit beside it four in a row.
 // `.dashboard-certification-widget` on the `.dashboard-item` gives it a
-// light gray background, so the white tiles stand out.
+// light gray background, so the white tiles stand out. The tiles keep
+// the padding of the dashboard to the edges and to the intro, and the
+// gutter of the dashboard between them.
 //
 .dashboard-certification-widget {
     background: linear-gradient(180deg, $lighter 0%, $gray-50 100%);
@@ -13,7 +15,6 @@
 .dashboard-certification {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
     height: 100%;
 }
 .dashboard-certification-intro {
@@ -28,10 +29,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-column: 1 / -1;
     align-self: center;
-    gap: .75rem;
+    gap: var(--dashboard-gutter);
     min-width: 0;
     margin: 0;
-    padding: .5rem;
+    padding: 0 var(--dashboard-padding) var(--dashboard-padding);
     list-style: none;
     .award-tile {
         padding: .75rem;
@@ -59,7 +60,6 @@
     .dashboard-certification-grid {
         grid-column: 5 / span 8;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
-        padding: .75rem .75rem .75rem 0;
+        padding: var(--dashboard-padding) var(--dashboard-padding) var(--dashboard-padding) 0;
     }
 }

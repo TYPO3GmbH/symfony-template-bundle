@@ -27,7 +27,7 @@
     flex-direction: column;
     grid-column: 1 / -1;
     min-width: 0;
-    padding: 1.25rem;
+    padding: var(--dashboard-padding);
 }
 .dashboard-promotion-eyebrow {
     margin: 0 0 .125rem;
@@ -59,7 +59,7 @@
     align-self: center;
     min-width: 0;
     height: 10rem;
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 var(--dashboard-padding) var(--dashboard-padding);
     img {
         display: block;
         width: 100%;
@@ -87,7 +87,7 @@
     .dashboard-promotion-image {
         grid-column: 2;
         height: 14rem;
-        padding: 1rem 1rem 1rem 0;
+        padding: var(--dashboard-padding) var(--dashboard-padding) var(--dashboard-padding) 0;
     }
 }
 // Spanning the full width the text gets the larger part
