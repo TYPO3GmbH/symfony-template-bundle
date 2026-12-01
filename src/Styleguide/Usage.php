@@ -39,7 +39,7 @@ final class Usage
      * @var array<string, array{bundle?: list<string>, own?: list<string>, patterns?: list<string>}>
      */
     public const array SIGNATURES = [
-        'heading' => ['bundle' => ['section-heading', 'section-title', 'hero', 'hero-layout', 'page-intro', 'page-section'], 'own' => ['runs-heading', 'runs-intro', 'runs-section', 'runs-list-header'], 'patterns' => ['/{%\s*block\s+page_title\b/']],
+        'heading' => ['bundle' => ['section-heading', 'section-title', 'hero', 'hero-layout', 'page-intro', 'page-section'], 'own' => ['runs-heading', 'runs-intro', 'runs-section', 'runs-list-header', 'people-person'], 'patterns' => ['/{%\s*block\s+page_title\b/']],
         'frame' => ['patterns' => ['/{%\s*frame\b/']],
         'contentsection' => ['bundle' => ['content-section']],
         'navigation' => ['patterns' => ['/extends\s+[\\\\\w]*\\\\TemplateBundle\\\\Menu\\\\MenuBuilder|use T3G\\\\Bundle\\\\TemplateBundle\\\\Menu\\\\MenuBuilder/']],

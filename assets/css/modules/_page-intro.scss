@@ -6,7 +6,8 @@
 // the first section, with the actions on the right. .has-actions is the
 // line about the page alone, for a page whose title the layout shows: the
 // text on the left, the actions on the right, below it where they do not
-// fit beside it.
+// fit beside it. .has-avatar puts an .avatar of 3rem on the left, centred
+// on the title and the line below it, for the page of a person.
 //
 .page-intro {
     margin-bottom: 1.5rem;
@@ -77,5 +78,20 @@
     .page-intro-actions {
         gap: .6rem;
         align-items: center;
+    }
+}
+// The page of a person: the avatar on the left, the title and the line
+// about the page beside it
+.page-intro.has-avatar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    > .avatar {
+        flex: none;
+        width: 3rem;
+        height: 3rem;
+    }
+    > div {
+        min-width: 0;
     }
 }
