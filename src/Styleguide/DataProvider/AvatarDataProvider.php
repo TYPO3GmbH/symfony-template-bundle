@@ -27,6 +27,8 @@ final class AvatarDataProvider implements DemoDataProviderInterface
                 ['name' => 'Lukas Berger', 'count' => 17],
                 ['name' => 'Mira Svensson', 'count' => 9],
             ],
+            'stack' => ['Benni Mack', 'Lina Wolf', 'Oliver Hader', 'Sybille Peters', 'Stefan Bürk', 'Torben Hansen', 'Wouter Wolters'],
+            'following' => ['count' => 7, 'events' => '1,284 events in this time window'],
         ];
     }
 }

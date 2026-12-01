@@ -1,0 +1,15 @@
+{% set src = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
+<div class="d-flex flex-column gap-3">
+    <span class="avatar-stack" title="{{ stack|join(', ') }}">
+        {% for person in stack|slice(0, 3) %}
+            <img class="avatar" src="{{ src }}" width="24" height="24" alt="{{ person }}">
+        {% endfor %}
+        <span class="avatar-stack-more">+{{ stack|length - 3 }}</span>
+    </span>
+    <span class="avatar-stack avatar-stack-lg" title="{{ stack|join(', ') }}">
+        {% for person in stack|slice(0, 5) %}
+            <img class="avatar" src="{{ src }}" width="40" height="40" alt="{{ person }}">
+        {% endfor %}
+        <span class="avatar-stack-more">+{{ stack|length - 5 }}</span>
+    </span>
+</div>

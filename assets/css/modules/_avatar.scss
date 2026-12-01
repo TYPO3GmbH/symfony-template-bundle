@@ -7,3 +7,55 @@
     border-radius: 50%;
     border: 1px solid rgba(20, 30, 40, .15);
 }
+//
+// Avatar stack
+//
+// Round avatars that overlap a little, each with a white ring, with an
+// optional "+N" bubble: 24px avatars by default, 40px with
+// .avatar-stack-lg, for example at the head of a card.
+//
+.avatar-stack {
+    display: flex;
+    flex: none;
+    align-items: center;
+    .avatar {
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 2px solid $white;
+        border-radius: 50%;
+        & + .avatar,
+        & + .avatar-stack-more {
+            margin-left: -.5rem;
+        }
+    }
+}
+.avatar-stack-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 .25rem;
+    border: 2px solid $white;
+    border-radius: $border-radius-pill;
+    background: $gray-50;
+    color: $gray-800;
+    font-size: $font-size-sm;
+    font-weight: 700;
+}
+.avatar-stack-lg {
+    .avatar {
+        width: 2.5rem;
+        height: 2.5rem;
+        & + .avatar,
+        & + .avatar-stack-more {
+            margin-left: -.75rem;
+        }
+    }
+    .avatar-stack-more {
+        min-width: 2.5rem;
+        height: 2.5rem;
+        padding: 0 .5rem;
+    }
+}

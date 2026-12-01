@@ -108,7 +108,7 @@ final class Usage
         'accordion' => ['bundle' => ['accordion', 'accordion-item']],
         'showmore' => ['bundle' => ['show-more', 'show-more-rows', 'show-more-link'], 'own' => ['runs-more']],
         'user' => ['bundle' => ['user', 'user-large']],
-        'avatar' => ['bundle' => ['avatar'], 'patterns' => ['/{{\s*avatar\(/']],
+        'avatar' => ['bundle' => ['avatar', 'avatar-stack', 'avatar-stack-lg', 'avatar-stack-more'], 'own' => ['stream-person-header-avatars'], 'patterns' => ['/{{\s*avatar\(/']],
         'message' => ['bundle' => ['message-list', 'message']],
         'kanban' => ['bundle' => ['kanban', 'kanban-page', 'kanban-page-manage'], 'own' => ['sprint-board', 'sprint-board-page', 'sprint-board-card', 'board', 'sprint-board-manage']],
         'activityfeed' => ['bundle' => ['activity-events', 'activity-rows'], 'own' => ['stream-row', 'stream-rows', 'stream-events']],

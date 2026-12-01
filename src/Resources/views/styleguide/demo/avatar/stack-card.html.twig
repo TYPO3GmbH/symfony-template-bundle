@@ -1,0 +1,15 @@
+{% set src = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
+<section class="info-card" aria-label="People you follow">
+    <div class="info-card-head">
+        <span class="avatar-stack avatar-stack-lg" aria-hidden="true">
+            {% for person in stack|slice(0, 5) %}
+                <img class="avatar" src="{{ src }}" width="40" height="40" alt="">
+            {% endfor %}
+        </span>
+        <span class="info-card-who">
+            <h2 class="info-card-name">People you follow</h2>
+            <span class="info-card-meta">{{ following.count }} people · {{ following.events }}</span>
+        </span>
+        <a class="btn btn-pill info-card-action" href="#">Manage</a>
+    </div>
+</section>

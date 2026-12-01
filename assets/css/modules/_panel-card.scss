@@ -198,38 +198,3 @@ $panel-card-tones: (
         }
     }
 }
-//
-// Avatar stack
-//
-// Round avatars that overlap a little, with an optional "+N" bubble.
-//
-.avatar-stack {
-    display: flex;
-    flex: none;
-    align-items: center;
-    .avatar {
-        display: block;
-        width: 1.5rem;
-        height: 1.5rem;
-        border: 2px solid $white;
-        border-radius: 50%;
-        & + .avatar,
-        & + .avatar-stack-more {
-            margin-left: -.5rem;
-        }
-    }
-}
-.avatar-stack-more {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.5rem;
-    height: 1.5rem;
-    padding: 0 .25rem;
-    border: 2px solid $white;
-    border-radius: $border-radius-pill;
-    background: $gray-50;
-    color: $gray-800;
-    font-size: $font-size-sm;
-    font-weight: 700;
-}
