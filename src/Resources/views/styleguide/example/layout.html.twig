@@ -2,12 +2,24 @@
  # The examples of the styleguide: whole pages as an application builds them
  # from the components, with the data of the provider "example/<name>". They
  # use the page layout as it is, with their own breadcrumb and title. A bar
- # above says it is an example and leads to the one before and after it, the
- # source and the data follow at the end.
+ # above says it is an example, picks another one, leads to the one before
+ # and after it and to the overview; the source and the data follow at the
+ # end. With ?preview=1, for the previews of the overview, the page shows the
+ # example alone, without header, bar, footer and source.
  #}
 {% extends '@Template/layout.html.twig' %}
 
+{% set examplePreview = app.request.query.getBoolean('preview') %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {% if examplePreview %}
+        <style>.page-header, .page-footer { display: none; }</style>
+    {% endif %}
+{% endblock %}
+
 {% block subnavigation %}
+    {% if not examplePreview %}
     <div class="styleguide-example-bar">
         <div class="frame-container frame-container-default">
             {% set pager = styleguide_example_pager(exampleName) %}
@@ -20,7 +32,21 @@
                 <a href="#example-open">{{ icon('actions-exclamation-triangle-alt') }} {{ exampleOpen|length }} open</a>
             {% endif %}
             <a href="#example-source">{{ icon('actions-code') }} Source</a>
-            <a href="{{ path('_template_styleguide') }}">{{ icon('actions-viewmode-tiles') }} Styleguide</a>
+            <details class="details-menu details-menu-end">
+                <summary class="details-menu-button">{{ icon('actions-list') }} Examples</summary>
+                <div class="details-menu-panel" role="group" aria-label="All examples">
+                    {% for application, examples in styleguide_examples() %}
+                        <span class="details-menu-label">{{ application }}</span>
+                        {% for example in examples %}
+                            <a class="details-menu-item{{ example.key == exampleName ? ' is-active' }}" href="{{ path(example.route, example.parameters) }}"{% if example.key == exampleName %} aria-current="page"{% endif %}>
+                                <span class="details-menu-text">{{ example.label }}</span>
+                            </a>
+                        {% endfor %}
+                    {% endfor %}
+                    <a class="details-menu-item" href="{{ path('_template_styleguide_examples') }}"><span class="details-menu-text"><strong>All examples</strong></span></a>
+                </div>
+            </details>
+            <a href="{{ path('_template_styleguide_examples') }}">{{ icon('actions-viewmode-tiles') }} All examples</a>
             {% if pager %}
                 <nav class="styleguide-example-pager" aria-label="Examples">
                     {% if pager.previous %}
@@ -38,9 +64,11 @@
             {% endif %}
         </div>
     </div>
+    {% endif %}
 {% endblock %}
 
 {% block footer %}
+    {% if not examplePreview %}
     {% frame with { color: 'lighter', rulerBefore: true } %}
         <div id="example-open">
             {% include '@Template/styleguide/_open.html.twig' with {items: styleguide_open('example/' ~ exampleName), title: 'Open on this example'} only %}
@@ -55,4 +83,5 @@
             }) }}
         </div>
     {% endframe %}
+    {% endif %}
 {% endblock %}

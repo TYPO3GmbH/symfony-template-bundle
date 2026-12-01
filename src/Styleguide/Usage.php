@@ -129,6 +129,29 @@ final class Usage
         return self::$usage[$key] ?? [];
     }
 
+    /**
+     * The components a template is built of: those whose classes of the
+     * bundle or patterns it uses, in the order of SIGNATURES.
+     *
+     * @return list<string>
+     */
+    public static function componentsIn(string $code): array
+    {
+        $classes = self::classes($code);
+        $components = [];
+        foreach (self::SIGNATURES as $key => $signature) {
+            $used = [] !== array_intersect($signature['bundle'] ?? [], $classes);
+            foreach ($signature['patterns'] ?? [] as $pattern) {
+                $used = $used || 1 === preg_match($pattern, $code);
+            }
+            if ($used) {
+                $components[] = $key;
+            }
+        }
+
+        return $components;
+    }
+
     public static function hasSignature(string $key): bool
     {
         return isset(self::SIGNATURES[$key]);

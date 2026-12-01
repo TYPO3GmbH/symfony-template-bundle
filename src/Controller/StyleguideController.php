@@ -17,7 +17,9 @@ use T3G\Bundle\TemplateBundle\Pdf\GmbhLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\SimplePdf;
 use T3G\Bundle\TemplateBundle\Styleguide\Navigation;
 use T3G\Bundle\TemplateBundle\Styleguide\Status;
+use T3G\Bundle\TemplateBundle\Styleguide\Usage;
 use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
+use Twig\Environment;
 
 class StyleguideController extends AbstractController
 {
@@ -37,6 +39,37 @@ class StyleguideController extends AbstractController
         return $this->render('@Template/styleguide/status.html.twig', [
             'pages' => $status->getPages($styleguide->hasData(...)),
             'open' => Status::OPEN,
+        ]);
+    }
+
+    /**
+     * All examples per application: a preview, the route of the original,
+     * the components they are built of and what is still open.
+     */
+    public function examples(Environment $twig): Response
+    {
+        $applications = [];
+        foreach (Navigation::getExamples() as $application => $entries) {
+            foreach ($entries as $entry) {
+                $template = '@Template/styleguide/example/' . $entry['key'] . '.html.twig';
+                $code = $twig->getLoader()->exists($template) ? $twig->getLoader()->getSourceContext($template)->getCode() : '';
+                $applications[$application][] = [
+                    'entry' => $entry,
+                    'components' => Usage::componentsIn($code),
+                    'open' => Status::getOpen(Status::pageKey($entry)),
+                ];
+            }
+        }
+        $labels = [];
+        foreach (Navigation::getEntries() as $entry) {
+            if (!$entry['isExample']) {
+                $labels[$entry['key']] = $entry;
+            }
+        }
+
+        return $this->render('@Template/styleguide/examples.html.twig', [
+            'applications' => $applications,
+            'components' => $labels,
         ]);
     }
 

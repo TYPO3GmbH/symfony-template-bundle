@@ -270,6 +270,10 @@ _template_styleguide_status:
   path: /styleguide/status
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::status
 
+_template_styleguide_examples:
+  path: /styleguide/examples
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::examples
+
 _template_styleguide_example:
   path: /styleguide/example/{name}
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::example

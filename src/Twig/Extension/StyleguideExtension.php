@@ -41,6 +41,7 @@ final class StyleguideExtension extends AbstractExtension
             new TwigFunction('styleguide_navigation', [Navigation::class, 'getGroups']),
             new TwigFunction('styleguide_sections', [Navigation::class, 'getSections']),
             new TwigFunction('styleguide_example_pager', [Navigation::class, 'getExamplePager']),
+            new TwigFunction('styleguide_examples', [Navigation::class, 'getExamples']),
             new TwigFunction('styleguide_open', [Status::class, 'getOpen']),
             new TwigFunction('styleguide_usage', [Usage::class, 'get']),
             new TwigFunction('styleguide_has_usage', [Usage::class, 'hasSignature']),

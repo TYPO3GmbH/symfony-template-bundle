@@ -132,50 +132,52 @@ final class Navigation
      * application. The keys are unique over all groups; the ones of other
      * applications than Forger start with the name of the application.
      *
-     * @var array<string, array<string, array{label: string, since?: string}>>
+     * "original" is the route (path or name) of the page in the application.
+     *
+     * @var array<string, array<string, array{label: string, since?: string, original?: string}>>
      */
     private const array EXAMPLES = [
         'Forger' => [
-            'dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
-            'mywork' => ['label' => 'My work', 'since' => '7.2'],
-            'issues' => ['label' => 'Issue list', 'since' => '7.2'],
-            'issue' => ['label' => 'Issue detail', 'since' => '7.2'],
-            'bycategory' => ['label' => 'Issues by category', 'since' => '7.2'],
-            'bymonth' => ['label' => 'Issues by month', 'since' => '7.2'],
-            'yearreview' => ['label' => 'Year in review', 'since' => '7.2'],
-            'system' => ['label' => 'System', 'since' => '7.2'],
-            'getinvolved' => ['label' => 'Get involved', 'since' => '7.2'],
-            'reportissue' => ['label' => 'Report an issue', 'since' => '7.2'],
-            'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2'],
+            'dashboard' => ['label' => 'Dashboard', 'since' => '7.2', 'original' => '/'],
+            'mywork' => ['label' => 'My work', 'since' => '7.2', 'original' => '/my/overview'],
+            'issues' => ['label' => 'Issue list', 'since' => '7.2', 'original' => '/search'],
+            'issue' => ['label' => 'Issue detail', 'since' => '7.2', 'original' => '/issue/{id}'],
+            'bycategory' => ['label' => 'Issues by category', 'since' => '7.2', 'original' => '/issues/by-category'],
+            'bymonth' => ['label' => 'Issues by month', 'since' => '7.2', 'original' => '/issues/by-month'],
+            'yearreview' => ['label' => 'Year in review', 'since' => '7.2', 'original' => '/management/year/{year}'],
+            'system' => ['label' => 'System', 'since' => '7.2', 'original' => '/management/system'],
+            'getinvolved' => ['label' => 'Get involved', 'since' => '7.2', 'original' => '/get-involved'],
+            'reportissue' => ['label' => 'Report an issue', 'since' => '7.2', 'original' => '/report'],
+            'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2', 'original' => '/boards/{category}/{board}'],
         ],
         'my.typo3.org' => [
-            'mytypo3-dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
-            'mytypo3-orders' => ['label' => 'Orders', 'since' => '7.2'],
-            'mytypo3-subscriptions' => ['label' => 'Subscriptions', 'since' => '7.2'],
-            'mytypo3-elts-plans' => ['label' => 'ELTS plans', 'since' => '7.2'],
-            'mytypo3-shop' => ['label' => 'Shop', 'since' => '7.2'],
-            'mytypo3-addresses' => ['label' => 'Addresses', 'since' => '7.2'],
+            'mytypo3-dashboard' => ['label' => 'Dashboard', 'since' => '7.2', 'original' => '/{context}/dashboard'],
+            'mytypo3-orders' => ['label' => 'Orders', 'since' => '7.2', 'original' => '/{context}/orders'],
+            'mytypo3-subscriptions' => ['label' => 'Subscriptions', 'since' => '7.2', 'original' => 'subscriptions_list'],
+            'mytypo3-elts-plans' => ['label' => 'ELTS plans', 'since' => '7.2', 'original' => 'elts_plans'],
+            'mytypo3-shop' => ['label' => 'Shop', 'since' => '7.2', 'original' => '/{context}/shop'],
+            'mytypo3-addresses' => ['label' => 'Addresses', 'since' => '7.2', 'original' => 'address_list'],
         ],
         'Exam' => [
-            'exam-dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
-            'exam-myexams' => ['label' => 'My exams', 'since' => '7.2'],
-            'exam-result' => ['label' => 'Exam result', 'since' => '7.2'],
-            'exam-schedule' => ['label' => 'Schedule an exam', 'since' => '7.2'],
-            'exam-examination' => ['label' => 'Examination', 'since' => '7.2'],
-            'exam-admin-exams' => ['label' => 'Exams (admin)', 'since' => '7.2'],
+            'exam-dashboard' => ['label' => 'Dashboard', 'since' => '7.2', 'original' => '/home'],
+            'exam-myexams' => ['label' => 'My exams', 'since' => '7.2', 'original' => '/exam'],
+            'exam-result' => ['label' => 'Exam result', 'since' => '7.2', 'original' => '/exam/view/{uuid}'],
+            'exam-schedule' => ['label' => 'Schedule an exam', 'since' => '7.2', 'original' => '/schedule/'],
+            'exam-examination' => ['label' => 'Examination', 'since' => '7.2', 'original' => '/examination/{uuid}/step/{n}'],
+            'exam-admin-exams' => ['label' => 'Exams (admin)', 'since' => '7.2', 'original' => '/admin/exam/'],
         ],
         'get.typo3.org' => [
-            'get-start' => ['label' => 'Start page', 'since' => '7.2'],
-            'get-version' => ['label' => 'Version download', 'since' => '7.2'],
-            'get-releases' => ['label' => 'Release list', 'since' => '7.2'],
-            'get-releasenotes' => ['label' => 'Release notes', 'since' => '7.2'],
-            'get-sitepackage' => ['label' => 'Site package form', 'since' => '7.2'],
-            'get-sitepackage-success' => ['label' => 'Site package result', 'since' => '7.2'],
+            'get-start' => ['label' => 'Start page', 'since' => '7.2', 'original' => '/'],
+            'get-version' => ['label' => 'Version download', 'since' => '7.2', 'original' => '/version/{version}'],
+            'get-releases' => ['label' => 'Release list', 'since' => '7.2', 'original' => '/list/version/{version}'],
+            'get-releasenotes' => ['label' => 'Release notes', 'since' => '7.2', 'original' => '/release-notes/{version}'],
+            'get-sitepackage' => ['label' => 'Site package form', 'since' => '7.2', 'original' => '/sitepackage/new/'],
+            'get-sitepackage-success' => ['label' => 'Site package result', 'since' => '7.2', 'original' => 'sitepackage_success'],
         ],
     ];
 
     /**
-     * @return array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}>>
+     * @return array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool, original: ?string}>>
      */
     public static function getGroups(): array
     {
@@ -199,7 +201,7 @@ final class Navigation
      * styleguide and the main menu of the dev app: Basics, Feedback, Cards
      * and Data with the components, Examples with a group per application.
      *
-     * @return array<string, array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}>>>
+     * @return array<string, array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool, original: ?string}>>>
      */
     public static function getSections(): array
     {
@@ -222,7 +224,7 @@ final class Navigation
     }
 
     /**
-     * @return list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}>
+     * @return list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool, original: ?string}>
      */
     public static function getEntries(): array
     {
@@ -258,6 +260,23 @@ final class Navigation
         return null;
     }
 
+    /**
+     * The examples per application, in the order of the navigation.
+     *
+     * @return array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool, original: ?string}>>
+     */
+    public static function getExamples(): array
+    {
+        $examples = [];
+        foreach (self::EXAMPLES as $application => $items) {
+            foreach ($items as $key => $item) {
+                $examples[$application][] = self::entry($key, $item, '_template_styleguide_example', ['name' => $key], true);
+            }
+        }
+
+        return $examples;
+    }
+
     public static function hasExample(string $key): bool
     {
         foreach (self::EXAMPLES as $items) {
@@ -270,10 +289,10 @@ final class Navigation
     }
 
     /**
-     * @param array{label: string, since?: string} $item
+     * @param array{label: string, since?: string, original?: string} $item
      * @param array<string, string> $parameters
      *
-     * @return array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}
+     * @return array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool, original: ?string}
      */
     private static function entry(string $key, array $item, string $route, array $parameters, bool $isExample): array
     {
@@ -287,6 +306,7 @@ final class Navigation
             'since' => $since,
             'isNew' => self::CURRENT_VERSION === $since,
             'isExample' => $isExample,
+            'original' => $item['original'] ?? null,
         ];
     }
 }

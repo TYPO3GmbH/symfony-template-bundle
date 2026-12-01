@@ -31,16 +31,22 @@ final class MenuBuilder extends TemplateMenuBuilder
         // A link per section of the styleguide navigation, to its first
         // page; the sidebar of the styleguide lists the pages of the current
         // section. The route voter marks the section of the current page.
+        // The examples lead to their overview, which also stays marked.
         foreach (Navigation::getSections() as $section => $groups) {
             $entries = array_merge(...array_values($groups));
+            $routes = array_map(
+                static fn (array $entry): array => ['route' => $entry['route'], 'parameters' => $entry['parameters']],
+                $entries
+            );
+            $isExamples = 'Examples' === $section;
+            if ($isExamples) {
+                $routes[] = ['route' => '_template_styleguide_examples'];
+            }
             $menu->addChild('section_' . strtolower($section), [
                 'label' => $section,
-                'route' => $entries[0]['route'],
-                'routeParameters' => $entries[0]['parameters'],
-                'extras' => ['routes' => array_map(
-                    static fn (array $entry): array => ['route' => $entry['route'], 'parameters' => $entry['parameters']],
-                    $entries
-                )],
+                'route' => $isExamples ? '_template_styleguide_examples' : $entries[0]['route'],
+                'routeParameters' => $isExamples ? [] : $entries[0]['parameters'],
+                'extras' => ['routes' => $routes],
             ]);
         }
 

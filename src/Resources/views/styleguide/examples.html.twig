@@ -1,0 +1,61 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Examples{% endblock %}
+{% block page_summary %}Whole pages of the applications, rebuilt from the components with the content of the originals. Each one shows the route of the original, the components it is built of and what is still open.{% endblock %}
+
+{#
+ # The examples per application: a preview of the page (an iframe of the
+ # example with ?preview=1, scaled down), its name, the route of the original,
+ # its components and its open items.
+ #}
+{% block content %}
+    <nav class="chips mb-4" aria-label="Applications">
+        {% for application, examples in applications %}
+            <a class="chip" href="#examples-{{ loop.index }}">{{ application }} <span class="chip-count">{{ examples|length }}</span></a>
+        {% endfor %}
+    </nav>
+
+    {% for application, examples in applications %}
+        {% set applicationIndex = loop.index %}
+        <section class="mb-5" id="examples-{{ applicationIndex }}" aria-labelledby="examples-{{ applicationIndex }}-title">
+            <header class="section-heading">
+                <h2 class="section-title" id="examples-{{ applicationIndex }}-title">{{ application }}</h2>
+                <p class="section-lead">{{ examples|length }} {{ examples|length == 1 ? 'page' : 'pages' }}</p>
+            </header>
+            <ul class="styleguide-examples">
+                {% for example in examples %}
+                    {% set url = path(example.entry.route, example.entry.parameters) %}
+                    <li class="styleguide-example">
+                        <a class="styleguide-example-preview" href="{{ url }}" tabindex="-1" aria-hidden="true">
+                            <iframe src="{{ url }}?preview=1" loading="lazy" title="" tabindex="-1" inert></iframe>
+                        </a>
+                        <div class="styleguide-example-body">
+                            <h3 class="styleguide-example-title"><a href="{{ url }}">{{ example.entry.label }}</a></h3>
+                            {% if example.entry.original %}
+                                <p class="styleguide-example-original" title="The route of the original page in {{ application }}">Original: <code>{{ example.entry.original }}</code></p>
+                            {% endif %}
+                            {% if example.open is not empty %}
+                                <a class="status-pill status-pill-{{ example.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain" href="{{ url }}#example-open">{{ example.open|length }} open</a>
+                            {% else %}
+                                <span class="status-pill status-pill-success is-plain">Nothing open</span>
+                            {% endif %}
+                            {% if example.components is not empty %}
+                                <div class="styleguide-example-components">
+                                    <button type="button" class="styleguide-collapse-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#styleguide-example-components-{{ applicationIndex }}-{{ loop.index }}" aria-expanded="false" aria-controls="styleguide-example-components-{{ applicationIndex }}-{{ loop.index }}">
+                                        {{ icon('actions-chevron-down') }} {{ example.components|length }} components
+                                    </button>
+                                    <p class="chips collapse" id="styleguide-example-components-{{ applicationIndex }}-{{ loop.index }}">
+                                        {% for key in example.components %}
+                                            {% if components[key] is defined %}
+                                                <a class="chip" href="{{ path(components[key].route, components[key].parameters) }}">{{ components[key].label }}</a>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </p>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endfor %}
+{% endblock %}
