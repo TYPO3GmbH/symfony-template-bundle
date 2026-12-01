@@ -234,7 +234,10 @@
 }
 // The board in full screen, on a shared screen to look at: the page scrolls
 // and the tools that change the board, `.kanban-page-manage`, step aside
+// Its own space to the edges of the screen, also where the page has taken
+// the upper one away with .pt-0 below a breadcrumb
 .kanban-page:fullscreen {
+    padding: 1.5rem !important;
     overflow-y: auto;
     .kanban-page-manage {
         display: none;
