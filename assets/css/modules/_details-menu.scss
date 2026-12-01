@@ -7,7 +7,6 @@
 // opens below the button; .details-menu-end aligns it to the right edge. On a
 // phone it becomes a sheet at the bottom of the screen.
 //
-$details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' d='M4 8.5l2.5 2.5L12 5'/%3E%3C/svg%3E");
 .details-menu {
     position: relative;
     display: inline-block;
@@ -126,15 +125,17 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
         font-weight: 400;
     }
 }
+// Looks like the checkbox of the forms (.form-check-input)
 .details-menu-check {
     flex: none;
-    width: 1rem;
-    height: 1rem;
-    border: 1px solid $gray-200;
-    border-radius: $border-radius-sm;
+    width: $form-check-input-width;
+    height: $form-check-input-width;
+    border: $form-check-input-border;
+    border-radius: $form-check-input-border-radius;
+    background-color: $form-check-input-bg;
     .is-active > & {
-        border-color: $gray-900;
-        background: $gray-900 $details-menu-check center / 100% no-repeat;
+        border-color: $form-check-input-checked-border-color;
+        background: $form-check-input-checked-bg-color escape-svg($form-check-input-checked-bg-image) center / contain no-repeat;
     }
 }
 .details-menu-count {
