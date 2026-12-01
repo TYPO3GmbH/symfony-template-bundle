@@ -53,18 +53,19 @@ input.form-control:not(.input-group .form-control) {
 .form-inline,
 .form-inline > div {
     display: flex;
-    gap: calc(#{$spacer} / 2);
+    gap: calc(#{$spacer} * .75) calc(#{$spacer} * 1.5);
     flex-wrap: wrap;
     align-items: center;
     .form-group {
         display: flex;
         flex-wrap: nowrap;
-        gap: calc(#{$spacer} / 4);
+        gap: calc(#{$spacer} / 2);
         align-items: center;
         margin: 0;
     }
     .form-label {
         margin-bottom: 0;
+        white-space: nowrap;
         &:after {
             display: none;
         }
