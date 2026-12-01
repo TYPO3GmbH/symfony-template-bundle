@@ -46,16 +46,6 @@ class ThemeConstants
         ];
     }
 
-    public static function getReviewColors(): array
-    {
-        return [
-            'default',
-            'bugfix',
-            'feature',
-            'task',
-        ];
-    }
-
     public static function getIssueColors(): array
     {
         return [

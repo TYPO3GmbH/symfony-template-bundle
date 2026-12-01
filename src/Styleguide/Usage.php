@@ -115,7 +115,6 @@ final class Usage
         'barrows' => ['bundle' => ['bar-rows', 'bar-bands'], 'own' => ['stream-partner-rows', 'stream-wait-bands']],
         'columnchart' => ['bundle' => ['column-chart', 'column-pairs', 'chart-card', 'line-chart', 'net-chart'], 'own' => ['year-chart', 'stream-chart', 'stream-bars', 'stream-bar-stack', 'stream-line-chart', 'stream-net-bars', 'stream-flow-totals']],
         'issue' => ['bundle' => ['issue', 'issue-card', 'issue-meta-item']],
-        'review' => ['bundle' => ['review']],
         'pdf_gmbh' => ['patterns' => ['/\bGmbhLayoutPdf\b/', '/new\s+SimplePdf\(\s*\)/']],
         'pdf_assoc' => ['patterns' => ['/\bAssociationLayoutPdf\b/']],
     ];

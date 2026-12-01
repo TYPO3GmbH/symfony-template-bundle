@@ -46,10 +46,6 @@ _template_styleguide_component_frame:
   path: /styleguide/component/frame
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFrame
 
-_template_styleguide_component_review:
-  path: /styleguide/component/review
-  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentReview
-
 _template_styleguide_component_issue:
   path: /styleguide/component/issue
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentIssue

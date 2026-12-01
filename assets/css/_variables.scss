@@ -101,13 +101,6 @@ $issue-colors: (
     story: $yellow
 );
 
-$review-colors: (
-    default: $secondary,
-    bugfix: $danger,
-    feature: $success,
-    task: $info,
-);
-
 $status-colors: (
     new: #ae4a32,
     accepted: #d1c4b1,

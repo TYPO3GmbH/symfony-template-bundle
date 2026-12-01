@@ -118,7 +118,6 @@ final class Navigation
         ],
         'TYPO3' => [
             'issue' => ['label' => 'Issue'],
-            'review' => ['label' => 'Review'],
         ],
         'PDF' => [
             'pdf_gmbh' => ['label' => 'PDF GmbH'],
