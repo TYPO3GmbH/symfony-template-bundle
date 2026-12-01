@@ -94,7 +94,7 @@ final class Usage
         'guide' => ['bundle' => ['guide']],
         'panelcard' => ['bundle' => ['panel-cards', 'panel-card'], 'own' => ['overview-list', 'personal-card']],
         'widgetgrid' => ['bundle' => ['widget-grid'], 'own' => ['overview-lists', 'system-cards', 'stream-statistics', 'stream-dashboard', 'stream-widget']],
-        'rowlist' => ['bundle' => ['row-list', 'row-list-item', 'link-list'], 'own' => ['overview-list-item', 'overview-list-items', 'system-list-item', 'board-preview-issues', 'board-preview-issue-id', 'board-preview-issue-meta', 'board-preview-more']],
+        'rowlist' => ['bundle' => ['row-list', 'row-list-item', 'link-list'], 'own' => ['task-card-items', 'task-card-empty', 'overview-list-item', 'overview-list-items', 'system-list-item', 'board-preview-issues', 'board-preview-issue-id', 'board-preview-issue-meta', 'board-preview-more']],
         'timeline' => ['bundle' => ['timeline', 'timeline-list', 'timeline-entry', 'release-timeline-row'], 'own' => ['certification-timeline', 'comments', 'year-timeline-row']],
         'changelist' => ['bundle' => ['change-list'], 'own' => ['changelog']],
         'table' => ['bundle' => ['count-table', 'data-table', 'heatmap', 'calendar-heatmap'], 'own' => ['month-table', 'overview-data-table', 'leaderboard-table', 'year-people-table', 'stream-heatmap', 'stream-calendar', 'runs-table', 'runs-table-card', 'runs-log-toggle']],

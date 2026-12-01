@@ -11868,6 +11868,7 @@
                     "file": "templates/sprint/overview.html.twig",
                     "via": "bundle",
                     "matches": [
+                        "icon-toolbar",
                         "icon-tool"
                     ]
                 },
@@ -12728,6 +12729,14 @@
                     "via": "bundle",
                     "matches": [
                         "row-list"
+                    ]
+                },
+                {
+                    "file": "templates/get_involved/_task.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "task-card-items",
+                        "task-card-empty"
                     ]
                 },
                 {

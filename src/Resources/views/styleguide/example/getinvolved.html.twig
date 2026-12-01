@@ -89,9 +89,9 @@
                             <span class="chip is-meta" title="What you need">{{ task.skill }}</span>
                         </p>
                         {% if task.items is empty %}
-                            <p class="row-list-note">{{ task.empty }}</p>
+                            <p class="row-list-empty">{{ task.empty }}</p>
                         {% else %}
-                            <ul class="row-list">
+                            <ul class="row-list is-flush">
                                 {% for item in task.items %}
                                     <li>
                                         <a class="row-list-item is-compact" href="#" title="{{ item.subject }}">

@@ -2,7 +2,9 @@
 // Row list
 //
 // A framed list with lines between its rows. .row-list-panel sets it on
-// its own on a page, with round corners and a shadow.
+// its own on a page, with round corners and a shadow. .is-flush sets it
+// inside a card: no frame, the rows in the width of the card.
+// .row-list-empty says that a list has no rows, in its place.
 //
 .row-list {
     margin: 0;
@@ -158,6 +160,33 @@ a.row-list-item {
     line-clamp: 2;
 }
 // Why a row is in the list, below its other lines
+// Inside a card, for example an .info-card: no frame of its own, the rows
+// as wide as the card, a line between them and none around them
+.row-list.is-flush {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    > li + li {
+        border-top-color: $gray-50;
+    }
+    .row-list-item {
+        padding: .625rem 0;
+    }
+    a.row-list-item:hover,
+    a.row-list-item:focus-visible {
+        background: none;
+    }
+    a.row-list-item:hover .row-list-title {
+        text-decoration: underline;
+    }
+}
+// In place of a list without rows
+.row-list-empty {
+    margin: 0;
+    color: $gray-600;
+    font-size: $font-size-base;
+}
 .row-list-note {
     color: $gray-800;
     font-size: $font-size-sm;
