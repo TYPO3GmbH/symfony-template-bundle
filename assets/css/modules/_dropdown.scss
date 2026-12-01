@@ -19,26 +19,29 @@
     align-items: center;
     gap: .625rem;
     line-height: 1.25;
-    transition: background-color $ui-transition, color $ui-transition;
+    @include transition($btn-transition);
     .icon {
         flex: none;
-        color: $ui-text-subtle;
+        opacity: .75;
     }
+    // Bootstrap's focus ring; the panel's inset leaves room for it.
     &:focus-visible {
-        outline: 2px solid $ui-focus;
-        outline-offset: -2px;
+        position: relative;
+        z-index: 1;
+        outline: 0;
+        box-shadow: $focus-ring-box-shadow;
     }
     &.active,
     &:active {
         font-weight: 600;
         .icon {
-            color: currentcolor;
+            opacity: 1;
         }
     }
-    // Hovering the active entry darkens its tint a little.
+    // Hovering the active entry deepens its tint a little.
     &.active:hover,
     &.active:focus {
-        background-color: shade-color($ui-surface-accent, 4%);
+        background-color: var(--bs-primary-border-subtle);
     }
 }
 // Dividers bleed to the panel edges.
@@ -49,14 +52,14 @@
 .dropdown-menu > .dropdown-header {
     padding-top: .5rem;
     padding-bottom: .25rem;
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     font-weight: 600;
     &:not(:first-child) {
         margin-top: .25rem;
         padding-top: .75rem;
         margin-inline: calc(-1 * var(--bs-dropdown-padding-x));
         padding-inline: calc(var(--bs-dropdown-header-padding-x) + var(--bs-dropdown-padding-x));
-        border-top: 1px solid $ui-border;
+        border-top: var(--bs-border-width) solid var(--bs-dropdown-divider-bg);
     }
 }
 // A menu of choices, like a filter: .dropdown-menu-check marks the active
@@ -76,8 +79,7 @@ $dropdown-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         mask: $dropdown-check center / contain no-repeat;
         visibility: hidden;
     }
-    &.active,
-    &:active {
+    &.active {
         background-color: transparent;
         color: var(--bs-dropdown-link-color);
         font-weight: inherit;
@@ -86,11 +88,9 @@ $dropdown-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         }
     }
     &.active:hover,
-    &.active:focus {
-        background-color: var(--bs-dropdown-link-hover-bg);
-        color: var(--bs-dropdown-link-hover-color);
-    }
+    &.active:focus,
     &:active {
         background-color: var(--bs-dropdown-link-hover-bg);
+        color: var(--bs-dropdown-link-hover-color);
     }
 }

@@ -391,31 +391,21 @@ $ui-transition:             .15s;
 // Dropdown
 // --------------------------------------------------
 // Shaped like a menu: a panel with a small inset, rows with rounded
-// corners that follow the panel's, quiet group labels, and dividers
-// from edge to edge. Hover is gray, the active entry a light tint of the
-// accent, so the two stay apart when they meet.
+// corners that follow the panel's, and dividers from edge to edge.
+// Hover is gray, the active entry takes Bootstrap's subtle primary tint.
 $dropdown-min-width:                11rem;
 $dropdown-padding-x:                .25rem;
 $dropdown-padding-y:                .25rem;
 $dropdown-spacer:                   .25rem;
-$dropdown-font-size:                $ui-font-size;
-$dropdown-color:                    $ui-text-body;
-$dropdown-bg:                       $ui-surface;
-$dropdown-border-color:             $ui-border;
-$dropdown-border-radius:            $ui-radius;
-$dropdown-box-shadow:               $ui-shadow-hover;
-$dropdown-divider-bg:               $ui-border;
+$dropdown-border-radius:            $border-radius-sm;
+$dropdown-box-shadow:               $box-shadow-card;
 $dropdown-divider-margin-y:         .25rem;
-$dropdown-link-color:               $ui-text-body;
-$dropdown-link-hover-color:         $ui-text-strong;
-$dropdown-link-hover-bg:            $ui-surface-muted;
-$dropdown-link-active-color:        $ui-text-strong;
-$dropdown-link-active-bg:           $ui-surface-accent;
-$dropdown-link-disabled-color:      $ui-text-subtle;
+$dropdown-link-hover-bg:            $gray-50;
+$dropdown-link-active-color:        var(--bs-primary-text-emphasis);
+$dropdown-link-active-bg:           var(--bs-primary-bg-subtle);
 $dropdown-item-padding-x:           .625rem;
 $dropdown-item-padding-y:           .5rem;
-$dropdown-item-border-radius:       calc(#{$ui-radius} - #{$dropdown-padding-x});
-$dropdown-header-color:             $ui-text-subtle;
+$dropdown-item-border-radius:       $border-radius;
 $dropdown-header-padding-x:         $dropdown-item-padding-x;
 $dropdown-header-padding-y:         .375rem;
 
