@@ -3,7 +3,8 @@
 //
 // A table of counts: the counts centered, each cell optionally a quiet
 // link over its whole area. .heat-1 to .heat-5 shade a cell like a
-// heatmap, .heat-legend explains the shades.
+// heatmap, with a white line between two shaded cells; .heat-legend
+// explains the shades.
 //
 // Groups of columns: th.is-group (scope="colgroup") heads a group with a
 // line below it in the color of --group-color, for example
@@ -100,6 +101,11 @@
         border-bottom: 0;
         background: $lighter;
         font-weight: 700;
+    }
+    // A white line sets a shaded cell off from the one before it, as the
+    // line of the row does from the one above it
+    tbody td[class*="heat-"]:not(.is-group-start) {
+        border-left: 1px solid $white;
     }
     tbody td.is-count[class*="heat-"]:has(> a) > a:hover,
     tbody td.is-count[class*="heat-"]:has(> a) > a:focus-visible {
