@@ -482,11 +482,14 @@
         @include focus-ring(-2px);
     }
     .icon {
-        margin-left: auto;
+        flex: none;
         color: $gray-600;
     }
 }
+// The name takes the room, the counts and the chevron stand at the end
 .styleguide-usage-application {
+    flex: 1 1 auto;
+    min-width: 0;
     font-weight: 600;
 }
 .styleguide-usage-files {
