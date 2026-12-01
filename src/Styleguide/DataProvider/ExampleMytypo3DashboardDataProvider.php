@@ -67,6 +67,11 @@ final class ExampleMytypo3DashboardDataProvider implements DemoDataProviderInter
                 'slack' => null,
                 'discord' => ['name' => 'Jane Doe', 'username' => 'jane.doe'],
             ],
+            'products' => [
+                ['name' => 'TYPO3 Mock Exam', 'subtitle' => 'Practice for your certification', 'cents' => 4900, 'image' => true],
+                ['name' => 'TYPO3 Developer Days 2027', 'subtitle' => 'Early bird ticket, three days', 'cents' => 39900, 'image' => true],
+                ['name' => 'TYPO3 Project Review', 'subtitle' => 'One day with a core developer', 'cents' => 120000, 'image' => false],
+            ],
             'addresses' => ['Office Hamburg', 'Home office', 'Invoicing Berlin'],
         ];
     }

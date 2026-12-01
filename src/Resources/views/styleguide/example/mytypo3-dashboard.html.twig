@@ -1,8 +1,8 @@
 {#
  # The dashboard of my.typo3.org for a user, as its widgets render it: the
  # order and the widths follow the priorities and grid spans of the widgets
- # in the application. The shop widget is left out, it is behind a feature
- # flag that is off. All data comes from the provider
+ # in the application, with the shop of the feature flag "simpleProducts".
+ # All data comes from the provider
  # "example/mytypo3-dashboard". Like the application it has no breadcrumb
  # and no page title.
  #}
@@ -230,6 +230,42 @@
                 </div>
                 <div class="dashboard-item-footer">
                     <a href="#" class="dashboard-item-footer-link">Manage Addresses</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-store') }} Shop</h3>
+                <div class="dashboard-item-body">
+                    <div class="dashboard-list">
+                        {% for product in products|slice(0, 3) %}
+                            <a href="#" title="{{ product.name }}" class="dashboard-list-entry dashboard-list-entry-external simple-product-widget">
+                                {% if product.image %}
+                                    <div class="simple-product-widget-image-wrap">
+                                        <img class="simple-product-widget-image" src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="{{ product.name }}">
+                                    </div>
+                                {% else %}
+                                    <div class="simple-product-widget-image-wrap simple-product-widget-image-placeholder">
+                                        <span>No image</span>
+                                    </div>
+                                {% endif %}
+                                <div class="dashboard-list-entry-content">
+                                    <div class="simple-product-widget-header">
+                                        <div class="simple-product-widget-title">{{ product.name }}</div>
+                                        <small class="text-muted">{{ product.subtitle }}</small>
+                                    </div>
+                                    <div class="simple-product-widget-footer">
+                                        <div class="pricing-item pricing-item-main">
+                                            <span class="pricing-item-price" data-currency="EUR">&euro;{{ (product.cents / 100)|number_format(2) }}</span>
+                                            <span class="pricing-item-addition">excl. VAT</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a href="#" class="dashboard-item-footer-link">See all products</a>
                 </div>
             </div>
 

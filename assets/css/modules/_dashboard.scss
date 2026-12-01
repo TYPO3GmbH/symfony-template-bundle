@@ -229,6 +229,45 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 
 //
+// Shop entry
+//
+// A product in a dashboard list: a square image (or a placeholder), the
+// name with a line below and the price. The arrow at the end points
+// right instead of out of the page.
+//
+$dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-color}"><path d="M7.843 3.05a.999.999 0 0 0 0 1.414L10.379 7H3a1 1 0 0 0 0 2h7.379l-2.536 2.536a1 1 0 0 0 1.414 1.414l3.536-3.536.707-.707a.999.999 0 0 0 0-1.414l-.707-.707L9.257 3.05a1 1 0 0 0-1.414 0z"/></g></svg>';
+.simple-product-widget {
+    align-items: center;
+    &.dashboard-list-entry-external:after {
+        background-image: url(svg-inline($dashboard-list-icon-forward));
+    }
+}
+.simple-product-widget-title {
+    font-weight: $font-weight-semibold;
+}
+.simple-product-widget-footer {
+    margin-top: .5rem;
+}
+.simple-product-widget-image-wrap {
+    width: 5rem;
+    min-width: 5rem;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: $border-radius;
+}
+.simple-product-widget-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.simple-product-widget-image-placeholder {
+    display: grid;
+    place-items: center;
+    color: $gray-600;
+    background: $gray-100;
+}
+
+//
 // Datatable
 //
 .dashboard-item-datatable {
