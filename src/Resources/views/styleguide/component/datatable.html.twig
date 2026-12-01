@@ -161,7 +161,7 @@
 
     {% frame %}
         <h2>Dropdown in a DataTable</h2>
-        <p>The menu opens fully outside the table. Fixed positioning keeps the scrolling table from clipping it.</p>
+        <p>The menu opens fully outside the table. The bundle gives every dropdown inside a <code>.datatable</code> fixed positioning, so the scrolling table does not clip it.</p>
         {% example with { language: 'html' } %}
 <div class="card">
     <div class="datatable">
@@ -172,7 +172,7 @@
                     <td data-type="fill"></td>
                     <td data-type="actions" data-label="Actions">
                         <div class="dropdown">
-                            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">
+                            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Visibility
                             </button>
                             <ul class="dropdown-menu">
