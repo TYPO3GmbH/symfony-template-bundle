@@ -45,21 +45,24 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
         white-space: nowrap;
         line-height: 1.2rem;
     }
-    a:not(.datatable-action, .dropdown-item) {
+    // A thin grey underline close to the text, darker on hover
+    a:not(.datatable-action, .dropdown-item, .datatable-sorting, .datatable-link-highlight) {
         color: inherit;
-        border-bottom: 1px solid $link-color;
-        &:hover,
-        &:focus {
-            text-decoration: none;
+        text-decoration: underline;
+        text-decoration-color: $gray-300;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        &:hover {
+            text-decoration-color: currentColor;
         }
+    }
+    a:not(.datatable-action, .dropdown-item) {
         // The scrolling table cuts off a ring at its edges
         &:not(.datatable-sorting):focus-visible {
-            outline: 0;
-            border-bottom: 2px solid $primary;
+            @include focus-underline();
         }
     }
     a.datatable-link-highlight {
-        border-bottom: 0;
         color: $table-link-highlight;
     }
     tbody {
