@@ -16,9 +16,6 @@
  *
  * Arrow keys move through the suggestions, Enter picks one, Escape closes them. A pick fills the input with
  * the name and fires "searchfield:pick" (bubbles, detail is the result).
- *
- * The former person search still works: data-person-search is data-search-suggest="person", data-people is
- * data-items, the .person-search-* classes are found as well and "personsearch:pick" fires after a pick.
  */
 (function () {
     'use strict';
@@ -46,20 +43,19 @@
     }
 
     function init(container) {
-        const field = container.querySelector('.search-field-input, .person-search-input');
-        const results = container.querySelector('.search-field-results, .person-search-results');
-        const message = container.querySelector('.search-field-message, .person-search-message');
+        const field = container.querySelector('.search-field-input');
+        const results = container.querySelector('.search-field-results');
+        const message = container.querySelector('.search-field-message');
         if (!field || !results || !message) {
             return;
         }
-        const legacy = container.hasAttribute('data-person-search');
-        const isPerson = legacy || container.dataset.searchSuggest === 'person';
+        const isPerson = container.dataset.searchSuggest === 'person';
         const nothing = container.dataset.empty || (isPerson ? 'Nobody' : 'Nothing');
         const idPrefix = (field.id || 'search-field') + '-option-';
         const minLength = parseInt(container.dataset.minLength || '2', 10);
         const param = container.dataset.param || 'term';
         let staticPeople = null;
-        const staticList = container.dataset.items || container.dataset.people;
+        const staticList = container.dataset.items;
         if (staticList) {
             try {
                 staticPeople = JSON.parse(staticList);
@@ -124,9 +120,6 @@
             close();
             showMessage('');
             container.dispatchEvent(new CustomEvent('searchfield:pick', {bubbles: true, detail: person}));
-            if (legacy) {
-                container.dispatchEvent(new CustomEvent('personsearch:pick', {bubbles: true, detail: person}));
-            }
             if (container.hasAttribute('data-submit') && field.form) {
                 field.disabled = true;
                 container.classList.add('is-loading');
@@ -279,7 +272,7 @@
     }
 
     function initAll() {
-        document.querySelectorAll('[data-search-suggest], [data-person-search]').forEach(init);
+        document.querySelectorAll('[data-search-suggest]').forEach(init);
     }
 
     if (document.readyState === 'loading') {

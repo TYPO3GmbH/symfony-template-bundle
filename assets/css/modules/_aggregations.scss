@@ -165,7 +165,7 @@ $aggregation-breakpoint: 'lg';
     align-items: center;
 }
 // A search of people at the top of a facet, then the people with most results
-.aggregation-body > .person-search {
+.aggregation-body > .search-field {
     margin-bottom: .5rem;
 }
 // The values of a filter typed in, each a chip that takes it away

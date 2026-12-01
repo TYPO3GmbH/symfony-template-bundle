@@ -59,19 +59,20 @@
             border-color: $gray-800;
             background: $gray-800;
         }
-        .chip-count {
-            background: rgba(255, 255, 255, .2);
-            color: #ffffff;
-        }
     }
 }
+// Figures have no descenders and sit high in their line: a pixel above
+// centers them in the bubble, the line gives it back
 .chip-count {
     min-width: 1.4em;
-    padding: 0 .4em;
+    padding: 1px .4em 0;
     border-radius: $border-radius-pill;
-    background: $gray-50;
-    color: $gray-700;
+    // A share of the color of the text: the bubble stays in sight on a
+    // white, a gray, a blue and a black chip alike
+    background: color-mix(in srgb, currentcolor 12%, transparent);
+    color: inherit;
     font-size: $font-size-sm;
+    line-height: calc(1.5em - 1px);
     text-align: center;
 }
 // A chip that is a checkbox or a radio button: the input stays for the
