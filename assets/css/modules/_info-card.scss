@@ -57,11 +57,13 @@ a.info-card {
     line-height: 1.2;
     text-wrap: balance;
 }
+// A short text: its lines break evenly, no word stands alone on the last
 .info-card-text {
     margin: 0;
     color: $gray-700;
     font-size: $font-size-base;
     line-height: 1.5;
+    text-wrap: balance;
 }
 .info-card-link {
     display: flex;
