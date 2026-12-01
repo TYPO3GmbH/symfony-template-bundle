@@ -26,10 +26,10 @@ final class MeterDataProvider implements DemoDataProviderInterface
                 ['label' => 'Votes', 'carriers' => 4, 'people' => 31, 'shares' => [16.8, 13.1, 11.9, 9.7], 'work' => 'votes'],
             ],
             'meters' => [
-                ['percent' => 80, 'tint' => null, 'small' => false],
-                ['percent' => 45, 'tint' => 'success', 'small' => false],
-                ['percent' => 62, 'tint' => 'warning', 'small' => false],
-                ['percent' => 20, 'tint' => 'danger', 'small' => true],
+                ['percent' => 80, 'tint' => null],
+                ['percent' => 45, 'tint' => 'success'],
+                ['percent' => 62, 'tint' => 'warning'],
+                ['percent' => 20, 'tint' => 'danger'],
             ],
             'categories' => [
                 ['name' => 'Backend', 'count' => 128, 'percent' => 100, 'color' => 'var(--chart-2)'],

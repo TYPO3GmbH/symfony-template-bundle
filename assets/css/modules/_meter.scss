@@ -1,8 +1,8 @@
 //
 // Meter
 //
-// A thin bar that shows a share: the fill takes its width inline and the
-// current text color, so a text color class tints it.
+// A thin bar that shows a share, in one size: the fill takes its width
+// inline and the current text color, so a text color class tints it.
 //
 .meter {
     display: block;
@@ -17,9 +17,6 @@
         border-radius: inherit;
         background: currentcolor;
     }
-}
-.meter-sm {
-    height: .25rem;
 }
 
 // A bar without track, for example in a table cell: its width inline,
