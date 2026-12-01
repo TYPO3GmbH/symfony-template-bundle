@@ -104,14 +104,18 @@ $live-toggle-color: $component-active-bg;
 // A quiet line that tells data is current
 .live-indicator {
     display: inline-flex;
-    gap: .375rem;
+    gap: .1875rem;
     align-items: center;
     color: $gray-600;
     font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     &:before {
+        flex: none;
         width: .5rem;
         height: .5rem;
+        // Room for the halo, so the line starts at its edge, and up to the
+        // middle of the capitals and figures, which sit high in their line
+        margin: 0 3px .25rem;
         border-radius: 50%;
         background: #16a34a;
         box-shadow: 0 0 0 3px rgba(22, 163, 74, .15);
