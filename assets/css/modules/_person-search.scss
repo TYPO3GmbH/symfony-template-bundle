@@ -37,7 +37,7 @@
         height: 1rem;
         margin-top: -.5rem;
         border: 2px solid $gray-100;
-        border-top-color: $primary;
+        border-top-color: $component-active-bg;
         border-radius: 50%;
         opacity: 0;
         transition: opacity .15s ease-in-out;
@@ -63,16 +63,12 @@
     }
 }
 .person-search-input {
+    // The border, the radius and the focus of every .form-control; the text
+    // is as small as in .search-field, the field as high as the others.
+    min-height: add($input-btn-font-size * $input-btn-line-height, add($input-btn-padding-y * 2, $input-height-border, false));
     padding-right: 2rem;
     padding-left: 2rem;
-    border-color: $gray-100;
-    border-radius: $border-radius;
     font-size: $font-size-base;
-    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-    &:focus {
-        border-color: $primary;
-        box-shadow: 0 0 0 3px tint-color($primary, 90%);
-    }
     // The spinner takes the place of the clear button
     &::-webkit-search-cancel-button {
         display: none;
