@@ -1,22 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
-{% block title %}Avatar    {{ styleguide_demo('avatar/stack', {
-        title: 'Stack',
-        description: '<code>.avatar-stack</code> overlaps round avatars with a white ring: 24px each, half a rem over the one before. <code>.avatar-stack-lg</code> takes avatars of 40px, three quarters of a rem over each other. <code>.avatar-stack-more</code> is the "+N" bubble at the end. Name the people in the <code>title</code> of the stack or in the <code>alt</code> of each image, or hide the stack with <code>aria-hidden</code> when the text beside it says who they are.',
-    }) }}
-    {{ styleguide_demo('avatar/stack-card', {
-        title: 'In context: the head of a card',
-        description: 'A large stack in the <code>.info-card-head</code> of an <a href="' ~ path('_template_styleguide_component_infocard') ~ '">info card</a>, in the place of the avatar of one person.',
-    }) }}
-{% endblock %}
-{% block page_summary %}The round picture of a person, from Gravatar.    {{ styleguide_demo('avatar/stack', {
-        title: 'Stack',
-        description: '<code>.avatar-stack</code> overlaps round avatars with a white ring: 24px each, half a rem over the one before. <code>.avatar-stack-lg</code> takes avatars of 40px, three quarters of a rem over each other. <code>.avatar-stack-more</code> is the "+N" bubble at the end. Name the people in the <code>title</code> of the stack or in the <code>alt</code> of each image, or hide the stack with <code>aria-hidden</code> when the text beside it says who they are.',
-    }) }}
-    {{ styleguide_demo('avatar/stack-card', {
-        title: 'In context: the head of a card',
-        description: 'A large stack in the <code>.info-card-head</code> of an <a href="' ~ path('_template_styleguide_component_infocard') ~ '">info card</a>, in the place of the avatar of one person.',
-    }) }}
-{% endblock %}
+{% block title %}Avatar{% endblock %}
+{% block page_summary %}The round picture of a person, from Gravatar.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('avatar/sizes', {
