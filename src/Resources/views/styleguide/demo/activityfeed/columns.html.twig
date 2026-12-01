@@ -1,0 +1,26 @@
+<div class="widget-grid-container">
+    <div class="widget-grid">
+        <section class="chart-card widget is-full" aria-label="Latest activity">
+            <h3 class="chart-card-title">Latest activity</h3>
+            <div class="activity-rows activity-rows-columns">
+                {% for event in rows %}
+                    <div class="activity-row">
+                        <span class="activity-event-icon is-{{ event.channel }}">{{ icon(event.icon) }}</span>
+                        <img class="activity-row-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="32" height="32" alt="">
+                        <div class="activity-row-main">
+                            <span class="activity-row-head"><a class="activity-event-who" href="#">{{ event.who }}</a> {{ event.what }}</span>
+                            <a class="activity-row-title" href="#">
+                                {% if event.tag %}<span class="tag-label tag-label-{{ event.tag|lower }}">{{ event.tag }}</span>{% endif %}
+                                <span class="activity-event-subject">{{ event.title }}</span>
+                            </a>
+                        </div>
+                        <span class="activity-row-side">
+                            <time datetime="{{ event.datetime }}">{{ event.time }}</time>
+                            <span class="activity-row-note">{{ event.note }}</span>
+                        </span>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>

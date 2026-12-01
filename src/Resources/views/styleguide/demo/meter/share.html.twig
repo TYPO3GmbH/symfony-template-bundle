@@ -1,0 +1,13 @@
+<dl class="d-grid gap-4 m-0">
+    {% for crew in crews %}
+        <div class="d-grid gap-2">
+            <dt class="stat-tile-label">{{ crew.label }}</dt>
+            <dd class="m-0">
+                <span class="share-meter" style="--share-color: #2a78d6" aria-hidden="true">
+                    {%- for share in crew.shares %}<span style="width: {{ share }}%" title="{{ share|round }} %"></span>{% endfor -%}
+                </span>
+            </dd>
+            <dd class="m-0 chart-card-note">Half of the {{ crew.work }} came from {{ crew.carriers }} of {{ crew.people }} people</dd>
+        </div>
+    {% endfor %}
+</dl>

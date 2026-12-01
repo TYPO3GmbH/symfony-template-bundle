@@ -21,6 +21,10 @@ final class MeterDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'crews' => [
+                ['label' => 'Merges', 'carriers' => 2, 'people' => 9, 'shares' => [31.5, 22.4], 'work' => 'merges'],
+                ['label' => 'Votes', 'carriers' => 4, 'people' => 31, 'shares' => [16.8, 13.1, 11.9, 9.7], 'work' => 'votes'],
+            ],
             'meters' => [
                 ['percent' => 80, 'tint' => null, 'small' => false],
                 ['percent' => 45, 'tint' => 'success', 'small' => false],

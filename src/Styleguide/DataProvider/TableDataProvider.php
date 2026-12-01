@@ -21,6 +21,7 @@ final class TableDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'calendar' => $this->calendar(),
             'trackers' => ['Bug', 'Feature', 'Task'],
             'categories' => [
                 ['name' => 'Backend', 'counts' => [12, 4, 0], 'muted' => false],
@@ -64,6 +65,53 @@ final class TableDataProvider implements DemoDataProviderInterface
                 ['month' => 'July', 'opened' => 39, 'closed' => 52],
                 ['month' => 'August', 'opened' => 56, 'closed' => 47],
             ],
+        ];
+    }
+
+    /**
+     * The days of half a year from Monday, 1 June 2026: busy on weekdays,
+     * quiet on weekends and in the first weeks of August. A day takes its
+     * place in the grid by its weekday (row) and its week (column), its
+     * level on the square root of its share of the busiest day.
+     *
+     * @return array<string, mixed>
+     */
+    private function calendar(): array
+    {
+        $first = new \DateTimeImmutable('2026-06-01');
+        $weekdays = [148, 171, 163, 152, 129, 41, 23];
+        $counts = [];
+        for ($index = 0; $index < 26 * 7; ++$index) {
+            $week = intdiv($index, 7);
+            $holiday = $week >= 9 && $week <= 10 ? .35 : 1;
+            $counts[] = (int)round($weekdays[$index % 7] * $holiday * (.6 + (($index * 37) % 17) / 20));
+        }
+        $counts[2] = 0;
+        $max = max($counts);
+        $days = [];
+        $months = [];
+        foreach ($counts as $index => $count) {
+            $date = $first->modify('+' . $index . ' days');
+            $week = intdiv($index, 7);
+            $days[] = [
+                'row' => $index % 7 + 2,
+                'column' => $week + 2,
+                'level' => 0 === $count ? 0 : max(1, min(7, (int)ceil(sqrt($count / $max) * 7))),
+                'title' => $date->format('D, M j, Y') . ': ' . number_format($count),
+            ];
+            if ('1' === $date->format('j')) {
+                $months[] = ['name' => $date->format('M'), 'column' => $week + 2];
+            }
+        }
+
+        return [
+            'weeks' => 26,
+            'total' => number_format(array_sum($counts)),
+            'active' => count(array_filter($counts)),
+            'months' => $months,
+            'weekdays' => [['name' => 'Mon', 'row' => 2], ['name' => 'Wed', 'row' => 4], ['name' => 'Fri', 'row' => 6]],
+            'days' => $days,
+            'levels' => range(0, 7),
         ];
     }
 }

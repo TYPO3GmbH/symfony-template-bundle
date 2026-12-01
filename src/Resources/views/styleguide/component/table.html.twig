@@ -20,6 +20,10 @@
         description: '<code>.heatmap</code>: weekdays down, hours across, a rounded cell per hour in one of eight blues, <code>.heatmap-0</code> (none) to <code>.heatmap-7</code>. <code>.heatmap-scroll</code> lets it scroll on a phone, <code>.heatmap-legend</code> with <code>.heatmap-swatch</code> explains the shades. In a card, a count table goes into <code>.count-table-scroll</code>: tighter cells, <code>.is-bar</code> for a <code>.meter-bar</code> (<code>.meter-bar-blue</code>, <code>.meter-bar-orange</code>) beside the counts, <code>.is-text</code> for a long text.',
         plain: true,
     }) }}
+    {{ styleguide_demo('table/calendar', {
+        title: 'Calendar heatmap',
+        description: '<code>.calendar-heatmap</code> is a grid with a column per week (<code>--weeks</code>), Monday on top. Each <code>.calendar-heatmap-day</code> takes <code>grid-row</code> (weekday + 2) and <code>grid-column</code> (week + 2) inline and a shade of the heatmap, <code>.heatmap-0</code> to <code>.heatmap-7</code>. <code>.calendar-heatmap-month</code> names the week a month begins in, <code>.calendar-heatmap-weekday</code> some weekdays. <code>.calendar-heatmap-summary</code> goes above, <code>.calendar-heatmap-foot</code> with the legend below; <code>.calendar-heatmap-scroll</code> scrolls it on a phone.',
+    }) }}
     {{ styleguide_demo('table/data', {
         title: 'Data table',
         description: 'A light table of figures with a sticky head, for example the data of a chart. <code>td.is-empty</code> dims a missing value.',

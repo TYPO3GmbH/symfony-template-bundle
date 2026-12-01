@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Column chart{% endblock %}
-{% block page_summary %}Columns over time, one per day, hour or week, with stacked series, a median line and a legend.{% endblock %}
+{% block page_summary %}Columns and lines over time, one point per day, hour or week: stacked series, a median line, a legend, the net change of what came in and went out, and the figures of a chart card.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('columnchart/single', {
@@ -18,6 +18,23 @@
     {{ styleguide_demo('columnchart/legend', {
         title: 'Legend that switches series',
         description: '<code>button.chart-legend-toggle</code> in the legend; <code>.is-off</code> makes the swatch hollow. The switching itself needs JavaScript of the application.',
+    }) }}
+    {{ styleguide_demo('columnchart/line', {
+        title: 'Line of a stock',
+        description: '<code>.line-chart-frame</code> holds <code>.line-chart-axis</code> (the highest and the lowest value) and the <code>.line-chart</code>. In it <code>svg.line-chart-line</code> has a viewBox of 100 x 100 without aspect ratio: a point sits in the middle of its column at (index + .5) / count * 100. The <code>polyline</code> takes <code>--line-color</code>, a <code>polygon</code> below it is the light area, <code>polyline.is-part</code> draws a part of the stock dashed. A <code>.line-chart-point</code> per bar of time holds the title and, on some, a <code>.line-chart-tick</code>.',
+    }) }}
+    {{ styleguide_demo('columnchart/lines', {
+        title: 'Several lines with a legend',
+        description: 'One <code>polyline</code> per series, each with its own <code>--line-color</code>; the series in front comes last. A line ends where its values end. <code>.chart-legend-toggle</code> names the series and switches them.',
+    }) }}
+    {{ styleguide_demo('columnchart/net', {
+        title: 'Net change: in and out',
+        description: '<code>.net-chart-frame</code> sets <code>--net-up</code> and <code>--net-down</code>, the largest value above and below the zero line, so the line sits where the data puts it. <code>.net-chart-axis</code> names both. Each <code>.net-chart-bar</code> has a <code>.net-chart-up</code> (red, more came in) and a <code>.net-chart-down</code> (green, more went out); the inner span takes its height as a share of its side. <code>.is-so-far</code> fades the last bar.',
+    }) }}
+    {{ styleguide_demo('columnchart/figure', {
+        title: 'Figures of a chart card',
+        description: '<code>.chart-card-figure</code> puts the large <code>.chart-card-value</code> beside its <code>.stat-tile-delta</code>; <code>.chart-card-change</code> adds a quiet text to it. A <code>.chart-legend-swatch</code> in the title names the series, <code>.line-chart-part</code> the dashed part. <code>dl.chart-card-totals</code> holds a few sums in a row. In a wide enough <code>.widget-grid</code> the two cards share a row.',
+        plain: true,
     }) }}
     {{ styleguide_demo('columnchart/pairs', {
         title: 'Pairs in a chart card',
