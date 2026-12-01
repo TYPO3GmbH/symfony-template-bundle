@@ -9,16 +9,16 @@
 @import '../../node_modules/@typo3/icons/dist/icons.scss';
 @import '../../node_modules/@typo3/icons/dist/icons-bootstrap.scss';
 
-// Components
-@import 'components/choices';
-@import 'components/datepicker';
-@import 'components/taginput';
-
 // Mixins
 @import 'mixins/container';
 @import 'mixins/function';
 @import 'mixins/svg';
 @import 'mixins/focus';
+
+// Components
+@import 'components/choices';
+@import 'components/datepicker';
+@import 'components/taginput';
 
 // Modules
 @import 'modules/focus';

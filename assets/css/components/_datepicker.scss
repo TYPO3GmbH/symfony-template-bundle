@@ -27,6 +27,28 @@
     .flatpickr-days .dayContainer {
         padding: .5rem;
     }
+    // The picked day as in the day picker of the bundle: dark, not the red
+    // of the flatpickr theme
+    .flatpickr-day {
+        &.selected,
+        &.startRange,
+        &.endRange {
+            &,
+            &:hover,
+            &:focus,
+            &.inRange,
+            &.prevMonthDay,
+            &.nextMonthDay {
+                font-weight: 600;
+                color: $white;
+                background: $gray-900;
+                border-color: $gray-900;
+            }
+        }
+        &:focus-visible {
+            @include focus-ring(1px);
+        }
+    }
     .flatpickr-months svg {
         display: block;
     }

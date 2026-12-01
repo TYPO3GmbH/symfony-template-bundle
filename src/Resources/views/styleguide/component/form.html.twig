@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Form{% endblock %}
-{% block page_summary %}Form controls, selection boxes, inline forms, Choices.js selects, input groups and field frames.{% endblock %}
+{% block page_summary %}Form controls and their states, selection boxes, inline forms, Choices.js selects, tag inputs, date pickers, input groups and field frames.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('form/basic', {
@@ -11,9 +11,13 @@
         title: 'Validation',
         description: '<code>.is-valid</code> and <code>.is-invalid</code> on the control show <code>.valid-feedback</code> or <code>.invalid-feedback</code>. A valid field keeps its gray border and shows only the tick; an invalid one gets a red border. The text below takes the darker color of its tone, so it stays readable.',
     }) }}
+    {{ styleguide_demo('form/states', {
+        title: 'Select, textarea, read-only and disabled',
+        description: 'A <code>.form-select</code> and a <code>textarea.form-control</code> take the border and the focus of every field: gray at rest, blue with a pale ring in focus. A <code>readonly</code> field looks like any other, a <code>disabled</code> one stands on gray.',
+    }) }}
     {{ styleguide_demo('form/check-box', {
         title: 'Form check box',
-        description: '<code>.form-check-box</code> turns a radio or checkbox into a large selectable box with icon and text.',
+        description: '<code>.form-check-box</code> turns a radio or checkbox into a large selectable box with icon and text. It has the border and the corners of a field; the checked one takes the blue of the states.',
     }) }}
     {{ styleguide_demo('form/inline', {
         title: 'Form inline',
@@ -22,6 +26,14 @@
     {{ styleguide_demo('form/choices', {
         title: 'Choices',
         description: '<code>data-choicesjs</code> turns a select into a Choices.js widget; its value holds the options as JSON, for example <code>maxItemCount</code> and <code>removeItemButton</code>.',
+    }) }}
+    {{ styleguide_demo('form/taginput', {
+        title: 'Tag input',
+        description: '<code>data-taginput</code> turns an input into a Tagify field; its value holds the options as JSON, for example <code>maxTags</code>. It has the border and the focus of a <code>.form-control</code>.',
+    }) }}
+    {{ styleguide_demo('form/datepicker', {
+        title: 'Date picker',
+        description: '<code>data-datepicker</code> opens a flatpickr calendar on an input, <code>data-datetimepicker</code> one with a time. The latter takes a value in UTC and shows it in the time of the browser.',
     }) }}
     {{ styleguide_demo('form/checkbox', {
         title: 'Checkbox',

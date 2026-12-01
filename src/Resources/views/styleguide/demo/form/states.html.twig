@@ -1,0 +1,27 @@
+<div class="form-group">
+    <label for="form-states-select" class="form-label">Category</label>
+    <select id="form-states-select" class="form-select">
+        {% for category in categories %}
+            <option>{{ category }}</option>
+        {% endfor %}
+    </select>
+</div>
+<div class="form-group">
+    <label for="form-states-textarea" class="form-label">Description</label>
+    <textarea id="form-states-textarea" class="form-control" rows="3" placeholder="What happens, and what did you expect?"></textarea>
+</div>
+<div class="form-group">
+    <label for="form-states-readonly" class="form-label">Username</label>
+    <input type="text" class="form-control" id="form-states-readonly" value="jane.doe" readonly aria-describedby="form-states-readonly-help">
+    <div id="form-states-readonly-help" class="form-text">Read-only: the value can be selected and copied, not changed.</div>
+</div>
+<div class="form-group">
+    <label for="form-states-disabled" class="form-label">Member number</label>
+    <input type="text" class="form-control" id="form-states-disabled" value="T3-104-2207" disabled>
+</div>
+<div class="form-group mb-0">
+    <label for="form-states-disabled-select" class="form-label">Membership</label>
+    <select id="form-states-disabled-select" class="form-select" disabled>
+        <option>Personal Membership</option>
+    </select>
+</div>

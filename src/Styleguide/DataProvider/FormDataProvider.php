@@ -74,6 +74,9 @@ final class FormDataProvider implements DemoDataProviderInterface
                 ['value' => 'DE', 'label' => 'Germany'],
                 ['value' => 'CH', 'label' => 'Switzerland'],
             ],
+            'topics' => ['Fluid', 'Extbase', 'Site handling'],
+            'examDate' => '2026-03-12',
+            'examStart' => '2026-03-12T09:30:00',
             'bar' => [
                 'updated' => 'Updated 14:32',
                 'views' => [

@@ -292,6 +292,9 @@ $input-border-color: $gray-500;
 // In focus the border takes the blue of the states, darker than the border
 // at rest, with the pale ring around it.
 $input-focus-border-color: $component-active-bg;
+// A disabled field stands on a light gray, its value stays readable.
+$input-disabled-bg: $gray-50;
+$input-disabled-color: $gray-700;
 $input-border-radius: $border-radius;
 $input-border-radius-sm: $btn-border-radius-sm;
 $input-border-radius-lg: $btn-border-radius-lg;
@@ -465,10 +468,15 @@ $tones: ();
 //
 // The feedback below a field in the text color of its tone, so it stays
 // readable. A valid field shows only its tick (see _form.scss); an invalid
-// one a red a step darker than $danger.
+// one a red a step darker than $danger. The tick is a green a step darker
+// than $success, for 3:1 on white.
 //
 $form-feedback-valid-color: nth(map-get($tones, "success"), 1);
 $form-feedback-invalid-color: nth(map-get($tones, "danger"), 1);
-$form-feedback-icon-valid-color: $success;
+$form-feedback-icon-valid-color: shade-color($success, 20%);
 $form-feedback-icon-invalid-color: shade-color($danger, 15%);
 $form-invalid-border-color: shade-color($danger, 15%);
+// The tick and the sign are the icons actions-check and
+// actions-exclamation-circle of @typo3/icons.
+$form-feedback-icon-valid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='#{$form-feedback-icon-valid-color}' d='m13.3 4.8-.7-.7c-.2-.2-.5-.2-.7 0L6.5 9.5 4 6.9c-.2-.2-.5-.2-.7 0l-.6.7c-.2.2-.2.5 0 .7l3.6 3.6c.2.2.5.2.7 0l6.4-6.4c.1-.2.1-.5-.1-.7'/></svg>");
+$form-feedback-icon-invalid: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$form-feedback-icon-invalid-color}'><path d='M8 2c3.3 0 6 2.7 6 6s-2.7 6-6 6-6-2.7-6-6 2.7-6 6-6m0-1C4.1 1 1 4.1 1 8s3.1 7 7 7 7-3.1 7-7-3.1-7-7-7'/><circle cx='8' cy='11' r='1'/><path d='M8.5 9h-1l-.445-4.45A.5.5 0 0 1 7.552 4h.896a.5.5 0 0 1 .497.55z'/></svg>");
