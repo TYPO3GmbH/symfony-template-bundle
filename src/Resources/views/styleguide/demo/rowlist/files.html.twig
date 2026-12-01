@@ -1,0 +1,21 @@
+<ul class="row-list">
+    {% for file in files %}
+        {% set name = file.path|split('/')|last %}
+        <li>
+            <a class="row-list-item row-list-path" href="#" title="{{ file.path }}">
+                {#- -#}<span class="row-list-path-folder">{{ file.path|slice(0, file.path|length - name|length) }}</span><span class="row-list-path-name">{{ name }}</span>
+                {#- -#}<span class="row-list-path-facts">
+                    {%- if file.conflict -%}
+                        <span class="is-danger" title="Conflict in the current patch set">{{ icon('actions-exclamation-triangle') }}</span>
+                    {%- endif -%}
+                    {%- if file.comments > 0 -%}
+                        <span{% if file.unresolved > 0 %} class="is-warning"{% endif %} title="Comments on this file{{ file.unresolved > 0 ? ', ' ~ file.unresolved ~ ' unresolved' }}">{{ icon('actions-comment') }}{{ file.comments }}</span>
+                    {%- endif -%}
+                    {%- if file.status %}<span>{{ file.status }}</span>{% endif -%}
+                    <span class="change-size"><span class="is-added">+{{ file.added }}</span> <span class="is-removed">&minus;{{ file.removed }}</span></span>
+                </span>
+            {#- -#}</a>
+            <a class="row-list-tool" href="#" title="The diff of {{ name }}" aria-label="The diff of {{ name }}">{{ icon('actions-window-open') }}</a>
+        </li>
+    {% endfor %}
+</ul>

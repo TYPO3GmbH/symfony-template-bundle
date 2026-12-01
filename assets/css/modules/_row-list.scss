@@ -266,9 +266,10 @@ a.row-list-item.is-current:focus-visible {
 
 //
 // A row with more than its link, such as a lead or a sub row: the whole
-// `li` lights up while its link is under the pointer or in focus
+// `li` lights up while its link is under the pointer or in focus. A row
+// with a `.row-list-tool` keeps two links that light up on their own.
 //
-.row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible) {
+.row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible):not(:has(> .row-list-tool)) {
     background: $lighter;
     &.is-current {
         background: tint-color($component-active-bg, 85%);
@@ -370,5 +371,111 @@ a.row-list-item.is-current:focus-visible {
     min-width: 0;
     > .row-list-item + .row-list-item {
         border-top: 1px dashed $gray-100;
+    }
+}
+
+//
+// Path row: a file in a list of files, in one line of code type.
+// `.row-list-path` on the row holds the `.row-list-path-folder`, which
+// gives way with an ellipsis, the whole `.row-list-path-name` and
+// `.row-list-path-facts` at the end, such as a `.change-size`, a count of
+// comments with its icon or a word like "new"; `.is-warning` and
+// `.is-danger` tint a fact to see to. On a phone the facts go
+// below the path, and a long name gives way, too.
+//
+.row-list-item.row-list-path {
+    gap: 0;
+    padding: .5rem 1rem;
+    font-family: $font-family-monospace;
+    font-size: $font-size-sm;
+    white-space: nowrap;
+    @include media-breakpoint-down(sm) {
+        flex-wrap: wrap;
+    }
+}
+a.row-list-path:hover {
+    .row-list-path-folder,
+    .row-list-path-name {
+        text-decoration: underline;
+    }
+}
+.row-list-path-folder {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    // Where the row wraps, the folder stays on the line of the name and
+    // takes the room the name leaves, no more than its text
+    @include media-breakpoint-down(sm) {
+        flex: 1 1 0;
+        max-width: fit-content;
+    }
+}
+.row-list-path-name {
+    flex-shrink: 0;
+    @include media-breakpoint-down(sm) {
+        flex-shrink: 1;
+        min-width: 0;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+.row-list-path-facts {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: .5rem;
+    align-items: center;
+    margin-left: auto;
+    padding-left: 1rem;
+    color: $gray-600;
+    font-family: $font-family-sans-serif;
+    > * {
+        display: inline-flex;
+        gap: .125rem;
+        align-items: center;
+    }
+    // A fact to see to, such as unresolved comments or a conflict, in the
+    // text color of its tone
+    > .is-warning {
+        color: nth(map-get($tones, "warning"), 1);
+        font-weight: 600;
+    }
+    > .is-danger {
+        color: nth(map-get($tones, "danger"), 1);
+    }
+    @include media-breakpoint-down(sm) {
+        flex-basis: 100%;
+        margin-left: 0;
+        padding-top: .125rem;
+        padding-left: 0;
+    }
+}
+
+//
+// Tool: a small icon link at the end of a row, for example to the diff of
+// a file elsewhere. `.row-list-tool` goes after the row in the `li`, a line
+// parts it from the row; give it a label.
+//
+.row-list > li:has(> .row-list-tool) {
+    display: flex;
+    > .row-list-item {
+        flex: 1;
+        min-width: 0;
+    }
+}
+.row-list-tool {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: .5rem .75rem;
+    border-left: 1px solid $gray-50;
+    color: $gray-600;
+    &:hover,
+    &:focus-visible {
+        background: $lighter;
+        color: $body-color;
+    }
+    &:focus-visible {
+        @include focus-ring(-2px);
     }
 }

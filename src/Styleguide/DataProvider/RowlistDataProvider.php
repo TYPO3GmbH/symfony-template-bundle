@@ -123,6 +123,12 @@ final class RowlistDataProvider implements DemoDataProviderInterface
                     ],
                 ],
             ],
+            'files' => [
+                ['path' => 'typo3/sysext/core/Classes/DataHandling/DataHandler.php', 'added' => 64, 'removed' => 21, 'comments' => 3, 'unresolved' => 1, 'status' => null, 'conflict' => true],
+                ['path' => 'typo3/sysext/core/Classes/Cache/CacheManager.php', 'added' => 12, 'removed' => 4, 'comments' => 0, 'unresolved' => 0, 'status' => null, 'conflict' => false],
+                ['path' => 'typo3/sysext/core/Configuration/DefaultConfiguration.php', 'added' => 8, 'removed' => 0, 'comments' => 1, 'unresolved' => 0, 'status' => null, 'conflict' => false],
+                ['path' => 'typo3/sysext/core/Documentation/Changelog/14.0/Feature-105432-ConfigurableCacheClearingPerTable.rst', 'added' => 52, 'removed' => 0, 'comments' => 0, 'unresolved' => 0, 'status' => 'new', 'conflict' => false],
+            ],
             'sorts' => ['Last update', 'Created', 'Relevance'],
             'pages' => ['current' => 2, 'last' => 13],
             'links' => [
