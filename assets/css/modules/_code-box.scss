@@ -1,0 +1,51 @@
+//
+// Code box
+//
+// Code, a command or a commit message on a light ground: its lines kept,
+// long lines wrapped, and a word without spaces, such as a URL or a ref,
+// broken anywhere, so it never makes the page scroll sideways. On a <pre>
+// or a <code>:
+//
+//   <pre class="code-box">git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/42/91042/3</pre>
+//
+// .is-compact is as low as a .btn-xs beside it, for example a command and
+// its copy button. .is-plain drops the box and keeps the text, for example
+// a commit message in a section. Links in it are underlined like those of
+// a text. The text of users in .detail-text sets its <pre> the same way.
+//
+@mixin code-box {
+    display: block;
+    padding: .75rem 1rem;
+    border-radius: $border-radius;
+    background: $lighter;
+    color: $body-color;
+    font-family: $font-family-monospace;
+    font-size: $font-size-sm;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.code-box {
+    @include code-box;
+    margin: 0;
+    a {
+        color: inherit;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: $primary;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 2px;
+        &:hover,
+        &:focus-visible {
+            text-decoration-color: currentColor;
+        }
+    }
+    &.is-compact {
+        padding: .375rem .625rem;
+    }
+    &.is-plain {
+        padding: 0;
+        border-radius: 0;
+        background: none;
+    }
+}

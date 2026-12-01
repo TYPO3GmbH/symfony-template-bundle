@@ -189,12 +189,9 @@
     code {
         font-size: $font-size-sm;
     }
+    // As a .code-box, see _code-box.scss
     pre {
-        padding: .75rem 1rem;
-        border-radius: $border-radius;
-        background: $lighter;
-        font-size: $font-size-sm;
-        white-space: pre-wrap;
+        @include code-box;
     }
     img {
         max-width: 100%;

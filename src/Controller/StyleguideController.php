@@ -484,6 +484,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentCodeBox(): Response
+    {
+        return $this->render('@Template/styleguide/component/codebox.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentRecordCard(): Response
     {
         return $this->render('@Template/styleguide/component/recordcard.html.twig');

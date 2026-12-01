@@ -103,6 +103,7 @@ final class Navigation
             'datatable' => ['label' => 'DataTable'],
             'factlist' => ['label' => 'Fact list', 'since' => '7.2'],
             'codename' => ['label' => 'Code name', 'since' => '7.2'],
+            'codebox' => ['label' => 'Code box', 'since' => '7.2'],
             'logview' => ['label' => 'Log view', 'since' => '7.2'],
             'aggregation' => ['label' => 'Aggregation'],
             'accordion' => ['label' => 'Accordion'],

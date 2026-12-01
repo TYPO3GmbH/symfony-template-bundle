@@ -316,6 +316,10 @@ _template_styleguide_component_codename:
   path: /styleguide/component/codename
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentCodeName
 
+_template_styleguide_component_codebox:
+  path: /styleguide/component/codebox
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentCodeBox
+
 _template_styleguide_component_recordcard:
   path: /styleguide/component/recordcard
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentRecordCard
