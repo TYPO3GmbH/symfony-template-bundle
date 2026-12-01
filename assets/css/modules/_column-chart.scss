@@ -251,3 +251,62 @@ $column-pairs-previous: #86b6ef;
     font-size: $font-size-base * .6875;
     text-align: center;
 }
+
+//
+// Chart card figure
+//
+// The figure of a chart card below its title: a large value and its
+// change to the time before (.stat-tile-delta), with a quiet text beside
+// it. .chart-card-totals holds a few sums in a row, each a label over its
+// value, for example what came in and what went out.
+//
+.chart-card-figure {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+}
+.chart-card-value {
+    color: $body-color;
+    font-size: $font-size-base * 1.75;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+.chart-card-change {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    color: $gray-600;
+    font-size: $font-size-base * .8125;
+}
+// The title with the swatch of its series in front
+.chart-card-title .chart-legend-swatch {
+    display: inline-block;
+    margin-right: .5rem;
+}
+.chart-card-totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+    margin: 0 0 1rem;
+    dt {
+        display: flex;
+        gap: .35rem;
+        align-items: center;
+        color: $gray-600;
+        font-size: $font-size-base * .8125;
+        font-weight: 600;
+    }
+    dd {
+        margin: .15rem 0 0;
+        color: $body-color;
+        font-size: $font-size-base * 1.25;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+    .stat-tile-delta {
+        font-size: $font-size-base * .875;
+    }
+}

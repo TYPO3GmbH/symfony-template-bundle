@@ -1,0 +1,87 @@
+//
+// Net chart
+//
+// What came in and what went out, per bar of time: a column up in red
+// where more came in, down in green where more went out. The zero line
+// sits where the data puts it: --net-up and --net-down on the frame hold
+// the largest value above and below it, and each column takes its height
+// as a share of that side. The scale on the left names both. The last
+// column of a window that ends now is lighter (.is-so-far).
+//
+$net-chart-more: #c5221f;
+$net-chart-fewer: #137333;
+.net-chart-frame {
+    --net-up: 1;
+    --net-down: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .5rem;
+}
+.net-chart-axis {
+    display: flex;
+    flex-direction: column;
+    height: 12rem;
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    .net-chart-up {
+        justify-content: flex-start;
+        border-bottom: 0;
+    }
+    .net-chart-down {
+        justify-content: flex-end;
+    }
+}
+// No gap between the columns: over all time some 270 months share the
+// width. Each column keeps its gap inside, see below.
+.net-chart {
+    display: flex;
+    height: 12rem;
+    margin-bottom: 1.5rem;
+}
+.net-chart-bar {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    color: inherit;
+    &:hover span span {
+        filter: brightness(.88);
+    }
+    &.is-so-far span span {
+        opacity: .45;
+    }
+    .column-chart-tick {
+        font-size: $font-size-base * .6875;
+    }
+}
+.net-chart-up,
+.net-chart-down {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    // 2px less than the column for the gap, but never less than 1px
+    > span {
+        align-self: center;
+        width: calc(100% - 2px);
+        min-width: 1px;
+    }
+}
+.net-chart-up {
+    flex: var(--net-up) 1 0;
+    justify-content: flex-end;
+    border-bottom: 1px solid $gray-200;
+    > span {
+        border-radius: $border-radius-sm $border-radius-sm 0 0;
+        background: $net-chart-more;
+    }
+}
+.net-chart-down {
+    flex: var(--net-down) 1 0;
+    > span {
+        border-radius: 0 0 $border-radius-sm $border-radius-sm;
+        background: $net-chart-fewer;
+    }
+}

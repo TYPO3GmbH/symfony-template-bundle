@@ -1,0 +1,99 @@
+//
+// Line chart
+//
+// A stock over time, like the open issues, or a sum that grows, like the
+// closed issues of each year. The scale on the left holds the highest and
+// the lowest value; the chart holds an SVG line over its whole width and a
+// column per bar of time below it, for its title and its tick. The SVG has
+// a viewBox of 100 x 100 and no aspect ratio: a point sits in the middle
+// of its column at (index + .5) / count * 100. The line takes its color
+// from --line-color, a light area below it is optional; a part of the
+// stock, like the changes in progress, draws dashed (.is-part). Several
+// lines, like one per year, each set their own --line-color.
+//
+.line-chart-frame {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .5rem;
+    margin-top: 1rem;
+}
+// The highest value on top, the lowest at the bottom, level with the chart
+.line-chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(10rem - 1.5rem);
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: right;
+}
+.line-chart {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 10rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px solid #e1e0d9;
+    border-bottom: 1px solid $gray-200;
+}
+// A column per bar of time: it holds the title and the tick of its point
+.line-chart-point {
+    position: relative;
+    flex: 1 1 0;
+    height: 100%;
+    min-width: 0;
+    &:hover {
+        background: rgba($black, .04);
+    }
+}
+.line-chart-tick {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: .35rem;
+    color: $gray-600;
+    font-size: $font-size-base * .6875;
+    white-space: nowrap;
+}
+svg.line-chart-line {
+    --line-color: #{$primary};
+    position: absolute;
+    inset: 0 0 1.5rem;
+    width: 100%;
+    height: calc(100% - 1.5rem);
+    overflow: visible;
+    pointer-events: none;
+    polyline {
+        fill: none;
+        stroke: var(--line-color);
+        stroke-width: 2;
+        stroke-linejoin: round;
+        vector-effect: non-scaling-stroke;
+    }
+    polygon {
+        fill: var(--line-color);
+        fill-opacity: .12;
+        stroke: none;
+    }
+    polyline.is-part {
+        stroke-dasharray: 4 3;
+        stroke-width: 1.5;
+    }
+}
+// The key of the dashed part, below the value of the card
+.line-chart-part {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin: .25rem 0 0;
+    color: $gray-600;
+    font-size: $font-size-base * .8125;
+    &:before {
+        width: 1rem;
+        border-top: 2px dashed var(--line-color, #{$primary});
+        content: "";
+    }
+}

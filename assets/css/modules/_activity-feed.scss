@@ -191,6 +191,15 @@ $activity-change: #2a78d6;
         }
     }
 }
+// The rows in two columns where a widget of a grid spans its whole width,
+// for example the new contributors of the statistics
+.activity-rows-columns {
+    @container widget-grid (min-width: 51rem) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+    }
+}
 .activity-row-avatar {
     width: 2rem;
     height: 2rem;

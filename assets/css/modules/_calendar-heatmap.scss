@@ -1,0 +1,61 @@
+//
+// Calendar heatmap
+//
+// The days of a year: a column per week that shares the width, Monday on
+// top, a square per day in the shades of the heatmap (.heatmap-0 to
+// .heatmap-7). --weeks on the grid holds the number of weeks; each day
+// takes its place inline with grid-row (weekday + 2) and grid-column
+// (week + 2), a month its name above the week it begins in. A line of
+// sums goes above it, the legend of the heatmap below. On a phone it
+// scrolls within itself.
+//
+.calendar-heatmap-summary {
+    margin: 0 0 .75rem;
+    color: $gray-800;
+    font-size: $font-size-base * .875;
+}
+.calendar-heatmap-scroll {
+    position: relative;
+    overflow-x: auto;
+}
+.calendar-heatmap {
+    --weeks: 53;
+    display: grid;
+    grid-template-columns: 2rem repeat(var(--weeks), minmax(.625rem, 1fr));
+    grid-template-rows: 1.1rem repeat(7, auto);
+    gap: 3px;
+    min-width: 36rem;
+    font-size: $font-size-base * .6875;
+}
+.calendar-heatmap-month {
+    grid-row: 1;
+    color: $gray-600;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.calendar-heatmap-weekday {
+    grid-column: 1;
+    align-self: center;
+    color: $gray-600;
+    font-weight: 600;
+}
+.calendar-heatmap-day {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: $border-radius-sm;
+    &:hover {
+        filter: brightness(.88);
+    }
+}
+.calendar-heatmap-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: .75rem;
+    .heatmap-legend {
+        margin: 0;
+    }
+}

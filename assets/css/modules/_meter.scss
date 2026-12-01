@@ -90,3 +90,41 @@ $meter-bar-colors: (
         --segment-color: #{$color};
     }
 }
+
+//
+// Share meter
+//
+// How the work spreads over the people: the share of each, the busiest
+// first, as a segment with its width inline, on a track of the same hue.
+// A border, not a gap, parts the segments: a gap would push them past
+// their share. The mark in the middle stands at half of the work.
+//
+.share-meter {
+    --share-color: #{$primary};
+    position: relative;
+    display: flex;
+    height: .5rem;
+    border-radius: $border-radius-pill;
+    background: color-mix(in srgb, var(--share-color) 15%, #ffffff);
+    > span {
+        flex: none;
+        box-sizing: border-box;
+        height: 100%;
+        border-right: 2px solid $white;
+        background: var(--share-color);
+        &:first-child {
+            border-radius: $border-radius-pill 0 0 $border-radius-pill;
+        }
+    }
+    // Taller than the bar, so it shows on the segments too
+    &:after {
+        position: absolute;
+        top: -.25rem;
+        bottom: -.25rem;
+        left: 50%;
+        width: 2px;
+        border-radius: 1px;
+        background: $gray-900;
+        content: "";
+    }
+}
