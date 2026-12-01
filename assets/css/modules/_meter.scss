@@ -10,7 +10,7 @@
     overflow: hidden;
     border-radius: $border-radius-pill;
     background: #e4e7ea;
-    color: $primary;
+    color: $component-active-bg;
     > span {
         display: block;
         height: 100%;
@@ -29,7 +29,7 @@
     min-width: 2px;
     height: .5rem;
     border-radius: 0 $border-radius-sm $border-radius-sm 0;
-    background: var(--segment-color, #{$primary});
+    background: var(--segment-color, #{$component-active-bg});
 }
 
 //
@@ -106,7 +106,7 @@ $meter-bar-colors: (
 // their share. The mark in the middle stands at half of the work.
 //
 .share-meter {
-    --share-color: #{$primary};
+    --share-color: #{$component-active-bg};
     position: relative;
     display: flex;
     height: .5rem;

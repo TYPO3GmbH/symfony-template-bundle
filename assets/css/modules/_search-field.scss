@@ -69,5 +69,5 @@
 }
 // With the words in focus the border of the field goes on around the option
 .form-control:focus ~ .search-field-closed {
-    border-color: $primary;
+    border-color: $input-focus-border-color;
 }

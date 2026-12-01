@@ -56,8 +56,8 @@
     }
 }
 .toast-note-info {
-    --toast-color: #{$primary};
-    --toast-background: #{tint-color($primary, 90%)};
+    --toast-color: #{shade-color($component-active-bg, 20%)};
+    --toast-background: #{tint-color($component-active-bg, 90%)};
 }
 .toast-note-success {
     --toast-color: #{nth(map-get($tones, "success"), 1)};

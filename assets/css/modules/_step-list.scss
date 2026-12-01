@@ -6,7 +6,7 @@
 // meta. Both use the states `.is-done`, `.is-current`, `.is-stopped`, `.is-skipped`,
 // `.is-upcoming` (segments also `.is-indeterminate`).
 //
-$step-list-accent: $primary;
+$step-list-accent: $component-active-bg;
 $step-list-green: #3f8f5b;
 $step-list-red: #b42318;
 .progress-segments {
@@ -19,7 +19,7 @@ $step-list-red: #b42318;
     flex: 1 1 0;
     overflow: hidden;
     border-radius: $border-radius-pill;
-    background: tint-color($primary, 90%);
+    background: tint-color($component-active-bg, 90%);
     &.is-skipped {
         background: repeating-linear-gradient(135deg, #eef0f2 0 4px, #e2e5e9 4px 8px);
     }
@@ -107,7 +107,7 @@ $step-list-red: #b42318;
         border-color: $step-list-accent;
         background: $step-list-accent;
         color: #ffffff;
-        box-shadow: 0 0 0 4px tint-color($primary, 90%);
+        box-shadow: 0 0 0 4px tint-color($component-active-bg, 90%);
     }
     .is-stopped > & {
         border-color: $step-list-red;

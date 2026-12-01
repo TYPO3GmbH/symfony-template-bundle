@@ -62,9 +62,9 @@ label.chip {
         pointer-events: none;
     }
     &:has(input:checked) {
-        border-color: $primary;
-        background: tint-color($primary, 90%);
-        box-shadow: 0 0 0 1px $primary;
+        border-color: $component-active-bg;
+        background: tint-color($component-active-bg, 90%);
+        box-shadow: 0 0 0 1px $component-active-bg;
         color: $body-color;
     }
     &:has(input:focus-visible) {
@@ -90,7 +90,7 @@ label.chip {
     font-size: $font-size-sm;
     cursor: default;
     &.is-time {
-        background: tint-color($primary, 90%);
+        background: tint-color($component-active-bg, 90%);
         color: #8a3c00;
     }
 }

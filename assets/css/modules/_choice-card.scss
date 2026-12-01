@@ -39,9 +39,9 @@
     }
     &:has(input:checked),
     &.is-active {
-        border-color: $primary;
-        background: #fffaf5;
-        box-shadow: 0 0 0 1px $primary;
+        border-color: $component-active-bg;
+        background: tint-color($component-active-bg, 95%);
+        box-shadow: 0 0 0 1px $component-active-bg;
     }
     // A choice that is shown, not made
     &.is-fixed {
@@ -78,7 +78,7 @@ a.choice-card {
     font-size: $font-size-base * 1.125;
     :checked ~ &,
     .is-active > & {
-        background: tint-color($primary, 90%);
+        background: tint-color($component-active-bg, 90%);
         color: $body-color;
     }
 }
@@ -107,8 +107,8 @@ a.choice-card {
     font-size: $font-size-sm;
     :checked ~ &,
     .is-active > & {
-        border-color: $primary;
-        background: $primary;
+        border-color: $component-active-bg;
+        background: $component-active-bg;
         color: #ffffff;
     }
 }

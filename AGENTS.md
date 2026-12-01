@@ -99,7 +99,10 @@ npm run stylelint                 # lint SCSS
 - **UI styling:** colours, font sizes, radii and shadows use the Bootstrap
   variables set in `assets/css/_variables.scss` (`$gray-*`, `$primary`,
   `$font-size-sm`, `$border-radius-*`, `$box-shadow-*`). Tinted elements
-  take their text and background colour from `$tones`. Don't add a parallel
+  take their text and background colour from `$tones`. The orange
+  (`$primary`) is for the brand and the main action of a page; states
+  (checked, selected, current, focus) and the data of charts take the
+  blue of the charts (`$component-active-bg`, `$blue`). Don't add a parallel
   set of tokens, and don't put coloured accent borders on the left of UI
   elements.
 - **Twig extensions** go in `src/Twig/Extension/`. Register each one in

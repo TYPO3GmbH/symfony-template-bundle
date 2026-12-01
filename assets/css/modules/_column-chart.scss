@@ -25,7 +25,7 @@
     width: .75rem;
     height: .75rem;
     border-radius: $border-radius-sm;
-    background: var(--swatch, #{$primary});
+    background: var(--swatch, #{$component-active-bg});
 }
 // A series of a legend to switch on and off: its swatch is hollow while it is off
 .chart-legend-toggle {
@@ -41,7 +41,7 @@
     cursor: pointer;
     .chart-legend-swatch {
         box-sizing: border-box;
-        border: 2px solid var(--swatch, #{$primary});
+        border: 2px solid var(--swatch, #{$component-active-bg});
     }
     &:hover:not(:disabled) {
         background: #f3f4f6;
@@ -110,7 +110,7 @@
     span {
         flex: 1 1 0;
         min-height: 1px;
-        background: var(--segment-color, #{$primary});
+        background: var(--segment-color, #{$component-active-bg});
     }
 }
 .column-chart-tick {

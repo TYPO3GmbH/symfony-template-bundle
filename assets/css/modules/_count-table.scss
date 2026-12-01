@@ -52,7 +52,7 @@
             transition: background-color .15s;
             &:hover,
             &:focus-visible {
-                background: tint-color($primary, 90%);
+                background: tint-color($component-active-bg, 90%);
             }
             &:focus-visible {
                 @include focus-ring(-2px);

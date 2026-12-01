@@ -54,7 +54,7 @@ $activity-change: #2a78d6;
     }
     // An event since the last visit
     &.is-unseen {
-        background: tint-color($primary, 90%);
+        background: tint-color($component-active-bg, 90%);
     }
     &.is-bot {
         color: $gray-600;

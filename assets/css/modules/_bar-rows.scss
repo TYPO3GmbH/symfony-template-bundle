@@ -14,7 +14,7 @@
     list-style: none;
 }
 .bar-row {
-    --bar-color: #{$primary};
+    --bar-color: #{$component-active-bg};
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
     gap: .75rem;
@@ -82,7 +82,7 @@
     height: .875rem;
 }
 .bar-band-bar {
-    --bar-color: #{$primary};
+    --bar-color: #{$component-active-bg};
     display: flex;
     gap: 2px;
     min-width: 2px;

@@ -49,14 +49,14 @@
     background: $white;
     font-size: $font-size-sm;
     .is-current & {
-        border-color: $primary;
-        background: $primary;
+        border-color: $component-active-bg;
+        background: $component-active-bg;
         color: #ffffff;
     }
     .is-done & {
-        border-color: #fed7aa;
-        background: tint-color($primary, 90%);
-        color: #c2410c;
+        border-color: tint-color($component-active-bg, 70%);
+        background: tint-color($component-active-bg, 90%);
+        color: shade-color($component-active-bg, 30%);
     }
 }
 

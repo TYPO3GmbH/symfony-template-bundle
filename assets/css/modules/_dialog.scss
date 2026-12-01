@@ -31,7 +31,7 @@
     box-shadow: inset 0 -2px 0 transparent;
     transition: box-shadow .15s;
     &:focus-within {
-        box-shadow: inset 0 -2px 0 var(--bs-primary, #{$primary});
+        box-shadow: inset 0 -2px 0 $component-active-bg;
     }
 }
 .search-dialog-icon {

@@ -36,7 +36,7 @@ a.info-card {
     height: 2.5rem;
     margin-bottom: .5rem;
     border-radius: $border-radius;
-    background: tint-color($primary, 90%);
+    background: tint-color($component-active-bg, 90%);
     color: $body-color;
     font-size: 1.25rem;
     &.is-number {

@@ -31,7 +31,7 @@ $gray-800:          shade-color($white, 80%);
 $gray-900:          shade-color($white, 90%);
 $black:             #000000;
 
-$blue:              #268bd9;
+$blue:              #2a78d6;
 $indigo:            #5d4db3;
 $purple:            #7f4db3;
 $pink:              #bf4080;
@@ -46,6 +46,12 @@ $cyan:              #13abec;
 $primary:           #ed6d05;
 $primary-dark:      shade-color($primary, 20%);
 $primary-light:     tint-color($primary, 20%);
+
+// The orange is for the brand and the main action of a page. States
+// (checked, selected, current, in focus) and the data of charts take the
+// blue of the charts.
+$component-active-bg: $blue;
+$focus-ring-color:  rgba($blue, .25);
 
 $secondary:         #333333;
 $secondary-dark:    shade-color($secondary, 20%);
@@ -381,7 +387,7 @@ $accordion-icon-width:              1rem;
 // --------------------------------------------------
 // Shaped like a menu: a panel with a small inset, rows with rounded
 // corners that follow the panel's, and dividers from edge to edge.
-// Hover is gray, the active entry takes Bootstrap's subtle primary tint.
+// Hover is gray, the active entry takes a blue tint.
 $dropdown-min-width:                11rem;
 $dropdown-padding-x:                .25rem;
 $dropdown-padding-y:                .25rem;
@@ -390,8 +396,8 @@ $dropdown-border-radius:            $border-radius;
 $dropdown-box-shadow:               $box-shadow-card;
 $dropdown-divider-margin-y:         .25rem;
 $dropdown-link-hover-bg:            $gray-50;
-$dropdown-link-active-color:        var(--bs-primary-text-emphasis);
-$dropdown-link-active-bg:           var(--bs-primary-bg-subtle);
+$dropdown-link-active-color:        shade-color($blue, 45%);
+$dropdown-link-active-bg:           tint-color($blue, 85%);
 $dropdown-item-padding-x:           .625rem;
 $dropdown-item-padding-y:           .5rem;
 $dropdown-item-border-radius:       $border-radius-sm;

@@ -59,7 +59,7 @@
     white-space: nowrap;
 }
 svg.line-chart-line {
-    --line-color: #{$primary};
+    --line-color: #{$component-active-bg};
     position: absolute;
     inset: 0 0 1.5rem;
     width: 100%;
@@ -93,7 +93,7 @@ svg.line-chart-line {
     font-size: $font-size-base * .8125;
     &:before {
         width: 1rem;
-        border-top: 2px dashed var(--line-color, #{$primary});
+        border-top: 2px dashed var(--line-color, #{$component-active-bg});
         content: "";
     }
 }
