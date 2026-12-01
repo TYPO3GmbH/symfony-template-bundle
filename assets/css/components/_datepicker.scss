@@ -27,8 +27,8 @@
     .flatpickr-days .dayContainer {
         padding: .5rem;
     }
-    // The picked day as in the day picker of the bundle: dark, not the red
-    // of the flatpickr theme
+    // The picked day as in the day picker of the bundle: the blue of the
+    // states, not the red of the flatpickr theme
     .flatpickr-day {
         &.selected,
         &.startRange,
@@ -41,8 +41,8 @@
             &.nextMonthDay {
                 font-weight: 600;
                 color: $white;
-                background: $gray-900;
-                border-color: $gray-900;
+                background: nth(map-get($tones, "info"), 1);
+                border-color: nth(map-get($tones, "info"), 1);
             }
         }
         &:focus-visible {

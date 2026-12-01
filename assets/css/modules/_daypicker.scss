@@ -2,8 +2,9 @@
 // Daypicker
 //
 // A small calendar to pick a day or a window of days: a month, Monday first.
-// The two ends of the window are dark, the days between them gray. Above the
-// month the first and the last day: a day clicked sets the one that is active.
+// The two ends of the window are blue, the days between them light blue:
+// the blue of the states. Above the month the first and the last day: a day
+// clicked sets the one that is active.
 // The months and years open from the title. See assets/js/libs/daypicker.js,
 // which builds the markup below into an empty container.
 //
@@ -15,12 +16,17 @@
 //                                                  + .daypicker-clear
 //   .daypicker-head > .daypicker-turn, .daypicker-title, .daypicker-turn
 //   .daypicker-grid > .daypicker-weekday, .daypicker-day
-//                     (.is-outside .is-today .is-between .is-end)
+//                     (.is-outside .is-today .is-between .is-end
+//                     .is-from .is-to)
 //   .daypicker-choices (.is-years) > button (.is-shown)
 //   .daypicker-foot > .daypicker-quick, .daypicker-submit
 //
 // `--day` sets the size of a day (2.25rem); the picker is seven of them wide.
 //
+// The text and background color of the info tone: white on its text color
+// reaches 4.5:1, on $component-active-bg it does not
+$daypicker-picked: nth(map-get($tones, "info"), 1);
+$daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker {
     --day: 2.25rem;
     width: calc(7 * var(--day));
@@ -149,6 +155,8 @@
 }
 .daypicker-grid {
     display: grid;
+    // Holds the half band behind an end
+    isolation: isolate;
     grid-template-columns: repeat(7, var(--day));
     row-gap: 2px;
 }
@@ -160,6 +168,7 @@
     text-align: center;
 }
 .daypicker-day {
+    position: relative;
     height: var(--day);
     padding: 0;
     border: 0;
@@ -181,15 +190,33 @@
     // A band through the row: no gap between the days of a window
     &.is-between {
         border-radius: 0;
-        background: $gray-100;
+        background: $daypicker-between;
         color: $gray-900;
     }
     &.is-end,
     &.is-end:hover {
-        background: $gray-900;
+        background: $daypicker-picked;
         box-shadow: none;
         color: #ffffff;
         font-weight: 600;
+    }
+    // The band of the days between runs on behind an end, up to its middle:
+    // to the right of the first day, to the left of the last
+    &.is-from:before,
+    &.is-to:before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: -1;
+        width: 50%;
+        background: $daypicker-between;
+        content: "";
+    }
+    &.is-from:before {
+        right: 0;
+    }
+    &.is-to:before {
+        left: 0;
     }
     // Out of reach, but still readable (3:1)
     &:disabled {
@@ -228,7 +255,7 @@
         // Also under the pointer: the gray of a hover would hide its white name
         &.is-shown,
         &.is-shown:hover {
-            background: $gray-900;
+            background: $daypicker-picked;
             color: #ffffff;
             font-weight: 600;
         }

@@ -130,6 +130,9 @@
             return ['daypicker-day',
                 date.getMonth() === state.month.getMonth() ? '' : 'is-outside',
                 key === from || key === to ? 'is-end' : '',
+                // The band of the days between runs up to the middle of an end
+                key === from && key !== to ? 'is-from' : '',
+                key === to && key !== from ? 'is-to' : '',
                 between ? 'is-between' : '',
                 key === today ? 'is-today' : ''
             ].filter(Boolean).join(' ');
