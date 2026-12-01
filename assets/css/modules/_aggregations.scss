@@ -4,7 +4,7 @@
 // The filters beside a list or a search: a step below the rows beside
 // them, so the column of filters is no taller than the list.
 //
-$aggregation-padding: .625rem $card-spacer-x;
+$aggregation-padding: .75rem $card-spacer-x;
 $aggregation-margin: $spacer;
 $aggregation-bg: #ffffff;
 $aggregation-breakpoint: 'lg';
@@ -80,7 +80,7 @@ $aggregation-breakpoint: 'lg';
 .aggregation-title-text {
     position: relative;
     flex-grow: 1;
-    font-size: $font-size-sm;
+    font-size: $font-size-base;
     font-weight: 600;
     line-height: 1.5rem;
     min-height: 1.5rem;
@@ -123,15 +123,15 @@ $aggregation-breakpoint: 'lg';
 }
 // The values as large as the titles, only lighter, a row each
 .aggregation-body {
-    margin-top: .375rem;
-    font-size: $font-size-sm;
+    margin-top: .5rem;
+    font-size: $font-size-base;
     .form-check {
-        min-height: 1.625rem;
+        min-height: 1.75rem;
         margin-bottom: 0;
-        line-height: 1.625rem;
+        line-height: 1.75rem;
     }
     .form-check-input {
-        margin-top: .3125rem;
+        margin-top: .375rem;
     }
 }
 
