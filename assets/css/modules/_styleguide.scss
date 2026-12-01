@@ -290,6 +290,47 @@
 }
 
 //
+// Asset grid
+//
+// Images that come with the bundle, such as the badges, shown as they
+// are: the image, its name and its file below it, without a card around.
+//
+.styleguide-assets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.styleguide-asset {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    align-items: center;
+    margin: 0;
+    text-align: center;
+}
+.styleguide-asset-image {
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: .25rem;
+    object-fit: contain;
+}
+.styleguide-asset-name {
+    color: $body-color;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.styleguide-asset-file {
+    color: $gray-600;
+    font-size: $font-size-sm * .9;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+//
 // Status
 //
 .styleguide-check {

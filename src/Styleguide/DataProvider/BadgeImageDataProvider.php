@@ -48,11 +48,6 @@ final class BadgeImageDataProvider implements DemoDataProviderInterface
                 'tccc' => 'TYPO3 CMS Certified Consultant',
             ],
             'memberships' => $memberships,
-            'membership' => [
-                ['type' => 'regular', 'level' => 'gold', 'title' => 'Gold membership', 'meta' => 'Paid until 31 Dec 2026', 'status' => ['label' => 'Active', 'tone' => 'success'], 'active' => true],
-                ['type' => 'industry', 'level' => 'silver', 'title' => 'Industry silver membership', 'meta' => 'Due since 1 Jan 2026', 'status' => ['label' => 'Unpaid', 'tone' => 'danger'], 'active' => false],
-                ['type' => 'regular', 'level' => 'community', 'title' => 'Community membership', 'meta' => null, 'status' => ['label' => 'Active', 'tone' => 'success'], 'active' => true],
-            ],
         ];
     }
 }
