@@ -685,7 +685,8 @@
                     "via": "bundle",
                     "matches": [
                         "avatar",
-                        "stream-person-header-avatars"
+                        "avatar-stack",
+                        "avatar-stack-lg"
                     ]
                 },
                 {
@@ -1824,9 +1825,10 @@
                 },
                 {
                     "file": "assets/ts/activity/activity.ts",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "stream-follow"
+                        "btn",
+                        "btn-pill"
                     ]
                 },
                 {
@@ -1838,9 +1840,11 @@
                 },
                 {
                     "file": "assets/ts/activity/follow.ts",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "stream-follow"
+                        "btn",
+                        "btn-pill",
+                        "btn-toggle"
                     ]
                 },
                 {
@@ -2051,9 +2055,11 @@
                 },
                 {
                     "file": "templates/my/people.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "stream-follow"
+                        "btn",
+                        "btn-pill",
+                        "btn-toggle"
                     ]
                 },
                 {
@@ -6429,7 +6435,7 @@
                     "matches": [
                         "chips",
                         "chip",
-                        "mywork-interests"
+                        "list-toolbar-actions"
                     ]
                 },
                 {
@@ -6563,16 +6569,16 @@
             "Forger": [
                 {
                     "file": "templates/_macros/copy.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "detail-command-text"
+                        "code-box"
                     ]
                 },
                 {
                     "file": "templates/change/show.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "detail-message"
+                        "code-box"
                     ]
                 }
             ]
@@ -8098,13 +8104,6 @@
         "detailsmenu": {
             "Forger": [
                 {
-                    "file": "assets/ts/activity/filter.ts",
-                    "via": "own",
-                    "matches": [
-                        "stream-menu-person"
-                    ]
-                },
-                {
                     "file": "assets/ts/activity/menu.ts",
                     "via": "bundle",
                     "matches": [
@@ -8113,10 +8112,10 @@
                 },
                 {
                     "file": "assets/ts/activity/patterns.ts",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "stream-year-choices",
-                        "stream-year-choice"
+                        "details-menu-picks",
+                        "details-menu-pick"
                     ]
                 }
             ]
@@ -8478,9 +8477,9 @@
                 },
                 {
                     "file": "templates/management/people/_account.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "people-accounts"
+                        "fact-list"
                     ]
                 },
                 {
@@ -8600,7 +8599,7 @@
                         "form-check",
                         "form-check-input",
                         "form-check-label",
-                        "mywork-interest-categories"
+                        "check-grid"
                     ]
                 },
                 {
@@ -8669,7 +8668,7 @@
                     "matches": [
                         "form-control",
                         "form-select",
-                        "rst-section-editor"
+                        "form-frame"
                     ]
                 }
             ],
@@ -11844,8 +11843,7 @@
                     "matches": [
                         "section-heading",
                         "section-title",
-                        "page-intro",
-                        "people-person"
+                        "page-intro"
                     ]
                 },
                 {
@@ -12068,12 +12066,11 @@
                 },
                 {
                     "file": "templates/utility/rst.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "rst-toolbar",
-                        "rst-tool-group",
-                        "rst-tool",
-                        "rst-tool-code"
+                        "icon-toolbar",
+                        "icon-tool",
+                        "icon-toolbar-group"
                     ]
                 }
             ]
@@ -12093,8 +12090,7 @@
                     "via": "bundle",
                     "matches": [
                         "identity",
-                        "people-did",
-                        "people-source-link"
+                        "identity-note"
                     ]
                 },
                 {
@@ -12389,16 +12385,14 @@
                     "file": "templates/issue/duplicate_pairs.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "meter",
-                        "duplicates-score-meter"
+                        "meter"
                     ]
                 },
                 {
                     "file": "templates/issue/duplicates.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "meter",
-                        "duplicates-score-meter"
+                        "meter"
                     ]
                 },
                 {
@@ -12623,25 +12617,10 @@
                     ]
                 },
                 {
-                    "file": "templates/my/following.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "mywork-overview"
-                    ]
-                },
-                {
-                    "file": "templates/my/interests.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "mywork-overview"
-                    ]
-                },
-                {
                     "file": "templates/my/overview.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "panel-cards",
-                        "mywork-overview"
+                        "panel-cards"
                     ]
                 },
                 {
@@ -13008,14 +12987,9 @@
                     "via": "bundle",
                     "matches": [
                         "row-list",
-                        "detail-files",
-                        "detail-file-folder",
-                        "detail-file-name",
-                        "detail-file-facts",
-                        "detail-file-gerrit",
-                        "detail-file-comments",
-                        "detail-file-status",
-                        "detail-chain"
+                        "row-list-item",
+                        "row-list-path",
+                        "row-list-tool"
                     ]
                 },
                 {
@@ -13051,9 +13025,9 @@
                     "via": "bundle",
                     "matches": [
                         "row-list",
-                        "duplicates-row",
-                        "duplicates-side",
-                        "duplicates-pair-issues"
+                        "row-list-lead",
+                        "row-list-sub",
+                        "row-list-nested"
                     ]
                 },
                 {
@@ -13061,8 +13035,7 @@
                     "via": "bundle",
                     "matches": [
                         "row-list",
-                        "duplicates-row",
-                        "duplicates-side"
+                        "row-list-lead"
                     ]
                 },
                 {
@@ -13135,8 +13108,7 @@
                     "matches": [
                         "row-list",
                         "row-list-item",
-                        "backport",
-                        "backport-versions"
+                        "row-list-sub"
                     ]
                 }
             ]
@@ -13314,8 +13286,7 @@
                     "file": "templates/utility/backport.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill",
-                        "status-pills"
+                        "status-pill"
                     ]
                 },
                 {
@@ -13436,17 +13407,14 @@
                     "file": "templates/management/leaderboard.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "count-table",
-                        "leaderboard-table",
-                        "leaderboard-channel"
+                        "count-table"
                     ]
                 },
                 {
                     "file": "templates/management/people/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "data-table",
-                        "people-table"
+                        "data-table"
                     ]
                 },
                 {
@@ -13537,8 +13505,9 @@
             "Forger": [
                 {
                     "file": "templates/change/show.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
+                        "text-pre-wrap",
                         "timeline-comment-text"
                     ]
                 }
