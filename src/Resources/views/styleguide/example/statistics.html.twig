@@ -67,7 +67,7 @@
                 {% endfor %}
                 <details class="details-menu details-menu-end">
                     <summary class="toggle-item" title="Pick the days">{{ icon('actions-calendar') }}<span>Custom</span></summary>
-                    <div class="details-menu-panel" role="group" aria-label="Days of the time window">
+                    <div class="details-menu-panel is-fit" role="group" aria-label="Days of the time window">
                         <div class="daypicker" data-daypicker data-from="{{ window.from }}" data-to="{{ window.to }}" data-max="{{ window.to }}"></div>
                     </div>
                 </details>
@@ -340,12 +340,14 @@
                         </div>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
                             <details class="details-menu details-menu-end">
-                                <summary class="details-menu-button" title="Pick a year"><span>Last 12 months</span>{{ icon('actions-chevron-down') }}</summary>
+                                <summary class="details-menu-button details-menu-button-sm" title="Pick a year"><span>Last 12 months</span>{{ icon('actions-chevron-down') }}</summary>
                                 <div class="details-menu-panel" role="group" aria-label="Year">
                                     <a class="details-menu-item is-active" href="#" aria-current="true">Last 12 months</a>
-                                    {% for item in 2026..2023 %}
-                                        <a class="details-menu-item" href="#">{{ item }}</a>
-                                    {% endfor %}
+                                    <div class="details-menu-picks">
+                                        {% for item in 2026..2023 %}
+                                            <a class="details-menu-pick" href="#">{{ item }}</a>
+                                        {% endfor %}
+                                    </div>
                                 </div>
                             </details>
                             {{ statistics.view('Over the year') }}

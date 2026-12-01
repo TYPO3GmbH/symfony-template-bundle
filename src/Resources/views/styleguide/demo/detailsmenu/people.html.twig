@@ -1,0 +1,28 @@
+<div style="min-height: 22rem">
+    <details class="details-menu" open>
+        <summary class="details-menu-button is-active">
+            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+            <span>{{ people.picked }}</span>
+            {{ icon('actions-chevron-down') }}
+        </summary>
+        <div class="details-menu-panel is-wide" role="group" aria-label="People">
+            <a class="details-menu-item" href="#">
+                <span class="details-menu-icon" aria-hidden="true">{{ icon('actions-users') }}</span>
+                Everybody
+            </a>
+            <a class="details-menu-item" href="#">
+                <span class="details-menu-icon" aria-hidden="true">{{ icon('actions-eye') }}</span>
+                Everyone I follow
+                <span class="details-menu-count">{{ people.following }}</span>
+            </a>
+            <hr class="details-menu-divider">
+            <span class="details-menu-label">You follow</span>
+            {% for person in people.followed %}
+                <a class="details-menu-item{{ person.active ? ' is-active' }}" href="#"{% if person.active %} aria-current="true"{% endif %}>
+                    <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+                    {{ person.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </details>
+</div>

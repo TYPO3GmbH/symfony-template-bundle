@@ -48,7 +48,7 @@ final class Usage
         'steps' => ['bundle' => ['step-cards', 'steps'], 'own' => ['get-involved-steps', 'report-issue-steps']],
         'dropdown' => ['bundle' => ['dropdown-menu', 'dropdown-toggle']],
         'toggle' => ['bundle' => ['toggle-group', 'toggle-item'], 'own' => ['stream-segmented', 'overview-view-toggle', 'runs-filters', 'rst-segmented', 'rst-switch', 'review-board-types']],
-        'detailsmenu' => ['bundle' => ['details-menu'], 'own' => ['stream-menu']],
+        'detailsmenu' => ['bundle' => ['details-menu', 'details-menu-picks', 'details-menu-pick'], 'own' => ['stream-menu', 'stream-people-panel', 'stream-menu-person', 'stream-daypicker-panel', 'stream-year-panel', 'stream-year-choices', 'stream-year-choice']],
         'button' => ['bundle' => ['btn', 'btn-default', 'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-light', 'btn-xs', 'btn-pill']],
         'icontoolbar' => ['bundle' => ['icon-toolbar', 'icon-tool'], 'own' => ['sprint-board-tools', 'sprint-board-tool', 'sprint-board-delete']],
         'form' => ['bundle' => ['form-control', 'form-select', 'form-check', 'form-check-input', 'form-check-label'], 'own' => ['sprint-board-sort'], 'patterns' => ['/form_start\(|form_row\(|{{\s*form\(/']],

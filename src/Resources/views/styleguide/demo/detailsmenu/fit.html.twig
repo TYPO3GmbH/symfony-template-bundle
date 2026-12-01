@@ -1,0 +1,12 @@
+<div style="min-height: 31rem">
+    <details class="details-menu" open>
+        <summary class="details-menu-button is-active">
+            {{ icon('actions-calendar') }}
+            <span>{{ days.label }}</span>
+            {{ icon('actions-chevron-down') }}
+        </summary>
+        <div class="details-menu-panel is-fit" role="group" aria-label="Days of the time window">
+            <div class="daypicker" data-daypicker data-from="{{ days.from }}" data-to="{{ days.to }}" data-max="{{ days.max }}"></div>
+        </div>
+    </details>
+</div>

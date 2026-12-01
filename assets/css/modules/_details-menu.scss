@@ -7,6 +7,12 @@
 // opens below the button; .details-menu-end aligns it to the right edge. On a
 // phone it becomes a sheet at the bottom of the screen.
 //
+// An .avatar in the button takes the place of its icon and keeps the height
+// of the button. The panel is .is-wide (18rem, for example with a search in
+// it) or .is-fit: as high as what it holds, for a daypicker. An .avatar of
+// 20px stands in a choice where an icon would, in the same column.
+// .details-menu-picks sets short choices such as years as a grid of four.
+//
 .details-menu {
     position: relative;
     display: inline-block;
@@ -51,6 +57,12 @@
         width: .875rem;
         height: .875rem;
     }
+    // In the place of the icon, as close to the edge as the curve allows; it
+    // reaches into the padding, so the button keeps its height
+    > .avatar {
+        flex: none;
+        margin: -.25rem 0 -.25rem -.35rem;
+    }
 }
 // Smaller and lighter, like a .toggle-group-sm beside it, for example in
 // a .chart-card-header on a white card
@@ -86,6 +98,19 @@
         right: 0;
         left: auto;
     }
+    // A fixed width, for example for a search: the panel does not grow with
+    // what it finds
+    &.is-wide {
+        @include media-breakpoint-up(sm) {
+            width: 18rem;
+        }
+    }
+    // As high as what it holds, for example a daypicker: no scrolling
+    &.is-fit {
+        max-height: none;
+        padding: .75rem;
+        overflow: visible;
+    }
     // A sheet at the bottom of the screen
     @include media-breakpoint-down(sm) {
         position: fixed;
@@ -119,15 +144,21 @@
         font-weight: 600;
     }
 }
-// The icon of a choice: plain, so only the check box looks like a control
+// The icon of a choice: plain, so only the check box looks like a control.
+// A column as wide as an avatar of 20px, so icons and avatars line up.
 .details-menu-icon {
     display: inline-flex;
     flex: none;
+    justify-content: center;
+    width: 1.25rem;
     color: $gray-600;
     .icon {
         width: 1rem;
         height: 1rem;
     }
+}
+.details-menu-item > .avatar {
+    flex: none;
 }
 // A choice with a line that explains it
 .details-menu-text {
@@ -171,4 +202,34 @@
     color: $gray-600;
     font-size: $font-size-sm;
     font-weight: 600;
+}
+// Short choices such as years, four in a row
+.details-menu-picks {
+    display: grid;
+    grid-template-columns: repeat(4, 3.25rem);
+    gap: .25rem;
+}
+.details-menu-pick {
+    padding: .4rem .25rem;
+    border-radius: $border-radius-sm;
+    color: $gray-900;
+    font-size: $font-size-sm;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    text-decoration: none;
+    &:hover {
+        background: $gray-50;
+        color: $gray-900;
+        text-decoration: none;
+    }
+    // Dark like the choice of a daypicker, also under the pointer
+    &.is-active,
+    &.is-active:hover {
+        background: $gray-900;
+        color: $white;
+        font-weight: 600;
+    }
+    &:focus-visible {
+        @include focus-ring(1px);
+    }
 }
