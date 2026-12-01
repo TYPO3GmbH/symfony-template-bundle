@@ -15,6 +15,12 @@
         margin-left: auto;
     }
 }
+// The count of a list in the bar takes the room beside the sort and no
+// margin of its own, so both sit on one line
+.list-toolbar > .pagination-section {
+    flex: 1 1 auto;
+    margin: 0;
+}
 .list-sort {
     display: inline-flex;
     gap: .5rem;
