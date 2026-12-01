@@ -1,0 +1,10 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Switch to{% endblock %}
+{% block page_summary %}Shows from which account to which one a switch goes.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('switchto/default', {
+        title: 'Organization to user',
+        description: '<code>.switchto</code> holds two <code>.switchto-user</code> boxes with avatar, name and type, and a <code>.switchto-indicator</code> between them. Below <code>md</code> they stack. my.typo3.org asks with it to switch from an organization to the personal account.',
+    }) }}
+{% endblock %}

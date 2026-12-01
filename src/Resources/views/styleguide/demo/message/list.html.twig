@@ -1,0 +1,18 @@
+<div class="card">
+    <div class="message-list">
+        {% for comment in comments %}
+            <div class="message message-{{ comment.type }}">
+                <div class="message-body">
+                    <div class="message-meta">
+                        <span class="message-date">{{ comment.createdAt }}</span>
+                        <span class="message-user">- by {{ comment.user }}</span>
+                    </div>
+                    <div class="message-text">
+                        <strong>{{ comment.title }}</strong>
+                        {{ comment.text }}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

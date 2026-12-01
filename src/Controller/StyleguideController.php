@@ -252,6 +252,38 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentAvatar(): Response
+    {
+        return $this->render('@Template/styleguide/component/avatar.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentContentSection(): Response
+    {
+        return $this->render('@Template/styleguide/component/contentsection.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentMessage(): Response
+    {
+        return $this->render('@Template/styleguide/component/message.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSwitchTo(): Response
+    {
+        return $this->render('@Template/styleguide/component/switchto.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentChip(): Response
     {
         return $this->render('@Template/styleguide/component/chip.html.twig');

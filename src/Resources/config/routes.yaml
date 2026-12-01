@@ -291,3 +291,19 @@ _template_styleguide_component_pdf_gmbh:
 _template_styleguide_component_pdf_assoc:
   path: /styleguide/component/pdf/assoc
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPdfAssoc
+
+_template_styleguide_component_avatar:
+  path: /styleguide/component/avatar
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentAvatar
+
+_template_styleguide_component_contentsection:
+  path: /styleguide/component/contentsection
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentContentSection
+
+_template_styleguide_component_message:
+  path: /styleguide/component/message
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentMessage
+
+_template_styleguide_component_switchto:
+  path: /styleguide/component/switchto
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSwitchTo

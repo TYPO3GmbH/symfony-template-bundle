@@ -1,0 +1,10 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Message{% endblock %}
+{% block page_summary %}A history of what happened to a record, newest first.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('message/list', {
+        title: 'History',
+        description: '<code>.message-list</code> in a card holds one <code>.message</code> per entry. <code>.message-{color}</code> takes a theme colour (<code>success</code>, <code>info</code>, <code>warning</code>, <code>danger</code>), <code>.message-meta</code> the date and the person, <code>.message-text</code> the title and the text. The Reimbursement Tool shows the history of a reimbursement like this.',
+    }) }}
+{% endblock %}

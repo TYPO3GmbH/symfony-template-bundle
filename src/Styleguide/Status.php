@@ -30,6 +30,8 @@ final class Status
      */
     public const array OPEN = [
         // Components
+        ['type' => 'check', 'area' => 'Components', 'page' => 'message', 'title' => 'Decide on the coloured left border of .message', 'note' => 'The UI rules ask for no coloured accent borders on the left. Changing it changes the history of the Reimbursement Tool.'],
+        ['type' => 'task', 'area' => 'Components', 'title' => 'Write pages for the modules that have none', 'note' => 'icongroup (my.typo3.org home), list-toolbar (Forger), pagination-section (Forger), section (Forger) and board (Exam) are used but have no page; expander, listbox, yearview and inline-pdf are used nowhere.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'card', 'title' => '.card-grid lets content widen its columns', 'note' => 'The columns are 1fr without minmax(0, 1fr): a line that does not wrap pushes the grid out of its frame. Seen on Get involved, which now uses .info-cards.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'breadcrumb', 'title' => 'A page cannot switch the breadcrumb off', 'note' => 'With breadcrumb.enabled every page without the block shows the trail of its menu item ("Home › Examples" on the get.typo3.org examples), and an empty block still renders the band.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'kanban', 'title' => '.kanban-page is 100vw wide', 'note' => '100vw includes the scroll bar: with a visible scroll bar the page scrolls sideways.'],

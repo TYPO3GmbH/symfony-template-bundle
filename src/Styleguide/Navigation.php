@@ -30,6 +30,7 @@ final class Navigation
             'text' => ['label' => 'Text'],
             'heading' => ['label' => 'Heading', 'since' => '7.2'],
             'frame' => ['label' => 'Frame'],
+            'contentsection' => ['label' => 'Content section', 'since' => '7.2'],
         ],
         'Navigation' => [
             'navigation' => ['label' => 'Navigation'],
@@ -51,6 +52,7 @@ final class Navigation
             'dialog' => ['label' => 'Dialog', 'since' => '7.2'],
             'livetoggle' => ['label' => 'Live toggle', 'since' => '7.2'],
             'choicecard' => ['label' => 'Choice card', 'since' => '7.2'],
+            'switchto' => ['label' => 'Switch to', 'since' => '7.2'],
         ],
         'Status & feedback' => [
             'alert' => ['label' => 'Alert'],
@@ -88,6 +90,7 @@ final class Navigation
         'Lists & data' => [
             'rowlist' => ['label' => 'Row list', 'since' => '7.2'],
             'timeline' => ['label' => 'Timeline', 'since' => '7.2'],
+            'message' => ['label' => 'Message', 'since' => '7.2'],
             'changelist' => ['label' => 'Change list', 'since' => '7.2'],
             'table' => ['label' => 'Table', 'since' => '7.2'],
             'datatable' => ['label' => 'DataTable'],
@@ -96,6 +99,7 @@ final class Navigation
             'accordion' => ['label' => 'Accordion'],
             'showmore' => ['label' => 'Show more', 'since' => '7.2'],
             'user' => ['label' => 'User', 'since' => '7.2'],
+            'avatar' => ['label' => 'Avatar', 'since' => '7.2'],
             'kanban' => ['label' => 'Kanban board', 'since' => '7.2'],
             'activityfeed' => ['label' => 'Activity feed', 'since' => '7.2'],
             'identity' => ['label' => 'Identity & rank', 'since' => '7.2'],

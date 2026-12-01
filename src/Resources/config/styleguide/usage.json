@@ -685,6 +685,316 @@
                 }
             ]
         },
+        "avatar": {
+            "Forger": [
+                {
+                    "file": "assets/ts/activity/activity.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/exchange.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/filter.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/row.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/stream.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/sprint/board-members.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "src/Twig/UserTwigExtension.php",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/_partials/person_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/management/leaderboard.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/management/year.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/my/people.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/admin/membership/search/organization.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/membership/search/user.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/organization/merge/_value_members.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/organization/search.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/organization/update.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/organization/view.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/user/search.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/user/view.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/certifications/_context_switcher.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/certifications/_organization_certification_listing.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/certifications/_purchase_context_selection.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/elts/_card_releasenotifications.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/elts/_card_technicalcontact.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/elts/_message_companycontext_nessesary.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/elts/_message_usercontext_nessesary.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/membership/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/membership/start.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/membership/transfer.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/organization/member/buy_certificates.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/organization/member/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/public_profile/user.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar",
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/settings/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/settings/profile.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/simple_product/_purchase_context_selection.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/user/organizations/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/widget/dashboard/general-profile.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/widget/dashboard/user-connected-services.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/widget/dashboard/user-organizations.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                }
+            ],
+            "Exam": [
+                {
+                    "file": "templates/admin/certificate/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/event/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/event/status.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                },
+                {
+                    "file": "templates/admin/user-exam/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ avatar("
+                    ]
+                }
+            ]
+        },
         "awardtile": {
             "my.typo3.org": [
                 {
@@ -6205,6 +6515,234 @@
                 }
             ]
         },
+        "contentsection": {
+            "Forger": [
+                {
+                    "file": "templates/bundles/NelmioApiDocBundle/SwaggerUi/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/change/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/dashboard/statistics.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/issue/duplicate_pairs.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/issue/duplicates.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/issue/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/bycategory.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/commands/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/leaderboard.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/people/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/people/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/system/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/management/year.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/_layout.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/interest.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/my/people.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/review/generic_review_view.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/review/stale_issues.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/search/changes.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/search/search.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/delete_confirm.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/overview.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/wizard.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/sprintcategory/form.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/static_page/help.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/stream/page.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/utility/backport.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/utility/backport_blacklist.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/utility/backport_form.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/utility/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "content-section"
+                    ]
+                }
+            ]
+        },
         "dashboard": {
             "my.typo3.org": [
                 {
@@ -7464,77 +8002,77 @@
             "my.typo3.org": [
                 {
                     "file": "assets/js/checkout/checkout-trigger.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "assets/js/checkout/offer-trigger.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/checkout/_modal.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/elts/_card_releasenotifications.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/elts/_card_technicalcontact.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/elts/index.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/elts/plans_extend.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/elts/plans_single.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/license_token/_modal.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/membership/index.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/suite/_purchase_modal.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
@@ -7543,14 +8081,14 @@
             "Exam": [
                 {
                     "file": "assets/js/examination/connection-status.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
                 },
                 {
                     "file": "templates/admin/question/show.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
                         "modal"
                     ]
@@ -11472,6 +12010,18 @@
                 }
             ]
         },
+        "message": {
+            "Reimbursement": [
+                {
+                    "file": "templates/reimbursement/view.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "message-list",
+                        "message"
+                    ]
+                }
+            ]
+        },
         "meter": {
             "Forger": [
                 {
@@ -12289,6 +12839,17 @@
                     "via": "own",
                     "matches": [
                         "report-issue-steps"
+                    ]
+                }
+            ]
+        },
+        "switchto": {
+            "my.typo3.org": [
+                {
+                    "file": "templates/elts/_message_usercontext_nessesary.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "switchto"
                     ]
                 }
             ]

@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Avatar{% endblock %}
+{% block page_summary %}The round picture of a person, from Gravatar.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('avatar/sizes', {
+        title: 'Sizes',
+        description: '<code>img.avatar</code> takes its size from <code>width</code> and <code>height</code>. The applications use 24, 32, 40 and 48 pixels. <code>{{ avatar(email, size) }}</code> renders the image with the Gravatar of an email address, <code>avatarUrl()</code> only its URL. The demos use the placeholder image.',
+    }) }}
+    {{ styleguide_demo('avatar/list', {
+        title: 'Beside a name',
+        description: 'Leave <code>alt</code> empty when the name is next to the picture. The <a href="' ~ path('_template_styleguide_component_user') ~ '">user</a> component puts both together.',
+    }) }}
+{% endblock %}

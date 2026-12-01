@@ -1,0 +1,25 @@
+<div class="card">
+    <div class="card-body text-center py-md-5">
+        <h3>Access management for personal users</h3>
+        <p style="max-width: 500px; margin: 0 auto;">
+            Since access tokens and keys are personal you will need to switch
+            into user context in order to manage your access tokens/keys.
+        </p>
+        <div class="switchto my-4">
+            <div class="switchto-user switchto-user-from">
+                <div class="switchto-user-avatar"><img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="50" height="50" alt=""></div>
+                <div class="switchto-user-name">{{ from.name }}</div>
+                <div class="switchto-user-type">{{ from.type }}</div>
+            </div>
+            <div class="switchto-indicator">
+                {{ icon('actions-chevron-right') }}
+            </div>
+            <div class="switchto-user switchto-user-to">
+                <div class="switchto-user-avatar"><img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="50" height="50" alt=""></div>
+                <div class="switchto-user-name">{{ to.name }}</div>
+                <div class="switchto-user-type">{{ to.type }}</div>
+            </div>
+        </div>
+        <a href="#" class="btn btn-secondary">Switch to User</a>
+    </div>
+</div>

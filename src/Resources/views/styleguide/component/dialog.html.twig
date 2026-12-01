@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Dialog{% endblock %}
-{% block page_summary %}Native dialog elements: a search like a command palette and a confirmation.{% endblock %}
+{% block page_summary %}Native dialog elements: a search like a command palette and a confirmation; and the Bootstrap modal.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('dialog/confirm-static', {
@@ -18,5 +18,13 @@
     {{ styleguide_demo('dialog/search', {
         title: 'Search dialog, modal',
         description: 'Opened with <code>showModal()</code>, the form submits with <code>method="dialog"</code>.',
+    }) }}
+    {{ styleguide_demo('dialog/modal-static', {
+        title: 'Modal, static preview',
+        description: 'The Bootstrap <code>.modal</code> with <code>.modal-header</code>, <code>.modal-body</code> and <code>.modal-footer</code>. my.typo3.org and Exam use it, for example to confirm the rotation of an access token. The preview is placed in the flow with <code>.position-static.d-block</code>; do not copy these classes.',
+    }) }}
+    {{ styleguide_demo('dialog/modal', {
+        title: 'Modal',
+        description: 'Opened with <code>data-bs-toggle="modal"</code> and <code>data-bs-target</code>, closed with <code>data-bs-dismiss="modal"</code>. For a new dialog prefer the native <code>dialog</code> above.',
     }) }}
 {% endblock %}

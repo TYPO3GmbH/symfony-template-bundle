@@ -29,6 +29,11 @@ final class DialogDataProvider implements DemoDataProviderInterface
                 'title' => 'Delete the sprint "Code Sprint 2026"?',
                 'text' => 'The sprint and its board are gone for good.',
             ],
+            'modal' => [
+                'title' => 'Rotate access token',
+                'label' => 'Production',
+                'text' => 'Rotating issues a new access token and immediately invalidates the current one. Every installation still using the current access token loses access until it is updated with the new one. This cannot be undone.',
+            ],
         ];
     }
 }

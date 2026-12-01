@@ -1,0 +1,18 @@
+<div class="modal position-static d-block" tabindex="-1" aria-labelledby="modal-static-title">
+    <div class="modal-dialog m-0">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h4" id="modal-static-title">{{ modal.title }}</h2>
+                <button type="button" class="btn-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>You are about to rotate the access token of <strong>{{ modal.label }}</strong>.</p>
+                <p class="mb-0">{{ modal.text }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                <button type="button" class="btn btn-danger">{{ icon('actions-refresh') }} Rotate access token</button>
+            </div>
+        </div>
+    </div>
+</div>
