@@ -261,3 +261,33 @@ label {
         display: block;
     }
 }
+
+//
+// Check grid
+//
+// Many checkboxes to pick from, for example the categories of Forge: in
+// columns of at least 14rem, as many as fit, in a frame like a
+// `.form-control` that scrolls once it is higher than 20rem. Around the
+// `.form-check`s, or as `.chip-choices` around `form_row()` of a choice
+// field with `expanded` (on the row with `row_attr`, on the widget with
+// `attr`).
+//
+//   <div class="check-grid">
+//       <div class="form-check">…</div>
+//   </div>
+//
+.check-grid:has(> .form-check),
+.check-grid :has(> .form-check) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: .25rem 1rem;
+    max-height: 20rem;
+    padding: $input-padding-y-sm $input-padding-x-sm;
+    overflow-y: auto;
+    border: $input-border-width solid $input-border-color;
+    border-radius: $input-border-radius;
+    background: $input-bg;
+    .form-check {
+        margin: 0;
+    }
+}
