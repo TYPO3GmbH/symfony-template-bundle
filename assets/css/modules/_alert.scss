@@ -127,3 +127,20 @@
         margin-bottom: 0;
     }
 }
+
+//
+// Dismissible Alert
+//
+// Bootstrap pads the close button with the padding of the alert, which
+// makes it a large box and its focus ring a frame around half the alert.
+// It keeps its own small padding here and sits on the first line of the
+// text, with the X on the inner edge of the alert padding.
+//
+.alert-dismissible {
+    padding-right: calc(#{$alert-padding-x * 2} + #{$btn-close-width});
+    .btn-close {
+        top: calc(#{$alert-padding-y} + (#{$line-height-base * 1em} - #{$btn-close-height + $btn-close-padding-y * 2}) / 2);
+        right: calc(#{$alert-padding-x} - #{$btn-close-padding-x});
+        padding: $btn-close-padding-y $btn-close-padding-x;
+    }
+}
