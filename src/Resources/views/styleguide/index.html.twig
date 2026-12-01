@@ -4,8 +4,30 @@
 
 {% block content %}
     {% set groups = styleguide_navigation() %}
+    {#
+     # The search of the dialog in the navigation: only the pages whose name
+     # contains the search words.
+     #}
+    {% set query = app.request.query.get('query', '')|trim|lower %}
+    {% if query is not empty %}
+        {% set groups = groups|map(entries => entries|filter(entry => query in entry.label|lower or query in entry.key|lower)) %}
+        {% set found = groups|reduce((carry, entries) => carry + entries|length, 0) %}
+        <header class="section-heading has-action mb-4">
+            <div>
+                <h2 class="section-title">Search results</h2>
+                <p class="section-lead">{{ found }} {{ found == 1 ? 'page' : 'pages' }} for “{{ app.request.query.get('query')|trim }}”</p>
+            </div>
+            <a class="section-action" href="{{ path('_template_styleguide') }}">All pages {{ icon('actions-arrow-right') }}</a>
+        </header>
+        {% if found == 0 %}
+            <div class="empty-state">
+                <p class="empty-state-title">No page matches</p>
+                <p class="empty-state-hint">Search for the name of a component, like “card” or “toast”.</p>
+            </div>
+        {% endif %}
+    {% endif %}
     {% set new = groups|reduce((carry, entries) => carry|merge(entries), [])|filter(entry => entry.isNew) %}
-    {% if new is not empty %}
+    {% if new is not empty and query is empty %}
         <section class="mb-5">
             <header class="section-heading has-action">
                 <div>

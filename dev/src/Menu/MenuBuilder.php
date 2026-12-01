@@ -27,27 +27,37 @@ final class MenuBuilder extends TemplateMenuBuilder
             'route' => '_template_styleguide',
         ]);
 
+        // A dropdown in groups, each with a heading, its items with icons
         $components = $menu->addChild('components', [
             'label' => 'Components',
             'uri' => '#',
         ]);
         foreach ([
-            'button' => 'Button',
-            'card' => 'Card',
-            'dropdown' => 'Dropdown',
-            'form' => 'Form',
-            'text' => 'Text',
-        ] as $name => $label) {
-            $components->addChild($name, [
-                'label' => $label,
-                'route' => '_template_styleguide_component_' . $name,
-            ]);
+            'Basics' => [
+                'button' => ['Button', 'actions-hand-pointer'],
+                'card' => ['Card', 'actions-square'],
+                'dropdown' => ['Dropdown', 'actions-menu'],
+                'form' => ['Form', 'actions-form-insert-in'],
+                'text' => ['Text', 'actions-file-text'],
+            ],
+            'Data' => [
+                'datatable' => ['Data table', 'actions-table'],
+                'columnchart' => ['Column chart', 'actions-chart-bar'],
+                'rowlist' => ['Row list', 'actions-list'],
+            ],
+            'Documents' => [
+                'pdf_gmbh' => ['PDF GmbH', 'actions-file-pdf'],
+            ],
+        ] as $group => $items) {
+            $components->addChild($this->getHeader($group));
+            foreach ($items as $name => [$label, $icon]) {
+                $components->addChild($name, [
+                    'label' => $label,
+                    'route' => '_template_styleguide_component_' . $name,
+                    'extras' => ['icon' => $icon],
+                ]);
+            }
         }
-        $components->addChild($this->getDivider());
-        $components->addChild('pdf_gmbh', [
-            'label' => 'PDF GmbH',
-            'route' => '_template_styleguide_component_pdf_gmbh',
-        ]);
 
         $menu->addChild('github', [
             'label' => 'GitHub',
@@ -86,6 +96,9 @@ final class MenuBuilder extends TemplateMenuBuilder
     public function mainProfile(array $options): ItemInterface
     {
         $menu = parent::mainProfile($options);
+        // The search icon opens the dialog of the styleguide layout, which
+        // searches the pages of the styleguide
+        $this->addSearchItem($menu, '_template_styleguide');
         $profile = $menu->addChild('profile', [
             'label' => 'Jane Doe',
             'uri' => '#',
@@ -93,11 +106,13 @@ final class MenuBuilder extends TemplateMenuBuilder
         $profile->addChild('settings', [
             'label' => 'Settings',
             'uri' => '#',
+            'extras' => ['icon' => 'actions-cog'],
         ]);
         $profile->addChild($this->getDivider());
         $profile->addChild('logout', [
             'label' => 'Sign out',
             'uri' => '#',
+            'extras' => ['icon' => 'actions-logout'],
         ]);
 
         return $menu;

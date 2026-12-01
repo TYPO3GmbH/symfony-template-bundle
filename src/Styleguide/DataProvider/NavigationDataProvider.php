@@ -22,6 +22,22 @@ final class NavigationDataProvider implements DemoDataProviderInterface
     {
         return [
             'fillerCounts' => [0, 4, 8, 12, 30],
+            'groups' => [
+                ['label' => 'Overview', 'items' => [
+                    ['label' => 'Ready for review', 'icon' => 'actions-code-pull-request', 'active' => true],
+                    ['label' => 'Work in progress', 'icon' => 'actions-code-pull-request-draft'],
+                ]],
+                ['label' => 'Needs action', 'items' => [
+                    ['label' => 'Needs review', 'icon' => 'actions-comment'],
+                    ['label' => 'Needs verification', 'icon' => 'actions-check-circle'],
+                    ['label' => 'Needs rebase', 'icon' => 'actions-refresh'],
+                    ['label' => 'Ready to merge', 'icon' => 'actions-code-merge'],
+                ]],
+            ],
+            'search' => [
+                'label' => 'Search reviews and issues',
+                'help' => 'Words find the open ones, a number the issue and the change with it.',
+            ],
         ];
     }
 }

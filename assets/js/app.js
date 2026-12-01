@@ -14,6 +14,7 @@ import './libs/charts';
 import './libs/datepicker';
 import './libs/taginput';
 import './libs/codecopy';
+import './libs/searchdialog';
 import './form/collection';
 import './form/choices';
 import './form/local_datalist';

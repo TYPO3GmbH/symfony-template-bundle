@@ -98,6 +98,46 @@ class MenuBuilder
         return new DividerItem($this->factory);
     }
 
+    /**
+     * The heading of a group in a dropdown. Add it before the items of the
+     * group; every heading but the first gets a line above it.
+     */
+    public function getHeader(string $label): ItemInterface
+    {
+        return new HeaderItem($this->factory, $label);
+    }
+
+    /**
+     * A search icon for the main navigation. It opens the dialog of
+     * `@Template/search/dialog.html.twig` with the id `$dialogId`, or Ctrl+K
+     * (Cmd+K on macOS); without JavaScript it links to the search page.
+     *
+     * @param array<string, mixed> $routeParameters
+     */
+    protected function addSearchItem(
+        ItemInterface $menu,
+        string $route,
+        array $routeParameters = [],
+        string $label = 'Search',
+        string $dialogId = 'search-dialog',
+    ): ItemInterface {
+        return $menu->addChild('search', [
+            'label' => $label,
+            'route' => $route,
+            'routeParameters' => $routeParameters,
+            // Opens a dialog, so it is never the current page
+            'current' => false,
+            'attributes' => ['class' => 'nav-item nav-item-search'],
+            'linkAttributes' => [
+                'class' => 'nav-link js-search-dialog-toggle',
+                'title' => $label,
+                'aria-controls' => $dialogId,
+                'aria-expanded' => 'false',
+            ],
+            'extras' => ['icon' => 'actions-search'],
+        ]);
+    }
+
     protected function addAccountItems(ItemInterface $menu, string $logoutRoute = 'logout'): void
     {
         $menu->addChild(

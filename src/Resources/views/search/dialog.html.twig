@@ -1,0 +1,27 @@
+{#
+ # The search dialog that the search icon of the main navigation opens, see
+ # MenuBuilder::addSearchItem(). Include it once per page, for example in the
+ # block "subnavigation":
+ #
+ #   {% include '@Template/search/dialog.html.twig' with {
+ #       action: path('app_search'),
+ #       label: 'Search issues',
+ #       help: 'Words find the open issues, a number the issue itself.',
+ #   } %}
+ #
+ # Options: action (required), label (placeholder and accessible name), help
+ # (a line below the field), name (of the field, "query"), value, id (of the
+ # dialog, "search-dialog", the same as in addSearchItem()).
+ #}
+{% set id = id ?? 'search-dialog' %}
+{% set label = label ?? 'Search' %}
+<dialog class="search-dialog" id="{{ id }}" aria-label="{{ label }}">
+    <form action="{{ action }}" method="get" class="search-dialog-form" role="search">
+        <span class="search-dialog-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" name="{{ name ?? 'query' }}" value="{{ value ?? '' }}" class="search-dialog-input" placeholder="{{ label }}" aria-label="{{ label }}"{% if help ?? false %} aria-describedby="{{ id }}-help"{% endif %} autocomplete="off">
+        <kbd class="search-dialog-hint" title="Closes the search">Esc</kbd>
+    </form>
+    {% if help ?? false %}
+        <p class="search-dialog-help" id="{{ id }}-help">{{ help }}</p>
+    {% endif %}
+</dialog>

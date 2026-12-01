@@ -1,0 +1,9 @@
+<a class="btn btn-default js-search-dialog-toggle" href="#" aria-controls="search-dialog-demo">
+    {{ icon('actions-search') }} Open the search
+</a>
+{% include '@Template/search/dialog.html.twig' with {
+    id: 'search-dialog-demo',
+    action: '#',
+    label: search.label,
+    help: search.help,
+} only %}

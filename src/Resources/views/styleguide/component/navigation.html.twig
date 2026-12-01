@@ -1,9 +1,60 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Navigation{% endblock %}
-{% block page_summary %}The main navigation moves items that don't fit into a More dropdown.{% endblock %}
+{% block page_summary %}The main navigation: dropdowns in groups with icons, a search icon with its dialog, and a More dropdown for the items that don't fit.{% endblock %}
 
 {% block content %}
-        <h2>Main navigation</h2>
+        <h2>Groups and icons</h2>
+        <p>
+            A dropdown splits its items into groups: <code>getHeader()</code> of
+            the <code>MenuBuilder</code> adds the heading of a group, every
+            heading but the first gets a line above it. The extra
+            <code>icon</code> puts an icon before the label. The Components
+            menu at the top of this page shows both.
+        </p>
+<pre><code class="language-php">{% verbatim %}$reviews = $menu->addChild('reviews', ['label' => 'Reviews', 'route' => 'app_reviews']);
+$reviews->addChild($this->getHeader('Overview'));
+$reviews->addChild('ready', [
+    'label' => 'Ready for review',
+    'route' => 'app_reviews_ready',
+    'extras' => ['icon' => 'actions-code-pull-request'],
+]);
+$reviews->addChild($this->getHeader('Needs action'));
+// ...{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/groups', {
+        title: 'Dropdown in groups',
+        description: 'The markup the navigation renders for a dropdown with headings and icons.',
+    }) }}
+
+        <h2 class="mt-5">Search</h2>
+        <p>
+            <code>addSearchItem()</code> adds a search icon to a menu, best to
+            <code>main-profile</code>. It opens the dialog of
+            <code>@Template/search/dialog.html.twig</code>, also with
+            <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd><kbd>K</kbd> on macOS).
+            Without JavaScript, or with a modifier key, it links to the search
+            page. The collapsed navigation shows its label beside the icon.
+        </p>
+<pre><code class="language-php">{% verbatim %}public function mainProfile(array $options): ItemInterface
+{
+    $menu = parent::mainProfile($options);
+    $this->addSearchItem($menu, 'app_search');
+
+    return $menu;
+}{% endverbatim %}</code></pre>
+        <p>Include the dialog once per page, for example in the block <code>subnavigation</code>:</p>
+<pre><code class="language-twig">{% verbatim %}{% block subnavigation %}
+    {% include '@Template/search/dialog.html.twig' with {
+        action: path('app_search'),
+        label: 'Search reviews and issues',
+        help: 'Words find the open ones, a number the issue and the change with it.',
+    } %}
+{% endblock %}{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/search', {
+        title: 'Search dialog',
+        description: 'A toggle with the class <code>js-search-dialog-toggle</code> opens the dialog its <code>aria-controls</code> names. The search icon at the top of this page opens the search of the styleguide.',
+    }) }}
+
+        <h2 class="mt-5">More dropdown</h2>
         <p>
             The main navigation at the top of this page shows the menus
             <code>main-default</code> and <code>main-profile</code>. Above the

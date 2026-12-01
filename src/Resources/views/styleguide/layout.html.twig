@@ -36,6 +36,19 @@
  # The title of the page, its line and its version above the content, in the
  # column beside the navigation. Pages fill the block "content".
  #}
+{#
+ # The dialog of the search icon in the navigation of the dev app: it searches
+ # the pages of the styleguide, see the start page.
+ #}
+{% block subnavigation %}
+    {% include '@Template/search/dialog.html.twig' with {
+        action: path('_template_styleguide'),
+        label: 'Search the styleguide',
+        help: 'Finds components and example pages by their name.',
+        value: app.request.query.get('query', ''),
+    } only %}
+{% endblock %}
+
 {% block body %}
     <header class="styleguide-header">
         <div>

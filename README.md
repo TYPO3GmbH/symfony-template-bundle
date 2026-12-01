@@ -213,6 +213,49 @@ Available methods to override `mainDefault`, `mainProfile` and `mainFooter`.
 $menu->addChild($this->getDivider());
 ```
 
+### Groups and Icons in Dropdowns
+
+`getHeader()` adds the heading of a group to a dropdown; every heading but the
+first gets a line above it. The extra `icon` puts an icon before the label.
+
+```php
+$reviews = $menu->addChild('reviews', ['label' => 'Reviews', 'route' => 'app_reviews']);
+$reviews->addChild($this->getHeader('Overview'));
+$reviews->addChild('ready', [
+    'label' => 'Ready for review',
+    'route' => 'app_reviews_ready',
+    'extras' => ['icon' => 'actions-code-pull-request'],
+]);
+$reviews->addChild($this->getHeader('Needs action'));
+```
+
+### Search
+
+`addSearchItem()` adds a search icon to a menu, best to `mainProfile`. It opens
+the dialog of `@Template/search/dialog.html.twig`, also with Ctrl+K (Cmd+K on
+macOS). Without JavaScript, or with a modifier key, it links to the route.
+The collapsed navigation shows its label beside the icon.
+
+```php
+$this->addSearchItem($menu, 'app_search');
+// Route parameters, label and the id of the dialog are optional
+$this->addSearchItem($menu, 'app_search', [], 'Search issues', 'search-dialog');
+```
+
+Include the dialog once per page, for example in the block `subnavigation`.
+Options: `action` (required), `label`, `help`, `name` (of the field, `query`),
+`value` and `id` (`search-dialog`, the same as in `addSearchItem()`).
+
+```twig
+{% block subnavigation %}
+    {% include '@Template/search/dialog.html.twig' with {
+        action: path('app_search'),
+        label: 'Search reviews and issues',
+        help: 'Words find the open ones, a number the issue and the change with it.',
+    } %}
+{% endblock %}
+```
+
 # Page Template
 
 Extend Default Layout

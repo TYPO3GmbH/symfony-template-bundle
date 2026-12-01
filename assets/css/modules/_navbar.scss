@@ -11,6 +11,11 @@
     .container {
         align-items: stretch;
     }
+    // Only the icon of the search, see MenuBuilder::addSearchItem(); the
+    // collapsed navigation shows its label
+    .nav-item-search .nav-item-label {
+        @include visually-hidden();
+    }
     .navbar-nav {
         margin-left: auto;
         gap: $spacer-responsive;
