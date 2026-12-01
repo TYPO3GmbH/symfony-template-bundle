@@ -74,6 +74,10 @@ final class RowlistDataProvider implements DemoDataProviderInterface
                     'updated' => '4 hours ago',
                 ],
             ],
+            'sentences' => [
+                ['title' => 'Forger knows the TYPO3 login of 4,961 of 6,141 people.', 'meta' => 'Users', 'status' => ['label' => 'Fine', 'tone' => 'success']],
+                ['title' => '1,187 accounts of Forge and Gerrit without a username: ask their source or link them under People', 'meta' => 'Accounts', 'status' => ['label' => 'Attention', 'tone' => 'warning']],
+            ],
             'compact' => [
                 ['kind' => 'change', 'id' => 91234, 'subject' => '[BUGFIX] Respect language overlay in Indexed Search result links', 'owner' => 'Lukas Berger', 'meta' => '→ main, 14.0', 'pill' => ['label' => 'Ready', 'tone' => 'info']],
                 ['kind' => 'issue', 'id' => 105433, 'subject' => 'Add a filter for the language of a record in the list module', 'owner' => 'Jane Doe', 'meta' => 'Feature', 'pill' => ['label' => 'In Progress', 'tone' => 'info']],

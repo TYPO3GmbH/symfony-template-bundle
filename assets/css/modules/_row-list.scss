@@ -49,6 +49,13 @@ a.row-list-item {
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
+    // A title that is a sentence wraps instead of losing its end
+    &.is-wrapping {
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        text-wrap: pretty;
+    }
 }
 .row-list-meta {
     display: flex;
