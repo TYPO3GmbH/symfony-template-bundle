@@ -31,11 +31,48 @@ final class InfoCardDataProvider implements DemoDataProviderInterface
                 ['name' => 'Mira Svensson', 'meta' => 'merged 2 hours ago', 'tag' => ['label' => 'Feature', 'severity' => 'feature'], 'text' => 'Add a stateless rate limiter to the backend login', 'reviewers' => ['Noor Haddad', 'Jane Doe', 'Tomás Rivera', 'Lukas Berger'], 'branch' => '13.4', 'number' => '#102719'],
                 ['name' => 'Aiko Tanaka', 'meta' => 'merged yesterday', 'tag' => ['label' => 'Task', 'severity' => 'task'], 'text' => 'Streamline the template of the Indexed Search form', 'reviewers' => [], 'branch' => 'main', 'number' => null],
             ],
+            'followed' => [
+                self::followed('Jane Doe', 'janedoe', [42, 18, 3, 27], [4, 9, 6, 12, 8, 15, 11, 7, 14, 10, 18, 13, 9, 16, 12, 20, 17, 11, 15, 19, 14, 22, 18, 16, 21, 13]),
+                self::followed('Tomás Rivera', 'trivera', [7, 31, 1, 4], [0, 2, 5, 3, 0, 1, 6, 4, 2, 0, 3, 8, 5, 2, 1, 0, 4, 7, 3, 2, 6, 9, 4, 3, 5, 2]),
+                self::followed('Noor Haddad', null, [0, 0, 0, 0], []),
+            ],
             'linked' => [
                 ['icon' => 'actions-users', 'title' => 'Join a code sprint', 'text' => 'Meet the contributors and work on issues together.'],
                 ['icon' => 'actions-chart-bar', 'title' => 'Contribution statistics', 'text' => 'See how many changes were merged for 13.4.'],
                 ['icon' => 'actions-search', 'title' => 'Find an issue', 'text' => 'Search the Forge by category or version.'],
             ],
+        ];
+    }
+
+    /**
+     * A person someone follows: the figures (reviews, patch sets, issues,
+     * comments) and the points of a sparkline from the events per week,
+     * in a viewBox "0 0 100 30".
+     *
+     * @param array{int, int, int, int} $figures
+     * @param list<int> $weeks
+     * @return array<string, mixed>
+     */
+    private static function followed(string $name, ?string $username, array $figures, array $weeks): array
+    {
+        $line = '';
+        if (count($weeks) > 1) {
+            $highest = max(1, ...$weeks);
+            $step = 100 / (count($weeks) - 1);
+            $points = [];
+            foreach ($weeks as $index => $events) {
+                $points[] = sprintf('%.2F,%.2F', $index * $step, 28 - ($events / $highest) * 26);
+            }
+            $line = implode(' ', $points);
+        }
+
+        return [
+            'name' => $name,
+            'username' => $username,
+            'figures' => array_combine(['reviews', 'patch sets', 'issues', 'comments'], $figures),
+            'events' => array_sum($weeks),
+            'line' => $line,
+            'area' => $line !== '' ? '0,30 ' . $line . ' 100,30' : '',
         ];
     }
 }

@@ -260,7 +260,9 @@ $column-pairs-previous: #86b6ef;
 // The figure of a chart card below its title: a large value and its
 // change to the time before (.stat-tile-delta), with a quiet text beside
 // it. .chart-card-totals holds a few sums in a row, each a label over its
-// value, for example what came in and what went out.
+// value, for example what came in and what went out. With .is-even they
+// stand in columns of the same width and stay in one row, for example the
+// figures of a card.
 //
 .chart-card-figure {
     display: flex;
@@ -310,5 +312,17 @@ $column-pairs-previous: #86b6ef;
     }
     .stat-tile-delta {
         font-size: $font-size-base * .875;
+    }
+}
+.chart-card-totals.is-even {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: .5rem;
+    dt {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

@@ -1,0 +1,34 @@
+<ul class="info-cards info-cards-2">
+    {% for person in followed %}
+        <li>
+            <article class="info-card" aria-label="{{ person.name }}">
+                <header class="info-card-head">
+                    <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40">
+                    <span class="info-card-who">
+                        <a class="info-card-name" href="#">{{ person.name }}</a>
+                        {% if person.username %}
+                            <a class="info-card-meta" href="#" target="_blank" rel="noopener">{{ person.username }} {{ icon('actions-window-open') }}</a>
+                        {% endif %}
+                    </span>
+                    <button type="button" class="btn-close" title="Stop following {{ person.name }}" aria-label="Stop following {{ person.name }}"></button>
+                </header>
+                <dl class="chart-card-totals is-even">
+                    {% for label, value in person.figures %}
+                        <div><dt>{{ label }}</dt><dd>{{ value|number_format }}</dd></div>
+                    {% endfor %}
+                </dl>
+                {% if person.events > 0 %}
+                    <svg class="sparkline" style="--sparkline-color: var(--bs-blue)" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="{{ person.events }} events in the last 6 months, per week">
+                        <polygon points="{{ person.area }}"></polygon>
+                        <polyline points="{{ person.line }}"></polyline>
+                    </svg>
+                    <footer class="info-card-foot">
+                        <span>6 months ago</span><span>now</span>
+                    </footer>
+                {% else %}
+                    <footer class="info-card-foot">No activity in the last 6 months.</footer>
+                {% endif %}
+            </article>
+        </li>
+    {% endfor %}
+</ul>
