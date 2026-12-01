@@ -23,6 +23,14 @@
         title: 'Pill',
         description: '<code>.btn-pill</code> is a pill-shaped button for a toolbar beside a <code>.toggle-group</code> or a <code>.live-toggle</code>: white, a light border, normal weight, the same shape and height.',
     }) }}
+    {{ styleguide_demo('button/toggle', {
+        title: 'On and off',
+        description: '<code>.btn-toggle</code> is a button that is on or off, such as "Follow"; <code>aria-pressed</code> says which. Off (<code>"false"</code>) it is solid blue, a call to act; on (<code>"true"</code>) it steps back: white, a gray border, blue text, like the other states. Change the icon and the label with the state, for example an eye and "Follow", a check and "Following". <code>disabled</code> while the change is on its way keeps the colors, so the text stays readable, and shows a waiting cursor. With <code>.btn-pill</code> it is a pill, otherwise it takes the size classes of a button.',
+    }) }}
+    {{ styleguide_demo('button/toggle-card', {
+        title: 'In context: follow a person',
+        description: 'A <code>.btn-pill.btn-toggle</code> as the <code>.info-card-action</code> of an info card.',
+    }) }}
     {{ styleguide_demo('button/busy', {
         title: 'On its way',
         description: '<code>aria-busy="true"</code> dims a button whose action is on its way. <code>.pending-note</code> says so where the buttons were, with a spinner icon and <code>role="status"</code>.',

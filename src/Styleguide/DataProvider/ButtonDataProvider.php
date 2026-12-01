@@ -27,6 +27,10 @@ final class ButtonDataProvider implements DemoDataProviderInterface
                 'action' => 'Run now',
                 'pending' => 'Stopping within seconds: paused by mmuster',
             ],
+            'follow' => [
+                'name' => 'Jane Doe',
+                'meta' => 'jdoe · 312 events in this time window',
+            ],
         ];
     }
 }

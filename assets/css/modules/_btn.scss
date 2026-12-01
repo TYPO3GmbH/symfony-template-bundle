@@ -15,6 +15,7 @@ $btn-default-excludes:
     ".btn-notice",
     ".btn-default",
     ".btn-pill",
+    ".btn-toggle",
     ".btn-light",
     ".btn-lighter",
     ".btn-dark",
@@ -151,6 +152,52 @@ $btn-default-selector: ".btn";
     .icon {
         width: 1em;
         height: 1em;
+    }
+}
+
+// A button that is on or off, such as "Follow": aria-pressed says which.
+// Off it is a solid call to act, on it steps back: white with a gray
+// border (3:1), its text in the blue of the states. Disabled while the
+// change is on its way, it keeps its colors (faded, its text would lose
+// the contrast) and shows a waiting cursor. With .btn-pill it is a pill.
+$btn-toggle-color: nth(map-get($tones, "info"), 1);
+.btn-toggle {
+    --#{$prefix}btn-font-weight: 600;
+    --#{$prefix}btn-color: #{$white};
+    --#{$prefix}btn-bg: #{$btn-toggle-color};
+    --#{$prefix}btn-border-color: #{$btn-toggle-color};
+    --#{$prefix}btn-hover-color: #{$white};
+    --#{$prefix}btn-hover-bg: #{shade-color($btn-toggle-color, 20%)};
+    --#{$prefix}btn-hover-border-color: #{shade-color($btn-toggle-color, 20%)};
+    --#{$prefix}btn-active-color: #{$white};
+    --#{$prefix}btn-active-bg: #{shade-color($btn-toggle-color, 20%)};
+    --#{$prefix}btn-active-border-color: #{shade-color($btn-toggle-color, 20%)};
+    --#{$prefix}btn-disabled-color: #{$white};
+    --#{$prefix}btn-disabled-bg: #{$btn-toggle-color};
+    --#{$prefix}btn-disabled-border-color: #{$btn-toggle-color};
+    --#{$prefix}btn-disabled-opacity: 1;
+    gap: .4em;
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+    &[aria-pressed="true"] {
+        --#{$prefix}btn-color: #{$btn-toggle-color};
+        --#{$prefix}btn-bg: #{$white};
+        --#{$prefix}btn-border-color: #{$gray-500};
+        --#{$prefix}btn-hover-color: #{$btn-toggle-color};
+        --#{$prefix}btn-hover-bg: #{$gray-50};
+        --#{$prefix}btn-hover-border-color: #{$gray-600};
+        --#{$prefix}btn-active-color: #{$btn-toggle-color};
+        --#{$prefix}btn-active-bg: #{$gray-100};
+        --#{$prefix}btn-active-border-color: #{$gray-600};
+        --#{$prefix}btn-disabled-color: #{$btn-toggle-color};
+        --#{$prefix}btn-disabled-bg: #{$white};
+        --#{$prefix}btn-disabled-border-color: #{$gray-500};
+    }
+    &:disabled {
+        cursor: wait;
+        pointer-events: auto;
     }
 }
 
