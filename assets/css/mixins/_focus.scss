@@ -1,0 +1,16 @@
+// The focus ring of the bundle: a primary outline that follows the radius
+// of the element. Pass a negative offset to draw it inside the element,
+// where a parent with `overflow: hidden` would clip it.
+@mixin focus-ring($offset: 2px) {
+    outline: 2px solid $primary;
+    outline-offset: $offset;
+}
+// For a text link in a box that cuts off its overflow (an ellipsis, a
+// clamped title), where no ring fits: a thick primary underline.
+@mixin focus-underline() {
+    outline: 0;
+    text-decoration: underline;
+    text-decoration-color: $primary;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}

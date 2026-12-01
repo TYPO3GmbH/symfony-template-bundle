@@ -17,14 +17,18 @@
     }) }}
     {{ styleguide_demo('form/inline', {
         title: 'Form inline',
-        description: '<code>.form-inline</code> puts the groups next to each other.',
+        description: '<code>.form-inline</code> on a form puts its <code>.form-group</code>s next to each other, each label beside its field and every field and button on one line. Symfony renders the rows into a div of the form: <code>form(filter, {attr: {class: \'form-inline\'}})</code>.',
     }) }}
     {{ styleguide_demo('form/choices', {
         title: 'Choices',
         description: '<code>data-choicesjs</code> turns a select into a Choices.js widget; its value holds the options as JSON, for example <code>maxItemCount</code> and <code>removeItemButton</code>.',
     }) }}
+    {{ styleguide_demo('form/checkbox', {
+        title: 'Checkbox',
+        description: 'The one checkbox of all applications: <code>input.form-check-input</code>, in a <code>.form-check</code> with its <code>.form-check-label</code> or in a label of its own. It always has the same shape and colors: round corners, a gray line, orange with a white tick once checked, a dash when partly checked, faded when disabled. Its size follows the text beside it, so it is smaller next to a small text. In a flex label, give it <code>.m-0</code> and <code>.flex-shrink-0</code>. Do not leave a checkbox without the class: the browser then draws one of its own.',
+    }) }}
     {{ styleguide_demo('form/input-group', {
         title: 'Input group',
-        description: '<code>.input-group</code> joins an input, a checkbox in <code>.input-group-text</code> and a button.',
+        description: '<code>.input-group</code> joins an input, a checkbox and a button. The checkbox goes into a <code>label.input-group-text.search-field-closed</code>: white like the field and apart from the words by a line only, see the search field.',
     }) }}
 {% endblock %}

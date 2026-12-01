@@ -97,7 +97,7 @@
     {% frame %}
         <h1 class="visually-hidden">Dashboard</h1>
         {# As in Forger: pulled into the padding of the frame, the key figures 2rem below it #}
-        <form class="search-field mt-n2 mb-5" action="#" method="get" role="search">
+        <form class="search-field mt-n2" style="margin-bottom: 2rem" action="#" method="get" role="search">
             <label class="visually-hidden" for="dashboard-search">Search words</label>
             <div class="input-group">
                 <input type="search" id="dashboard-search" name="query" class="form-control" placeholder="{{ search.placeholder }}">
@@ -118,26 +118,28 @@
         <div class="stat-tiles">
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Open issues</span>
-                <span class="stat-tile-value stat-tile-value-primary">{{ figures.openIssues }}</span>
+                <span class="stat-tile-value stat-tile-value-segment meter-bar-orange">{{ figures.openIssues }}</span>
                 <span class="stat-tile-note">+{{ figures.openedIssues }} opened, {{ figures.resolvedIssues }} resolved in 30 days</span>
             </a>
             <a class="stat-tile stat-tile-wide" href="#">
                 <span class="stat-tile-label">Open Gerrit changes</span>
-                <span class="stat-tile-value stat-tile-value-info">{{ figures.changesTotal }}</span>
+                <span class="stat-tile-value stat-tile-value-segment meter-bar-blue">{{ figures.changesTotal }}</span>
+                {# The open changes in the colors of their state: mergeable, merge conflict, work in progress #}
+                {% set changeColors = {ready: 'blue', conflict: 'red', wip: 'yellow'} %}
                 <span class="segment-bar" aria-hidden="true">
                     {% for part in figures.changes %}
-                        <span class="segment segment-{{ part.state }}" style="flex-grow: {{ part.count }}"></span>
+                        <span class="segment meter-bar-{{ changeColors[part.state] }}" style="flex-grow: {{ part.count }}"></span>
                     {% endfor %}
                 </span>
                 <span class="legend">
                     {% for part in figures.changes %}
-                        <span class="legend-item"><span class="legend-swatch segment-{{ part.state }}"></span>{{ part.label }} <strong>{{ part.count }}</strong></span>
+                        <span class="legend-item"><span class="legend-swatch meter-bar-{{ changeColors[part.state] }}"></span>{{ part.label }} <strong>{{ part.count }}</strong></span>
                     {% endfor %}
                 </span>
             </a>
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Waiting over a month</span>
-                <span class="stat-tile-value{{ figures.waiting > 0 ? ' stat-tile-value-warning' }}">{{ figures.waiting }}</span>
+                <span class="stat-tile-value{{ figures.waiting > 0 ? ' stat-tile-value-segment meter-bar-yellow' }}">{{ figures.waiting }}</span>
                 <span class="stat-tile-note">Changes ready for review without activity for 30 days</span>
             </a>
         </div>

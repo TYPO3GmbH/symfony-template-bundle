@@ -17,14 +17,14 @@
  #}
 {% macro board(board) %}
     {% set states = {blocked: 'Blocked', open: 'Open', review: 'Review', closed: 'Done'} %}
-    {% set colors = {blocked: 'danger', open: 'info', review: 'warning', closed: 'success'} %}
+    {% set colors = {blocked: 'blocked', open: 'open', review: 'review', closed: 'done'} %}
     {% set groups = {
-        missesBoth: {label: 'Unchecked', style: '--segment-color: var(--bs-gray-400)'},
-        missesCodeReview: {label: 'Code review', class: 'info'},
-        missesTesting: {label: 'Testing', style: '--segment-color: var(--bs-purple)'},
-        hasPlusOne: {label: 'Has votes', class: 'success'},
-        mergeConflict: {label: 'Conflict', class: 'primary'},
-        blocked: {label: 'Blocked', class: 'danger'},
+        missesBoth: {label: 'Unchecked', state: 'unchecked'},
+        missesCodeReview: {label: 'Code review', state: 'open'},
+        missesTesting: {label: 'Testing', state: 'wip'},
+        hasPlusOne: {label: 'Has votes', state: 'done'},
+        mergeConflict: {label: 'Conflict', state: 'conflict'},
+        blocked: {label: 'Blocked', state: 'blocked'},
     } %}
     {% set count = board.count ?? null %}
     {% set changes = board.changes ?? null %}
@@ -41,13 +41,13 @@
             {% if total > 0 %}
                 <span class="segment-bar" aria-hidden="true">
                     {% for key, group in groups|filter((group, key) => (changes[key] ?? 0) > 0) %}
-                        <span class="segment{{ group.class is defined ? ' segment-' ~ group.class }}" style="flex-grow: {{ changes[key] }}{{ group.style is defined ? '; ' ~ group.style }}"></span>
+                        <span class="segment board-state-{{ group.state }}" style="flex-grow: {{ changes[key] }}"></span>
                     {% endfor %}
                 </span>
                 <span class="board-card-legend">
                     {% for key, group in groups %}
                         <span class="board-card-state{{ (changes[key] ?? 0) == 0 ? ' is-empty' }}">
-                            <strong><span class="legend-swatch{{ group.class is defined ? ' segment-' ~ group.class }}"{% if group.style is defined %} style="{{ group.style }}"{% endif %}></span>{{ changes[key] ?? 0 }}</strong>
+                            <strong><span class="legend-swatch board-state-{{ group.state }}"></span>{{ changes[key] ?? 0 }}</strong>
                             {{ group.label }}
                         </span>
                     {% endfor %}
@@ -61,13 +61,13 @@
             <span class="board-card-note">{{ count.closed }} of {{ count.total }} issues done</span>
             <span class="segment-bar" aria-hidden="true">
                 {% for state in states|keys|filter(state => count[state] > 0) %}
-                    <span class="segment segment-{{ colors[state] }}" style="flex-grow: {{ count[state] }}"></span>
+                    <span class="segment board-state-{{ colors[state] }}" style="flex-grow: {{ count[state] }}"></span>
                 {% endfor %}
             </span>
             <span class="board-card-legend">
                 {% for state, label in states %}
                     <span class="board-card-state{{ count[state] == 0 ? ' is-empty' }}">
-                        <strong><span class="legend-swatch segment-{{ colors[state] }}"></span>{{ count[state] }}</strong>
+                        <strong><span class="legend-swatch board-state-{{ colors[state] }}"></span>{{ count[state] }}</strong>
                         {{ label }}
                     </span>
                 {% endfor %}

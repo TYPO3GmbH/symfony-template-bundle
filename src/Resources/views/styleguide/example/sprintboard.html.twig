@@ -10,6 +10,15 @@
 {% endblock %}
 
 {% block body %}
+    {# The state of a linked change by what it still needs, in the colors of the board of reviews; an abandoned change has none #}
+    {% set changeStates = {
+        'Unchecked': 'unchecked',
+        'Needs code review': 'open',
+        'Needs testing': 'wip',
+        'Has votes': 'done',
+        'Merge conflict': 'conflict',
+        'Blocked': 'blocked',
+    } %}
     {# The head and the columns on one white ground, below the gray band of the breadcrumb #}
     {% frame with {color: 'white', size: 'small'} %}
         <div class="kanban-page pt-0">
@@ -61,14 +70,15 @@
 
         <div class="segment-bar" aria-hidden="true">
             {% for column in columns|filter(column => column.count > 0) %}
-                <span class="segment segment-{{ column.color }}" style="flex-grow: {{ column.count }}"></span>
+                <span class="segment board-state-{{ column.key }}" style="flex-grow: {{ column.count }}"></span>
             {% endfor %}
         </div>
 
         <div class="kanban">
             {% for column in columns %}
-                <section class="kanban-column is-{{ column.tone }}" aria-labelledby="sprint-board-column-{{ column.key }}">
+                <section class="kanban-column" aria-labelledby="sprint-board-column-{{ column.key }}">
                     <h2 class="kanban-column-title{{ column.stuck ? ' is-stuck' }}" id="sprint-board-column-{{ column.key }}">
+                        <span class="legend-swatch board-state-{{ column.key }}" aria-hidden="true"></span>
                         {{ column.title }}
                         <span class="kanban-column-count">{{ column.count }}</span>
                     </h2>
@@ -98,7 +108,7 @@
                                             </p>
                                             {% if card.change %}
                                                 <a class="kanban-card-strip" href="#" title="Change {{ card.change.id }}">
-                                                    <span class="kanban-card-strip-state">{% if card.change.color %}<span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span>{% endif %}{{ card.change.state }}</span>
+                                                    <span class="kanban-card-strip-state">{% if changeStates[card.change.state] is defined %}<span class="legend-swatch board-state-{{ changeStates[card.change.state] }}" aria-hidden="true"></span>{% endif %}{{ card.change.state }}</span>
                                                     <span class="status-pill status-pill-{{ card.change.cr_tone }} is-vote{{ card.change.cr_solid ? ' is-solid' }}" title="Code review">CR {{ card.change.cr }}</span>
                                                     <span class="status-pill status-pill-{{ card.change.v_tone }} is-vote" title="Verified">V {{ card.change.v }}</span>
                                                     <span class="kanban-card-strip-id">{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}</span>

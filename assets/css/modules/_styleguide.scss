@@ -206,6 +206,9 @@
     &:focus-visible {
         color: $body-color;
     }
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
 }
 .styleguide-demo-name {
     margin-left: auto;
@@ -220,6 +223,9 @@
         position: relative;
     }
     pre {
+        &:focus-visible {
+            @include focus-ring(-2px);
+        }
         max-height: 32rem;
         margin: 0;
         padding: 1rem 1.25rem;
@@ -419,6 +425,9 @@
     &:hover,
     &:focus-visible {
         background: $lighter;
+    }
+    &:focus-visible {
+        @include focus-ring(-2px);
     }
     .icon {
         margin-left: auto;

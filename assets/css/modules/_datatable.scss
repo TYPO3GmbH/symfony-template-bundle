@@ -52,6 +52,11 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
         &:focus {
             text-decoration: none;
         }
+        // The scrolling table cuts off a ring at its edges
+        &:not(.datatable-sorting):focus-visible {
+            outline: 0;
+            border-bottom: 2px solid $primary;
+        }
     }
     a.datatable-link-highlight {
         border-bottom: 0;
@@ -172,6 +177,9 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     color: inherit;
 }
 .datatable-sorting {
+    &:focus-visible {
+        border-radius: $border-radius-sm;
+    }
     display: inline-block;
     position: relative;
     overflow: hidden;

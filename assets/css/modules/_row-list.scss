@@ -30,6 +30,10 @@ a.row-list-item {
     &:focus-visible {
         background: $lighter;
     }
+    // The list clips its round corners, the ring goes inside the row
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
 }
 .row-list-main {
     display: flex;

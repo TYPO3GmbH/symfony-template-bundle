@@ -31,6 +31,9 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     overflow: hidden;
     border-bottom: 1px solid $gray-100;
     background: $gray-100;
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
     iframe {
         width: 1440px;
         height: 900px;

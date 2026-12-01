@@ -1,0 +1,29 @@
+<div class="d-flex flex-column gap-2">
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="checkbox-default">
+        <label class="form-check-label" for="checkbox-default">Not checked</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="checkbox-checked" checked>
+        <label class="form-check-label" for="checkbox-checked">Checked</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="checkbox-indeterminate" data-indeterminate>
+        <label class="form-check-label" for="checkbox-indeterminate">Partly checked</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="checkbox-disabled" disabled>
+        <label class="form-check-label" for="checkbox-disabled">Disabled</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="checkbox-disabled-checked" checked disabled>
+        <label class="form-check-label" for="checkbox-disabled-checked">Disabled and checked</label>
+    </div>
+    <label class="d-inline-flex align-items-center gap-2 small">
+        <input class="form-check-input m-0 flex-shrink-0" type="checkbox" checked>
+        Small, beside a small text
+    </label>
+</div>
+<script>
+    document.querySelectorAll('input[data-indeterminate]').forEach((input) => { input.indeterminate = true; });
+</script>

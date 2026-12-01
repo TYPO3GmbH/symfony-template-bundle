@@ -100,6 +100,28 @@
 //
 // Alert
 //
+// Bootstrap colors `.alert-<color>` with subtle colors it only has for its
+// own theme colors, and its light and dark ones are too weak to read. Every
+// theme color gets its alert here the way Bootstrap derives them: the text
+// the color darkened, the background and the border lightened. A color
+// that is nearly white keeps itself as background and gets a darker border.
+//
+@each $name, $color in $theme-colors {
+    $text: shade-color($color, 60%);
+    $background: tint-color($color, 80%);
+    $border: tint-color($color, 60%);
+    @if lightness($color) > 90% {
+        $text: shade-color($color, 70%);
+        $background: $color;
+        $border: shade-color($color, 10%);
+    }
+    .alert-#{$name} {
+        --bs-alert-color: #{$text};
+        --bs-alert-bg: #{$background};
+        --bs-alert-border-color: #{$border};
+        --bs-alert-link-color: #{$text};
+    }
+}
 .alert {
     small {
         opacity: .5;

@@ -49,6 +49,9 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
         &:focus-visible {
             background: $lighter;
         }
+        &:focus-visible {
+            @include focus-ring(-2px);
+        }
     }
 }
 .show-more-rows {

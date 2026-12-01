@@ -45,19 +45,27 @@ input.form-control:not(.input-group .form-control) {
 //
 // Inline
 //
+// The groups of a form next to each other, each with its label beside the
+// field. Symfony puts the rows into a div of the form, so both the form and
+// that div lay out their groups. A group never wraps its label above the
+// field, also when it is a direct child of the form.
+//
 .form-inline,
 .form-inline > div {
     display: flex;
-    gap: calc(#{$spacer} / 2);
+    gap: calc(#{$spacer} * .75) calc(#{$spacer} * 1.5);
     flex-wrap: wrap;
+    align-items: center;
     .form-group {
         display: flex;
-        gap: calc(#{$spacer} / 4);
+        flex-wrap: nowrap;
+        gap: calc(#{$spacer} / 2);
         align-items: center;
         margin: 0;
     }
     .form-label {
         margin-bottom: 0;
+        white-space: nowrap;
         &:after {
             display: none;
         }

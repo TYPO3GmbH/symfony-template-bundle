@@ -70,6 +70,10 @@ $btn-default-selector: ".btn";
     .input-group & {
         box-shadow: none;
     }
+    // Above the field next to it, so the ring is not covered
+    .input-group &:focus-visible {
+        z-index: 5;
+    }
 }
 .btn-input-group-clear {
     background-color: #e9e9e9;

@@ -52,7 +52,7 @@ a.stat-tile {
 }
 .stat-tile-label {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: $font-size-base * .8125;
     font-weight: 600;
 }
 .stat-tile-value {
@@ -65,7 +65,7 @@ a.stat-tile {
 }
 .stat-tile-note {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: $font-size-base * .8125;
 }
 // A segment bar below the value keeps a little distance from its line
 .stat-tile > .segment-bar {
@@ -77,6 +77,11 @@ a.stat-tile {
     .stat-tile-value-#{$name} {
         box-shadow: inset 0 -3px 0 $color;
     }
+}
+// Or in the color of a segment: `.stat-tile-value-segment` with a class
+// that sets `--segment-color`, like `.meter-bar-blue`
+.stat-tile-value-segment {
+    box-shadow: inset 0 -3px 0 var(--segment-color, #{$gray-600});
 }
 // A title on the left and for example a status pill on the right
 .stat-tile-head {

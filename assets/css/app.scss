@@ -18,8 +18,10 @@
 @import 'mixins/container';
 @import 'mixins/function';
 @import 'mixins/svg';
+@import 'mixins/focus';
 
 // Modules
+@import 'modules/focus';
 @import 'modules/text';
 @import 'modules/page';
 @import 'modules/section';
