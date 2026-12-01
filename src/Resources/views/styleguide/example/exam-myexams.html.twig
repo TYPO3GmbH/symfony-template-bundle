@@ -1,6 +1,6 @@
 {#
- # The exams of a person, grouped by status: upcoming, current and in
- # preparation as decks of cards, the past ones as a table. All data comes
+ # The exams of a person, grouped by status: current, upcoming and in
+ # preparation as record cards, the past ones as a table. All data comes
  # from the provider "example/exam-myexams".
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
@@ -15,42 +15,36 @@
 {% block page_summary %}All exams you have scheduled, taken or are preparing for.{% endblock %}
 
 {#
- # A deck of exam cards. With an action the footer has the primary button,
- # otherwise the card links to the exam.
+ # The exams of a status as record cards: the name and the status in the
+ # head, the facts of the exam, then what to do with it. The exam that runs
+ # now has the blue border and the one orange button.
  #}
 {% macro deck(exams) %}
-    <div class="card-deck">
+    {# The severities of the exam platform as tones of the bundle #}
+    {% set tones = {secondary: 'neutral', primary: 'info'} %}
+    <div class="record-cards">
         {% for exam in exams %}
-            <div class="card card-size-w12 card-size-md-w6 card-size-lg-w4">
-                <div class="card-body flex-grow-0">
-                    <h3 class="mb-0">{{ exam.title }}</h3>
-                    <span class="badge badge-secondary">{{ exam.info }}</span>
-                    <br><span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span>
-                </div>
-                <div class="card-body">
-                    <div class="mt-2 d-flex">
-                        <div class="me-2">{{ icon('actions-calendar') }}</div>
-                        <div>
-                            <strong>{{ exam.place }}</strong>
-                            <br>{{ exam.date }}
-                            <br>{{ exam.relative }}
-                        </div>
-                    </div>
+            <article class="record-card{{ exam.action ? ' is-running' }}">
+                <header class="record-card-head">
+                    <h3 class="record-card-title">{{ exam.title }}</h3>
+                    <span class="status-pill status-pill-{{ tones[exam.tone] ?? exam.tone }}">{{ exam.status }}</span>
+                </header>
+                <dl class="fact-list is-small fact-list-columns">
+                    <div><dt>Exam</dt><dd>{{ exam.info }}</dd></div>
+                    <div><dt>Where</dt><dd>{{ exam.place }}</dd></div>
+                    <div><dt>When</dt><dd>{{ exam.date }}<br><span class="text-secondary">{{ exam.relative }}</span></dd></div>
                     {% if exam.address %}
-                        <div class="mt-2 d-flex">
-                            <div class="me-2">{{ icon('actions-marker') }}</div>
-                            <div>{{ exam.address|nl2br }}</div>
-                        </div>
+                        <div><dt>Address</dt><dd>{{ exam.address|nl2br }}</dd></div>
                     {% endif %}
-                </div>
-                <div class="card-footer">
+                </dl>
+                <footer class="record-card-foot">
                     {% if exam.action %}
-                        <a class="btn btn-primary" href="#">{{ exam.action }} {{ icon('actions-arrow-right') }}</a>
+                        <a class="btn btn-sm btn-primary" href="#">{{ exam.action }} {{ icon('actions-arrow-right') }}</a>
                     {% else %}
-                        <a class="btn btn-secondary" href="#">{{ icon('actions-eye') }} View Exam</a>
+                        <a class="btn btn-sm btn-default" href="#">{{ icon('actions-eye') }} View Exam</a>
                     {% endif %}
-                </div>
-            </div>
+                </footer>
+            </article>
         {% endfor %}
     </div>
 {% endmacro %}
@@ -59,22 +53,20 @@
     {% import _self as ui %}
 
     {% frame %}
-        <h2>Upcoming</h2>
-        {{ ui.deck(upcoming) }}
-    {% endframe %}
+        {# What runs now comes first #}
+        {% for title, exams in {Current: current, Upcoming: upcoming, Preparation: preparation} %}
+            <section class="page-section">
+                <header class="section-heading is-small">
+                    <h2 class="section-title">{{ title }}</h2>
+                </header>
+                {{ ui.deck(exams) }}
+            </section>
+        {% endfor %}
 
-    {% frame %}
-        <h2>Current</h2>
-        {{ ui.deck(current) }}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Preparation</h2>
-        {{ ui.deck(preparation) }}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Past</h2>
+        <section class="page-section">
+            <header class="section-heading is-small">
+                <h2 class="section-title">Past</h2>
+            </header>
         <div class="card">
             <div class="datatable">
                 <table class="datatable-table">
@@ -94,7 +86,7 @@
                                     <a href="#"><strong>{{ exam.title }}</strong></a>
                                     <br><small>{{ exam.place }}</small>
                                 </th>
-                                <th data-type="badge"><span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span></th>
+                                <th data-type="badge"><span class="status-pill status-pill-{{ exam.tone }}">{{ exam.status }}</span></th>
                                 <td>{{ exam.date }}<br><small>{{ exam.relative }}</small></td>
                                 <td data-type="fill"></td>
                                 <td data-type="actions">
@@ -109,5 +101,6 @@
                 </table>
             </div>
         </div>
+        </section>
     {% endframe %}
 {% endblock %}
