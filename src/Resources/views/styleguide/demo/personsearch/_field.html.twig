@@ -1,0 +1,10 @@
+{# Parameters: id, label, peopleJson (static list) or url, filter (optional) #}
+<div class="person-search" data-person-search{% if peopleJson|default %} data-people="{{ peopleJson }}"{% endif %}{% if url|default %} data-url="{{ url }}"{% endif %}{% if filter|default %} data-filter="{{ filter }}"{% endif %}>
+    <label class="visually-hidden" for="{{ id }}">{{ label }}</label>
+    <div class="person-search-field">
+        <span class="person-search-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" id="{{ id }}" class="form-control person-search-input" placeholder="{{ label }}" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ id }}-results">
+    </div>
+    <ul class="person-search-results" id="{{ id }}-results" role="listbox" aria-label="{{ label }}" hidden></ul>
+    <p class="person-search-message" aria-live="polite" hidden></p>
+</div>

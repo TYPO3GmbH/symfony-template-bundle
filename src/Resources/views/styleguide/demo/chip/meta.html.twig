@@ -1,0 +1,5 @@
+<div class="chips">
+    {% for fact in facts %}
+        <span class="chip is-meta{{ fact.time ? ' is-time' }}">{{ fact.label }}</span>
+    {% endfor %}
+</div>

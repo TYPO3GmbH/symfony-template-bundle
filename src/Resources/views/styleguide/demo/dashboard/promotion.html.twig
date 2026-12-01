@@ -1,0 +1,19 @@
+<div class="dashboard">
+    {% for promotion in promotions %}
+        <div class="dashboard-item dashboard-promotion-widget dashboard-span-base-12 dashboard-span-xl-6">
+            <article class="dashboard-promotion{{ promotion.variant ? ' dashboard-promotion-' ~ promotion.variant }}">
+                <div class="dashboard-promotion-content">
+                    <h3 class="dashboard-promotion-title">{{ promotion.title }}</h3>
+                    <p class="dashboard-promotion-subline">{{ promotion.subline }}</p>
+                    <p class="dashboard-promotion-copy">{{ promotion.copy }}</p>
+                    <div class="dashboard-promotion-actions">
+                        <a href="#" class="btn btn-primary btn-sm">{{ promotion.link }}</a>
+                    </div>
+                </div>
+                <div class="dashboard-promotion-image">
+                    <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid">
+                </div>
+            </article>
+        </div>
+    {% endfor %}
+</div>

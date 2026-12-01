@@ -13,6 +13,8 @@ use Psr\Container\ContainerInterface;
 use Symfony\Component\DependencyInjection\Attribute\AutowireLocator;
 use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
 use T3G\Bundle\TemplateBundle\Styleguide\Navigation;
+use T3G\Bundle\TemplateBundle\Styleguide\Status;
+use T3G\Bundle\TemplateBundle\Styleguide\Usage;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
@@ -39,6 +41,9 @@ final class StyleguideExtension extends AbstractExtension
             new TwigFunction('styleguide_navigation', [Navigation::class, 'getGroups']),
             new TwigFunction('styleguide_sections', [Navigation::class, 'getSections']),
             new TwigFunction('styleguide_example_pager', [Navigation::class, 'getExamplePager']),
+            new TwigFunction('styleguide_open', [Status::class, 'getOpen']),
+            new TwigFunction('styleguide_usage', [Usage::class, 'get']),
+            new TwigFunction('styleguide_has_usage', [Usage::class, 'hasSignature']),
             new TwigFunction('styleguide_current_version', static fn (): string => Navigation::CURRENT_VERSION),
         ];
     }

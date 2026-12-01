@@ -22,15 +22,15 @@ final class ExampleGetinvolvedDataProvider implements DemoDataProviderInterface
     {
         return [
             'people' => [
-                ['name' => 'Jane Doe', 'deed' => 'Jane Doe merged a fix for the page tree'],
-                ['name' => 'Lukas Berger', 'deed' => 'Lukas Berger reviewed a change of the DataHandler'],
-                ['name' => 'Mira Svensson', 'deed' => 'Mira Svensson tested a change of the file list'],
-                ['name' => 'Tomas Novak', 'deed' => 'Tomas Novak merged a documentation task'],
-                ['name' => 'Anna Keller', 'deed' => 'Anna Keller reviewed a change of Indexed Search'],
-                ['name' => 'Jonas Weber', 'deed' => 'Jonas Weber merged a fix for the backend login'],
-                ['name' => 'Aiko Tanaka', 'deed' => 'Aiko Tanaka merged a feature of the form editor'],
-                ['name' => 'Noor Haddad', 'deed' => 'Noor Haddad reviewed a change of the scheduler'],
-                ['name' => 'Priya Nair', 'deed' => 'Priya Nair tested a change of the install tool'],
+                ['name' => 'Georg Ringer', 'deed' => 'Georg Ringer wrote: Auto-create inline foreign_sortby column'],
+                ['name' => 'Benni Mack', 'deed' => 'Benni Mack reviewed: Auto-create inline foreign_sortby column'],
+                ['name' => 'Simon Schaufelberger', 'deed' => 'Simon Schaufelberger reviewed: Auto-create inline foreign_sortby column'],
+                ['name' => 'Markus Klein', 'deed' => 'Markus Klein reviewed: Auto-create inline foreign_sortby column'],
+                ['name' => 'Benjamin Kott', 'deed' => 'Benjamin Kott wrote: Enable strict mode for the TypeScript build'],
+                ['name' => 'Thorben Nissen', 'deed' => 'Thorben Nissen wrote: DataHandler commands move/copy: Always apply field updates'],
+                ['name' => 'Alexander Schnitzler', 'deed' => 'Alexander Schnitzler reviewed: DataHandler commands move/copy: Always apply field updates'],
+                ['name' => 'Jochen Roth', 'deed' => 'Jochen Roth reviewed: Add Flysystem-based file storage drivers'],
+                ['name' => 'Stefan Bürk', 'deed' => 'Stefan Bürk reviewed: Update PHP 8.6 testing image to 1.4'],
             ],
             'steps' => [
                 [
@@ -67,12 +67,12 @@ final class ExampleGetinvolvedDataProvider implements DemoDataProviderInterface
                     'guide' => ['url' => 'https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/HandlingAPatch/Review.html', 'label' => 'How to review'],
                     'time' => 'About 30 minutes',
                     'skill' => 'No merge rights needed',
-                    'total' => 14,
+                    'total' => 56,
                     'empty' => 'No small change waits for a review.',
                     'items' => [
-                        ['id' => '88412', 'subject' => 'Fix the label of the language selector in the page module', 'category' => 'Backend', 'tone' => 'info', 'status' => 'Ready', 'icon' => 'actions-code-pull-request'],
-                        ['id' => '88405', 'subject' => 'Remove an unused variable in the file list controller', 'category' => 'Filelist', 'tone' => 'info', 'status' => 'Ready', 'icon' => 'actions-code-pull-request'],
-                        ['id' => '88397', 'subject' => 'Add a missing return type to the DataHandler hook', 'category' => 'DataHandler', 'tone' => 'info', 'status' => 'Ready', 'icon' => 'actions-code-pull-request'],
+                        self::change('98007', '[TASK] Replace login copyright notice in system email footer', 'Benni Mack', 43, 5, '6 days ago'),
+                        self::change('97999', '[BUGFIX] DataHandler commands move/copy: Always apply field updates', 'Benni Mack', 47, 1, '6 days ago'),
+                        self::change('97872', '[BUGFIX] Keep navigations that close the contextual edit sheet', 'Josua Vogel', 5, 2, '6 days ago'),
                     ],
                 ],
                 [
@@ -83,12 +83,12 @@ final class ExampleGetinvolvedDataProvider implements DemoDataProviderInterface
                     'guide' => ['url' => 'https://docs.typo3.org/m/typo3/guide-contributionworkflow/main/en-us/BugfixingAZ/Index.html', 'label' => 'How to create a patch'],
                     'time' => '1 to 3 hours',
                     'skill' => 'PHP or TypeScript',
-                    'total' => 37,
+                    'total' => 22,
                     'empty' => 'There is no good first issue at the moment.',
                     'items' => [
-                        ['id' => '105432', 'subject' => 'Image crop fails in the file list for files with spaces', 'category' => 'Filelist', 'tone' => 'teal', 'status' => 'Accepted', 'icon' => 'actions-debug'],
-                        ['id' => '105398', 'subject' => 'Indexed Search ignores the language of the page', 'category' => 'Indexed Search', 'tone' => 'teal', 'status' => 'Accepted', 'icon' => 'actions-debug'],
-                        ['id' => '105377', 'subject' => 'Wrong tooltip for the delete button of a record', 'category' => 'Backend', 'tone' => 'danger', 'status' => 'New', 'icon' => 'actions-debug'],
+                        self::issue('95246', 'New users can’t guess they can click on the icon of a content to get the context menu', 'Task', 'New', 'Backend User Interface', 'v11', '5 years ago', 'task'),
+                        self::issue('105343', 'Invalid selection of content elements given on translate or copy function when a content element has no relation', 'Bug', 'New', 'Localization', 'v13', '2 years ago', 'bug'),
+                        self::issue('105826', 'If root page is a shortcut to a login secured page it leads to 404', 'Bug', 'New', 'Authentication', 'v13', '1 year ago', 'bug', ['Regression']),
                     ],
                 ],
                 [
@@ -99,15 +99,54 @@ final class ExampleGetinvolvedDataProvider implements DemoDataProviderInterface
                     'guide' => null,
                     'time' => 'About 15 minutes',
                     'skill' => 'Everyone',
-                    'total' => 52,
+                    'total' => 349,
                     'empty' => 'There is no new bug.',
                     'items' => [
-                        ['id' => '105471', 'subject' => 'Content element wizard shows no results after a search', 'category' => 'Backend', 'tone' => 'danger', 'status' => 'New', 'icon' => 'actions-debug'],
-                        ['id' => '105468', 'subject' => 'Slug field resets after changing the page title in a workspace', 'category' => 'DataHandler', 'tone' => 'danger', 'status' => 'New', 'icon' => 'actions-debug'],
-                        ['id' => '105460', 'subject' => 'Frontend rendering breaks with an empty menu processor', 'category' => 'Frontend', 'tone' => 'danger', 'status' => 'New', 'icon' => 'actions-debug'],
+                        self::issue('111563', 'Publishing a page deletion without the pending moves of its subpages deletes the subpages and discards their workspace changes', null, null, 'Workspaces', 'v14', '6 days ago'),
+                        self::issue('111547', 'RegularEvent::release() does not remove delegated or capturing listeners', null, null, 'Backend JavaScript', 'v13', '7 days ago'),
+                        self::issue('111504', 'PageContentErrorHandler returns HTTP 200 when error page cannot be resolved (InvalidRouteArgumentsException / SiteNotFoundException)', null, null, 'Site Handling, Site Sets & Routing', 'v13', '12 days ago'),
                     ],
                 ],
             ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function change(string $id, string $subject, string $owner, int $added, int $removed, string $updated): array
+    {
+        return [
+            'icon' => 'actions-code-pull-request',
+            'id' => $id,
+            'subject' => $subject,
+            'owner' => $owner,
+            'added' => $added,
+            'removed' => $removed,
+            'votes' => ['CR 0', 'V 0'],
+            'updated' => $updated,
+        ];
+    }
+
+    /**
+     * @param list<string> $marks
+     *
+     * @return array<string, mixed>
+     */
+    private static function issue(string $id, string $subject, ?string $tracker, ?string $status, string $category, string $version, string $updated, string $severity = 'bug', array $marks = []): array
+    {
+        return [
+            'icon' => 'actions-debug',
+            'id' => '#' . $id,
+            'subject' => $subject,
+            'tracker' => $tracker,
+            'severity' => $severity,
+            'status' => $status,
+            'tone' => $status === 'New' ? 'danger' : 'info',
+            'category' => $category,
+            'version' => $version,
+            'marks' => $marks,
+            'updated' => $updated,
         ];
     }
 }

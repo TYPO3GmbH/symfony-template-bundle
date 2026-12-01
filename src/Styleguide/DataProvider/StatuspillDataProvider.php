@@ -48,6 +48,11 @@ final class StatuspillDataProvider implements DemoDataProviderInterface
                 ['label' => 'CR -1', 'tone' => 'danger', 'solid' => false],
                 ['label' => 'CR -2', 'tone' => 'danger', 'solid' => true],
             ],
+            'marks' => [
+                ['label' => 'Regression', 'tone' => 'orange'],
+                ['label' => 'Good first issue', 'tone' => 'success'],
+                ['label' => 'Security', 'tone' => 'danger'],
+            ],
             'sizes' => [
                 ['label' => 'Easy', 'tone' => 'success', 'solid' => false],
                 ['label' => 'Normal', 'tone' => 'info', 'solid' => false],

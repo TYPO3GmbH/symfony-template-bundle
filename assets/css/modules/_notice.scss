@@ -10,14 +10,13 @@
 .notice {
     --notice-color: #{nth(map-get($ui-tones, "neutral"), 1)};
     --notice-background: #{nth(map-get($ui-tones, "neutral"), 2)};
-    --notice-border: #{$ui-border-strong};
     display: flex;
-    gap: .9rem;
+    gap: .75rem;
     align-items: flex-start;
-    margin-bottom: 1.5rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--notice-border);
-    border-radius: $ui-radius-md;
+    margin-bottom: 1rem;
+    padding: .875rem 1rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius;
     background: $ui-surface;
     box-shadow: $ui-shadow;
     font-size: $ui-font-size;
@@ -72,7 +71,6 @@
     .notice-#{$name} {
         --notice-color: #{nth($tone, 1)};
         --notice-background: #{nth($tone, 2)};
-        --notice-border: #{mix(nth($tone, 1), #ffffff, 30%)};
     }
 }
 .notice-icon {
@@ -87,6 +85,10 @@
     color: var(--notice-color);
     font-size: $ui-font-size-sm;
     font-weight: 700;
+    .icon {
+        width: 1rem;
+        height: 1rem;
+    }
 }
 .notice-body {
     flex: 1;
@@ -94,9 +96,10 @@
 }
 .notice-title {
     margin: 0 0 .35rem;
-    color: $ui-text;
+    color: $ui-text-strong;
     font-size: $ui-font-size;
-    font-weight: 700;
+    font-weight: 600;
+    line-height: 1.5rem;
     .text-muted {
         margin-left: .35rem;
         font-weight: 400;

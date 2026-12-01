@@ -21,10 +21,10 @@ final class TrendDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         $tiles = [
-            ['label' => 'Issues opened', 'value' => '214', 'tone' => 'neutral', 'delta' => '4%', 'icon' => 'actions-arrow-up', 'accent' => 'primary', 'values' => [6, 9, 7, 11, 8, 12, 10, 9, 14, 11, 13, 12], 'color' => '#eb6834', 'open' => false],
-            ['label' => 'Issues closed', 'value' => '187', 'tone' => 'better', 'delta' => '12%', 'icon' => 'actions-arrow-up', 'accent' => 'success', 'values' => [4, 5, 7, 6, 9, 8, 11, 10, 12, 13, 12, 15], 'color' => '#137333', 'open' => false],
-            ['label' => 'Open reviews', 'value' => '73', 'tone' => 'worse', 'delta' => '9%', 'icon' => 'actions-arrow-up', 'accent' => 'info', 'values' => [31, 34, 33, 38, 40, 39, 44, 47, 46, 52, 55, 61], 'color' => '#c5221f', 'open' => false],
-            ['label' => 'Merged this month', 'value' => '41', 'tone' => 'better', 'delta' => '5%', 'icon' => 'actions-arrow-up', 'accent' => 'info', 'values' => [3, 2, 4, 5, 3, 6, 5, 7, 6, 8, 7, 2], 'color' => '#2a78d6', 'open' => true],
+            ['label' => 'Issues opened', 'value' => '214', 'tone' => 'neutral', 'delta' => '4%', 'icon' => 'actions-arrow-up', 'values' => [6, 9, 7, 11, 8, 12, 10, 9, 14, 11, 13, 12], 'color' => '#eb6834', 'open' => false],
+            ['label' => 'Issues closed', 'value' => '187', 'tone' => 'better', 'delta' => '12%', 'icon' => 'actions-arrow-up', 'values' => [4, 5, 7, 6, 9, 8, 11, 10, 12, 13, 12, 15], 'color' => '#137333', 'open' => false],
+            ['label' => 'Open reviews', 'value' => '73', 'tone' => 'worse', 'delta' => '9%', 'icon' => 'actions-arrow-up', 'values' => [31, 34, 33, 38, 40, 39, 44, 47, 46, 52, 55, 61], 'color' => '#c5221f', 'open' => false],
+            ['label' => 'Merged this month', 'value' => '41', 'tone' => 'better', 'delta' => '5%', 'icon' => 'actions-arrow-up', 'values' => [3, 2, 4, 5, 3, 6, 5, 7, 6, 8, 7, 2], 'color' => '#2a78d6', 'open' => true],
         ];
 
         return [
@@ -40,7 +40,6 @@ final class TrendDataProvider implements DemoDataProviderInterface
                     'tone' => $tile['tone'],
                     'delta' => $tile['delta'],
                     'icon' => $tile['icon'],
-                    'accent' => $tile['accent'],
                     'sparkline' => $this->sparkline($tile['values'], $tile['color'], $tile['open']),
                 ],
                 $tiles,

@@ -119,3 +119,62 @@ $aggregation-breakpoint: 'lg';
 .aggregation-body {
     margin-top: .5rem;
 }
+
+// A range instead of values to tick, like "Created": the calendar, then the
+// button to clear it. A day is a seventh of the column, at most as wide as
+// the daypicker is by itself.
+.aggregation-range {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    container-type: inline-size;
+    .daypicker {
+        --day: min(2.25rem, calc(100cqw / 7));
+    }
+}
+.aggregation-range-actions {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+// A search of people at the top of a facet, then the people with most results
+.aggregation-body > .person-search {
+    margin-bottom: .5rem;
+}
+// The values of a filter typed in, each a chip that takes it away
+.aggregation-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+.aggregation-chip {
+    max-width: 100%;
+    font-family: inherit;
+    cursor: pointer;
+}
+// A long value breaks anywhere instead of making the filters wider than a phone
+.aggregation-chip-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+// Whether a thing has to match all values of the filter or any of them
+.aggregation-match {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    .form-check-inline {
+        margin: 0;
+    }
+}
+.aggregation-match-legend {
+    float: none;
+    width: auto;
+    margin: 0;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+}

@@ -35,7 +35,7 @@
                                 <span class="choice-card-tile" aria-hidden="true">{{ icon(item.icon) }}</span>
                                 <span class="choice-card-text">
                                     <strong>{{ item.label }}</strong>
-                                    <small>{{ item.text }}</small>
+                                    {% if item.text %}<small>{{ item.text }}</small>{% endif %}
                                 </span>
                                 <span class="choice-card-check" aria-hidden="true">{{ icon('actions-check') }}</span>
                             </label>
@@ -57,6 +57,10 @@
                         </button>
                     </div>
                 </form>
+                <p class="text-muted small mt-3">
+                    {{ icon('actions-shield') }}
+                    <span>A security issue? Do not report it in public. <a href="#">Write to the Security Team</a></span>
+                </p>
             </div>
             {# A security issue must not reach the public Forge, so its way stands beside the form #}
             <aside class="info-card" aria-labelledby="report-issue-security">
@@ -76,7 +80,7 @@
         </section>
     {% endframe %}
 
-    {% frame with {color: 'white'} %}
+    {% if matches %}{% frame with {color: 'white'} %}
         <section aria-labelledby="report-issue-matches">
             <header class="section-heading has-action">
                 <div>
@@ -125,5 +129,5 @@
             </div>
             <p class="text-muted small mt-2">With your TYPO3 account</p>
         </section>
-    {% endframe %}
+    {% endframe %}{% endif %}
 {% endblock %}

@@ -1,11 +1,11 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Badge{% endblock %}
-{% block page_summary %}Small colored labels for categories and states.{% endblock %}
+{% block page_summary %}Small filled labels that stand out, for example a state or a number. To sort something into a tracker, type or branch, use a tag label; for the workflow state of an entry, use a status pill.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('badge/default', {
         title: 'Badge',
-        description: '<code>.badge.badge-&lt;color&gt;</code>',
+        description: '<code>.badge.badge-&lt;color&gt;</code> takes the theme colors. Colors that are too light for white text are darkened to a contrast of 4.5:1; light colors such as warning get dark text.',
     }) }}
     {{ styleguide_demo('badge/pill', {
         title: 'Pill',

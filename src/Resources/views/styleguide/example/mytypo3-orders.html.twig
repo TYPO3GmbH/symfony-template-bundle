@@ -20,17 +20,19 @@
                 <div class="card-header-bar">
                     <div class="card-header-form">
                         <form name="filter" method="get" novalidate="novalidate">
-                            <div class="form-group">
-                                <input type="search" name="filter[search]" class="form-control" placeholder="{{ filter.placeholder }}" aria-label="{{ filter.placeholder }}">
-                            </div>
-                            <div class="form-group">
-                                <select name="filter[year]" class="form-select" aria-label="Year">
-                                    <option selected>All years</option>
-                                    {% for year in filter.years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <button type="submit" class="btn btn-primary">Search</button>
+                            <div id="filter">
+                                <div class="form-group">
+                                    <input type="search" name="filter[search]" class="form-control" placeholder="{{ filter.placeholder }}" aria-label="{{ filter.placeholder }}">
+                                </div>
+                                <div class="form-group">
+                                    <select name="filter[year]" class="form-select" aria-label="Year">
+                                        <option selected>All years</option>
+                                        {% for year in filter.years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="btn btn-primary">Search</button>
+                                </div>
                             </div>
                         </form>
                     </div>

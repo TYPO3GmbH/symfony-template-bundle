@@ -1,0 +1,159 @@
+//
+// Person search
+//
+// An input that finds people and lists them below it. The suggestions open
+// inside the filter, in the flow of the page: a filter clips what sticks out.
+//
+//   <div class="person-search" data-person-search data-url="/people"
+//        data-filter="author">
+//     <label class="visually-hidden" for="p">Find an author</label>
+//     <div class="person-search-field">
+//       <span class="person-search-icon">...</span>
+//       <input type="search" id="p" class="form-control person-search-input"
+//              role="combobox" aria-expanded="false" aria-controls="p-results">
+//     </div>
+//     <ul class="person-search-results" id="p-results" role="listbox" hidden>
+//     <p class="person-search-message" aria-live="polite" hidden></p>
+//   </div>
+//
+// An option of the list is `li.person-search-option` with
+// `.person-search-avatar` (image or initials), `.person-search-name` (the typed
+// part in a `mark`) and `.person-search-count`. `.is-active` is the one the
+// arrow keys are on, `.is-selected` a person picked already. `.is-loading` on
+// the container shows the spinner. See assets/js/libs/personsearch.js.
+//
+.person-search {
+    margin-bottom: .75rem;
+}
+.person-search-field {
+    position: relative;
+    &:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: .65rem;
+        width: 1rem;
+        height: 1rem;
+        margin-top: -.5rem;
+        border: 2px solid $ui-border;
+        border-top-color: $ui-accent;
+        border-radius: 50%;
+        opacity: 0;
+        transition: opacity $ui-transition ease-in-out;
+        pointer-events: none;
+    }
+    .is-loading &:after {
+        opacity: 1;
+        animation: person-search-spin .7s linear infinite;
+    }
+}
+.person-search-icon {
+    position: absolute;
+    top: 50%;
+    left: .6rem;
+    display: flex;
+    color: $ui-text-subtle;
+    transform: translateY(-50%);
+    pointer-events: none;
+    svg,
+    img {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+.person-search-input {
+    padding-right: 2rem;
+    padding-left: 2rem;
+    border-color: $ui-border;
+    border-radius: $ui-radius;
+    font-size: $ui-font-size;
+    transition: border-color $ui-transition ease-in-out, box-shadow $ui-transition ease-in-out;
+    &:focus {
+        border-color: $ui-focus;
+        box-shadow: 0 0 0 3px $ui-surface-accent;
+    }
+    // The spinner takes the place of the clear button
+    &::-webkit-search-cancel-button {
+        display: none;
+    }
+}
+.person-search-results {
+    max-height: 18rem;
+    margin: .375rem 0 0;
+    padding: .25rem;
+    overflow-y: auto;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius;
+    background: $ui-surface;
+    box-shadow: $ui-shadow-hover;
+    list-style: none;
+}
+.person-search-option {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    padding: .375rem .5rem;
+    border-radius: $ui-radius;
+    cursor: pointer;
+    transition: background-color $ui-transition ease-in-out;
+    &.is-active {
+        background: $ui-surface-muted;
+    }
+    &.is-selected .person-search-name {
+        color: $ui-accent;
+    }
+}
+.person-search-avatar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: $ui-surface-accent;
+    color: $ui-text-strong;
+    font-size: $ui-font-size-sm;
+    font-weight: 700;
+    object-fit: cover;
+}
+.person-search-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-size: $ui-font-size-sm;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    mark {
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-weight: 700;
+    }
+}
+.person-search-count {
+    flex: 0 0 auto;
+    min-width: 1.5rem;
+    padding: .05rem .4rem;
+    border-radius: $ui-radius-pill;
+    background: $ui-surface-muted;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+    text-align: center;
+}
+.person-search-message {
+    margin: .5rem .125rem 0;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+}
+@keyframes person-search-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .is-loading .person-search-field:after {
+        animation-duration: 2s;
+    }
+}

@@ -2,10 +2,10 @@
   "entrypoints": {
     "app": {
       "css": [
-        "/bundles/template/app.aaab7661.css"
+        "/bundles/template/app.c64da68a.css"
       ],
       "js": [
-        "/bundles/template/app.af75c616.js"
+        "/bundles/template/app.4f409813.js"
       ]
     },
     "navbar": {

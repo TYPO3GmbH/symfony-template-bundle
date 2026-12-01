@@ -29,7 +29,7 @@
  #}
 {% macro vote(vote) %}
     {% set tone = vote.value starts with '+' ? 'success' : (vote.value starts with '-' ? 'danger' : 'neutral') %}
-    <span class="status-pill status-pill-{{ tone }} is-plain is-fixed{{ vote.value in ['+2', '-2'] ? ' is-solid' }}" title="{{ vote.label }}">{{ vote.abbreviation }} {{ vote.value }}</span>
+    <span class="status-pill status-pill-{{ tone }} is-vote{{ vote.value in ['+2', '-2'] ? ' is-solid' }}" title="{{ vote.label }}">{{ vote.abbreviation }} {{ vote.value }}</span>
 {% endmacro %}
 
 {#
@@ -63,8 +63,8 @@
                     <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
                     {% for mark in item.marks %}<span class="status-pill status-pill-orange is-plain">{{ mark }}</span>{% endfor %}
                     {{ ui.person(item.author) }}
-                    <span class="is-shrinkable" title="Category">{{ item.category }}</span>
-                    <span title="TYPO3 version">v{{ item.version }}</span>
+                    {% if item.category %}<span class="is-shrinkable" title="Category">{{ item.category }}</span>{% endif %}
+                    {% if item.version %}<span title="TYPO3 version">v{{ item.version }}</span>{% endif %}
                 </span>
             </span>
             <span class="row-list-aside"><time>{{ item.created }}</time></span>
@@ -79,7 +79,7 @@
     {% import _self as ui %}
     <section class="panel-card{{ tone ? ' panel-card-' ~ tone }}">
         <header class="panel-card-head">
-            <h3 class="panel-card-title">{{ title }} <span class="panel-card-count">{{ total }}</span></h3>
+            <h3 class="panel-card-title">{{ title }}{% if total is not null %} <span class="panel-card-count">{{ total }}</span>{% endif %}</h3>
             <a class="panel-card-action" href="#">Show all</a>
         </header>
         {% if items is empty %}
@@ -120,12 +120,12 @@
         <div class="stat-tiles">
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Open issues</span>
-                <span class="stat-tile-value stat-tile-accent-primary">{{ figures.openIssues|number_format }}</span>
+                <span class="stat-tile-value">{{ figures.openIssues }}</span>
                 <span class="stat-tile-note">+{{ figures.openedIssues }} opened, {{ figures.resolvedIssues }} resolved in 30 days</span>
             </a>
             <a class="stat-tile stat-tile-wide" href="#">
                 <span class="stat-tile-label">Open Gerrit changes</span>
-                <span class="stat-tile-value stat-tile-accent-info">{{ figures.changesTotal }}</span>
+                <span class="stat-tile-value">{{ figures.changesTotal }}</span>
                 <span class="segment-bar" aria-hidden="true">
                     {% for part in figures.changes %}
                         <span class="segment segment-{{ part.state }}" style="flex-grow: {{ part.count }}"></span>
@@ -139,13 +139,13 @@
             </a>
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Waiting over a month</span>
-                <span class="stat-tile-value stat-tile-accent-warning">{{ figures.waiting }}</span>
+                <span class="stat-tile-value">{{ figures.waiting }}</span>
                 <span class="stat-tile-note">Changes ready for review without activity for 30 days</span>
             </a>
         </div>
     {% endframe %}
 
-    {% frame with {color: 'white', rulerAfter: true} %}
+    {% if personal.cards %}{% frame with {color: 'white', rulerAfter: true} %}
         <header class="section-heading has-action">
             <div>
                 <h2 class="section-title">For you</h2>
@@ -180,7 +180,7 @@
                 </section>
             {% endfor %}
         </div>
-    {% endframe %}
+    {% endframe %}{% endif %}
 
     {% frame with {color: 'white'} %}
         <header class="section-heading">
@@ -233,34 +233,36 @@
             <p class="section-lead">New people, and the latest on Forge and in Gerrit.</p>
         </header>
         <div class="panel-cards">
-            <section class="panel-card panel-card-teal">
+            <section class="panel-card">
                 <header class="panel-card-head">
                     <h3 class="panel-card-title" title="Their first issue, change or merge in the last 30 days">New contributors</h3>
                     <a class="panel-card-action" href="#">Show all</a>
                 </header>
                 <div class="panel-card-body">
-                    <ul class="row-list">
+                    <div class="activity-rows">
                         {% for person in newcomers %}
-                            <li>
-                                <a class="row-list-item is-compact {{ person.kind == 'change' ? 'row-accent-blue' : 'row-accent-orange' }}" href="#">
-                                    <span class="row-list-main">
-                                        <span class="row-list-title">{{ person.title }}</span>
-                                        <span class="row-list-meta">
-                                            {{ ui.person(person.name) }}
-                                            <span class="status-pill status-pill-{{ person.waiting ? 'info' : 'success' }}">{{ person.what }}</span>
-                                            {% if person.waiting %}<span>Waits for a welcome</span>{% endif %}
-                                        </span>
-                                    </span>
-                                    <span class="row-list-aside"><time>{{ person.time }}</time></span>
-                                </a>
-                            </li>
+                            <div class="activity-row">
+                                <span class="activity-event-icon is-{{ person.kind }}" title="{{ person.what }}">{{ icon(person.waiting ? 'actions-plus-circle' : 'actions-code-merge') }}</span>
+                                <img class="activity-row-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="32" height="32" alt="">
+                                <div class="activity-row-main">
+                                    <span class="activity-row-head"><a class="activity-event-who" href="#">{{ person.name }}</a> <a href="#">{{ person.what }}</a></span>
+                                    <a class="activity-row-title" href="#" title="{{ person.title }}">
+                                        {% if person.tag %}<span class="tag-label tag-label-{{ person.tag|lower }}">{{ person.tag }}</span>{% endif %}
+                                        <span class="activity-event-subject">{{ person.title }}</span>
+                                    </a>
+                                </div>
+                                <span class="activity-row-side">
+                                    <span class="status-pill status-pill-{{ person.waiting ? 'warning' : 'success' }}">{{ person.status }}</span>
+                                    <span class="activity-row-note">{{ person.time }}</span>
+                                </span>
+                            </div>
                         {% endfor %}
-                    </ul>
+                    </div>
                 </div>
             </section>
             <section class="panel-card">
                 <header class="panel-card-head">
-                    <h3 class="panel-card-title">Latest activity <span class="live-indicator">live</span></h3>
+                    <h3 class="panel-card-title">Latest activity</h3>
                     <a class="panel-card-action" href="#">Show all</a>
                 </header>
                 <div class="panel-card-body">

@@ -1,0 +1,26 @@
+<div class="dashboard">
+    <div class="dashboard-item dashboard-certification-widget dashboard-span-base-12">
+        <div class="dashboard-certification">
+            <div class="dashboard-certification-intro">
+                <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
+                <div class="dashboard-item-body">
+                    <p>Prove your TYPO3 expertise with official certifications. Purchase exams directly here and showcase your certification on typo3.org.</p>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a class="dashboard-item-footer-link" href="#">Certification overview</a>
+                </div>
+            </div>
+            <ul class="dashboard-certification-grid">
+                {% for certificate in certificates %}
+                    <li>
+                        <div class="award-tile{{ certificate.active ? ' is-active' }}">
+                            <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
+                            <span class="award-tile-title">{{ certificate.title }}</span>
+                            {% if certificate.meta %}<span class="award-tile-meta">{{ certificate.meta }}</span>{% endif %}
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>

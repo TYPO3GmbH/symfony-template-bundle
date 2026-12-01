@@ -1,0 +1,53 @@
+{% set avatar = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
+<article class="detail">
+    <header class="detail-header">
+        <div class="detail-header-main">
+            <div class="detail-tags">
+                <span class="detail-kind row-accent-orange">{{ icon('actions-list') }}Issue</span>
+                <span class="tag-label tag-label-{{ item.tracker.tag }}">{{ item.tracker.label }}</span>
+                <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
+            </div>
+            <h1 class="detail-title"><span class="detail-number">#{{ item.id }}</span>{{ item.title }}</h1>
+            <p class="detail-meta">
+                <span class="user" title="Author: {{ item.author }}">
+                    <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
+                    <span class="user-name">{{ item.author }}</span>
+                </span>
+                <span>{{ item.created }}</span>
+                <span>updated {{ item.updated }}</span>
+            </p>
+        </div>
+        <div class="detail-actions">
+            <a class="btn btn-sm btn-default" href="#">{{ icon('actions-window-open') }} Open</a>
+            <a class="btn btn-sm btn-primary" href="#">{{ icon('actions-comment') }} Comment <span class="detail-count">{{ item.sections|length }}</span></a>
+        </div>
+    </header>
+    <div class="detail-body">
+        <div class="detail-main">
+            {% for section in item.sections %}
+                <section class="detail-section" aria-labelledby="detail-section-{{ loop.index }}">
+                    <h2 class="detail-section-title" id="detail-section-{{ loop.index }}">{{ section.title }}{% if section.count is defined %} <span class="detail-count">{{ section.count }}</span>{% endif %}</h2>
+                    {% if section.text %}
+                        <div class="detail-text">{% for paragraph in section.text %}<p>{{ paragraph }}</p>{% endfor %}</div>
+                    {% else %}
+                        <p class="detail-empty">Nothing here yet.</p>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        </div>
+        <aside class="detail-aside" aria-label="Details">
+            <dl class="detail-facts">
+                {% for fact in item.facts %}
+                    <div class="detail-fact">
+                        <dt>{{ fact.label }}</dt>
+                        <dd><a href="#">{{ fact.value }}</a>{% if fact.note is defined %} <span class="detail-fact-note">{{ fact.note }}</span>{% endif %}</dd>
+                    </div>
+                {% endfor %}
+                <div class="detail-fact">
+                    <dt>Tags</dt>
+                    <dd class="detail-tags">{% for tag in item.tags %}<a class="tag-label" href="#">{{ tag }}</a>{% endfor %}</dd>
+                </div>
+            </dl>
+        </aside>
+    </div>
+</article>

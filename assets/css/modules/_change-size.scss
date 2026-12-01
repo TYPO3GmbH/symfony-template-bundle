@@ -1,0 +1,24 @@
+//
+// Change size
+//
+// The size of a change as lines added and removed, in figures of one width
+// so the columns of a list line up.
+//
+//   <span class="change-size" title="Lines changed">
+//       <span class="is-added">+26327</span>
+//       <span class="is-removed">&minus;696</span>
+//   </span>
+//
+.change-size {
+    display: inline-flex;
+    gap: .4em;
+    font-size: $ui-font-size-sm;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    .is-added {
+        color: nth(map-get($ui-tones, success), 1);
+    }
+    .is-removed {
+        color: nth(map-get($ui-tones, danger), 1);
+    }
+}

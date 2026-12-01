@@ -5,12 +5,15 @@
 // $ui-tones. .is-solid fills it with the text color, .is-plain drops the
 // dot, .status-pills sets several side by side.
 //
+// The pill is an inline block and not a flex box, because only a block
+// can trim its text to the cap height: the font leaves more room above
+// the capitals than below them, so the text would sit too high. Browsers
+// without text-box keep the line height.
+//
 .status-pill {
     --status-color: #{nth(map-get($ui-tones, neutral), 1)};
     --status-background: #{nth(map-get($ui-tones, neutral), 2)};
-    display: inline-flex;
-    gap: .4em;
-    align-items: center;
+    display: inline-block;
     padding: .2em .7em .2em .6em;
     border-radius: $ui-radius-pill;
     background: var(--status-background);
@@ -20,7 +23,15 @@
     line-height: 1.4;
     white-space: nowrap;
     vertical-align: middle;
+    @supports (text-box: trim-both cap alphabetic) {
+        padding-block: .57em;
+        text-box: trim-both cap alphabetic;
+    }
+    // The dot and the icon sit in the middle of the capitals
     &:before {
+        display: inline-block;
+        margin-right: .4em;
+        vertical-align: .08em;
         width: .5em;
         height: .5em;
         border-radius: 50%;
@@ -29,7 +40,7 @@
     }
     &.is-plain,
     &:has(> .icon) {
-        padding: .2em .6em;
+        padding-inline: .6em;
         font-variant-numeric: tabular-nums;
         &:before {
             display: none;
@@ -37,7 +48,7 @@
     }
     // The same width in every row, for example votes like "CR +2"
     &.is-fixed {
-        justify-content: center;
+        text-align: center;
         min-width: 3.25em;
     }
     &.is-solid {
@@ -45,8 +56,27 @@
         color: #ffffff;
     }
     .icon {
+        margin-right: .2em;
         width: 1em;
         height: 1em;
+        vertical-align: -.17em;
+    }
+}
+// A vote such as "CR +2": no dot, figures of one width and the same width in
+// every row. The tone says the direction (success for +, danger for -,
+// neutral for 0), .is-solid marks the strongest votes.
+//
+//   <span class="status-votes">
+//       <span class="status-pill status-pill-success is-vote is-solid">CR +2</span>
+//       <span class="status-pill status-pill-neutral is-vote">V 0</span>
+//   </span>
+.status-pill.is-vote {
+    text-align: center;
+    min-width: 3.25em;
+    padding-inline: .6em;
+    font-variant-numeric: tabular-nums;
+    &:before {
+        display: none;
     }
 }
 @each $name, $tone in $ui-tones {
@@ -55,7 +85,8 @@
         --status-background: #{nth($tone, 2)};
     }
 }
-.status-pills {
+.status-pills,
+.status-votes {
     display: inline-flex;
     flex-wrap: nowrap;
     gap: .25rem;

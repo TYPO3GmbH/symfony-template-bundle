@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Search field{% endblock %}
+{% block page_summary %}A search input with an option as part of the field and a submit button.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('searchfield/default', {
+        title: 'With an option',
+        description: '<code>.search-field</code> on the form, <code>.search-field-closed</code> on the label of a checkbox in the <code>.input-group</code>. The border of the field goes on around the option while the words have the focus.',
+    }) }}
+    {{ styleguide_demo('searchfield/plain', {
+        title: 'Plain',
+        description: 'Without the option: the words and the button.',
+    }) }}
+    {{ styleguide_demo('searchfield/small', {
+        title: 'Small, in a toolbar',
+        description: '<code>.search-field-small</code> is as high as the controls beside it (<code>--list-control-height</code>) and takes the room the toolbar leaves.',
+    }) }}
+{% endblock %}

@@ -6,7 +6,7 @@
                 <div class="award-tile is-active">
                     <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/memberships/' ~ type ~ '/' ~ level ~ '.svg', 'template') }}" alt="">
                     <span class="award-tile-title">{{ label }}</span>
-                    <span class="award-tile-meta">memberships/{{ type }}/{{ level }}.svg</span>
+                    <span class="award-tile-meta text-break">memberships/<wbr>{{ type }}/<wbr>{{ level }}.svg</span>
                 </div>
             </li>
         {% endfor %}

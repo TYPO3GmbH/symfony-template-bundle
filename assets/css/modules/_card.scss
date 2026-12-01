@@ -208,26 +208,21 @@ $card-link-hover-color: $link-hover-color !default;
     flex-direction: column;
     @include media-breakpoint-up('sm') {
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
     }
 }
 .card-header-icon {
-    position: relative;
-    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     width: 2rem;
+    height: 2rem;
+    font-size: 2rem;
+    line-height: 1;
+    opacity: .75;
     @include media-breakpoint-up('sm') {
         width: 3rem;
-        height: auto;
-    }
-    flex-shrink: 0;
-    font-size: 2rem;
-    opacity: .75;
-    > span,
-    i {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
     }
 }
 .card-header-title {
@@ -265,10 +260,19 @@ $card-link-hover-color: $link-hover-color !default;
         display: flex;
         flex-wrap: wrap;
         gap: .5rem;
+        @include media-breakpoint-up('md') {
+            flex-wrap: nowrap;
+        }
     }
+    // Only text fields give way when the row gets narrow, selects and
+    // buttons keep their width
     .form-group {
+        flex-shrink: 0;
         margin: 0;
         min-width: 0;
+        &:has(> .form-control) {
+            flex-shrink: 1;
+        }
     }
     .form-control,
     .form-select {

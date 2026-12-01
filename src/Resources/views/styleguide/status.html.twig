@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Status{% endblock %}
-{% block page_summary %}What is done in the styleguide and what is still open. The checks come from the pages themselves, the open work is kept in <code>T3G\Bundle\TemplateBundle\Styleguide\Status::OPEN</code>.{% endblock %}
+{% block page_summary %}What is done in the styleguide, what is still open and where the components are used in the applications (green: with the classes of the bundle, yellow: with own classes). The checks come from the pages themselves, the open work is kept in <code>T3G\Bundle\TemplateBundle\Styleguide\Status::OPEN</code>.{% endblock %}
 
 {% block content %}
     {% set all = pages|reduce((carry, list) => carry|merge(list), []) %}
@@ -13,37 +13,38 @@
         </div>
         <div class="stat-tile">
             <span class="stat-tile-label">With demos and data</span>
-            <span class="stat-tile-value stat-tile-accent-success">{{ done|length }}</span>
+            <span class="stat-tile-value">{{ done|length }}</span>
             <span class="meter text-success" role="img" aria-label="{{ (done|length / max(all|length, 1) * 100)|round }} percent"><span style="width: {{ (done|length / max(all|length, 1) * 100)|round }}%"></span></span>
         </div>
         <div class="stat-tile">
             <span class="stat-tile-label">Still in the old form</span>
-            <span class="stat-tile-value stat-tile-accent-warning">{{ all|length - done|length }}</span>
+            <span class="stat-tile-value">{{ all|length - done|length }}</span>
             <span class="stat-tile-note">Without styleguide_demo() or data provider</span>
         </div>
         <div class="stat-tile">
             <span class="stat-tile-label">Open work</span>
-            <span class="stat-tile-value stat-tile-accent-danger">{{ open|length }}</span>
-            <span class="stat-tile-note">See below</span>
+            <span class="stat-tile-value">{{ open|length }}</span>
+            <span class="stat-tile-note">
+                {{- open|filter(item => item.type == 'bug')|length }} bugs ·
+                {{ open|filter(item => item.type == 'check')|length }} to check ·
+                {{ open|filter(item => item.type == 'task')|length }} tasks
+            </span>
         </div>
     </div>
 
+    {#
+     # The open work: first what belongs to the styleguide as a whole, then
+     # per page, in the order of the navigation.
+     #}
     <h2 class="section-title mb-3">Open work</h2>
-    <ul class="row-list mb-5">
-        {% for item in open %}
-            <li>
-                <div class="row-list-item">
-                    <span class="row-list-main">
-                        <span class="row-list-title" style="white-space: normal">{{ item.title }}</span>
-                        {% if item.note is defined %}<span class="row-list-meta">{{ item.note }}</span>{% endif %}
-                    </span>
-                    <span class="row-list-aside"><span class="tag-label">{{ item.area }}</span></span>
-                </div>
-            </li>
-        {% else %}
-            <li><div class="empty-state empty-state-plain"><p>{{ icon('actions-check') }} Nothing open</p></div></li>
+    {% include '@Template/styleguide/_open.html.twig' with {items: styleguide_open(null), title: 'The styleguide as a whole', link: {url: path('_template_styleguide'), label: 'Overview'}} only %}
+    {% for group, list in pages %}
+        {% for page in list|filter(page => page.open is not empty) %}
+            <div id="open-{{ (page.entry.isExample ? 'example-' : '') ~ page.entry.key }}">
+                {% include '@Template/styleguide/_open.html.twig' with {items: page.open, title: group ~ ': ' ~ page.entry.label, link: {url: path(page.entry.route, page.entry.parameters), label: 'To the page'}} only %}
+            </div>
         {% endfor %}
-    </ul>
+    {% endfor %}
 
     <h2 class="section-title mb-3">Pages</h2>
     {% for group, list in pages %}
@@ -55,6 +56,8 @@
                         <th scope="col" class="is-count">Since</th>
                         <th scope="col" class="is-count">Demos</th>
                         <th scope="col" class="is-count">Data provider</th>
+                        <th scope="col">Used in</th>
+                        <th scope="col" class="is-count">Open</th>
                         <th scope="col" class="is-count">State</th>
                     </tr>
                 </thead>
@@ -65,6 +68,16 @@
                             <td class="is-count">{% if page.entry.since %}<span class="status-pill is-plain {{ page.entry.isNew ? 'status-pill-success' : 'status-pill-neutral' }}">{{ page.entry.since }}</span>{% else %}<span class="count-table-none">–</span>{% endif %}</td>
                             <td class="is-count"><span class="styleguide-check {{ page.demos ? 'is-yes' : 'is-no' }}" title="{{ page.demos ? 'Uses styleguide_demo()' : 'Old form' }}">{{ page.demos ? '✓' : '–' }}</span></td>
                             <td class="is-count"><span class="styleguide-check {{ page.provider ? 'is-yes' : 'is-no' }}" title="{{ page.provider ? 'Has a data provider' : 'No data provider' }}">{{ page.provider ? '✓' : '–' }}</span></td>
+                            <td>
+                                {%- for application, files in page.usage -%}
+                                    <span class="status-pill {{ files|filter(file => file.via == 'bundle') is not empty ? 'status-pill-success' : 'status-pill-warning' }} is-plain" title="{{ files|length }} files">{{ application }}</span>
+                                {% else -%}<span class="count-table-none">–</span>{%- endfor -%}
+                            </td>
+                            <td class="is-count">
+                                {%- if page.open is not empty -%}
+                                    <a href="#open-{{ (page.entry.isExample ? 'example-' : '') ~ page.entry.key }}" class="status-pill status-pill-{{ page.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain">{{ page.open|length }}</a>
+                                {%- else -%}<span class="count-table-none">–</span>{%- endif -%}
+                            </td>
                             <td class="is-count">
                                 {% if not page.template %}
                                     <span class="status-pill status-pill-danger">Missing</span>

@@ -1,0 +1,234 @@
+//
+// Timeline
+//
+// The history of a thing: an avatar on a line for each entry, what changed in chips, the comment of
+// a person in a box below. Meant for the section of a .detail, but works anywhere.
+//
+//   <section class="timeline is-folded">
+//     <header class="timeline-header">
+//       <h2 class="detail-section-title">History</h2>
+//       <label class="timeline-toggle">
+//         <input type="checkbox"> Show <span class="timeline-with-hidden">12</span>
+//         <span class="timeline-without-hidden">8</span> entries
+//       </label>
+//     </header>
+//     <details class="timeline-earlier">
+//       <summary class="timeline-entry timeline-earlier-toggle">
+//         <span class="timeline-icon">{{ icon('actions-chevron-down') }}</span>
+//         <span class="timeline-earlier-label">Show 3 earlier entries</span>
+//         <span class="timeline-earlier-label is-open">Hide the earlier entries</span>
+//       </summary>
+//       <ol class="timeline-list">...</ol>
+//     </details>
+//     <ol class="timeline-list">
+//       <li class="timeline-entry">                      (.is-minor: an automated or minor entry)
+//         <span class="timeline-avatar"><img class="avatar" ...></span>
+//         <div class="timeline-body">
+//           <p class="timeline-line">
+//             <strong class="timeline-name">Name</strong>
+//             <span class="timeline-event">changed</span>
+//             <span class="timeline-change">status <s>New</s> <span class="timeline-change-to">Closed</span></span>
+//             <a class="timeline-time" href="#">2 days ago</a>
+//           </p>
+//           <div class="timeline-comment">Comment</div>  (.is-open: attention, e.g. an open thread)
+//         </div>
+//       </li>
+//     </ol>
+//   </section>
+//
+// With .is-folded on .timeline the entries marked .is-minor stay hidden until the checkbox in
+// .timeline-toggle is checked, a .timeline-earlier with only minor entries too (.is-minor-only).
+// .timeline-with-hidden shows a number while the checkbox is checked, .timeline-without-hidden
+// while it is not. All in CSS with :has(), no JavaScript.
+//
+$timeline-line: $ui-surface-muted;
+.timeline-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    .detail-section-title {
+        margin-bottom: 0;
+    }
+}
+.timeline-toggle {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+    cursor: pointer;
+}
+.timeline.is-folded:has(.timeline-toggle input:not(:checked)) {
+    .timeline-entry.is-minor,
+    .timeline-earlier.is-minor-only,
+    .timeline-with-hidden {
+        display: none;
+    }
+}
+.timeline.is-folded:has(.timeline-toggle input:checked) .timeline-without-hidden {
+    display: none;
+}
+.timeline-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    // The line through the avatars
+    &:before {
+        position: absolute;
+        top: .5rem;
+        bottom: .5rem;
+        left: 15px;
+        width: 2px;
+        background: $timeline-line;
+        content: '';
+    }
+}
+.timeline-entry {
+    position: relative;
+    display: flex;
+    gap: .75rem;
+    padding: .375rem 0;
+    &.is-minor {
+        color: $ui-text-muted;
+    }
+}
+.timeline-avatar {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    .avatar {
+        width: 100%;
+        height: 100%;
+        border: 2px solid $ui-surface;
+        border-radius: 50%;
+    }
+}
+.timeline-body {
+    min-width: 0;
+    padding-top: .25rem;
+}
+.timeline-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    align-items: center;
+    margin: 0;
+    font-size: $ui-font-size;
+}
+.timeline-event,
+.timeline-time {
+    color: $ui-text-muted;
+}
+.timeline-time {
+    font-size: $ui-font-size-sm;
+}
+a.timeline-time {
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+        text-decoration: underline;
+    }
+}
+// A changed field as a chip: the name, the value before struck through, the value after
+.timeline-change {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    align-items: center;
+    padding: .0625rem .5rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-pill;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+    s {
+        opacity: .75;
+    }
+}
+.timeline-change-to {
+    color: $ui-text-body;
+    font-weight: 600;
+}
+.timeline-comment {
+    margin-top: .5rem;
+    padding: .625rem .875rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius;
+    background: $ui-surface;
+    color: $ui-text-body;
+    font-size: $ui-font-size;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    & + & {
+        margin-top: .375rem;
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
+    // Needs attention: tinted all around, no accent on one side
+    &.is-open {
+        border-color: #f3dca8;
+        background: #fffaf0;
+    }
+}
+// The earlier entries on a click, the toggle is a line of the timeline
+.timeline-earlier {
+    position: relative;
+    // The line goes on through the toggle to the entries below it
+    &:before {
+        position: absolute;
+        top: 1rem;
+        bottom: -.5rem;
+        left: 15px;
+        width: 2px;
+        background: $timeline-line;
+        content: '';
+    }
+    // The toggle stays to close the entries again, with the label of its state
+    &[open] .timeline-earlier-label:not(.is-open),
+    &:not([open]) .timeline-earlier-label.is-open {
+        display: none;
+    }
+    > .timeline-list:before {
+        bottom: 0;
+    }
+}
+.timeline-earlier-toggle {
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+        display: none;
+    }
+    &:hover .timeline-earlier-label,
+    &:focus-visible .timeline-earlier-label {
+        border-color: $ui-border-strong;
+        color: $ui-text-body;
+    }
+}
+.timeline-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid $timeline-line;
+    border-radius: 50%;
+    background: $ui-surface;
+    color: $ui-text-muted;
+    .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+.timeline-earlier-label {
+    padding: .125rem .625rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-pill;
+    background: $ui-surface;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+}

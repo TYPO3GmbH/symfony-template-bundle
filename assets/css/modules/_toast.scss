@@ -13,49 +13,74 @@
     display: flex;
     flex-direction: column;
     gap: .5rem;
-    align-items: flex-end;
     max-width: min(28rem, calc(100% - 3rem));
     &.is-inline {
         position: static;
-        align-items: flex-start;
+        width: fit-content;
         max-width: 28rem;
     }
 }
+// White like the other surfaces, a neutral border and a small shadow; the
+// tone only colours the dot before the text, as on the status pills
 .toast-note {
+    --toast-color: #{nth(map-get($ui-tones, "neutral"), 1)};
+    --toast-background: #{nth(map-get($ui-tones, "neutral"), 2)};
     display: flex;
-    gap: .75rem;
+    gap: .625rem;
     align-items: flex-start;
-    padding: .65rem .75rem .65rem 1rem;
-    border: 1px solid $ui-accent;
+    padding: .625rem .625rem .625rem .875rem;
+    border: 1px solid $ui-border;
     border-radius: $ui-radius;
     background: $ui-surface;
-    box-shadow: $ui-shadow-dialog;
-    color: $ui-text;
+    box-shadow: $ui-shadow, $ui-shadow-hover;
+    color: $ui-text-body;
     font-size: $ui-font-size-sm;
+    line-height: 1.45;
     animation: toast-note-in .2s ease-out;
+    &:before {
+        flex: none;
+        width: .5rem;
+        height: .5rem;
+        margin-top: .4em;
+        border-radius: 50%;
+        background: var(--toast-color);
+        box-shadow: 0 0 0 .1875rem var(--toast-background);
+        content: "";
+    }
+    > span {
+        flex: 1;
+        min-width: 0;
+    }
     &.is-leaving {
         animation: toast-note-out .2s ease-in forwards;
     }
 }
 .toast-note-info {
-    border-color: $ui-accent;
+    --toast-color: #{$ui-accent};
+    --toast-background: #{$ui-surface-accent};
 }
 .toast-note-success {
-    border-color: #3f8f5b;
+    --toast-color: #{nth(map-get($ui-tones, "success"), 1)};
+    --toast-background: #{nth(map-get($ui-tones, "success"), 2)};
 }
 .toast-note-danger {
-    border-color: #b42318;
+    --toast-color: #{nth(map-get($ui-tones, "danger"), 1)};
+    --toast-background: #{nth(map-get($ui-tones, "danger"), 2)};
 }
 .toast-note-close {
     flex-shrink: 0;
-    padding: 0 .25rem;
+    margin: -.125rem 0;
+    padding: .125rem .375rem;
     border: 0;
+    border-radius: $ui-radius;
     background: none;
     color: $ui-text-subtle;
     font-size: $ui-font-size-lg;
     line-height: 1;
+    transition: background-color $ui-transition, color $ui-transition;
     &:hover,
     &:focus-visible {
+        background: $ui-surface-muted;
         color: $ui-text;
     }
 }

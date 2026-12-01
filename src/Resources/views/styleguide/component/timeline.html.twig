@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Timeline{% endblock %}
+{% block page_summary %}The history of a thing: who changed what, the comments in a box.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('timeline/history', {
+        title: 'History',
+        description: '<code>.timeline-entry</code> is one line with an avatar, <code>.timeline-change</code> a changed field with the value before and after, <code>.timeline-comment</code> the text of a person. Earlier entries open on a click in <code>details.timeline-earlier</code>.',
+    }) }}
+    {{ styleguide_demo('timeline/folded', {
+        title: 'Hide minor entries',
+        description: '<code>.timeline.is-folded</code> hides the entries marked <code>.is-minor</code>, for example those of automated systems, until the checkbox in <code>.timeline-toggle</code> is checked. <code>:has()</code> does it, without JavaScript.',
+    }) }}
+{% endblock %}

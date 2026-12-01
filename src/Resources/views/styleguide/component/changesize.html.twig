@@ -1,0 +1,10 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Change size{% endblock %}
+{% block page_summary %}The size of a change as lines added and removed.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('changesize/sizes', {
+        title: 'Lines added and removed',
+        description: '<code>.change-size</code> with <code>.is-added</code> and <code>.is-removed</code>: figures of one width so the numbers of a list line up.',
+    }) }}
+{% endblock %}

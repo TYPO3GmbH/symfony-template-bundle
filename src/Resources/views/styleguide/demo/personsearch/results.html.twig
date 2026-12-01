@@ -1,0 +1,22 @@
+<div class="person-search" style="max-width: 20rem">
+    <div class="person-search-field">
+        <span class="person-search-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" class="form-control person-search-input" value="Ben" aria-label="Find a person" readonly>
+    </div>
+    <ul class="person-search-results" role="listbox" aria-label="Find a person">
+        {% for person in results %}
+            <li class="person-search-option{{ person.active ? ' is-active' }}{{ person.selected ? ' is-selected' }}" role="option" aria-selected="{{ person.active ? 'true' : 'false' }}"{% if person.selected %} title="Selected already"{% endif %}>
+                <img class="person-search-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" alt="">
+                <span class="person-search-name">{{ person.before }}<mark>{{ person.match }}</mark>{{ person.after }}</span>
+                <span class="person-search-count">{{ person.count }}</span>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+<div class="person-search mt-3" style="max-width: 20rem">
+    <div class="person-search-field is-loading">
+        <span class="person-search-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" class="form-control person-search-input" value="Xyz" aria-label="Find a person" readonly>
+    </div>
+    <p class="person-search-message">Nobody matches “Xyz”.</p>
+</div>

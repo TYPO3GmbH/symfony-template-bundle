@@ -45,6 +45,16 @@ final class DashboardDataProvider implements DemoDataProviderInterface
                 ['icon' => 'actions-brand-discord', 'title' => 'Join Discord', 'subtitle' => 'Chat with 3,200 members', 'action' => 'Join'],
                 ['icon' => 'actions-brand-x', 'title' => 'Follow TYPO3', 'subtitle' => 'News and release announcements', 'action' => 'Follow'],
             ],
+            'promotions' => [
+                ['variant' => null, 'title' => 'Certification Bundle', 'subline' => 'All certifications. One purchase.', 'copy' => 'One price per person for all TCCx certifications, including mock exams and multiple attempts. Valid for two years.', 'link' => 'Get the Bundle'],
+                ['variant' => 'analytics', 'title' => 'TYPO3 Analytics', 'subline' => 'Cookieless tracking, native in TYPO3.', 'copy' => 'Privacy-first website analytics directly in your TYPO3 backend, without cookies or consent banners. Hosted in Germany.', 'link' => 'Discover TYPO3 Analytics'],
+            ],
+            'certificates' => [
+                ['badge' => 'tccc', 'title' => 'TYPO3 CMS Certified Consultant', 'active' => true, 'meta' => '12.03.25 - 12.03.28'],
+                ['badge' => 'tccd', 'title' => 'TYPO3 CMS Certified Developer', 'active' => false, 'meta' => null],
+                ['badge' => 'tcce', 'title' => 'TYPO3 CMS Certified Editor', 'active' => false, 'meta' => null],
+                ['badge' => 'tcci', 'title' => 'TYPO3 CMS Certified Integrator', 'active' => false, 'meta' => 'Expired 29.06.24'],
+            ],
             'severities' => ['primary', 'secondary', 'success', 'info', 'warning', 'danger'],
             'columns' => [
                 ['icon' => 'actions-brand-typo3', 'title' => 'Contribution', 'text' => 'Fix a bug, write documentation or review a change on Gerrit.', 'width' => 'dashboard-item-col-lg-w4'],

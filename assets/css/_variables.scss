@@ -376,6 +376,9 @@ $ui-surface:                #ffffff;
 $ui-surface-muted:          #eef0f2;
 $ui-surface-subtle:         #f9fafb;
 $ui-surface-accent:         #fff1e6;
+// Dark surfaces with white text, for example promotions on a dashboard
+$ui-surface-inverse:        $secondary;
+$ui-surface-navy:           #243746;
 // The accent of the UI is the brand color: active tabs, the default
 // color of charts and bars, focus outlines. The UI has no blue.
 $ui-accent:                 $primary;

@@ -76,3 +76,22 @@ label.chip {
         cursor: not-allowed;
     }
 }
+
+// A chip that only states a fact, such as the time a task takes or the skill
+// it needs: smaller, without border, not clickable. The tone of the time
+// chip is the accent of the theme.
+//
+//   <span class="chip is-meta is-time">2 hours</span>
+//   <span class="chip is-meta">PHP</span>
+.chip.is-meta {
+    padding: .125rem .5rem;
+    border-color: transparent;
+    background: $ui-surface-muted;
+    color: $ui-text-body;
+    font-size: $ui-font-size-sm;
+    cursor: default;
+    &.is-time {
+        background: $ui-surface-accent;
+        color: #8a3c00;
+    }
+}

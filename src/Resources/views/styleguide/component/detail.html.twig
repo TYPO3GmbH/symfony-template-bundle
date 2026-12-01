@@ -1,0 +1,16 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Detail{% endblock %}
+{% block page_summary %}The page of one thing: a header, sections divided by lines, the facts beside them.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('detail/page', {
+        title: 'Detail page',
+        description: '<code>.detail</code> is the panel. <code>.detail-header</code> holds the kind, tags, title, meta line and actions, <code>.detail-body</code> the sections of <code>.detail-main</code> and the facts of <code>.detail-aside</code> beside them.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('detail/simple', {
+        title: 'Without facts',
+        description: 'Without <code>.detail-aside</code> the sections take the whole width. <code>.detail-empty</code> says that a section has nothing to show.',
+        plain: true,
+    }) }}
+{% endblock %}

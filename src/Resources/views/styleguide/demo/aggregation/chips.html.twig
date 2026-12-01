@@ -1,0 +1,28 @@
+<div class="aggregations" style="max-width: 300px">
+    <form action="#" method="get" class="aggregation">
+        <div class="aggregation-title">
+            <span class="aggregation-title-text">File</span>
+        </div>
+        <div class="aggregation-body d-flex flex-column gap-2">
+            <div class="aggregation-chips">
+                {% for path in paths %}
+                    <button type="button" class="chip aggregation-chip" title="Remove {{ path }}">
+                        <span class="aggregation-chip-text">{{ path }}</span>
+                        {{ icon('actions-close') }}
+                    </button>
+                {% endfor %}
+            </div>
+            <fieldset class="aggregation-match">
+                <legend class="aggregation-match-legend">A change touches</legend>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="match" id="aggregation-match-all" checked>
+                    <label class="form-check-label" for="aggregation-match-all">all paths</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="match" id="aggregation-match-any">
+                    <label class="form-check-label" for="aggregation-match-any">any path</label>
+                </div>
+            </fieldset>
+        </div>
+    </form>
+</div>

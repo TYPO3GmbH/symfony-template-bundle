@@ -7,4 +7,16 @@
         title: 'Aggregations',
         description: '<code>.aggregations</code> holds one <code>.aggregation</code> per filter group. <code>.aggregations-toggle</code> shows or hides the whole filter on small screens, <code>.form-check-label-hascount</code> adds the count.',
     }) }}
+    {{ styleguide_demo('aggregation/people', {
+        title: 'People',
+        description: 'A facet of people: person search on top finds the ones not listed, below it the people with the most results as checkboxes.',
+    }) }}
+    {{ styleguide_demo('aggregation/range', {
+        title: 'Range',
+        description: '<code>.aggregation-range</code> holds a daypicker instead of values to tick, then <code>.aggregation-range-actions</code>. A day is a seventh of the column.',
+    }) }}
+    {{ styleguide_demo('aggregation/chips', {
+        title: 'Chips and match',
+        description: '<code>.aggregation-chips</code> hold the values typed in, each a <code>.chip.aggregation-chip</code> that takes it away; <code>.aggregation-match</code> says whether all or any of them must match.',
+    }) }}
 {% endblock %}

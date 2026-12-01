@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Person search{% endblock %}
+{% block page_summary %}An input that finds people and lists them below it, for filters with too many people to show.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('personsearch/static', {
+        title: 'With a static list',
+        description: 'Type two letters of a name: <code>data-people</code> holds the list as JSON, the browser filters it. A person is <code>{name, key, count, avatar}</code>, only the name is needed. Arrow keys move, Enter picks, Escape closes. A pick fills the input and fires <code>personsearch:pick</code>.',
+    }) }}
+    {{ styleguide_demo('personsearch/results', {
+        title: 'The states',
+        description: 'The list with the person under the arrow keys (<code>.is-active</code>) and one picked already (<code>.is-selected</code>), and the message when nobody matches. <code>.is-loading</code> on the field shows the spinner.',
+    }) }}
+{% endblock %}

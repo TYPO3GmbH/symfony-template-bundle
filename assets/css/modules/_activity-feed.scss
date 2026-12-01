@@ -9,7 +9,7 @@
 //
 $activity-new: #fff7e6;
 $activity-issue: #eb6834;
-$activity-change: $secondary;
+$activity-change: #2a78d6;
 .activity-days {
     display: flex;
     flex-direction: column;
@@ -172,7 +172,7 @@ $activity-change: $secondary;
     gap: .625rem;
     align-items: center;
     padding: .6rem 0;
-    font-size: $ui-font-size;
+    font-size: $ui-font-size-sm;
     transition: background-color 1.5s;
     & + & {
         border-top: 1px solid $ui-divider;

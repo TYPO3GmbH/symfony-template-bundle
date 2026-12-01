@@ -1,0 +1,98 @@
+# Visual comparison of the styleguide examples with the screens of the
+# applications they rebuild: side A is the original page of the application
+# (local ddev projects), side B the example of the styleguide. The examples
+# use made-up data, so the pixel ratio only says how far apart they are; the
+# report (side by side, slider, overlay) is what to look at. Only the view is
+# compared: header, menus and footer are hidden on both sides.
+#
+# Run from the root of the bundle:
+#   /home/benji/projects/visual-regression/bin/diffyard.mjs run dev/visual/apps.diffyard.yaml
+#
+# Not compared: the pages of Forger, my.typo3.org and the exam platform that
+# need a login, and the site package result (needs a form post).
+compare:
+  a:
+    label: application
+    url: http://forger.ddev.site
+  b:
+    label: styleguide
+    url: http://symfony-template-bundle.ddev.site
+
+output:
+  dir: .diffyard-report
+
+browser:
+  viewports:
+    desktop: { width: 1440, height: 900 }
+
+diff:
+  # Different data on both sides: never fail, compare by eye
+  threshold: 1
+
+beforeEach:
+  # Only the view and its content are compared: the header with the menus
+  # and the footer differ between the applications and the styleguide
+  - name: hide header and footer
+    steps:
+      - addStyle: ".page-header, .page-footer { display: none !important }"
+  # The debug toolbar of the dev environments is not part of the page
+  - name: hide debug toolbar
+    side: a
+    steps:
+      - addStyle: ".sf-toolbar, .sf-minitoolbar, [id^='sfwdt'], [id^='sfToolbar'] { display: none !important }"
+  # The bar that says it is an example and the source below it are not part
+  # of the page that is rebuilt
+  - name: hide example chrome
+    side: b
+    steps:
+      - addStyle: ".styleguide-example-bar, .frame:has(#example-source) { display: none !important }"
+  - name: accept consent
+    when: "#uc-btn-accept-banner"
+    once: true
+    steps:
+      - click: "#uc-btn-accept-banner"
+      - waitForTimeout: 500
+
+scenarios:
+  # Forger
+  - name: forger-dashboard
+    a: http://forger.ddev.site/
+    b: /styleguide/example/dashboard
+  - name: forger-issues
+    a: http://forger.ddev.site/search
+    b: /styleguide/example/issues
+  - name: forger-issue
+    a: http://forger.ddev.site/issue/91089
+    b: /styleguide/example/issue
+  - name: forger-bycategory
+    a: http://forger.ddev.site/issues/by-category
+    b: /styleguide/example/bycategory
+  - name: forger-bymonth
+    a: http://forger.ddev.site/issues/by-month
+    b: /styleguide/example/bymonth
+  - name: forger-getinvolved
+    a: http://forger.ddev.site/get-involved
+    b: /styleguide/example/getinvolved
+  - name: forger-reportissue
+    a: http://forger.ddev.site/report
+    b: /styleguide/example/reportissue
+  - name: forger-sprintboard
+    a: http://forger.ddev.site/boards/initiatives/accessibility
+    b: /styleguide/example/sprintboard
+
+  # get.typo3.org (the local database knows TYPO3 8 and 9 only)
+  - name: get-start
+    a: http://get.typo3.org.ddev.site/
+    b: /styleguide/example/get-start
+  - name: get-version
+    a: http://get.typo3.org.ddev.site/version/9
+    b: /styleguide/example/get-version
+  - name: get-releases
+    a: http://get.typo3.org.ddev.site/list/version/9
+    b: /styleguide/example/get-releases
+  - name: get-releasenotes
+    a: http://get.typo3.org.ddev.site/release-notes/9.5.10
+    b: /styleguide/example/get-releasenotes
+  - name: get-sitepackage
+    a: http://get.typo3.org.ddev.site/sitepackage/new/
+    b: /styleguide/example/get-sitepackage

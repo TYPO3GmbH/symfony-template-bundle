@@ -29,6 +29,10 @@ final class ChipDataProvider implements DemoDataProviderInterface
                 ['label' => 'Closed', 'count' => 128, 'active' => false, 'closed' => true],
             ],
             'trackers' => ['Bug', 'Feature', 'Task', 'Story', 'Epic'],
+            'facts' => [
+                ['label' => '1 hour', 'time' => true],
+                ['label' => 'PHP, Twig', 'time' => false],
+            ],
             'versions' => [
                 ['value' => '12.4', 'checked' => false],
                 ['value' => '13.4', 'checked' => true],

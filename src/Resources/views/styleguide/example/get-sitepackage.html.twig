@@ -19,52 +19,56 @@
         <h2>Configuration</h2>
         <form action="#" novalidate>
             <div class="form-group">
-                <label for="sitepackage-base" class="form-label required">Base package</label>
-                <select id="sitepackage-base" class="form-select">
-                    {% for package in basePackages %}<option value="{{ package.value }}">{{ package.label }}</option>{% endfor %}
-                </select>
+                <legend class="form-label col-form-label required">Base Package</legend>
+                {% for package in basePackages %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="sitepackage-base-{{ loop.index0 }}" name="base_package" value="{{ package.value }}"{{ loop.first ? ' checked' }}>
+                        <label class="form-check-label required" for="sitepackage-base-{{ loop.index0 }}">{{ package.label }}</label>
+                    </div>
+                {% endfor %}
             </div>
             <div class="form-group">
-                <label for="sitepackage-version" class="form-label required">TYPO3 version</label>
-                <select id="sitepackage-version" class="form-select">
-                    {% for version in typo3Versions %}<option value="{{ version }}">{{ version }}</option>{% endfor %}
-                </select>
+                <legend class="form-label col-form-label required">TYPO3 Version</legend>
+                {% for version in typo3Versions %}
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" id="sitepackage-version-{{ loop.index0 }}" name="typo3_version" value="{{ version }}"{{ loop.first ? ' checked' }}>
+                        <label class="form-check-label required" for="sitepackage-version-{{ loop.index0 }}">{{ version }}</label>
+                    </div>
+                {% endfor %}
             </div>
             <div class="form-group">
                 <label for="sitepackage-title" class="form-label required">Title</label>
-                <input type="text" class="form-control" id="sitepackage-title" aria-describedby="sitepackage-title-help" value="My Site Package">
-                <div id="sitepackage-title-help" class="form-text">The title of the extension, shown in the Extension Manager.</div>
+                <input type="text" class="form-control" id="sitepackage-title" placeholder="My Site Package">
             </div>
             <div class="form-group">
                 <label for="sitepackage-description" class="form-label">Description</label>
-                <textarea class="form-control" id="sitepackage-description" rows="3" placeholder="A site package for the relaunch of example.org"></textarea>
+                <textarea class="form-control" id="sitepackage-description" rows="3" placeholder="Optional description for the use of this Site Package"></textarea>
             </div>
             <div class="form-group">
                 <label for="sitepackage-repository" class="form-label">Repository URL</label>
-                <input type="url" class="form-control" id="sitepackage-repository" aria-describedby="sitepackage-repository-help" placeholder="https://github.com/example/my-site-package">
-                <div id="sitepackage-repository-help" class="form-text">Where the code of the site package will live, if you know it already.</div>
+                <input type="text" class="form-control" id="sitepackage-repository" placeholder="https://github.com/username/my_sitepackage">
             </div>
-            <fieldset class="form-group">
-                <legend class="h3">Author</legend>
+            <div class="form-group">
+                <legend class="form-label col-form-label required">Author</legend>
                 <div class="form-group">
                     <label for="sitepackage-author-name" class="form-label required">Name</label>
-                    <input type="text" class="form-control" id="sitepackage-author-name" value="Jane Doe">
+                    <input type="text" class="form-control" id="sitepackage-author-name" placeholder="John Doe">
                 </div>
                 <div class="form-group">
-                    <label for="sitepackage-author-email" class="form-label required">Email address</label>
-                    <input type="email" class="form-control" id="sitepackage-author-email" value="jane.doe@example.org">
+                    <label for="sitepackage-author-email" class="form-label required">Email</label>
+                    <input type="email" class="form-control" id="sitepackage-author-email" placeholder="john.doe@example.com">
                 </div>
                 <div class="form-group">
-                    <label for="sitepackage-author-company" class="form-label">Company</label>
-                    <input type="text" class="form-control" id="sitepackage-author-company" value="Example Agency GmbH">
+                    <label for="sitepackage-author-company" class="form-label required">Company</label>
+                    <input type="text" class="form-control" id="sitepackage-author-company" placeholder="Company Inc.">
                 </div>
                 <div class="form-group">
-                    <label for="sitepackage-author-homepage" class="form-label">Homepage</label>
-                    <input type="url" class="form-control" id="sitepackage-author-homepage" value="https://example.org">
+                    <label for="sitepackage-author-homepage" class="form-label required">Homepage</label>
+                    <input type="text" class="form-control" id="sitepackage-author-homepage" placeholder="https://www.example.com">
                 </div>
-            </fieldset>
+            </div>
             <div class="form-group">
-                <button type="submit" class="btn btn-primary">Create site package</button>
+                <button type="submit" class="btn btn-primary">Create SitePackage</button>
             </div>
         </form>
     {% endframe %}

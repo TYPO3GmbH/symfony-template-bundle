@@ -20,26 +20,28 @@ final class ExampleGetReleasesDataProvider implements DemoDataProviderInterface
 
     public function getData(): array
     {
-        $releases = [];
-        $rows = [
-            [37, '2026-10-14', 'regular'], [36, '2026-08-26', 'security'], [35, '2026-07-08', 'regular'],
-            [34, '2026-05-20', 'regular'], [33, '2026-04-14', 'security'], [32, '2026-03-04', 'regular'],
-            [31, '2026-01-21', 'regular'], [30, '2025-12-09', 'security'], [29, '2025-10-29', 'regular'],
-            [28, '2025-09-17', 'regular'], [27, '2025-08-05', 'security'], [26, '2025-06-25', 'regular'],
-        ];
-        foreach ($rows as [$patch, $date, $type]) {
-            $releases[] = ['version' => '12.4.' . $patch, 'date' => $date, 'type' => $type];
-        }
-
         return [
-            'current' => ['major' => 12, 'title' => 'TYPO3 12 LTS', 'subtitle' => 'Long term support until April 2026, extended support (ELTS) until April 2029'],
+            'current' => ['major' => 9, 'title' => 'TYPO3 9', 'subtitle' => 'Aut commodi quos quas enim accusantium.[SUBTITLE]'],
             'activeVersions' => [
-                ['version' => 14, 'title' => 'TYPO3 14 LTS'],
-                ['version' => 13, 'title' => 'TYPO3 13 LTS'],
-                ['version' => 12, 'title' => 'TYPO3 12 LTS'],
-                ['version' => 11, 'title' => 'TYPO3 11 ELTS'],
+                ['version' => 10, 'title' => 'TYPO3 10'],
+                ['version' => 9, 'title' => 'TYPO3 9'],
+                ['version' => 8, 'title' => 'TYPO3 8'],
+                ['version' => '6.2', 'title' => 'TYPO3 6.2'],
             ],
-            'releases' => $releases,
+            'releases' => [
+                ['version' => '9.5.10', 'date' => '04.11.2028', 'type' => 'security'],
+                ['version' => '9.5.5', 'date' => '04.08.2027', 'type' => 'regular'],
+                ['version' => '9.5.0', 'date' => '04.05.2026', 'type' => 'security'],
+                ['version' => '9.3.2', 'date' => '04.11.2026', 'type' => 'development'],
+                ['version' => '9.2.8', 'date' => '04.05.2028', 'type' => 'regular'],
+                ['version' => '9.2.3', 'date' => '04.02.2027', 'type' => 'security'],
+                ['version' => '9.1.6', 'date' => '04.11.2027', 'type' => 'development'],
+                ['version' => '9.1.4', 'date' => '04.05.2027', 'type' => 'development'],
+                ['version' => '9.1.1', 'date' => '04.08.2026', 'type' => 'development'],
+                ['version' => '9.0.11', 'date' => '04.02.2029', 'type' => 'security'],
+                ['version' => '9.0.9', 'date' => '04.08.2028', 'type' => 'development'],
+                ['version' => '9.0.7', 'date' => '04.02.2028', 'type' => 'regular'],
+            ],
         ];
     }
 }

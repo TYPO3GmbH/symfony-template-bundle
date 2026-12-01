@@ -18,4 +18,9 @@
         description: '<code>.kanban-column-empty</code> stands in for the cards. <code>.is-stuck</code> on the title marks that it sticks to the top while the cards scroll by; the application sets it.',
         plain: true,
     }) }}
+    {{ styleguide_demo('kanban/states', {
+        title: 'Column states',
+        description: '<code>.is-&lt;tone&gt;</code> on a <code>.kanban-column</code> puts a dot in the color of a $ui-tones tone before its title; on <code>.kanban-card-strip</code> it does the same for the state of the change. For a board as wide as the window, put <code>.kanban-page</code> around its head and the board, or <code>.is-wide</code> on <code>.kanban</code>; see the sprint board example.',
+        plain: true,
+    }) }}
 {% endblock %}

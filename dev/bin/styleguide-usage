@@ -1,0 +1,52 @@
+#!/usr/bin/env php
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+/*
+ * Scans the applications for the components of the styleguide and writes
+ * where they are used to src/Resources/config/styleguide/usage.json, see
+ * T3G\Bundle\TemplateBundle\Styleguide\Usage. Run it on the host, not in
+ * ddev, as the applications are folders beside the bundle:
+ *
+ *   php dev/bin/styleguide-usage [<folder of the applications>]
+ */
+
+use T3G\Bundle\TemplateBundle\Styleguide\Usage;
+
+require dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+$base = rtrim($argv[1] ?? dirname(__DIR__, 3), '/');
+$applications = [];
+foreach (Usage::APPLICATIONS as $application => $folder) {
+    if (is_dir($base . '/' . $folder . '/templates')) {
+        $applications[$application] = $base . '/' . $folder;
+    } else {
+        fwrite(STDERR, sprintf("Skipped %s: %s/%s/templates not found\n", $application, $base, $folder));
+    }
+}
+
+$components = Usage::scan($applications);
+$data = [
+    'applications' => array_keys($applications),
+    'components' => $components,
+];
+if (!is_dir(dirname(Usage::USAGE_FILE))) {
+    mkdir(dirname(Usage::USAGE_FILE), 0777, true);
+}
+file_put_contents(Usage::USAGE_FILE, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+
+foreach ($components as $key => $perApplication) {
+    $parts = [];
+    foreach ($perApplication as $application => $files) {
+        $bundle = count(array_filter($files, static fn (array $file): bool => 'bundle' === $file['via']));
+        $parts[] = sprintf('%s %d/%d', $application, $bundle, count($files) - $bundle);
+    }
+    printf("%-16s %s\n", $key, implode(', ', $parts));
+}
+printf("%d of %d components are used (bundle/own files).\n", count($components), count(Usage::SIGNATURES));

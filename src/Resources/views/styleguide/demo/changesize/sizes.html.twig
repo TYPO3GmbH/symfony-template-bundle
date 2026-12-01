@@ -1,0 +1,8 @@
+<div class="d-flex flex-column gap-2">
+    {% for change in changes %}
+        <span class="change-size" title="Lines changed">
+            <span class="is-added">+{{ change.added }}</span>
+            <span class="is-removed">&minus;{{ change.removed }}</span>
+        </span>
+    {% endfor %}
+</div>

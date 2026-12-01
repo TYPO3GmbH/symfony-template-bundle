@@ -11,7 +11,7 @@
         <div class="accordion-header card-header" id="accordion-heading-{{ id }}">
             <h4 class="accordion-title">
                 <a href="#accordion-{{ id }}" class="accordion-title-link{{ open ? '' : ' collapsed' }}" data-bs-toggle="collapse" data-bs-parent="#accordion-download" aria-expanded="{{ open ? 'true' : 'false' }}" aria-controls="accordion-{{ id }}">
-                    <span class="accordion-title-link-text">{{ title }}<br><small>{{ subtitle }}</small></span>
+                    <span class="accordion-title-link-text">{{ title }}<br><small>{{ subtitle|raw }}</small></span>
                     <span class="accordion-title-link-state"></span>
                 </a>
             </h4>
@@ -51,7 +51,7 @@
                     </div>
                 </div>
                 <div class="col-sm-auto mt-2 mt-sm-0">
-                    <a href="#" class="btn btn-primary">All v{{ current.major }} releases</a>
+                    <a href="#" class="btn btn-primary">All v{{ current.major }} Releases</a>
                 </div>
             </div>
         </form>
@@ -70,31 +70,50 @@
 
     {% frame with { id: 'version-download', title: 'Download' } %}
         <div class="accordion" id="accordion-download">
+            {% set body_ddev %}
+                <p><a href="#">DDEV</a> simplifies integrating the power and consistency of containerization into your workflows. Set up environments in minutes; switch contexts and projects quickly and easily; speed your time to deployment. DDEV handles the complexity. You get on with the valuable part of your job.</p>
+                <p><b>Before proceeding, make sure your DDEV installation is up-to-date.</b></p>
+                <p>In a new project folder using your favorite shell, run these lines:</p>
+                <pre><code>{{ current.ddevConfig }}
+ddev composer create-project --no-install "typo3/cms-base-distribution:{{ current.constraint }}"
+ddev composer install
+ddev typo3 install:setup
+ddev launch /typo3/</code></pre>
+                <div class="alert alert-warning" role="alert">
+                    <p class="font-weight-bold">Important note for Git Bash users on Windows using the default terminal MSYS2, don't forget to prepend winpty to interactive commands:</p>
+                    <pre><code>winpty ddev typo3 install:setup</code></pre>
+                </div>
+                <p>If you are experienced with Composer you can create your own composer.json and select the needed packages of TYPO3 via the <a href="#">Composer Helper</a>. Instead of the <code>ddev composer create</code> command above, run the command created with the Composer Helper prepended with <code>ddev</code>. E.g.:</p>
+                <pre><code>{{ current.ddevConfig }}
+ddev composer require "typo3/cms-core:{{ current.constraint }}" "typo3/minimal:{{ current.constraint }}" ...
+ddev typo3 install:setup (if the TYPO3 Console is installed)
+ddev launch /typo3/</code></pre>
+            {% endset %}
+            {{ ui.step('ddev', 'Set up a new project via DDEV and Composer', 'Highly recommended local development environment', body_ddev) }}
             {% set body_composer %}
-                <pre><code>composer create-project "typo3/cms-base-distribution:^{{ current.major }}" my-new-project</code></pre>
+                <pre><code>composer create-project "typo3/cms-base-distribution:{{ current.constraint }}" my-new-project</code></pre>
                 <p>If you are experienced with Composer you can create your own composer.json and select the needed packages of TYPO3 via the <a href="#">Composer Helper</a>.</p>
             {% endset %}
-            {{ ui.step('composer', 'Set up a new project via Composer', 'Using the command line', body_composer, true) }}
+            {{ ui.step('composer', 'Set up a new project via Composer', 'Using the command line', body_composer) }}
             {% set body_curl %}
                 <strong>Using wget</strong>
                 <pre>wget --content-disposition {{ current.baseUrl }}/{{ current.release }}</pre>
                 <strong>Using cURL (e.g., when wget fails with SSL error)</strong>
                 <pre>curl -L -o typo3_src.tgz {{ current.baseUrl }}/{{ current.release }}</pre>
-                <p>In case you are encountering SSL warnings (host name mismatch), please make sure that you are using a client that supports Server Name Indication (SNI).</p>
+                <p>In case you are encountering SSL warnings (host name mismatch), please make sure that you are using a client that supports Server Name Indication (SNI). This especially affects old versions of wget (before version 1.14).</p>
             {% endset %}
             {{ ui.step('curl', 'Download via wget/curl', 'Useful directly on your server', body_curl) }}
             {% set body_git %}
                 <pre>git clone https://github.com/typo3/typo3</pre>
-                <p>See also: <a href="#">TYPO3 contribution quick start</a></p>
+                <p>See also: <a href="#">TYPO3 contribution quick start: Get ready to contribute to TYPO3 in under 30 minutes!</a></p>
             {% endset %}
-            {{ ui.step('git', 'Download from source (Git)', 'For developing on TYPO3 Core (e.g. bugfixes)', body_git) }}
+            {{ ui.step('git', 'Download from Source (GIT)', 'For developing on TYPO3 Core (e.g. bugfixes)', body_git) }}
             {% set body_zip %}
                 <ul class="list-link">
                     {% for link in current.packages %}<li><a href="#">{{ link }}</a></li>{% endfor %}
                 </ul>
-                <p>See also: <a href="#">TYPO3 release integrity</a></p>
             {% endset %}
-            {{ ui.step('zip', 'Package download (tar.gz, zip, signatures)', 'The classic way', body_zip) }}
+            {{ ui.step('zip', 'Package Download (tar.gz, zip, signatures)', 'The <em>classic</em> way', body_zip) }}
         </div>
     {% endframe %}
 
@@ -107,13 +126,14 @@
                         {% for label, value in requirements %}
                             <tr>
                                 <th scope="row">{{ label }}</th>
-                                <td>{{ value }}</td>
+                                <td>{{ value|map(line => line|e)|join('<br>')|raw }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
         </div>
+        <p>TYPO3 has been tested to work on the platforms listed above. Further setups are conceivable. <a href="#">Let us know</a> which components we should add to the list.</p>
     {% endframe %}
 
     {% frame with { id: 'package-checksums', title: 'Checksums of TYPO3 ' ~ current.release } %}
@@ -126,8 +146,8 @@
 
     {% frame with { id: 'package-signatures', title: 'Package Signatures' } %}
         <p>
-            TYPO3 release packages (the downloadable tarballs and zip files) as well as Git tags are signed using PGP
-            signatures during the automated release process. Besides that, MD5 and SHA2-256 hashes are generated for
+            TYPO3 Release Packages (the downloadable tarballs and zip files) as well as Git tags are signed using PGP
+            signatures during the automated release process. Besides that, MD5 and SHA2-256 hashes are being generated for
             these files. Find more details on verifying signatures and hashes in the <a href="#">infrastructure guide</a>.
         </p>
         <p><a href="#">Download GPG signed release README.md file</a></p>

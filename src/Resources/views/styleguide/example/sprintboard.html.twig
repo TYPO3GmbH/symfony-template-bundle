@@ -11,7 +11,8 @@
 
 {% block body %}
     {# The head and the columns on one white ground, below the gray band of the breadcrumb #}
-    {% frame with {color: 'white'} %}
+    {% frame with {color: 'white', size: 'small'} %}
+        <div class="kanban-page pt-0">
         <header class="page-intro-bar">
             <div class="page-intro">
                 <h1 class="page-intro-title">
@@ -22,9 +23,9 @@
                 </h1>
                 <div class="page-intro-actions">
                     <span class="live-indicator">{{ board.updated }}</span>
-                    <nav class="view-tabs" aria-label="What the board shows">
+                    <nav class="toggle-group" aria-label="What the board shows">
                         {% for view in views %}
-                            <a href="#" class="view-tab{{ view.active ? ' is-active' }}"{{ view.active ? ' aria-current="page"' }}>{{ view.label }}</a>
+                            <a href="#" class="toggle-item{{ view.active ? ' is-active' }}"{{ view.active ? ' aria-current="page"' }}>{{ view.label }}</a>
                         {% endfor %}
                     </nav>
                     <form action="#" method="get">
@@ -35,6 +36,7 @@
                             {% endfor %}
                         </select>
                     </form>
+                    {% if trackers %}
                     <details class="details-menu details-menu-end">
                         <summary class="details-menu-button is-active">{{ icon('actions-filter') }} Trackers</summary>
                         <div class="details-menu-panel">
@@ -48,7 +50,8 @@
                             {% endfor %}
                         </div>
                     </details>
-                    <a class="btn btn-sm btn-default" href="#" title="Edit the board">{{ icon('actions-open') }}<span class="visually-hidden">Edit the board</span></a>
+                    {% endif %}
+                    <button type="button" class="btn btn-default btn-sm" title="Full screen">{{ icon('actions-window-maximize') }}<span class="visually-hidden">Full screen</span></button>
                 </div>
                 <p class="page-intro-summary">
                     <strong>{{ (done * 100 / total)|round }}%</strong> done &middot; {{ done }} of {{ total }} issues
@@ -57,60 +60,74 @@
         </header>
 
         <div class="segment-bar" aria-hidden="true">
-            {% for column in columns|filter(column => column.cards|length > 0) %}
-                <span class="segment segment-{{ column.color }}" style="flex-grow: {{ column.cards|length }}"></span>
+            {% for column in columns|filter(column => column.count > 0) %}
+                <span class="segment segment-{{ column.color }}" style="flex-grow: {{ column.count }}"></span>
             {% endfor %}
         </div>
 
         <div class="kanban">
             {% for column in columns %}
-                <section class="kanban-column" aria-labelledby="sprint-board-column-{{ column.key }}">
+                <section class="kanban-column is-{{ column.tone }}" aria-labelledby="sprint-board-column-{{ column.key }}">
                     <h2 class="kanban-column-title{{ column.stuck ? ' is-stuck' }}" id="sprint-board-column-{{ column.key }}">
-                        <span class="legend-swatch segment-{{ column.color }}" aria-hidden="true"></span>
                         {{ column.title }}
-                        <span class="kanban-column-count">{{ column.cards|length }}</span>
+                        <span class="kanban-column-count">{{ column.count }}</span>
                     </h2>
-                    {% if column.cards is empty %}
+                    {% if column.count == 0 %}
                         <p class="kanban-column-empty">Nothing here.</p>
                     {% else %}
-                        <ul class="kanban-cards">
-                            {% for card in column.cards %}
-                                <li>
-                                    <article class="kanban-card">
-                                        <p class="kanban-card-head">
-                                            <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
-                                            <span class="kanban-card-id">#{{ card.id }}</span>
-                                            <span class="kanban-card-category" title="Category">{{ card.category }}</span>
-                                        </p>
-                                        <h3 class="kanban-card-title"><a href="#" title="{{ card.subject }}">{{ card.subject }}</a></h3>
-                                        <p class="kanban-card-meta">
-                                            <span class="status-pill status-pill-{{ card.tone }}">{{ card.status }}</span>
-                                            {% if card.assignee %}
-                                                <span class="user" title="Assigned to {{ card.assignee }}">
-                                                    <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24"></span>
-                                                    <span class="user-name">{{ card.assignee }}</span>
-                                                </span>
+                        {% for group in [column.cards, column.more] %}
+                            {% if group %}
+                        <ul class="kanban-cards{{ loop.last ? ' show-more-rows' }}">
+                                {% for card in group %}
+                                    <li>
+                                        <article class="kanban-card">
+                                            <p class="kanban-card-head">
+                                                <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
+                                                <span class="kanban-card-id">#{{ card.id }}</span>
+                                                {% if card.category %}<span class="kanban-card-category" title="Category">{{ card.category }}</span>{% endif %}
+                                            </p>
+                                            <h3 class="kanban-card-title"><a href="#" title="{{ card.subject }}">{{ card.subject }}</a></h3>
+                                            <p class="kanban-card-meta">
+                                                <span class="status-pill status-pill-{{ card.tone }}">{{ card.status }}</span>
+                                                {% if card.assignee %}
+                                                    <span class="user" title="Assigned to {{ card.assignee }}">
+                                                        <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24"></span>
+                                                        <span class="user-name">{{ card.assignee }}</span>
+                                                    </span>
+                                                {% endif %}
+                                            </p>
+                                            {% if card.change %}
+                                                <a class="kanban-card-strip" href="#" title="Change {{ card.change.id }}">
+                                                    <span class="kanban-card-strip-state">{% if card.change.color %}<span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span>{% endif %}{{ card.change.state }}</span>
+                                                    <span class="status-pill status-pill-{{ card.change.cr_tone }} is-vote{{ card.change.cr_solid ? ' is-solid' }}" title="Code review">CR {{ card.change.cr }}</span>
+                                                    <span class="status-pill status-pill-{{ card.change.v_tone }} is-vote" title="Verified">V {{ card.change.v }}</span>
+                                                    <span class="kanban-card-strip-id">{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}</span>
+                                                </a>
                                             {% endif %}
-                                        </p>
-                                        {% if card.change %}
-                                            <a class="kanban-card-strip" href="#" title="Change {{ card.change.id }}">
-                                                <span class="kanban-card-strip-state"><span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span>{{ card.change.state }}</span>
-                                                <span class="status-pill status-pill-{{ card.change.cr_tone }} is-plain is-fixed" title="Code review">CR {{ card.change.cr }}</span>
-                                                <span class="status-pill status-pill-{{ card.change.v_tone }} is-plain is-fixed" title="Verified">V {{ card.change.v }}</span>
-                                                <span class="kanban-card-strip-id">{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}{% if card.change.branch != 'main' %} &middot; {{ card.change.branch }}{% endif %}</span>
-                                            </a>
-                                        {% endif %}
-                                    </article>
-                                </li>
-                            {% endfor %}
+                                        </article>
+                                    </li>
+                                {% endfor %}
                         </ul>
+                            {% endif %}
+                        {% endfor %}
+                        {% if column.more %}
+                            <details class="show-more">
+                                <summary>
+                                    <span class="show-more-closed">Show all {{ column.count }}</span>
+                                    <span class="show-more-open">Show less</span>
+                                    {{ icon('actions-chevron-down') }}
+                                </summary>
+                            </details>
+                        {% endif %}
                     {% endif %}
                 </section>
             {% endfor %}
         </div>
+        </div>
     {% endframe %}
 
     {# The overview of the other boards, as cards that lead to them #}
+    {% if others %}
     {% frame %}
         <section aria-labelledby="sprint-overview">
             <header class="section-heading">
@@ -140,4 +157,5 @@
             </div>
         </section>
     {% endframe %}
+    {% endif %}
 {% endblock %}

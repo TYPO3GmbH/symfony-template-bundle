@@ -76,8 +76,24 @@ npm run stylelint                 # lint SCSS
   `DemoDataProviderInterface` in `src/Styleguide/DataProvider/` with the key
   `<key>`. See the chip page as reference. Example pages work the same under
   `styleguide/example/` with the key `example/<name>`.
+- **Example pages mirror the live app:** an example page (for example the
+  Forger dashboard) must look exactly like the page of the live app it
+  shows, with no differences in layout, components, colors, tones, icons,
+  font sizes, or the elements in the headers. Before you change one, read
+  how the live app renders it (its templates and frontend code) and copy
+  that. Font sizes may use the nearest `$ui-font-size-*` token instead of
+  odd values. Keep the data as it is: don't change, shorten, or invent
+  content in the data provider. Derive presentation, such as an icon from
+  the kind of an entry, in the template.
 - **Styleguide status:** `/styleguide/status` shows which pages still lack
-  demos or a data provider; keep `Styleguide\Status::OPEN` up to date.
+  demos or a data provider; keep `Styleguide\Status::OPEN` up to date. Give
+  each item a `type` (bug, check, task) and, where it belongs to one page,
+  its `page` ("kanban", "example/sprintboard"): the page then shows it.
+- **Usage in the applications:** every component has a signature in
+  `Styleguide\Usage::SIGNATURES` (its classes, the own classes the
+  applications build it with, Twig/PHP patterns). After a change, run
+  `php dev/bin/styleguide-usage` on the host (the applications are folders
+  beside the bundle) and commit `src/Resources/config/styleguide/usage.json`.
 - **Styleguide pages** fill `{% block content %}`, never `body`. Their title
   comes from the `title` and `page_summary` blocks.
 - **UI styling:** new colours, radii and shadows use the `$ui-*` tokens in

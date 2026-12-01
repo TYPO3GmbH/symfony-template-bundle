@@ -19,27 +19,94 @@ use Twig\Environment;
 final class Status
 {
     /**
-     * Open work, kept by hand: remove an item once it is done.
+     * Open work, kept by hand: remove an item once it is done. "page" is the
+     * page it belongs to: the key of a component ("kanban") or "example/" and
+     * the key of an example ("example/sprintboard"); the page shows its items
+     * at the top. Without "page" an item belongs to the styleguide as a whole.
+     * "type" is "bug" (looks or works wrong), "check" (not looked at yet) or
+     * "task" (to build or to write).
      *
-     * @var list<array{area: string, title: string, note?: string}>
+     * @var list<array{type: string, area: string, title: string, page?: string, note?: string}>
      */
     public const array OPEN = [
-        ['area' => 'Components', 'title' => 'Add a detail page layout and a timeline', 'note' => 'The issue example uses Bootstrap columns and a row list for the history.'],
-        ['area' => 'Components', 'title' => 'Add a search field with options', 'note' => 'Search with "Include closed" as part of the field; the examples use an input group.'],
-        ['area' => 'Components', 'title' => 'Status pills with icons for marks and comments', 'note' => 'Regression, good first issue, unresolved comments.'],
-        ['area' => 'Examples', 'title' => 'Check the examples against Forger in the browser', 'note' => 'Dashboard and sprint board are done; system and year in review: details.'],
-        ['area' => 'Examples', 'title' => 'Add the My Work overview and reviews views'],
-        ['area' => 'Documentation', 'title' => 'Document the new component classes in README.md'],
-        ['area' => 'Forger', 'title' => 'Replace the own modules of Forger by the classes of the bundle', 'note' => 'Also remove its header code, the breadcrumb macro and App\\Menu\\Breadcrumb, and set breadcrumb.enabled.'],
-        ['area' => 'Release', 'title' => 'Release 7.2 and raise Navigation::CURRENT_VERSION afterwards'],
+        // Components
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'card', 'title' => '.card-grid lets content widen its columns', 'note' => 'The columns are 1fr without minmax(0, 1fr): a line that does not wrap pushes the grid out of its frame. Seen on Get involved, which now uses .info-cards.'],
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'breadcrumb', 'title' => 'A page cannot switch the breadcrumb off', 'note' => 'With breadcrumb.enabled every page without the block shows the trail of its menu item ("Home › Examples" on the get.typo3.org examples), and an empty block still renders the band.'],
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'kanban', 'title' => '.kanban-page is 100vw wide', 'note' => '100vw includes the scroll bar: with a visible scroll bar the page scrolls sideways.'],
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'kanban', 'title' => 'Card titles are underlined like text links', 'note' => 'In the demos the links of .kanban-card-title get the orange underline of the text links.'],
+        ['type' => 'task', 'area' => 'Components', 'page' => 'kanban', 'title' => 'Use .kanban-card-strip.is-<tone> in the examples', 'note' => 'The sprint board still marks the state of a change with legend-swatch segment-*.'],
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'aggregation', 'title' => 'Facets forget whether they are open', 'note' => 'aggregations.js only knows data-parent of Bootstrap 3; the facets of the issue list close again on every page.'],
+        ['type' => 'bug', 'area' => 'Components', 'page' => 'navigation', 'title' => 'The trail of the navigation page says "Navigation › Navigation"', 'note' => 'Group and page have the same name; leave the group out when it equals the page.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'navigation', 'title' => 'Check the More dropdown with group headings', 'note' => 'navbar-fit.js copies the headings of getHeader() into More; not looked at in the browser.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'detail', 'title' => 'Look at the detail page in the browser'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'timeline', 'title' => 'Look at the timeline in the browser', 'note' => 'Also the checkbox that shows the hidden entries and the earlier entries.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'searchfield', 'title' => 'Look at the search field in the browser'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'personsearch', 'title' => 'Try the person search in the browser', 'note' => 'personsearch.js is only checked for its syntax: typing, arrow keys, Enter, Escape, the static list and a URL.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'daypicker', 'title' => 'Try the day picker in the browser', 'note' => 'daypicker.js is only checked for its syntax: a day, a range, month and year view, keyboard, Show.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'changesize', 'title' => 'Look at the change size in the browser'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'timer', 'title' => 'Check the floating timer', 'note' => 'Scroll the timer out of sight: it should float at the top and turn red in the last five minutes.'],
+        // Examples: Forger
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/dashboard', 'title' => 'New contributors: parts of a row in another order', 'note' => 'Forger shows the status and the time elsewhere and the title before the tag.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/getinvolved', 'title' => 'Task rows: the id is in the meta line', 'note' => 'Forger puts the id before the subject.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/sprintboard', 'title' => 'Colors of the progress bar and the columns differ', 'note' => 'Forger: Open blue, In progress purple, In review yellow, Done green.'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/sprintboard', 'title' => 'The full screen button does nothing'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/issue', 'title' => 'Show the 72 messages of Gerrit behind the toggle', 'note' => 'The example has two hidden entries only.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/bycategory', 'title' => 'The total reads 1,563, Forger shows 1563'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/bymonth', 'title' => 'The total reads 1,563, Forger shows 1563'],
+        ['type' => 'check', 'area' => 'Examples', 'page' => 'example/system', 'title' => 'Compare with Forger in the browser', 'note' => 'Needs a login as admin; not in the visual comparison.'],
+        ['type' => 'check', 'area' => 'Examples', 'page' => 'example/yearreview', 'title' => 'Compare with Forger in the browser', 'note' => 'Needs a login as admin; not in the visual comparison.'],
+        ['type' => 'check', 'area' => 'Examples', 'page' => 'example/mywork', 'title' => 'Compare with Forger in the browser', 'note' => 'Needs a login; not in the visual comparison.'],
+        ['type' => 'task', 'area' => 'Examples', 'title' => 'Add the reviews views of My Work (Forger)'],
+        // Examples: get.typo3.org
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'The frames are gray, get.typo3.org shows them white', 'note' => 'The application sets theme.background: white. The same on all get.typo3.org examples.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => '"Questions about the TYPO3 CMS?" is part of the content', 'note' => 'get.typo3.org renders it in the block footer. The same on all get.typo3.org examples.'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'Images are missing', 'note' => 'The key visual of the hero, the AWS and GitLab images and the ELTS logo.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releasenotes', 'title' => 'The types of the changes are tag labels', 'note' => 'get.typo3.org writes them as text: "[TASK] ...".'],
+        ['type' => 'check', 'area' => 'Examples', 'page' => 'example/get-sitepackage-success', 'title' => 'Compare with get.typo3.org', 'note' => 'The page needs a form post; not in the visual comparison.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/mytypo3-elts-plans', 'title' => 'Past runtimes are no longer struck through', 'note' => 'Lost when the header moved to .card-header-info.'],
+        // Examples without the original at hand
+        ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the my.typo3.org examples with the application', 'note' => 'Every page needs a login; not in the visual comparison.'],
+        ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the exam examples with the application', 'note' => 'site-exam does not run locally; not in the visual comparison.'],
+        // Documentation, Forger, release
+        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the cards and tiles', 'note' => 'Info card (head, foot, grid), action banner, award tile, promo card, account summary, panel cards.'],
+        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document lists and data', 'note' => 'Row list, change list, timeline, detail page, kanban, data and count tables.'],
+        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document status and forms', 'note' => 'Status pill (votes), change size, timer, search field, person search, day picker, facets.'],
+        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the UI tokens', 'note' => '$ui-* colors, radii and shadows and the font sizes $ui-font-size, -sm and -lg.'],
+        ['type' => 'task', 'area' => 'Forger', 'title' => 'Replace the own modules of Forger by the classes of the bundle'],
+        ['type' => 'task', 'area' => 'Forger', 'title' => 'Remove the header code, the breadcrumb macro and App\\Menu\\Breadcrumb of Forger'],
+        ['type' => 'task', 'area' => 'Forger', 'title' => 'Set breadcrumb.enabled in Forger'],
+        ['type' => 'task', 'area' => 'Release', 'title' => 'Release 7.2 and raise Navigation::CURRENT_VERSION afterwards'],
     ];
+
+    /**
+     * The open items of a page, see OPEN, or of the styleguide as a whole.
+     *
+     * @return list<array{type: string, area: string, title: string, page?: string, note?: string}>
+     */
+    public static function getOpen(?string $page): array
+    {
+        return array_values(array_filter(
+            self::OPEN,
+            static fn (array $item): bool => ($item['page'] ?? null) === $page
+        ));
+    }
+
+    /**
+     * The key of a page as in OPEN: "<component>" or "example/<key>".
+     *
+     * @param array{key: string, isExample: bool} $entry
+     */
+    public static function pageKey(array $entry): string
+    {
+        return ($entry['isExample'] ? 'example/' : '') . $entry['key'];
+    }
 
     public function __construct(private readonly Environment $twig)
     {
     }
 
     /**
-     * @return array<string, list<array{entry: array<string, mixed>, template: bool, demos: bool, provider: bool}>>
+     * @return array<string, list<array{entry: array<string, mixed>, template: bool, demos: bool, provider: bool, open: list<array<string, string>>, usage: array<string, list<array<string, mixed>>>}>>
      */
     public function getPages(callable $hasProvider): array
     {
@@ -56,6 +123,8 @@ final class Status
                     'template' => $exists,
                     'demos' => $entry['isExample'] || str_contains($code, 'styleguide_demo('),
                     'provider' => $hasProvider($entry['isExample'] ? 'example/' . $entry['key'] : self::componentKey($entry['key'])),
+                    'open' => self::getOpen(self::pageKey($entry)),
+                    'usage' => $entry['isExample'] ? [] : Usage::get($entry['key']),
                 ];
             }
         }

@@ -45,6 +45,9 @@ final class Navigation
             'form' => ['label' => 'Form'],
             'optionswitch' => ['label' => 'Optionswitch'],
             'chip' => ['label' => 'Chip', 'since' => '7.2'],
+            'daypicker' => ['label' => 'Day picker', 'since' => '7.2'],
+            'personsearch' => ['label' => 'Person search', 'since' => '7.2'],
+            'searchfield' => ['label' => 'Search field', 'since' => '7.2'],
             'dialog' => ['label' => 'Dialog', 'since' => '7.2'],
             'livetoggle' => ['label' => 'Live toggle', 'since' => '7.2'],
             'choicecard' => ['label' => 'Choice card', 'since' => '7.2'],
@@ -52,6 +55,7 @@ final class Navigation
         'Status & feedback' => [
             'alert' => ['label' => 'Alert'],
             'badge' => ['label' => 'Badge'],
+            'changesize' => ['label' => 'Change size', 'since' => '7.2'],
             'timer' => ['label' => 'Timer', 'since' => '7.2'],
             'status' => ['label' => 'Status'],
             'statuspill' => ['label' => 'Status pill', 'since' => '7.2'],
@@ -65,6 +69,7 @@ final class Navigation
         ],
         'Cards & tiles' => [
             'card' => ['label' => 'Card'],
+            'detail' => ['label' => 'Detail page', 'since' => '7.2'],
             'infocard' => ['label' => 'Info card', 'since' => '7.2'],
             'linktile' => ['label' => 'Link tile', 'since' => '7.2'],
             'actionbanner' => ['label' => 'Action banner', 'since' => '7.2'],
@@ -81,6 +86,7 @@ final class Navigation
         ],
         'Lists & data' => [
             'rowlist' => ['label' => 'Row list', 'since' => '7.2'],
+            'timeline' => ['label' => 'Timeline', 'since' => '7.2'],
             'changelist' => ['label' => 'Change list', 'since' => '7.2'],
             'table' => ['label' => 'Table', 'since' => '7.2'],
             'datatable' => ['label' => 'DataTable'],

@@ -55,6 +55,13 @@ final class KanbanDataProvider implements DemoDataProviderInterface
                     ],
                 ],
             ],
+            'states' => [
+                ['title' => 'Blocked', 'tone' => 'danger', 'count' => 3],
+                ['title' => 'Open', 'tone' => 'info', 'count' => 35],
+                ['title' => 'In progress', 'tone' => 'purple', 'count' => 1],
+                ['title' => 'In review', 'tone' => 'warning', 'count' => 28],
+                ['title' => 'Done', 'tone' => 'success', 'count' => 18],
+            ],
             'cards' => [
                 ['id' => 105298, 'category' => 'DataHandler', 'title' => 'Copying a page with workspaces keeps the wrong language overlay', 'tracker' => 'Bug', 'status' => 'In progress', 'tone' => 'info', 'assignee' => 'Mira Svensson', 'updated' => '2 hours ago', 'change' => null],
                 ['id' => 105366, 'category' => 'Indexed Search', 'title' => 'Migrate the search form to Fluid components', 'tracker' => 'Task', 'status' => 'Under review', 'tone' => 'warning', 'assignee' => 'Tomas Novak', 'updated' => 'yesterday', 'change' => ['state' => 'Ready to merge', 'tone' => 'info', 'id' => '#88214']],

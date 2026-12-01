@@ -1,10 +1,5 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
-{% block title %}Dashboard    {{ styleguide_demo('dashboard/news', {
-        title: 'List with thumbnails',
-        plain: true,
-        description: '<code>.dashboard-list-entry-image</code> puts a thumbnail at the start of an entry; <code>.dashboard-list-entry-external</code> marks a link to another site.',
-    }) }}
-{% endblock %}
+{% block title %}Dashboard{% endblock %}
 {% block page_summary %}A 12-column grid of items with titles, lists and actions for overview pages.{% endblock %}
 
 {% block content %}
@@ -17,6 +12,11 @@
         title: 'Simple',
         plain: true,
         description: 'A single item with <code>.dashboard-item-body</code> and <code>.dashboard-item-footer</code> with a <code>.dashboard-item-footer-link</code>.',
+    }) }}
+    {{ styleguide_demo('dashboard/news', {
+        title: 'List with thumbnails',
+        plain: true,
+        description: '<code>.dashboard-list-entry-image</code> puts a thumbnail at the start of an entry; <code>.dashboard-list-entry-external</code> marks a link to another site.',
     }) }}
     {{ styleguide_demo('dashboard/rowspan', {
         title: 'Row span',
@@ -47,5 +47,15 @@
         title: 'Severity',
         plain: true,
         description: '<code>.dashboard-item-severity-&lt;color&gt;</code> sets the color of the icon in the title.',
+    }) }}
+    {{ styleguide_demo('dashboard/promotion', {
+        title: 'Promotion',
+        plain: true,
+        description: '<code>.dashboard-promotion</code> fills an item with <code>.dashboard-promotion-widget</code>: a dark teaser with <code>-title</code>, <code>-subline</code>, <code>-copy</code> and <code>-actions</code>, the <code>-image</code> goes beside the text once the item is 540px wide. <code>.dashboard-promotion-analytics</code> is the navy variant.',
+    }) }}
+    {{ styleguide_demo('dashboard/certification', {
+        title: 'Certifications',
+        plain: true,
+        description: '<code>.dashboard-certification</code> in an item with <code>.dashboard-certification-widget</code>: an <code>-intro</code> and a <code>-grid</code> of award tiles, below the intro and from xl on beside it.',
     }) }}
 {% endblock %}

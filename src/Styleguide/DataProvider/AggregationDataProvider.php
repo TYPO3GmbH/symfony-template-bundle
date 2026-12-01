@@ -21,6 +21,22 @@ final class AggregationDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'authors' => [
+                ['name' => 'Benni Mack', 'key' => 'benni', 'count' => 53],
+                ['name' => 'Sybille Peters', 'key' => 'sybille', 'count' => 42],
+                ['name' => 'Lina Wolf', 'key' => 'lina', 'count' => 41],
+                ['name' => 'Oliver Hader', 'key' => 'oliver', 'count' => 36],
+            ],
+            'peopleJson' => json_encode([
+                ['name' => 'Benni Mack', 'key' => 'benni', 'count' => 53],
+                ['name' => 'Benjamin Franzke', 'key' => 'franzke', 'count' => 36],
+                ['name' => 'Sybille Peters', 'key' => 'sybille', 'count' => 42],
+                ['name' => 'Lina Wolf', 'key' => 'lina', 'count' => 41],
+                ['name' => 'Oliver Hader', 'key' => 'oliver', 'count' => 36],
+                ['name' => 'Oli Bartsch', 'key' => 'oli', 'count' => 30],
+            ], JSON_THROW_ON_ERROR),
+            'paths' => ['typo3/sysext/backend/Classes/Controller', 'typo3/sysext/core/Documentation/Changelog'],
+            'today' => date('Y-m-d'),
             'aggregations' => [
                 [
                     'title' => 'Version',

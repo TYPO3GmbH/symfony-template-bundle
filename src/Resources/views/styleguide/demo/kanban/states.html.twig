@@ -1,0 +1,11 @@
+<div class="kanban">
+    {% for column in states %}
+        <section class="kanban-column is-{{ column.tone }}" aria-label="{{ column.title }}">
+            <h3 class="kanban-column-title">
+                {{ column.title }}
+                <span class="kanban-column-count">{{ column.count }}</span>
+            </h3>
+            <p class="kanban-column-empty">Nothing here yet</p>
+        </section>
+    {% endfor %}
+</div>

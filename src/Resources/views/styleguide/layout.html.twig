@@ -63,6 +63,12 @@
             </span>
         {% endif %}
     </header>
+    {% if styleguideCurrent and not styleguideCurrent.isExample and styleguide_has_usage(styleguideCurrent.key) %}
+        {% include '@Template/styleguide/_usage.html.twig' with {usage: styleguide_usage(styleguideCurrent.key)} only %}
+    {% endif %}
+    {% if styleguideCurrent %}
+        {% include '@Template/styleguide/_open.html.twig' with {items: styleguide_open((styleguideCurrent.isExample ? 'example/' : '') ~ styleguideCurrent.key)} only %}
+    {% endif %}
     {% block content %}{% endblock %}
 {% endblock %}
 

@@ -22,10 +22,10 @@ final class StattileDataProvider implements DemoDataProviderInterface
     {
         return [
             'tiles' => [
-                ['label' => 'Open issues', 'value' => '1,284', 'note' => '32 new this week', 'accent' => 'primary'],
-                ['label' => 'Open reviews', 'value' => '216', 'note' => '18 ready to merge', 'accent' => 'info'],
-                ['label' => 'Needs attention', 'value' => '47', 'note' => 'Stale for more than 30 days', 'accent' => 'warning'],
-                ['label' => 'Merged this month', 'value' => '389', 'note' => '12% more than last month', 'accent' => 'success'],
+                ['label' => 'Open issues', 'value' => '1,284', 'note' => '32 new this week'],
+                ['label' => 'Open reviews', 'value' => '216', 'note' => '18 ready to merge'],
+                ['label' => 'Needs attention', 'value' => '47', 'note' => 'Stale for more than 30 days'],
+                ['label' => 'Merged this month', 'value' => '389', 'note' => '12% more than last month'],
             ],
             'plainTiles' => [
                 ['label' => 'Contributors', 'value' => '312', 'note' => 'In the last 90 days'],

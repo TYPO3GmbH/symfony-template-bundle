@@ -1,19 +1,15 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
-{% block title %}Card    {{ styleguide_demo('card/inverse', {
-        title: 'Inverse',
-        description: '<code>.card-inverse</code>: a dark card that stands out among light ones, for example the recommended one.',
-    }) }}
-    {{ styleguide_demo('card/headerinfo', {
-        title: 'Header with facts',
-        description: '<code>.card-header-info</code> beside <code>.card-header-title</code> lists small facts on the right, one per line; below sm they move under the title.',
-    }) }}
-{% endblock %}
+{% block title %}Card{% endblock %}
 {% block page_summary %}Container for related content, with optional sidebar, image, badge, header and footer.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('card/simple', {
         title: 'Simple',
         description: '<code>.card</code> with <code>.card-body</code>, <code>.card-title</code> and <code>.card-text</code>.',
+    }) }}
+    {{ styleguide_demo('card/inverse', {
+        title: 'Inverse',
+        description: '<code>.card-inverse</code>: a dark card that stands out among light ones, for example the recommended one.',
     }) }}
     {{ styleguide_demo('card/sidebar', {
         title: 'Sidebar',
@@ -38,6 +34,10 @@
     {{ styleguide_demo('card/headerblend', {
         title: 'Header blend',
         description: '<code>.card-header-blend</code> removes the background and the border of the header.',
+    }) }}
+    {{ styleguide_demo('card/headerinfo', {
+        title: 'Header with facts',
+        description: '<code>.card-header-info</code> beside <code>.card-header-title</code> lists small facts on the right, one per line; below sm they move under the title.',
     }) }}
     {{ styleguide_demo('card/headerform', {
         title: 'Header with form',

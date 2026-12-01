@@ -193,3 +193,52 @@
     flex-basis: 100%;
     color: $ui-text-subtle;
 }
+
+// A board as wide as the window, out of the container of the page: put it
+// around the head and the board of a page, or on .kanban itself.
+//
+//   <div class="kanban-page">
+//       <h1>Board</h1>
+//       <div class="kanban">...</div>
+//   </div>
+.kanban-page,
+.kanban.is-wide {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-right: 1.25rem;
+    padding-left: 1.25rem;
+}
+.kanban-page {
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    background: $ui-surface;
+}
+// The state of a column: a dot in the color of a tone before its title.
+//
+//   <section class="kanban-column is-warning">
+//       <h2 class="kanban-column-title">In review ...</h2>
+@each $name, $tone in $ui-tones {
+    .kanban-column.is-#{$name},
+    .kanban-card-strip.is-#{$name} {
+        --kanban-accent: #{nth($tone, 1)};
+    }
+}
+.kanban-column[class*="is-"] {
+    .kanban-column-title:before {
+        flex: none;
+        width: .65rem;
+        height: .65rem;
+        border-radius: 50%;
+        background: var(--kanban-accent, $ui-text-subtle);
+        content: "";
+    }
+}
+// The state of the linked change gets the dot, too
+.kanban-card-strip[class*="is-"] .kanban-card-strip-state:before {
+    width: .65rem;
+    height: .65rem;
+    border-radius: 50%;
+    background: var(--kanban-accent, $ui-text-subtle);
+    content: "";
+}

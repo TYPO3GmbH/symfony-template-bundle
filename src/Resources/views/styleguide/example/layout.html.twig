@@ -15,6 +15,10 @@
             <span class="styleguide-example-bar-text">
                 {%- if pager %}{{ pager.group }} · {% endif %}{{ block('title') }} with made-up data
             </span>
+            {% set exampleOpen = styleguide_open('example/' ~ exampleName) %}
+            {% if exampleOpen is not empty %}
+                <a href="#example-open">{{ icon('actions-exclamation-triangle-alt') }} {{ exampleOpen|length }} open</a>
+            {% endif %}
             <a href="#example-source">{{ icon('actions-code') }} Source</a>
             <a href="{{ path('_template_styleguide') }}">{{ icon('actions-viewmode-tiles') }} Styleguide</a>
             {% if pager %}
@@ -38,6 +42,9 @@
 
 {% block footer %}
     {% frame with { color: 'lighter', rulerBefore: true } %}
+        <div id="example-open">
+            {% include '@Template/styleguide/_open.html.twig' with {items: styleguide_open('example/' ~ exampleName), title: 'Open on this example'} only %}
+        </div>
         <div id="example-source">
             {{ styleguide_demo('example/' ~ exampleName, {
                 title: 'Source of this example',

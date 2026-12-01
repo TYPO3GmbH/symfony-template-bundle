@@ -1,0 +1,279 @@
+//
+// Daypicker
+//
+// A small calendar to pick a day or a window of days: a month, Monday first.
+// The two ends of the window are dark, the days between them gray. Above the
+// month the first and the last day: a day clicked sets the one that is active.
+// The months and years open from the title. See assets/js/libs/daypicker.js,
+// which builds the markup below into an empty container.
+//
+//   <div class="daypicker" data-daypicker data-name="filters[created]"
+//        data-from="2026-11-10" data-to="2026-11-18" data-max="2026-12-01">
+//   </div>
+//
+//   .daypicker-ends > .daypicker-end (.is-active) > .daypicker-end-button
+//                                                  + .daypicker-clear
+//   .daypicker-head > .daypicker-turn, .daypicker-title, .daypicker-turn
+//   .daypicker-grid > .daypicker-weekday, .daypicker-day
+//                     (.is-outside .is-today .is-between .is-end)
+//   .daypicker-choices (.is-years) > button (.is-shown)
+//   .daypicker-foot > .daypicker-quick, .daypicker-submit
+//
+// `--day` sets the size of a day (2.25rem); the picker is seven of them wide.
+//
+.daypicker {
+    --day: 2.25rem;
+    width: calc(7 * var(--day));
+    max-width: 100%;
+}
+// The two ends of the window: the active one is the one a day clicked sets
+.daypicker-ends {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+    margin-bottom: .6rem;
+}
+.daypicker-end {
+    position: relative;
+    border: 1px solid $ui-border-strong;
+    border-radius: $ui-radius;
+    background: $ui-surface;
+    &:hover {
+        border-color: $ui-text-subtle;
+    }
+    &.is-active {
+        border-color: $ui-text-strong;
+        box-shadow: inset 0 0 0 1px $ui-text-strong;
+    }
+}
+.daypicker-end-button {
+    width: 100%;
+    padding: .35rem .6rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: $ui-text-strong;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 1px;
+    }
+    span {
+        display: block;
+        color: $ui-text-muted;
+        font-weight: 400;
+    }
+    // An end left open
+    em {
+        color: $ui-text-muted;
+        font-style: normal;
+        font-weight: 400;
+    }
+}
+// The cross that empties an end, in its upper corner
+.daypicker-clear {
+    position: absolute;
+    top: .2rem;
+    right: .2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+    cursor: pointer;
+    &:hover {
+        background: $ui-surface-muted;
+        color: $ui-text-strong;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+    }
+}
+.daypicker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+    button {
+        display: inline-flex;
+        gap: .25rem;
+        align-items: center;
+        justify-content: center;
+        height: var(--day);
+        border: 0;
+        border-radius: $ui-radius-pill;
+        background: transparent;
+        color: $ui-text-body;
+        cursor: pointer;
+        &:hover:not(:disabled) {
+            background: $ui-surface-muted;
+        }
+        &:disabled {
+            cursor: default;
+        }
+        &:focus-visible {
+            outline: 2px solid $ui-focus;
+        }
+    }
+}
+.daypicker-turn {
+    width: var(--day);
+    &:disabled {
+        opacity: .3;
+    }
+}
+// The month shown: it opens the months and the years
+.daypicker-title {
+    padding: 0 .75rem;
+    color: $ui-text;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+}
+.daypicker-grid {
+    display: grid;
+    grid-template-columns: repeat(7, var(--day));
+    row-gap: 2px;
+}
+.daypicker-weekday {
+    padding-bottom: .25rem;
+    color: $ui-text-muted;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+    text-align: center;
+}
+.daypicker-day {
+    height: var(--day);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $ui-text-strong;
+    font-size: $ui-font-size-sm;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    &.is-outside {
+        color: $ui-text-subtle;
+    }
+    &.is-today {
+        box-shadow: inset 0 0 0 1px $ui-text-subtle;
+    }
+    &:hover:not(:disabled) {
+        background: $ui-surface-muted;
+    }
+    // A band through the row: no gap between the days of a window
+    &.is-between {
+        border-radius: 0;
+        background: $ui-border;
+        color: $ui-text-strong;
+    }
+    &.is-end,
+    &.is-end:hover {
+        background: $ui-text-strong;
+        box-shadow: none;
+        color: #ffffff;
+        font-weight: 600;
+    }
+    &:disabled {
+        color: $ui-border-strong;
+        cursor: default;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 1px;
+    }
+}
+// The months of a year or the years to pick one, as high as the days: the
+// calendar keeps its size
+.daypicker-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: .25rem;
+    // As high as the weekdays and the six weeks of the days
+    height: calc(6 * var(--day) + 12px + 1.5rem);
+    overflow-y: auto;
+    &.is-years {
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-rows: minmax(2rem, 1fr);
+    }
+    button {
+        border: 0;
+        border-radius: $ui-radius;
+        background: transparent;
+        color: $ui-text-strong;
+        font-size: $ui-font-size-sm;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        &:hover:not(:disabled) {
+            background: $ui-surface-muted;
+        }
+        // Also under the pointer: the gray of a hover would hide its white name
+        &.is-shown,
+        &.is-shown:hover {
+            background: $ui-text-strong;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        &:disabled {
+            color: $ui-border-strong;
+            cursor: default;
+        }
+        &:focus-visible {
+            outline: 2px solid $ui-focus;
+            outline-offset: 1px;
+        }
+    }
+}
+// Below the calendar: today as the active end, and the button that shows the
+// window
+.daypicker-foot {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: .35rem;
+    margin-top: .6rem;
+}
+.daypicker-quick,
+.daypicker-submit {
+    padding: .45rem .6rem;
+    border: 1px solid $ui-text-strong;
+    border-radius: $ui-radius;
+    font-size: $ui-font-size-sm;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 2px;
+    }
+}
+.daypicker-quick {
+    border-color: $ui-border-strong;
+    background: $ui-surface;
+    color: $ui-text-strong;
+    &:hover:not(:disabled) {
+        border-color: $ui-text-subtle;
+    }
+    &:disabled {
+        color: $ui-text-subtle;
+        cursor: default;
+    }
+}
+.daypicker-submit {
+    background: $ui-text-strong;
+    color: #ffffff;
+    &:hover {
+        border-color: $ui-text-body;
+        background: $ui-text-body;
+    }
+}

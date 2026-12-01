@@ -1,0 +1,51 @@
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
+
+use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
+
+final class DetailDataProvider implements DemoDataProviderInterface
+{
+    public static function getKey(): string
+    {
+        return 'detail';
+    }
+
+    public function getData(): array
+    {
+        return [
+            'item' => [
+                'id' => 91089,
+                'title' => 'Edit single field of multiple rows forces unneeded reload in list view',
+                'tracker' => ['label' => 'Bug', 'tag' => 'bug'],
+                'status' => ['label' => 'Under Review', 'tone' => 'info'],
+                'author' => 'Jörg Velletti',
+                'created' => '6 years ago',
+                'updated' => '10 days ago',
+                'sections' => [
+                    [
+                        'title' => 'Description',
+                        'text' => [
+                            'Create a content element with translations, switch to the list view and edit one field of all of them.',
+                            'The popup asks for a refresh, although no other field of the record is visible.',
+                        ],
+                    ],
+                    ['title' => 'Subtasks', 'count' => 0, 'text' => []],
+                ],
+                'facts' => [
+                    ['label' => 'Priority', 'value' => 'Should have'],
+                    ['label' => 'Category', 'value' => 'Backend User Interface'],
+                    ['label' => 'Target version', 'value' => '14.3', 'note' => 'planned'],
+                ],
+                'tags' => ['tca', 'list-view'],
+            ],
+        ];
+    }
+}

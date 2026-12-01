@@ -1,0 +1,11 @@
+<form class="search-field" action="#" method="get" role="search">
+    <label class="visually-hidden" for="searchfield-default">Search words</label>
+    <div class="input-group">
+        <input type="search" id="searchfield-default" name="query" value="{{ query }}" class="form-control" placeholder="{{ placeholder }}">
+        <label class="input-group-text search-field-closed" title="{{ optionTitle }}">
+            <input class="form-check-input" type="checkbox" name="searchClosed" value="1">
+            {{ option }}
+        </label>
+        <button type="submit" class="btn btn-default" title="Search">{{ icon('actions-search') }}</button>
+    </div>
+</form>

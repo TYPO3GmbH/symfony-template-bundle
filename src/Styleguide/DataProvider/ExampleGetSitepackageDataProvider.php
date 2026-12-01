@@ -23,10 +23,10 @@ final class ExampleGetSitepackageDataProvider implements DemoDataProviderInterfa
         return [
             'basePackages' => [
                 ['value' => 'bootstrap_package', 'label' => 'Bootstrap Package'],
-                ['value' => 'fluid_styled_content', 'label' => 'Fluid Styled Content (minimal)'],
-                ['value' => 'camino', 'label' => 'Camino (default theme)'],
+                ['value' => 'fluid_styled_content', 'label' => 'Fluid Styled Content'],
+                ['value' => 'site_package_tutorial', 'label' => 'Site Package Tutorial (Educational)'],
             ],
-            'typo3Versions' => ['14.0', '13.4', '12.4'],
+            'typo3Versions' => ['14.3', '13.4', '12.4'],
         ];
     }
 }

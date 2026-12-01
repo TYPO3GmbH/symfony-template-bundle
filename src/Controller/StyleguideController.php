@@ -283,6 +283,54 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentDetail(): Response
+    {
+        return $this->render('@Template/styleguide/component/detail.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTimeline(): Response
+    {
+        return $this->render('@Template/styleguide/component/timeline.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSearchField(): Response
+    {
+        return $this->render('@Template/styleguide/component/searchfield.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentPersonSearch(): Response
+    {
+        return $this->render('@Template/styleguide/component/personsearch.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentDaypicker(): Response
+    {
+        return $this->render('@Template/styleguide/component/daypicker.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentChangeSize(): Response
+    {
+        return $this->render('@Template/styleguide/component/changesize.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentAwardTile(): Response
     {
         return $this->render('@Template/styleguide/component/awardtile.html.twig');

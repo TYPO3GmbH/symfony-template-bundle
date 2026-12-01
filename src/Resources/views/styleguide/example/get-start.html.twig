@@ -31,9 +31,16 @@
                         <div class="card-body">
                             <p class="fs-6 fst-italic pb-1">* {{ version.hint }}</p>
                             <p>{{ version.text }}</p>
+                            {% if version.roadmapText is defined %}<p>{{ version.roadmapText }} <a href="#">roadmap</a>.</p>{% endif %}
                             <ul class="list-check">
                                 {% for feature in version.features %}<li>{{ feature }}</li>{% endfor %}
                             </ul>
+                            {% if version.alert is defined %}
+                                <div class="alert alert-danger">
+                                    <h2 class="h5 alert-heading">{{ version.alert.title }}</h2>
+                                    <p class="mb-0">{{ version.alert.text }}</p>
+                                </div>
+                            {% endif %}
                         </div>
                         <div class="card-footer">
                             <h5>System requirements</h5>
@@ -41,12 +48,14 @@
                                 {% for requirement in version.requirements %}<li>{{ requirement }}</li>{% endfor %}
                             </ul>
                             <a href="#">Detailed list of requirements</a>
-                            <hr>
-                            <h5>End of support</h5>
-                            <ul class="list-unstyled">
-                                <li>Free: <strong>{{ version.freeUntil }}</strong></li>
-                                <li>ELTS: <strong>{{ version.eltsUntil }}</strong></li>
-                            </ul>
+                            {% if version.freeUntil is defined %}
+                                <hr>
+                                <h5>End of support</h5>
+                                <ul class="list-unstyled">
+                                    <li>Free: <strong>{{ version.freeUntil }}</strong></li>
+                                    <li>ELTS: <strong>{{ version.eltsUntil }}</strong></li>
+                                </ul>
+                            {% endif %}
                             <hr>
                             <h5>Current version</h5>
                             <ul class="list-unstyled">
@@ -74,16 +83,16 @@
                             <h4 class="card-title">{{ version.title }}</h4>
                         </div>
                         <div class="card-footer">
-                            <h5>Supported until</h5>
+                            <h5>Supported Until</h5>
                             <ul class="list-unstyled">
                                 <li>Free: <strong>{{ version.freeUntil }}</strong></li>
                                 <li>ELTS: <strong>{{ version.eltsUntil }} <span class="text-warning">*</span></strong></li>
                             </ul>
                             <hr>
-                            <h5>Current version</h5>
+                            <h5>Current Version</h5>
                             <ul class="list-unstyled">
                                 <li>Version: <strong>{{ version.latest }}</strong></li>
-                                <li>Release date: <strong>{{ version.released }}</strong></li>
+                                <li>Release Date: <strong>{{ version.released }}</strong></li>
                             </ul>
                             <div class="d-flex gap-2 flex-wrap">
                                 <a href="#" class="btn btn-primary">Buy ELTS {{ version.major }}</a>
@@ -97,7 +106,7 @@
     {% endframe %}
     {% frame with { indent: true, center: true } %}
         <p><strong><span class="text-warning">*</span> Extended Long Term Support prolongs security and compliance support for your expired LTS version,
-            and keeps you legally compliant and up-to-date. ELTS support runs for up to 4 years per version, starting seamlessly on the day
+            and keeps you legally compliant and up-to-date. ELTS support runs for up to 4 years per version (4th year reserved for TYPO3 Partners), starting seamlessly on the day
             official community support for a given LTS version ends.</strong></p>
     {% endframe %}
 
@@ -114,13 +123,16 @@
         </p>
     {% endframe %}
     {% frame with { color: 'light' } %}
-        <div class="card-group-element card-group-element-align-center card-group-element-columns-2">
+        <div class="card-group-element card-group-element-align-center card-group-element-columns-3">
             {% for option in tryOptions %}
                 <div class="card-group-element-item">
                     <div class="card">
                         <div class="card-body">
-                            <h4 class="card-title">{{ option.title }}</h4>
-                            <p>{{ option.text }}</p>
+                            {% for paragraph in option.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+                            {% if option.gitlab is defined %}
+                                <p>To use the template, open <a href="#">Create from Template</a> on GitLab.com or path <code>/projects/new#create_from_template</code> on self-hosted GitLab installations. Then search for TYPO3.</p>
+                                <p><a href="#" class="small">{{ option.learnMore }}</a></p>
+                            {% endif %}
                         </div>
                         <div class="card-footer">
                             <a href="#" class="btn btn-primary"><span class="btn-text">{{ option.action }}</span></a>

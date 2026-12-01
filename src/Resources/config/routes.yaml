@@ -138,6 +138,30 @@ _template_styleguide_component_changelist:
   path: /styleguide/component/changelist
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChangeList
 
+_template_styleguide_component_detail:
+  path: /styleguide/component/detail
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentDetail
+
+_template_styleguide_component_timeline:
+  path: /styleguide/component/timeline
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTimeline
+
+_template_styleguide_component_searchfield:
+  path: /styleguide/component/searchfield
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSearchField
+
+_template_styleguide_component_personsearch:
+  path: /styleguide/component/personsearch
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPersonSearch
+
+_template_styleguide_component_daypicker:
+  path: /styleguide/component/daypicker
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentDaypicker
+
+_template_styleguide_component_changesize:
+  path: /styleguide/component/changesize
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChangeSize
+
 _template_styleguide_component_linktile:
   path: /styleguide/component/linktile
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLinkTile

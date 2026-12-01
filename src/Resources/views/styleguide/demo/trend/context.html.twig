@@ -1,6 +1,6 @@
 <div class="stat-tiles stat-tiles-3">
     {% for tile in tiles|slice(0, 3) %}
-        <div class="stat-tile has-sparkline stat-tile-accent-{{ tile.accent }}">
+        <div class="stat-tile has-sparkline">
             <span class="stat-tile-label">{{ tile.label }}</span>
             <span class="stat-tile-line">
                 <span class="stat-tile-value">{{ tile.value }}</span>
@@ -11,7 +11,6 @@
                 <polyline points="{{ tile.sparkline.line }}"></polyline>
                 {% if tile.sparkline.soFar %}<polyline class="is-so-far" points="{{ tile.sparkline.soFar }}"></polyline>{% endif %}
             </svg>
-            
         </div>
     {% endfor %}
 </div>

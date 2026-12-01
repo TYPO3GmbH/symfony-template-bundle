@@ -85,8 +85,8 @@
                             {% endif %}
                         </p>
                         <p class="chips">
-                            <span class="chip" title="What it takes">{{ task.time }}</span>
-                            <span class="chip" title="What you need">{{ task.skill }}</span>
+                            <span class="chip is-meta is-time" title="What it takes">{{ task.time }}</span>
+                            <span class="chip is-meta" title="What you need">{{ task.skill }}</span>
                         </p>
                         {% if task.items is empty %}
                             <p class="row-list-note">{{ task.empty }}</p>
@@ -98,11 +98,18 @@
                                             <span class="row-list-main">
                                                 <span class="row-list-title">{{ item.subject }}</span>
                                                 <span class="row-list-meta">
-                                                    <span class="row-list-id">{{ icon(item.icon) }}#{{ item.id }}</span>
-                                                    <span>{{ item.category }}</span>
+                                                    <span class="row-list-id">{{ icon(item.icon) }}{{ item.id }}</span>
+                                                    {% if item.owner is defined %}<span>{{ item.owner }}</span>{% endif %}
+                                                    {% if item.added is defined %}<span class="change-size" title="Lines changed"><span class="is-added">+{{ item.added }}</span><span class="is-removed">&minus;{{ item.removed }}</span></span>{% endif %}
+                                                    {% if item.votes ?? [] %}<span class="status-votes">{% for vote in item.votes %}<span class="status-pill status-pill-{{ '+' in vote ? 'success' : ('-' in vote ? 'danger' : 'neutral') }} is-vote{{ '+2' in vote or '-2' in vote ? ' is-solid' }}">{{ vote }}</span>{% endfor %}</span>{% endif %}
+                                                    {% if item.tracker ?? null %}<span class="tag-label tag-label-{{ item.severity }}">{{ item.tracker }}</span>{% endif %}
+                                                    {% if item.status ?? null %}<span class="status-pill status-pill-{{ item.tone }}">{{ item.status }}</span>{% endif %}
+                                                    {% if item.category is defined %}<span>{{ item.category }}</span>{% endif %}
+                                                    {% if item.version is defined %}<span>{{ item.version }}</span>{% endif %}
+                                                    {% for mark in item.marks ?? [] %}<span class="status-pill status-pill-orange is-plain">{{ mark }}</span>{% endfor %}
                                                 </span>
                                             </span>
-                                            <span class="row-list-aside"><span class="status-pill status-pill-{{ item.tone }}">{{ item.status }}</span></span>
+                                            <span class="row-list-aside"><time>{{ item.updated }}</time></span>
                                         </a>
                                     </li>
                                 {% endfor %}

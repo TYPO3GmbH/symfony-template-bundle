@@ -1,9 +1,46 @@
 //
-// Status
+// Badge
 //
+// A small filled label. The text must stay readable at its small size, so
+// colors keep white text and are darkened until they reach a contrast of
+// 4.5:1. Light colors such as warning keep dark text.
+//
+$badge-min-contrast-ratio: 4.5;
+$badge-light-luminance: .42;
+@function badge-background($color) {
+    @if luminance($color) > $badge-light-luminance {
+        @return $color;
+    }
+    $background: $color;
+    $step: 0;
+    @while contrast-ratio($background, $white) < $badge-min-contrast-ratio and $step < 20 {
+        $step: $step + 1;
+        $background: shade-color($color, $step * 5%);
+    }
+    @return $background;
+}
+@function badge-color($background) {
+    @if luminance($background) > $badge-light-luminance {
+        @return $ui-text-strong;
+    }
+    @return $white;
+}
+.badge {
+    --bs-badge-padding-y: .35em;
+    --bs-badge-padding-x: .6em;
+    --bs-badge-border-radius: .35rem;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    // Trim the text to the cap height, so it sits in the middle
+    @supports (text-box: trim-both cap alphabetic) {
+        --bs-badge-padding-y: .45em;
+        text-box: trim-both cap alphabetic;
+    }
+}
 @each $color, $value in $theme-colors {
+    $background: badge-background($value);
     .badge-#{$color} {
-        background-color: $value;
-        color: color-contrast($value);
+        background-color: $background;
+        color: badge-color($background);
     }
 }
