@@ -2,8 +2,9 @@
 // Trend
 //
 // Extends the stat tile with a change to the time before (.stat-tile-delta)
-// and a sparkline. .stat-tile.has-sparkline gives label, value line and
-// sparkline a row each, so the sparklines of a row of tiles line up. The
+// and a sparkline. .stat-tile.has-sparkline gives label, value line, an
+// optional .stat-tile-note and sparkline a row each, so the sparklines of
+// a row of tiles line up. The
 // line takes its color from --sparkline-color.
 //
 $trend-better: #137333;
@@ -13,6 +14,10 @@ $trend-worse: #c5221f;
     grid-template-rows: auto auto 2rem;
     gap: .5rem;
     align-content: start;
+}
+// A note below the value line takes a row of its own, above the sparkline
+.stat-tile.has-sparkline:has(> .stat-tile-note) {
+    grid-template-rows: auto auto auto 2rem;
 }
 // The value and its change on one line; on a narrow tile the change wraps
 // below the value instead of running out of the tile

@@ -193,6 +193,19 @@
     }
 }
 
+// A row at the end of a card, for example a .stat-tile-delta and a note
+// that sum up the figures above
+.chart-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    margin: 0;
+    .chart-card-note {
+        margin: 0;
+    }
+}
+
 //
 // Column pairs
 //

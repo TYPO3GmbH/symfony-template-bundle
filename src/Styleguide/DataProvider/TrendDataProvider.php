@@ -29,9 +29,9 @@ final class TrendDataProvider implements DemoDataProviderInterface
 
         return [
             'sparklines' => [
-                $this->sparkline([8, 12, 9, 15, 11, 18, 14, 20, 17, 22], 'var(--chart-1)'),
-                $this->sparkline([20, 18, 19, 14, 15, 11, 12, 8, 9, 5], '#137333'),
-                $this->sparkline([4, 6, 3, 7, 5, 9, 6, 10, 8, 3], 'var(--chart-2)', true),
+                self::sparkline([8, 12, 9, 15, 11, 18, 14, 20, 17, 22], 'var(--chart-1)'),
+                self::sparkline([20, 18, 19, 14, 15, 11, 12, 8, 9, 5], '#137333'),
+                self::sparkline([4, 6, 3, 7, 5, 9, 6, 10, 8, 3], 'var(--chart-2)', true),
             ],
             'tiles' => array_map(
                 fn (array $tile): array => [
@@ -40,7 +40,7 @@ final class TrendDataProvider implements DemoDataProviderInterface
                     'tone' => $tile['tone'],
                     'delta' => $tile['delta'],
                     'icon' => $tile['icon'],
-                    'sparkline' => $this->sparkline($tile['values'], $tile['color'], $tile['open']),
+                    'sparkline' => self::sparkline($tile['values'], $tile['color'], $tile['open']),
                 ],
                 $tiles,
             ),
@@ -49,13 +49,14 @@ final class TrendDataProvider implements DemoDataProviderInterface
 
     /**
      * Turns values into the points of a 100 x 30 box: the line, the area below
-     * it and, for a window that ends now, the dashed last bit.
+     * it and, for a window that ends now, the dashed last bit. The stat
+     * tile demos use it as well.
      *
      * @param list<int> $values
      *
      * @return array{color: string, line: string, area: string, soFar: ?string}
      */
-    private function sparkline(array $values, string $color, bool $soFar = false): array
+    public static function sparkline(array $values, string $color, bool $soFar = false): array
     {
         $max = max(1, ...$values);
         $min = min(0, ...$values);

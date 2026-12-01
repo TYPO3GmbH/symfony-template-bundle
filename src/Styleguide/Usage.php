@@ -90,7 +90,7 @@ final class Usage
         'badgeimage' => ['patterns' => ['/images\/badges\//'], 'own' => ['cert-badge', 'membership-badge']],
         'promocard' => ['bundle' => ['promo-card'], 'own' => ['dashboard-promotion', 'certification-bundle-widget', 'suite-hero', 'certification-subscription-teaser']],
         'accountsummary' => ['bundle' => ['account-summary'], 'own' => ['profile-dashboard-account', 'profile-header-item--user']],
-        'stattile' => ['bundle' => ['stat-tiles', 'stat-tile'], 'own' => ['overview-stats', 'overview-stat', 'system-figure', 'person-card-figure', 'stream-tiles', 'stream-figure', 'runs-stats', 'runs-stat', 'system-tile', 'board-preview-total']],
+        'stattile' => ['bundle' => ['stat-tiles', 'stat-tile'], 'own' => ['stream-exchange', 'overview-stats', 'overview-stat', 'system-figure', 'person-card-figure', 'stream-tiles', 'stream-figure', 'runs-stats', 'runs-stat', 'system-tile', 'board-preview-total']],
         'pricing' => ['bundle' => ['pricing', 'pricing-grid', 'pricing-items', 'pricing-item', 'pricing-option'], 'own' => ['simple-product-grid', 'suite-price']],
         'dashboard' => ['bundle' => ['dashboard', 'dashboard-item', 'dashboard-item-title', 'dashboard-item-body', 'dashboard-item-footer', 'dashboard-item-footer-link', 'dashboard-list', 'dashboard-actions']],
         'guide' => ['bundle' => ['guide']],

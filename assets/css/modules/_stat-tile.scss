@@ -17,6 +17,18 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+// Two tiles side by side inside a card, without a frame of their own, for
+// example what one gave and what one got: `.stat-tiles.is-inset`
+.stat-tiles.is-inset {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 1rem;
+    > .stat-tile {
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+    }
+}
 // Three in a row, for tiles with more in them
 .stat-tiles-3 {
     @include media-breakpoint-up(lg) {

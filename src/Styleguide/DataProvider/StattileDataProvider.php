@@ -21,6 +21,13 @@ final class StattileDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'inset' => [
+                'sides' => [
+                    ['label' => 'Given', 'title' => 'Changes of others you reviewed', 'value' => '46', 'tone' => 'better', 'delta' => '15%', 'icon' => 'actions-arrow-up', 'note' => 'changes · 112 votes and comments', 'sparkline' => TrendDataProvider::sparkline([3, 5, 4, 6, 2, 7, 5, 8, 6, 9, 7, 4], 'var(--chart-1)', true)],
+                    ['label' => 'Received', 'title' => 'Changes of yours others reviewed', 'value' => '31', 'tone' => 'neutral', 'delta' => '3%', 'icon' => 'actions-arrow-up', 'note' => 'changes · 64 votes and comments', 'sparkline' => TrendDataProvider::sparkline([2, 3, 4, 2, 3, 5, 3, 4, 2, 4, 3, 2], 'var(--chart-1)', true)],
+                ],
+                'balance' => ['label' => 'Giving', 'text' => 'You review 1.5× as many changes as others review of yours. Thank you!'],
+            ],
             'tiles' => [
                 ['label' => 'Open issues', 'value' => '1,284', 'note' => '32 new this week'],
                 ['label' => 'Open reviews', 'value' => '216', 'note' => '18 ready to merge'],
