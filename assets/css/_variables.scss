@@ -320,9 +320,10 @@ $form-check-input-border-radius: $border-radius-sm;
 // --------------------------------------------------
 $pagination-color:          #616161;
 $pagination-hover-color:    #313131;
-// White text on the orange needs the darker shade for a contrast of 4.5:1
-$pagination-active-bg:      $primary-dark;
-$pagination-active-border-color: $primary-dark;
+// The orange of the brand: white on it is the exception to the contrast
+// rule (see AGENTS.md)
+$pagination-active-bg:      $primary;
+$pagination-active-border-color: $primary;
 
 //
 // Cards
