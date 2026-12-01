@@ -36,8 +36,10 @@
 // in a fact as well, .detail-fact-note is a gray note after a value. .detail-section.is-flush lets
 // its content reach the edges of the panel, for example a list. Anything else directly in .detail,
 // such as a .notice above the header, stands inset like the content of the sections.
+// --detail-inset is that inset; the rows of a list in a flush section begin there, too.
 //
 .detail {
+    --detail-inset: 1.75rem;
     overflow: hidden;
     border: 1px solid $gray-100;
     border-radius: $border-radius-lg;
@@ -45,7 +47,7 @@
     box-shadow: $box-shadow-card;
     color: $body-color;
     > :not(.detail-header, .detail-body, .detail-section) {
-        margin: 1rem 1.75rem 0;
+        margin: 1rem var(--detail-inset) 0;
         &:last-child {
             margin-bottom: 1rem;
         }
@@ -57,7 +59,7 @@
     gap: 1rem 2rem;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 1.5rem 1.75rem 1.25rem;
+    padding: 1.5rem var(--detail-inset) 1.25rem;
     border-bottom: 1px solid $gray-100;
 }
 .detail-header-main {
@@ -159,13 +161,14 @@
     min-width: 0;
 }
 .detail-section {
-    padding: 1.25rem 1.75rem 1.5rem;
+    padding: 1.25rem var(--detail-inset) 1.5rem;
     & + & {
         border-top: 1px solid $gray-100;
     }
     // The content from edge to edge, only the title keeps the inset; a
     // framed content loses its frame at the edges of the panel
     &.is-flush {
+        --row-edge: var(--detail-inset);
         padding-inline: 0;
         padding-bottom: 0;
         > * {
@@ -175,7 +178,7 @@
             box-shadow: none;
         }
         > .detail-section-title {
-            margin-inline: 1.75rem;
+            margin-inline: var(--detail-inset);
         }
     }
 }
@@ -228,11 +231,14 @@
     }
 }
 // Facts: the label above the value, so long values have the whole width
+// Below the sections it begins where they do, beside them it is a
+// column with its own, smaller inset
 .detail-aside {
-    padding: 1.25rem 1.5rem 1.5rem;
+    padding: 1.25rem var(--detail-inset) 1.5rem;
     border-top: 1px solid $gray-100;
     background: $lighter;
     @media (min-width: 992px) {
+        padding-inline: 1.5rem;
         border-top: 0;
         border-left: 1px solid $gray-100;
     }

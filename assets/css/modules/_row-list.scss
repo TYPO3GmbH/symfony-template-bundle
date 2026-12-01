@@ -5,6 +5,9 @@
 // its own on a page, with round corners and a shadow. .is-flush sets it
 // inside a card: no frame, the rows in the width of the card.
 // .row-list-empty says that a list has no rows, in its place.
+// A container whose content stands inset, such as a flush section of a
+// .detail, sets --row-edge: the rows then begin and end where its other
+// content does.
 //
 .row-list {
     margin: 0;
@@ -22,7 +25,7 @@
     display: flex;
     gap: .875rem;
     align-items: center;
-    padding: 1rem;
+    padding: 1rem var(--row-edge, 1rem);
     font-size: $font-size-base;
 }
 a.row-list-item {
@@ -84,7 +87,7 @@ a.row-list-item {
     border-radius: $border-radius-lg;
     box-shadow: $box-shadow-card;
     .row-list-item {
-        padding: 1.25rem;
+        padding: 1.25rem var(--row-edge, 1.25rem);
     }
 }
 
@@ -99,7 +102,7 @@ a.row-list-item {
     grid-template-columns: minmax(0, 1fr) var(--row-aside-width, 15rem);
     gap: .5rem 1.5rem;
     align-items: start;
-    padding: 1.5rem;
+    padding: 1.5rem var(--row-edge, 1.5rem);
     font-size: $font-size-base;
     .row-list-main {
         gap: var(--row-line-gap);
@@ -287,9 +290,9 @@ a.row-list-item.is-current:focus-visible {
 // empty lead leaves no gap there.
 //
 @mixin row-list-lead-space($space) {
-    padding: $space 1rem $space $space;
+    padding: $space 1rem $space var(--row-edge, #{$space});
     @include media-breakpoint-down(sm) {
-        padding: $space $space 0;
+        padding: $space var(--row-edge, #{$space}) 0;
     }
 }
 .row-list > li:has(> .row-list-lead) {
@@ -347,14 +350,14 @@ a.row-list-item.is-current:focus-visible {
     flex-wrap: wrap;
     gap: .5rem;
     align-items: center;
-    padding: 0 1rem 1rem;
+    padding: 0 var(--row-edge, 1rem) 1rem;
     font-size: $font-size-sm;
 }
 .row-list-item-detailed ~ .row-list-sub {
-    padding: 0 1.5rem 1.5rem;
+    padding: 0 var(--row-edge, 1.5rem) 1.5rem;
 }
 .row-list-panel .row-list-sub {
-    padding: 0 1.25rem 1.25rem;
+    padding: 0 var(--row-edge, 1.25rem) 1.25rem;
 }
 .row-list > li > .row-list-item:has(+ .row-list-sub),
 .row-list-nested > .row-list-item:has(+ .row-list-sub) {
@@ -384,7 +387,7 @@ a.row-list-item.is-current:focus-visible {
 //
 .row-list-item.row-list-path {
     gap: 0;
-    padding: .5rem 1rem;
+    padding: .5rem var(--row-edge, 1rem);
     font-family: $font-family-monospace;
     font-size: $font-size-sm;
     white-space: nowrap;
