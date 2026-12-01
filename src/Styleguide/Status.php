@@ -30,6 +30,7 @@ final class Status
      */
     public const array OPEN = [
         // Components
+        ['type' => 'task', 'area' => 'Components', 'page' => 'example/statistics', 'title' => 'Give the charts of the statistics component pages', 'note' => '.line-chart, .net-chart, .calendar-heatmap, .share-meter, .chart-card-figure and .chart-card-totals are only shown in the Forger statistics example: they need pages with demos, data providers and usage signatures.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'card', 'title' => '.card-grid lets content widen its columns', 'note' => 'The columns are 1fr without minmax(0, 1fr): a line that does not wrap pushes the grid out of its frame. Seen on Get involved, which now uses .info-cards.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'breadcrumb', 'title' => 'A page cannot switch the breadcrumb off', 'note' => 'With breadcrumb.enabled every page without the block shows the trail of its menu item ("Home › Examples" on the get.typo3.org examples), and an empty block still renders the band.'],
         ['type' => 'bug', 'area' => 'Components', 'page' => 'kanban', 'title' => '.kanban-page is 100vw wide', 'note' => '100vw includes the scroll bar: with a visible scroll bar the page scrolls sideways.'],

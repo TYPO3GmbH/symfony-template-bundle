@@ -146,6 +146,7 @@ final class Navigation
             'bycategory' => ['label' => 'Issues by category', 'since' => '7.2', 'original' => '/issues/by-category'],
             'bymonth' => ['label' => 'Issues by month', 'since' => '7.2', 'original' => '/issues/by-month'],
             'yearreview' => ['label' => 'Year in review', 'since' => '7.2', 'original' => '/management/year/{year}'],
+            'statistics' => ['label' => 'Statistics', 'since' => '7.2', 'original' => '/statistics'],
             'system' => ['label' => 'System', 'since' => '7.2', 'original' => '/management/system'],
             'getinvolved' => ['label' => 'Get involved', 'since' => '7.2', 'original' => '/get-involved'],
             'reportissue' => ['label' => 'Report an issue', 'since' => '7.2', 'original' => '/report'],
