@@ -45,6 +45,10 @@ final class DashboardDataProvider implements DemoDataProviderInterface
                 ['icon' => 'actions-brand-discord', 'title' => 'Join Discord', 'subtitle' => 'Chat with 3,200 members', 'action' => 'Join'],
                 ['icon' => 'actions-brand-x', 'title' => 'Follow TYPO3', 'subtitle' => 'News and release announcements', 'action' => 'Follow'],
             ],
+            'accesses' => [
+                ['title' => 'Certification Bundle', 'subtitle' => 'Bundle of three exams', 'facts' => ['Used online exams' => '1 of 3', 'Passed exam' => 'TCCC'], 'pill' => ['label' => 'Valid until: Jun 30, 2027', 'tone' => 'warning'], 'note' => 'You choose the certification in the next step.', 'action' => 'Schedule', 'disabled' => false],
+                ['title' => 'TCCD', 'subtitle' => 'Single certification purchase', 'facts' => [], 'pill' => ['label' => 'Valid until: Jan 20, 2027', 'tone' => 'danger'], 'note' => 'Scheduling is unavailable while an exam of this type is in progress.', 'action' => 'Schedule', 'disabled' => true],
+            ],
             'promotions' => [
                 ['variant' => null, 'title' => 'Certification Bundle', 'subline' => 'All certifications. One purchase.', 'copy' => 'One price per person for all TCCx certifications, including mock exams and multiple attempts. Valid for two years.', 'link' => 'Get the Bundle'],
                 ['variant' => 'analytics', 'title' => 'TYPO3 Analytics', 'subline' => 'Cookieless tracking, native in TYPO3.', 'copy' => 'Privacy-first website analytics directly in your TYPO3 backend, without cookies or consent banners. Hosted in Germany.', 'link' => 'Discover TYPO3 Analytics'],

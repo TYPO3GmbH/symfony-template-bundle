@@ -50,6 +50,12 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-active-color: #{$white};
     --#{$prefix}btn-active-bg: #{$black};
     --#{$prefix}btn-active-border-color: #{$black};
+    // Disabled it stays a button to see: a gray ground, the border of a
+    // field and gray text, at full strength
+    --#{$prefix}btn-disabled-color: #{$gray-700};
+    --#{$prefix}btn-disabled-bg: #{$lighter};
+    --#{$prefix}btn-disabled-border-color: #{$input-border-color};
+    --#{$prefix}btn-disabled-opacity: 1;
 }
 .btn-notice,
 .btn-light,

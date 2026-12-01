@@ -68,6 +68,8 @@ $dashboard-grid-rowstart-fallbacks: (
     color: $dashboard-color;
     background-color: $dashboard-bg;
     overflow: hidden;
+    // The frame and the shadow of a card
+    border: 1px solid $card-border-color;
     box-shadow: $card-box-shadow;
     @each $name, $value in $theme-colors {
         &.dashboard-item-severity-#{$name} {
@@ -488,30 +490,29 @@ $dashboard-grid-rowstart-fallbacks: (
         margin-bottom: calc(var(--dashboard-padding) * -1);
     }
 }
+// An entry: its icon on the first line of the content, the content with a
+// title, its lines below and what belongs to it (a pill, a note), the
+// actions in the middle of its height. A light line parts the entries.
 .dashboard-actions-entry {
+    --dashboard-entry-line: 1.4;
     position: relative;
     display: flex;
-    padding: calc(var(--dashboard-padding) / 2) var(--dashboard-padding);
-    align-items: center;
+    padding: calc(var(--dashboard-padding) * .625) var(--dashboard-padding);
+    align-items: flex-start;
     color: inherit;
-    line-height: 1.2;
+    line-height: var(--dashboard-entry-line);
     gap: .75rem;
-    border-top: 1px solid darken($dashboard-list-hover-bg, 5%);
-    &:nth-child(odd) {
-        background-color: rgba(245, 245, 246, .5);
-    }
+    border-top: 1px solid $gray-100;
     &:last-child {
-        border-bottom: 1px solid darken($dashboard-list-hover-bg, 5%);
+        border-bottom: 1px solid $gray-100;
     }
     &:hover {
         text-decoration: none;
         color: $dashboard-list-hover-color;
     }
 }
-// An entry with sections (head, body, footer) keeps its icon at the top,
-// next to the title, instead of in the middle of all sections
+// An entry with sections (head, body, footer) has more room around it
 .dashboard-actions-entry:has(.dashboard-actions-entry-content-section) {
-    align-items: flex-start;
     padding-block: calc(var(--dashboard-padding) * .75);
 }
 .dashboard-actions-entry-content {
@@ -551,10 +552,49 @@ $dashboard-grid-rowstart-fallbacks: (
     font-size: $small-font-size;
     text-wrap: balance;
 }
+// What belongs to an entry below its lines: pills, a list of facts, a note
+.dashboard-actions-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    align-items: center;
+    margin: .5rem 0 0;
+}
+.dashboard-actions-entry-facts {
+    margin: .375rem 0 0;
+    padding-left: 1.125rem;
+    font-size: $small-font-size;
+}
+.dashboard-actions-entry-note {
+    margin: .5rem 0 0;
+    color: $gray-600;
+    font-size: $small-font-size;
+    text-wrap: pretty;
+}
 .dashboard-actions-entry-icon,
 .dashboard-actions-entry-actions {
     flex: 0 0 auto;
 }
+// A small icon stands in the middle of the first line, a large one begins
+// with it
 .dashboard-actions-entry-icon {
+    display: flex;
+    align-items: center;
+    min-height: calc(1em * var(--dashboard-entry-line));
     line-height: 1;
+}
+.dashboard-actions-entry-actions {
+    align-self: center;
+}
+// On a phone the actions go below the content, in line with it, so a wide
+// button does not squeeze the text beside it
+@include media-breakpoint-down(sm) {
+    .dashboard-actions-entry:has(> .dashboard-actions-entry-icon) {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        > .dashboard-actions-entry-actions {
+            grid-column: 2;
+            justify-self: start;
+        }
+    }
 }
