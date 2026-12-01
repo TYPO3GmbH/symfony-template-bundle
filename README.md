@@ -339,6 +339,12 @@ such as boards, set `pageIntroWidth` to one of the frame widths (`default`,
 {% set pageIntroWidth = 'full' %}
 ```
 
+The page intro sits outside the content of the page. A page that goes full
+screen, such as a board in `.kanban-page:fullscreen`, leaves out
+`page_title` and keeps its head inside the element that goes full screen,
+so the title and live state stay in sight; see the example "Sprint board"
+of the styleguide.
+
 ### `body`
 
 ```twig

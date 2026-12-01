@@ -7,7 +7,10 @@
 // meta line with labels and a foot; the strip at its end can show the
 // state of a linked change.
 //
+// Relative, so the absolute .visually-hidden texts of the cards stay in
+// the scroller and do not widen the page
 .kanban {
+    position: relative;
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
@@ -17,6 +20,7 @@
         grid-auto-columns: 15rem;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
+        scroll-padding-inline: 1.25rem;
     }
     @include media-breakpoint-down(sm) {
         grid-auto-columns: 85%;
@@ -196,6 +200,9 @@
     flex-basis: 100%;
     color: $gray-600;
 }
+.kanban-card-strip .status-votes {
+    margin-left: auto;
+}
 
 // A board as wide as the window, out of the container of the page: put it
 // around the head and the board of a page, or on .kanban itself.
@@ -211,6 +218,14 @@
     margin-left: calc(50% - 50vw);
     padding-right: 1.25rem;
     padding-left: 1.25rem;
+}
+// While the board scrolls sideways it runs to the edges of the window, and
+// its first and last column keep the space of the page from them
+.kanban-page .kanban {
+    @include media-breakpoint-down(xl) {
+        margin-inline: -1.25rem;
+        padding-inline: 1.25rem;
+    }
 }
 .kanban-page {
     padding-top: 1.5rem;
