@@ -8,14 +8,23 @@
 //
 //   <pre class="code-box">git fetch https://review.typo3.org/Packages/TYPO3.CMS refs/changes/42/91042/3</pre>
 //
-// .is-compact is as low as a .btn-xs beside it, for example a command and
-// its copy button. .is-plain drops the box and keeps the text, for example
-// a commit message in a section. Links in it are underlined like those of
-// a text. The text of users in .detail-text sets its <pre> the same way.
+// .is-plain drops the box and keeps the text, for example a commit message
+// in a section. Links in it are underlined like those of a text. The text
+// of users in .detail-text sets its <pre> the same way.
+//
+// Code to copy: .code-copy around the box and a .code-copy-button after it.
+// The button stands in the upper right corner of the box, which keeps the
+// room for it free; with data-copy-code it copies the code and says so.
+//
+//   <div class="code-copy">
+//     <pre class="code-box">git fetch ...</pre>
+//     <button type="button" class="code-copy-button" data-copy-code>{{ icon('actions-clipboard') }}<span>Copy</span></button>
+//   </div>
 //
 @mixin code-box {
     display: block;
     padding: .75rem 1rem;
+    border: 1px solid $gray-100;
     border-radius: $border-radius;
     background: $lighter;
     color: $body-color;
@@ -40,13 +49,66 @@
             text-decoration-color: currentColor;
         }
     }
-    &.is-compact {
-        padding: .375rem .625rem;
-    }
     &.is-plain {
         padding: 0;
+        border: 0;
         border-radius: 0;
         background: none;
+    }
+}
+.code-copy {
+    position: relative;
+    // The room of the button, so no line runs below it
+    > pre {
+        padding-right: 5.75rem;
+        // On a phone the button is its icon and leaves the code more room
+        @include media-breakpoint-down(sm) {
+            padding-right: 3.25rem;
+        }
+    }
+}
+// As high as a line of the box and its padding leave room for: centered on
+// a box of one line
+.code-copy-button {
+    position: absolute;
+    top: .625rem;
+    right: .625rem;
+    display: inline-flex;
+    gap: .3rem;
+    align-items: center;
+    justify-content: center;
+    // As high with its icon alone as with its label
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    padding: .125rem .5rem;
+    border: 1px solid $input-border-color;
+    border-radius: $border-radius-sm;
+    background: $white;
+    color: $gray-800;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    line-height: 1.5;
+    &:hover {
+        border-color: $gray-700;
+        color: $body-color;
+    }
+    &:focus-visible {
+        @include focus-ring();
+    }
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+    // Copied: in the green of a success for the moment the script says so
+    &.is-copied {
+        border-color: nth(map-get($tones, "success"), 1);
+        color: nth(map-get($tones, "success"), 1);
+    }
+    @include media-breakpoint-down(sm) {
+        padding-inline: .375rem;
+        &:not(.is-copied) > span:not(.icon) {
+            @include visually-hidden;
+        }
     }
 }
 

@@ -9,7 +9,7 @@
     }) }}
     {{ styleguide_demo('codebox/command', {
         title: 'A command to copy',
-        description: '<code>.code-box.is-compact</code> is as low as the <code>.btn-xs</code> beside it. The button beside it takes <code>.flex-shrink-0</code>, so the command wraps and the button keeps its width; with <code>data-copy-code</code> it copies the <code>pre</code> beside it. On a phone the button goes below the command.',
+        description: '<code>.code-copy</code> around the box and a <code>.code-copy-button</code> after it: the button stands in the upper right corner of the box, the code keeps the room for it free and wraps before it. With <code>data-copy-code</code> it copies the <code>pre</code> beside it and says so for a moment (<code>.is-copied</code>). On a phone the button is its icon, so the code keeps more room.',
     }) }}
     {{ styleguide_demo('codebox/message', {
         title: 'Commit message',
@@ -17,7 +17,7 @@
     }) }}
     {{ styleguide_demo('codebox/highlight', {
         title: 'Highlighted code',
-        description: 'Code that Prism highlights (<code>code.language-&lt;name&gt;</code>) takes a light scheme in a <code>.code-box</code> and in a <code>.detail-text</code>, each color readable on the light ground. Everywhere else the dark theme Okaidia stays.',
+        description: 'Code that Prism highlights (<code>code.language-&lt;name&gt;</code>) takes a light scheme in a <code>.code-box</code> and in a <code>.detail-text</code>, each color readable on the light ground. Everywhere else the dark theme Okaidia stays. A box of several lines takes the <code>.code-copy-button</code> in the same corner.',
     }) }}
     {{ styleguide_demo('codebox/light', {
         title: 'Light scheme anywhere',

@@ -2,11 +2,9 @@
     {% for item in commands %}
         <div>
             <dt>{{ item.label }}</dt>
-            <dd class="d-flex flex-column flex-sm-row align-items-sm-start gap-2">
-                <pre class="code-box is-compact flex-grow-1">{{ item.command }}</pre>
-                <button type="button" class="btn btn-xs btn-default flex-shrink-0" data-copy-code title="Copy it">
-                    {{- icon('actions-clipboard') }} <span>Copy</span>
-                </button>
+            <dd class="code-copy">
+                <pre class="code-box">{{ item.command }}</pre>
+                <button type="button" class="code-copy-button" data-copy-code>{{ icon('actions-clipboard') }}<span>Copy</span></button>
             </dd>
         </div>
     {% endfor %}
