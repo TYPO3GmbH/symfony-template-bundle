@@ -2,10 +2,10 @@
 // Public profile
 //
 // The public profile of a user on my.typo3.org (/u/{username}), built like
-// the detail page (.detail): one panel with a header that holds avatar,
-// name, title, highlighted links and contact and the membership badge on
-// the right, below it the biography and the links divided by lines, and
-// the certifications in a light gray column beside them.
+// the detail page (.detail): one panel with a dark header that holds
+// avatar, name, title, highlighted links and contact and the membership
+// badge on the right, below it the biography and the links divided by
+// lines, and the certifications in a light gray column beside them.
 // `.protected-hint` covers a part that only users who are logged in may
 // see and blurs what follows it.
 //
@@ -48,8 +48,9 @@
 // Header
 //
 .public-profile__header {
-    padding: 1.5rem 1.75rem 1.25rem;
-    border-bottom: 1px solid $gray-100;
+    padding: 1.5rem 1.75rem;
+    color: $white;
+    background: $secondary;
 }
 .public-profile__header-panel {
     display: grid;
@@ -86,7 +87,7 @@
 }
 .public-profile__subtitle {
     margin: .125rem 0 0;
-    color: $gray-700;
+    color: rgba($white, .72);
 }
 .public-profile__header-membership {
     justify-self: end;
@@ -116,7 +117,7 @@
     align-items: center;
     align-self: start;
     column-gap: .5rem;
-    color: $gray-700;
+    color: rgba($white, .72);
     font-size: $font-size-sm;
 }
 .public-profile__header-meta-icon {
@@ -140,7 +141,7 @@
 .public-profile__header-meta-link,
 .public-profile__header-meta-text {
     min-width: 0;
-    color: $gray-700;
+    color: rgba($white, .72);
     font-weight: $font-weight-normal;
     line-height: 1.25;
 }
@@ -156,7 +157,7 @@
     text-decoration: none;
     &:hover,
     &:focus-visible {
-        color: $body-color;
+        color: $white;
     }
 }
 
