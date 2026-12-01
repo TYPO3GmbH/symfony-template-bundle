@@ -109,13 +109,14 @@ $live-toggle-color: $component-active-bg;
     color: $gray-600;
     font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
+    // The line is as high as its type, so the dot centers on the text
+    line-height: 1;
     &:before {
         flex: none;
         width: .5rem;
         height: .5rem;
-        // Room for the halo, so the line starts at its edge, and up to the
-        // middle of the capitals and figures, which sit high in their line
-        margin: 0 3px .25rem;
+        // Room for the halo, so the line starts at its edge
+        margin: 0 3px;
         border-radius: 50%;
         background: #16a34a;
         box-shadow: 0 0 0 3px rgba(22, 163, 74, .15);
