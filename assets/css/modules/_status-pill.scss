@@ -3,7 +3,8 @@
 //
 // A rounded pill with a dot before the text, tinted in one of the
 // $tones. .is-solid fills it with the text color, .is-plain drops the
-// dot, .status-pills sets several side by side.
+// dot, .status-pills sets several side by side, .status-pills-wrap lets
+// them wrap.
 //
 // The pill is an inline block and not a flex box, because only a block
 // can trim its text to the cap height: the font leaves more room above
@@ -91,4 +92,10 @@
     flex-wrap: nowrap;
     gap: .25rem;
     align-items: center;
+}
+// A row of pills that wraps and fills its line, for example with a
+// button pushed to the right by .ms-auto
+.status-pills-wrap {
+    display: flex;
+    flex-wrap: wrap;
 }
