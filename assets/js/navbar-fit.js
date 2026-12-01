@@ -14,11 +14,20 @@ function navbarOverflows(navbar) {
     var container = navbar.querySelector('.container');
     var contentRight = container.getBoundingClientRect().right
         - parseFloat(window.getComputedStyle(container).paddingRight);
-    var links = navbar.querySelectorAll('.navbar-nav > .nav-item > .nav-link');
-    for (var i = 0; i < links.length; i++) {
-        if (links[i].scrollWidth > links[i].clientWidth + 1
-            || links[i].getBoundingClientRect().right > contentRight + 1) {
+    // Measured on the items, not on their links: applications may give a link
+    // negative margins to enlarge its click area, so the link itself sticks
+    // out of its item and its content out of the link, although all fits.
+    var items = navbar.querySelectorAll('.navbar-nav > .nav-item');
+    for (var i = 0; i < items.length; i++) {
+        var itemRight = items[i].getBoundingClientRect().right;
+        if (itemRight > contentRight + 1) {
             return true;
+        }
+        var contents = items[i].querySelectorAll('.nav-item > .nav-link > *');
+        for (var k = 0; k < contents.length; k++) {
+            if (contents[k].getBoundingClientRect().right > itemRight + 1) {
+                return true;
+            }
         }
     }
     // Adjacent menus, like the main and the profile menu, keep at least the
