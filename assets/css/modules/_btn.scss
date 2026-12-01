@@ -14,7 +14,7 @@ $btn-default-excludes:
     ".btn-danger",
     ".btn-notice",
     ".btn-default",
-    ".btn-quiet",
+    ".btn-pill",
     ".btn-light",
     ".btn-lighter",
     ".btn-dark",
@@ -65,7 +65,7 @@ $btn-default-selector: ".btn";
     // centers the capitals in the button and keeps its height
     padding-top: calc(var(--#{$prefix}btn-padding-y) + 1px);
     padding-bottom: calc(var(--#{$prefix}btn-padding-y) - 1px);
-    &:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-quiet) {
+    &:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-pill) {
         min-height: $input-height;
     }
     &:hover,
@@ -127,9 +127,9 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-disabled-border-color: #{$primary-dark};
 }
 
-// A quiet pill for a toolbar, in the shape and height of a .live-toggle or
+// A pill-shaped button for a toolbar, in the shape and height of a .live-toggle or
 // .toggle-group beside it: white, a light border, normal weight
-.btn-quiet {
+.btn-pill {
     --#{$prefix}btn-padding-y: .45rem;
     --#{$prefix}btn-padding-x: .85rem;
     --#{$prefix}btn-font-size: #{$font-size-sm};
