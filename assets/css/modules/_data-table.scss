@@ -4,6 +4,10 @@
 // A light table of figures, for example the data of a chart: lines only
 // between the rows, numbers on the right, the head sticky.
 //
+// `.data-table-scroll` around it scrolls within itself, for example the
+// data below a chart in a `.chart-card`: at most 24rem high, its head at
+// the top. Give it tabindex="0", so the keyboard can scroll it too.
+//
 // `.is-list` is a list of records instead, in a `.count-table-frame`: the
 // text on the left, the head white with small labels, roomier cells,
 // `.is-numeric` and `.is-action` on the right. A `tbody.is-group` holds a
@@ -54,6 +58,15 @@
     }
     tbody tr:hover > * {
         background: #f7f8fa;
+    }
+}
+.data-table-scroll {
+    position: relative;
+    max-height: 24rem;
+    margin-top: .5rem;
+    overflow: auto;
+    &:focus-visible {
+        @include focus-ring;
     }
 }
 .data-table.is-list {

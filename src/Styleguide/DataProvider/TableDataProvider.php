@@ -65,6 +65,7 @@ final class TableDataProvider implements DemoDataProviderInterface
                 ['month' => 'July', 'opened' => 39, 'closed' => 52],
                 ['month' => 'August', 'opened' => 56, 'closed' => 47],
             ],
+            'days' => $this->days(),
             'listRuns' => [
                 ['started' => '2026-11-30 10:40:01', 'label' => 'Lift stored documents', 'job' => 'app:import:backfill', 'status' => 'Failed', 'tone' => 'danger', 'exit' => 1, 'duration' => '48 s', 'documents' => '1,250', 'folded' => false, 'detail' => ['The bulk request failed: 400 Bad Request.']],
                 ['started' => '2026-11-30 10:35:02', 'label' => 'Update users', 'job' => 'app:import:users', 'status' => 'Success', 'tone' => 'success', 'duration' => '3 min', 'documents' => '46', 'folded' => true, 'detail' => ['Took 12 users of the issues over.', 'Forge allows 1,200 requests in 10 minutes: waited 40 s.', 'Looked up 9 users without an email in Gerrit.']],
@@ -118,5 +119,25 @@ final class TableDataProvider implements DemoDataProviderInterface
             'days' => $days,
             'levels' => range(0, 7),
         ];
+    }
+
+    /**
+     * Changes and issues per day of November 2026, the latest first.
+     *
+     * @return list<array{day: string, changes: int, issues: int}>
+     */
+    private function days(): array
+    {
+        $counts = [
+            [13, 6], [17, 8], [15, 5], [1, 0], [3, 1], [19, 9], [21, 7], [16, 6], [24, 10], [18, 4],
+            [5, 2], [2, 1], [20, 8], [23, 11], [14, 6], [17, 7], [22, 9], [6, 1], [3, 0], [25, 12],
+            [21, 8], [19, 5], [18, 9], [27, 13], [7, 2], [1, 0], [24, 9], [29, 11], [20, 6], [8, 3],
+        ];
+        $days = [];
+        foreach ($counts as $index => [$changes, $issues]) {
+            $days[] = ['day' => \sprintf('Nov %d', $index + 1), 'changes' => $changes, 'issues' => $issues];
+        }
+
+        return array_reverse($days);
     }
 }
