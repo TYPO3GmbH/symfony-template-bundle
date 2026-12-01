@@ -331,6 +331,14 @@ three are **only** rendered if `page_title` is defined.
 {% block page_summary %}The open issues of the project.{% endblock %}
 ```
 
+The title sits in the default container. Pages that run over the whole width,
+such as boards, set `pageIntroWidth` to one of the frame widths (`default`,
+`full`, `large`, `medium`, `small`):
+
+```twig
+{% set pageIntroWidth = 'full' %}
+```
+
 ### `body`
 
 ```twig

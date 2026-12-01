@@ -75,11 +75,13 @@
             {#
              # The title of the page on the background of the page, the buttons
              # of the block "page_actions" on its right and the line of the block
-             # "page_summary" below it.
+             # "page_summary" below it. Set "pageIntroWidth" to "full" for pages
+             # that run over the whole width, such as boards; it takes the widths
+             # of the frames (default, full, large, medium, small).
              #}
             {% if block('page_title') is defined %}
                 <div class="page-intro-bar">
-                    <div class="frame-container frame-container-default">
+                    <div class="frame-container frame-container-{{ pageIntroWidth ?? 'default' }}">
                         <header class="page-intro">
                             <h1 class="page-intro-title">{{ block('page_title') }}</h1>
                             {% if block('page_actions') is defined %}
