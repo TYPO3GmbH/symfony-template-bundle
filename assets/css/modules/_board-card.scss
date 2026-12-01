@@ -9,6 +9,26 @@
 // card. `.board-cards` puts three in a row, two on tablets, one on phones;
 // `.board-category` heads them with the name of their category.
 //
+// `.board-state-<state>` colors a segment or a swatch in the color of a
+// state of a board, as Forger shows it on its boards. Issues are blocked,
+// open, wip (in progress), review or done; the open changes of a board of
+// reviews are unchecked, open (need a code review), wip (need testing),
+// done (have votes), conflict or blocked.
+//
+$board-state-colors: (
+    "blocked": #d03b3b,
+    "open": #2a78d6,
+    "wip": #8b5cf6,
+    "review": #fab219,
+    "done": #15803d,
+    "unchecked": #9ca3af,
+    "conflict": #ea580c,
+);
+@each $name, $color in $board-state-colors {
+    .board-state-#{$name} {
+        --segment-color: #{$color};
+    }
+}
 .board-cards {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

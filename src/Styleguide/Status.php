@@ -52,7 +52,6 @@ final class Status
         // Examples: Forger
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/dashboard', 'title' => 'New contributors: parts of a row in another order', 'note' => 'Forger shows the status and the time elsewhere and the title before the tag.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/getinvolved', 'title' => 'Task rows: the id is in the meta line', 'note' => 'Forger puts the id before the subject.'],
-        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/sprintboard', 'title' => 'Colors of the progress bar and the columns differ', 'note' => 'Forger: Open blue, In progress purple, In review yellow, Done green.'],
         ['type' => 'task', 'area' => 'Examples', 'page' => 'example/sprintboard', 'title' => 'The full screen button does nothing'],
         ['type' => 'task', 'area' => 'Examples', 'page' => 'example/issue', 'title' => 'Show the 72 messages of Gerrit behind the toggle', 'note' => 'The example has two hidden entries only.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/bycategory', 'title' => 'The total reads 1,563, Forger shows 1563'],

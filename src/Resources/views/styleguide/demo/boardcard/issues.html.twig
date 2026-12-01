@@ -1,5 +1,5 @@
 {% set states = {blocked: 'Blocked', open: 'Open', review: 'Review', closed: 'Done'} %}
-{% set colors = {blocked: 'danger', open: 'info', review: 'warning', closed: 'success'} %}
+{% set colors = {blocked: 'blocked', open: 'open', review: 'review', closed: 'done'} %}
 <div class="board-cards">
     {% for board in issueBoards %}
         {% set count = board.count %}
@@ -11,13 +11,13 @@
             <span class="board-card-note">{{ count.closed }} of {{ count.total }} issues done</span>
             <span class="segment-bar" aria-hidden="true">
                 {% for state in states|keys|filter(state => count[state] > 0) %}
-                    <span class="segment segment-{{ colors[state] }}" style="flex-grow: {{ count[state] }}"></span>
+                    <span class="segment board-state-{{ colors[state] }}" style="flex-grow: {{ count[state] }}"></span>
                 {% endfor %}
             </span>
             <span class="board-card-legend">
                 {% for state, label in states %}
                     <span class="board-card-state{{ count[state] == 0 ? ' is-empty' }}">
-                        <strong><span class="legend-swatch segment-{{ colors[state] }}"></span>{{ count[state] }}</strong>
+                        <strong><span class="legend-swatch board-state-{{ colors[state] }}"></span>{{ count[state] }}</strong>
                         {{ label }}
                     </span>
                 {% endfor %}
