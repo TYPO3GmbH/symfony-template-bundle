@@ -14,7 +14,11 @@
     }) }}
     {{ styleguide_demo('kanban/empty', {
         title: 'Empty column',
-        description: '<code>.kanban-column-empty</code> stands in for the cards. <code>.is-stuck</code> on the title marks that it sticks to the top while the cards scroll by; the application sets it.',
+        description: '<code>.kanban-column-empty</code> stands in for the cards.',
+    }) }}
+    {{ styleguide_demo('kanban/stuck', {
+        title: 'Title that sticks',
+        description: 'The <code>.kanban-column-title</code> stays at the top while the cards of a long column scroll by. <code>.is-stuck</code> marks that it sticks: square corners and a shadow over the cards below. The application sets it while the column is scrolled; a column at rest and an empty one have none.',
     }) }}
     {{ styleguide_demo('kanban/states', {
         title: 'Column states',
