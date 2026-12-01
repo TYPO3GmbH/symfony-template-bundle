@@ -1,0 +1,16 @@
+//
+// A quiet link at the foot of a card: the color of the text and a dashed
+// line under the words, solid under the pointer. The line follows the
+// text, also where it wraps, and ends with its last word.
+//
+@mixin dashed-link() {
+    color: inherit;
+    line-height: 1.25;
+    text-decoration: underline dashed 1px;
+    text-underline-offset: .25em;
+    &:hover,
+    &:focus-visible {
+        color: inherit;
+        text-decoration-style: solid;
+    }
+}
