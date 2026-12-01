@@ -19,8 +19,9 @@
 // An option of the list is `li.person-search-option` with
 // `.person-search-avatar` (image or initials), `.person-search-name` (the typed
 // part in a `mark`) and `.person-search-count`. `.is-active` is the one the
-// arrow keys are on, `.is-selected` a person picked already. `.is-loading` on
-// the container shows the spinner. See assets/js/libs/personsearch.js.
+// arrow keys are on, `.is-selected` a person picked already (grey, with a
+// check). `.is-loading` on the container shows the spinner. See
+// assets/js/libs/personsearch.js.
 //
 .person-search {
     margin-bottom: .75rem;
@@ -99,8 +100,26 @@
     &.is-active {
         background: $gray-50;
     }
-    &.is-selected .person-search-name {
-        color: $primary;
+    // A person picked already: the name steps back and a check stands
+    // before the count. No colour, orange text does not reach the contrast.
+    &.is-selected {
+        .person-search-name {
+            color: $gray-600;
+        }
+        .person-search-count {
+            order: 1;
+        }
+        &:after {
+            content: '';
+            flex: 0 0 auto;
+            width: 1rem;
+            height: 1rem;
+            background-color: $gray-600;
+            mask-image: url(svg-inline('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="none" stroke="#000" stroke-width="2" d="M3.5 8.5l3 3L12.5 5"/></svg>'));
+            mask-position: center;
+            mask-repeat: no-repeat;
+            mask-size: 1rem 1rem;
+        }
     }
 }
 .person-search-avatar {
