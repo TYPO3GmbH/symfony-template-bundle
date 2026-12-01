@@ -18,25 +18,32 @@
         overflow: hidden;
     }
 }
-.accordion.accordion-custom,
+// Separated rows, `.accordion-custom` or items that are a `.card`: each
+// item is a card of its own, with the frame and the shadow of the cards.
+// What lies at a corner of the item takes the radius inside its frame, so
+// the item cuts nothing off a focus ring.
+.accordion.accordion-custom .accordion-item,
 .accordion .accordion-item.card {
-    .accordion-item,
-    &.accordion-item {
-        border-radius: $accordion-border-radius;
-        overflow: hidden;
+    --accordion-item-inner-radius: calc(#{$accordion-border-radius} - 1px);
+    margin-bottom: 0;
+    overflow: hidden;
+    border: 1px solid $gray-100;
+    border-radius: $accordion-border-radius;
+    background-color: $white;
+    box-shadow: $card-box-shadow;
+    + .accordion-item {
+        margin-top: .5rem;
     }
     .accordion-button,
     .accordion-title-link {
-        border-top-left-radius: $accordion-button-border-radius !important;
-        border-top-right-radius: $accordion-button-border-radius !important;
+        border-radius: var(--accordion-item-inner-radius) var(--accordion-item-inner-radius) 0 0;
         &.collapsed {
-            border-bottom-left-radius: $accordion-button-border-radius !important;
-            border-bottom-right-radius: $accordion-button-border-radius !important;
+            border-radius: var(--accordion-item-inner-radius);
         }
     }
     .accordion-collapse {
-        border-bottom-right-radius: $accordion-border-radius;
-        border-bottom-left-radius: $accordion-border-radius;
+        border: 0;
+        border-radius: 0 0 var(--accordion-item-inner-radius) var(--accordion-item-inner-radius);
     }
 }
 
@@ -109,49 +116,19 @@
 }
 
 //
-// Custom
-//
-.accordion.accordion-custom {
-    .accordion-item {
-        background-color: #ffffff;
-        box-shadow: $card-box-shadow;
-        margin-bottom: 0;
-    }
-    .accordion-item + .accordion-item {
-        margin-top: .5em;
-    }
-    .accordion-button {
-        border: 0;
-    }
-    .accordion-body,
-    .accordion-collapse {
-        border: 0;
-    }
-}
-
-//
 // Card
 //
 .accordion-item.card {
-    box-shadow: $card-box-shadow;
-    border-bottom: 0;
-    margin-bottom: 0;
     .accordion-header {
         background-color: transparent;
         padding: 0;
         border-bottom: 0;
-    }
-    .accordion-collapse {
-        border: none;
     }
     .accordion-body {
         border-top: 0;
         padding-top: 0;
         padding-bottom: $card-spacer-y;
     }
-}
-.accordion-item.card + .accordion-item.card {
-    margin-top: .5em;
 }
 
 //
