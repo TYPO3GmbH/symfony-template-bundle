@@ -11925,6 +11925,13 @@
         "infocard": {
             "Forger": [
                 {
+                    "file": "assets/ts/activity/activity.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
+                },
+                {
                     "file": "templates/_partials/person_card.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -11955,9 +11962,38 @@
                     ]
                 },
                 {
+                    "file": "templates/management/people/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
+                },
+                {
+                    "file": "templates/my/_interests_start.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
+                },
+                {
+                    "file": "templates/my/following.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
+                },
+                {
+                    "file": "templates/my/interest.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
+                },
+                {
                     "file": "templates/my/people.html.twig",
                     "via": "bundle",
                     "matches": [
+                        "info-card",
                         "info-cards"
                     ]
                 },
@@ -12387,6 +12423,13 @@
                     "matches": [
                         "panel-cards"
                     ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "panel-card"
+                    ]
                 }
             ]
         },
@@ -12641,6 +12684,14 @@
         },
         "rowlist": {
             "Forger": [
+                {
+                    "file": "templates/_partials/exact_matches.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "row-list",
+                        "row-list-item"
+                    ]
+                },
                 {
                     "file": "templates/_partials/review_view.html.twig",
                     "via": "bundle",
@@ -13360,10 +13411,12 @@
             "Forger": [
                 {
                     "file": "templates/static_page/help.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "help-toc",
-                        "help-toc-title"
+                        "toc-layout",
+                        "toc",
+                        "toc-title",
+                        "toc-link"
                     ]
                 }
             ]
