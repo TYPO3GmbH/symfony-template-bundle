@@ -35,15 +35,15 @@
 }
 .daypicker-end {
     position: relative;
-    border: 1px solid $ui-border-strong;
-    border-radius: $ui-radius;
-    background: $ui-surface;
+    border: 1px solid $gray-200;
+    border-radius: $border-radius-sm;
+    background: $white;
     &:hover {
-        border-color: $ui-text-subtle;
+        border-color: $gray-600;
     }
     &.is-active {
-        border-color: $ui-text-strong;
-        box-shadow: inset 0 0 0 1px $ui-text-strong;
+        border-color: $gray-900;
+        box-shadow: inset 0 0 0 1px $gray-900;
     }
 }
 .daypicker-end-button {
@@ -52,25 +52,25 @@
     border: 0;
     border-radius: inherit;
     background: transparent;
-    color: $ui-text-strong;
-    font-size: $ui-font-size-sm;
+    color: $gray-900;
+    font-size: $font-size-sm;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-align: left;
     white-space: nowrap;
     cursor: pointer;
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: 1px;
     }
     span {
         display: block;
-        color: $ui-text-muted;
+        color: $gray-700;
         font-weight: 400;
     }
     // An end left open
     em {
-        color: $ui-text-muted;
+        color: $gray-700;
         font-style: normal;
         font-weight: 400;
     }
@@ -89,15 +89,15 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     cursor: pointer;
     &:hover {
-        background: $ui-surface-muted;
-        color: $ui-text-strong;
+        background: $gray-50;
+        color: $gray-900;
     }
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
     }
 }
 .daypicker-head {
@@ -112,18 +112,18 @@
         justify-content: center;
         height: var(--day);
         border: 0;
-        border-radius: $ui-radius-pill;
+        border-radius: $border-radius-pill;
         background: transparent;
-        color: $ui-text-body;
+        color: $gray-800;
         cursor: pointer;
         &:hover:not(:disabled) {
-            background: $ui-surface-muted;
+            background: $gray-50;
         }
         &:disabled {
             cursor: default;
         }
         &:focus-visible {
-            outline: 2px solid $ui-focus;
+            outline: 2px solid $primary;
         }
     }
 }
@@ -136,8 +136,8 @@
 // The month shown: it opens the months and the years
 .daypicker-title {
     padding: 0 .75rem;
-    color: $ui-text;
-    font-size: $ui-font-size-sm;
+    color: $body-color;
+    font-size: $font-size-sm;
     font-weight: 600;
 }
 .daypicker-grid {
@@ -147,8 +147,8 @@
 }
 .daypicker-weekday {
     padding-bottom: .25rem;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     font-weight: 600;
     text-align: center;
 }
@@ -158,38 +158,38 @@
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: $ui-text-strong;
-    font-size: $ui-font-size-sm;
+    color: $gray-900;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     &.is-outside {
-        color: $ui-text-subtle;
+        color: $gray-600;
     }
     &.is-today {
-        box-shadow: inset 0 0 0 1px $ui-text-subtle;
+        box-shadow: inset 0 0 0 1px $gray-600;
     }
     &:hover:not(:disabled) {
-        background: $ui-surface-muted;
+        background: $gray-50;
     }
     // A band through the row: no gap between the days of a window
     &.is-between {
         border-radius: 0;
-        background: $ui-border;
-        color: $ui-text-strong;
+        background: $gray-100;
+        color: $gray-900;
     }
     &.is-end,
     &.is-end:hover {
-        background: $ui-text-strong;
+        background: $gray-900;
         box-shadow: none;
         color: #ffffff;
         font-weight: 600;
     }
     &:disabled {
-        color: $ui-border-strong;
+        color: $gray-200;
         cursor: default;
     }
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: 1px;
     }
 }
@@ -209,28 +209,28 @@
     }
     button {
         border: 0;
-        border-radius: $ui-radius;
+        border-radius: $border-radius-sm;
         background: transparent;
-        color: $ui-text-strong;
-        font-size: $ui-font-size-sm;
+        color: $gray-900;
+        font-size: $font-size-sm;
         font-variant-numeric: tabular-nums;
         cursor: pointer;
         &:hover:not(:disabled) {
-            background: $ui-surface-muted;
+            background: $gray-50;
         }
         // Also under the pointer: the gray of a hover would hide its white name
         &.is-shown,
         &.is-shown:hover {
-            background: $ui-text-strong;
+            background: $gray-900;
             color: #ffffff;
             font-weight: 600;
         }
         &:disabled {
-            color: $ui-border-strong;
+            color: $gray-200;
             cursor: default;
         }
         &:focus-visible {
-            outline: 2px solid $ui-focus;
+            outline: 2px solid $primary;
             outline-offset: 1px;
         }
     }
@@ -246,34 +246,34 @@
 .daypicker-quick,
 .daypicker-submit {
     padding: .45rem .6rem;
-    border: 1px solid $ui-text-strong;
-    border-radius: $ui-radius;
-    font-size: $ui-font-size-sm;
+    border: 1px solid $gray-900;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: 2px;
     }
 }
 .daypicker-quick {
-    border-color: $ui-border-strong;
-    background: $ui-surface;
-    color: $ui-text-strong;
+    border-color: $gray-200;
+    background: $white;
+    color: $gray-900;
     &:hover:not(:disabled) {
-        border-color: $ui-text-subtle;
+        border-color: $gray-600;
     }
     &:disabled {
-        color: $ui-text-subtle;
+        color: $gray-600;
         cursor: default;
     }
 }
 .daypicker-submit {
-    background: $ui-text-strong;
+    background: $gray-900;
     color: #ffffff;
     &:hover {
-        border-color: $ui-text-body;
-        background: $ui-text-body;
+        border-color: $gray-800;
+        background: $gray-800;
     }
 }

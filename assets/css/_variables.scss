@@ -355,45 +355,6 @@ $choices-primary-color: $primary;
 $choices-border-radius: $border-radius-sm;
 
 //
-// UI
-// --------------------------------------------------
-// Shared tokens of the light UI components (chip, tag label, toggle,
-// info card, link tile, count table, view tabs, status pill, ...).
-// Font sizes: 1rem is the base of every component, .875rem the smallest
-// size for meta lines, labels, pills and badges.
-$ui-font-size:              1rem;
-$ui-font-size-sm:           .875rem;
-$ui-font-size-lg:           1.125rem;
-$ui-text:                   #0b0b0b;
-$ui-text-strong:            #111827;
-$ui-text-body:              #374151;
-$ui-text-muted:             #4b5563;
-$ui-text-subtle:            #6b7280;
-$ui-border:                 #e6e8eb;
-$ui-border-strong:          #c9ced4;
-$ui-divider:                #f0f1f3;
-$ui-surface:                #ffffff;
-$ui-surface-muted:          #eef0f2;
-$ui-surface-subtle:         #f9fafb;
-$ui-surface-accent:         #fff1e6;
-// Dark surfaces with white text, for example promotions on a dashboard
-$ui-surface-inverse:        $secondary;
-$ui-surface-navy:           #243746;
-// The accent of the UI is the brand color: active tabs, the default
-// color of charts and bars, focus outlines. The UI has no blue.
-$ui-accent:                 $primary;
-$ui-focus:                  $primary;
-$ui-radius:                 .5rem;
-$ui-radius-md:              .75rem;
-$ui-radius-lg:              1rem;
-$ui-radius-pill:            999px;
-$ui-shadow:                 0 1px 2px rgba(16, 24, 40, .05), 0 2px 8px rgba(16, 24, 40, .06);
-$ui-shadow-hover:           0 4px 12px rgba(16, 24, 40, .08);
-$ui-shadow-dialog:          0 1.5rem 3rem rgba(0, 0, 0, .25);
-$ui-backdrop:               rgba(20, 24, 31, .45);
-$ui-transition:             .15s;
-
-//
 // Dropdown
 // --------------------------------------------------
 // Shaped like a menu: a panel with a small inset, rows with rounded
@@ -415,16 +376,22 @@ $dropdown-item-border-radius:       $border-radius;
 $dropdown-header-padding-x:         $dropdown-item-padding-x;
 $dropdown-header-padding-y:         .375rem;
 
-// Tones of the status pills and other tinted elements: text, background.
-// Every text color reaches a contrast of 4.5:1 on its background.
-$ui-tones: (
-    "neutral": (#5c6670, #eef0f2),
-    "info": (#1d4ed8, #e7efff),
-    "teal": (#0e7490, #e3f6fa),
-    "success": (#166534, #e5f6eb),
-    "warning": (#a15c07, #fff3dc),
-    "orange": (#9a3412, #ffe4d1),
-    "danger": (#b42318, #fdecea),
-    "purple": (#7e22ce, #f4eaff),
-    "dark": (#343a40, #e4e7ea),
+// Tones of the status pills and other tinted elements. Each tone is a
+// Bootstrap color; $tones holds its text and background color: the
+// color darkened and lightened, so the text reaches a contrast of at
+// least 4.5:1 on the background.
+$tone-colors: (
+    "neutral": $gray-600,
+    "info": $info,
+    "teal": $teal,
+    "success": $success,
+    "warning": $warning,
+    "orange": $orange,
+    "danger": $danger,
+    "purple": $purple,
+    "dark": $dark,
 );
+$tones: ();
+@each $name, $color in $tone-colors {
+    $tones: map-merge($tones, ($name: (shade-color($color, 45%), tint-color($color, 85%))));
+}

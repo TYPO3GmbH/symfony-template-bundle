@@ -21,7 +21,7 @@ $badge-light-luminance: .42;
 }
 @function badge-color($background) {
     @if luminance($background) > $badge-light-luminance {
-        @return $ui-text-strong;
+        @return $gray-900;
     }
     @return $white;
 }

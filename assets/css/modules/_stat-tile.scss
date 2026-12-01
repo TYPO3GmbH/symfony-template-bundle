@@ -28,19 +28,19 @@
     flex-direction: column;
     gap: .35rem;
     padding: 1.25rem 1.5rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-lg;
-    background: $ui-surface;
-    box-shadow: $ui-shadow;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
     color: inherit;
     text-decoration: none;
 }
 a.stat-tile {
-    transition: box-shadow $ui-transition, transform $ui-transition;
+    transition: box-shadow .15s, transform .15s;
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
-        box-shadow: $ui-shadow-hover;
+        box-shadow: $box-shadow;
         color: inherit;
     }
 }
@@ -51,21 +51,21 @@ a.stat-tile {
     }
 }
 .stat-tile-label {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-weight: 600;
 }
 .stat-tile-value {
     align-self: flex-start;
-    color: $ui-text;
+    color: $body-color;
     font-size: 2rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
 }
 .stat-tile-note {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
 }
 // A title on the left and for example a status pill on the right
 .stat-tile-head {
@@ -82,13 +82,13 @@ a.stat-tile {
     align-items: baseline;
 }
 .stat-figure-value {
-    color: $ui-text;
+    color: $body-color;
     font-size: 1.375rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
 }
 .stat-figure-label {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
 }

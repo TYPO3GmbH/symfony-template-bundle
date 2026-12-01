@@ -21,8 +21,8 @@ $activity-change: #2a78d6;
 }
 .activity-day-title {
     margin: 0 0 .5rem;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     font-weight: 700;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -31,10 +31,10 @@ $activity-change: #2a78d6;
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-md;
-    background: $ui-surface;
-    box-shadow: $ui-shadow;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
     list-style: none;
 }
 .activity-event {
@@ -42,11 +42,11 @@ $activity-change: #2a78d6;
     gap: .625rem;
     align-items: center;
     padding: .5rem 1rem;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     white-space: nowrap;
     transition: background-color 1.5s;
     & + & {
-        border-top: 1px solid $ui-divider;
+        border-top: 1px solid $gray-50;
     }
     // An event the list got just now
     &.is-new {
@@ -54,10 +54,10 @@ $activity-change: #2a78d6;
     }
     // An event since the last visit
     &.is-unseen {
-        background: $ui-surface-accent;
+        background: tint-color($primary, 90%);
     }
     &.is-bot {
-        color: $ui-text-subtle;
+        color: $gray-600;
     }
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
@@ -73,7 +73,7 @@ $activity-change: #2a78d6;
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
-    background: $ui-text-muted;
+    background: $gray-700;
     color: #ffffff;
     // In the color of the channel: where it happened shows first, the icon says what
     &.is-issue {
@@ -121,12 +121,12 @@ $activity-change: #2a78d6;
     flex: 1 1 auto;
     min-width: 4rem;
     overflow: hidden;
-    color: $ui-text-strong;
+    color: $gray-900;
     text-decoration: none;
     text-overflow: ellipsis;
     // The line sits under the words only, not under the tags and the space after them
     &:hover {
-        color: $ui-text-strong;
+        color: $gray-900;
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -134,7 +134,7 @@ $activity-change: #2a78d6;
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -150,8 +150,8 @@ $activity-change: #2a78d6;
     max-width: 40%;
     min-width: 0;
     overflow: hidden;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     .tag-label {
         flex: none;
     }
@@ -161,8 +161,8 @@ $activity-change: #2a78d6;
 }
 .activity-event-time {
     flex: none;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
 }
 // A roomier line for a short list in a card: avatar, two lines of text and a side
@@ -172,10 +172,10 @@ $activity-change: #2a78d6;
     gap: .625rem;
     align-items: center;
     padding: .6rem 0;
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     transition: background-color 1.5s;
     & + & {
-        border-top: 1px solid $ui-divider;
+        border-top: 1px solid $gray-50;
     }
     &.is-new {
         background: $activity-new;
@@ -205,7 +205,7 @@ $activity-change: #2a78d6;
 // Who did what: cut at the end, the name stays whole
 .activity-row-head {
     overflow: hidden;
-    color: $ui-text-body;
+    color: $gray-800;
     text-overflow: ellipsis;
     white-space: nowrap;
     a {
@@ -216,17 +216,17 @@ $activity-change: #2a78d6;
         }
     }
     .activity-event-who {
-        color: $ui-text;
+        color: $body-color;
     }
 }
 .activity-row-title {
     overflow: hidden;
-    color: $ui-text-strong;
+    color: $gray-900;
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
     &:hover {
-        color: $ui-text-strong;
+        color: $gray-900;
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -234,7 +234,7 @@ $activity-change: #2a78d6;
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
 }
 .activity-row-side {
@@ -242,11 +242,11 @@ $activity-change: #2a78d6;
     flex-direction: column;
     gap: .2rem;
     align-items: flex-end;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 .activity-row-note {
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
 }

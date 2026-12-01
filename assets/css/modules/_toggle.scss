@@ -10,28 +10,28 @@
     gap: 0;
     padding: .2rem;
     border: 0;
-    border-radius: $ui-radius-pill;
-    background: $ui-surface-muted;
+    border-radius: $border-radius-pill;
+    background: $gray-50;
 }
 .toggle-item {
     padding: .2rem .7rem;
     border: 0;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: transparent;
-    color: $ui-text-muted;
-    font-size: $ui-font-size;
+    color: $gray-700;
+    font-size: $font-size-base;
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color $ui-transition, color $ui-transition;
+    transition: background-color .15s, color .15s;
     &:hover {
         background: transparent;
-        color: $ui-text;
+        color: $body-color;
         text-decoration: none;
     }
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: 1px;
     }
     &.is-active,
@@ -39,6 +39,6 @@
     &[aria-current] {
         background: #ffffff;
         box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
-        color: $ui-text;
+        color: $body-color;
     }
 }

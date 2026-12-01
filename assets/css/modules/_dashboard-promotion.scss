@@ -17,10 +17,10 @@
     min-height: 100%;
     overflow: hidden;
     color: $white;
-    background: $ui-surface-inverse;
+    background: $secondary;
 }
 .dashboard-promotion-analytics {
-    background: $ui-surface-navy;
+    background: shade-color($tertiary, 60%);
 }
 .dashboard-promotion-content {
     display: flex;
@@ -32,7 +32,7 @@
 .dashboard-promotion-eyebrow {
     margin: 0 0 .125rem;
     color: rgba($white, .72);
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     font-weight: 700;
     letter-spacing: .06em;
     text-transform: uppercase;
@@ -64,7 +64,7 @@
         display: block;
         width: 100%;
         height: 100%;
-        border-radius: $ui-radius;
+        border-radius: $border-radius-sm;
         object-fit: cover;
     }
 }

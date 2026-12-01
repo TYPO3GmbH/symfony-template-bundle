@@ -13,9 +13,9 @@ button.show-more {
     padding: .35rem 0;
     border: 0;
     background: none;
-    color: $ui-text-body;
+    color: $gray-800;
     font-family: inherit;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     font-weight: 600;
     list-style: none;
     cursor: pointer;
@@ -24,7 +24,7 @@ button.show-more {
     }
     &:hover,
     &:focus-visible {
-        color: $ui-text;
+        color: $body-color;
     }
 }
 .show-more[open] .icon,
@@ -41,18 +41,18 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
 }
 // In a framed list the toggle is its last row
 .show-more.is-row {
-    border-top: 1px solid $ui-divider;
+    border-top: 1px solid $gray-50;
     > summary {
         display: flex;
         padding: .5rem 1rem;
         &:hover,
         &:focus-visible {
-            background: $ui-surface-subtle;
+            background: $lighter;
         }
     }
 }
 .show-more-rows {
-    border-top: 1px solid $ui-divider;
+    border-top: 1px solid $gray-50;
     &:not(:has(~ .show-more[open])) {
         display: none;
     }
@@ -68,7 +68,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
         bottom: 0;
         left: 0;
         height: 2rem;
-        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), $ui-surface);
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), $white);
         content: "";
     }
 }

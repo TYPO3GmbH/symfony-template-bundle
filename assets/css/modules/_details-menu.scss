@@ -25,28 +25,28 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     align-items: center;
     padding: .5rem .9rem;
     border: 0;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: #e4e6ea;
-    color: $ui-text-body;
-    font-size: $ui-font-size;
+    color: $gray-800;
+    font-size: $font-size-base;
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color $ui-transition, color $ui-transition;
+    transition: background-color .15s, color .15s;
     &:hover {
         background: #d8dbe0;
-        color: $ui-text;
+        color: $body-color;
     }
     &.is-active {
-        background: $ui-text-strong;
+        background: $gray-900;
         color: #ffffff;
         &:hover {
-            background: $ui-text-body;
+            background: $gray-800;
         }
     }
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: 1px;
     }
     .icon {
@@ -66,9 +66,9 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     max-height: min(34rem, 80vh);
     padding: .4rem;
     overflow-y: auto;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius;
-    background: $ui-surface;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $white;
     box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
     .details-menu-end > & {
         right: 0;
@@ -89,22 +89,22 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     border: 0;
     border-radius: .375rem;
     background: transparent;
-    color: $ui-text-body;
-    font-size: $ui-font-size;
+    color: $gray-800;
+    font-size: $font-size-base;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
     &:hover {
         background: #f3f4f6;
-        color: $ui-text-strong;
+        color: $gray-900;
         text-decoration: none;
     }
     &:focus-visible {
-        outline: 2px solid $ui-focus;
+        outline: 2px solid $primary;
         outline-offset: -2px;
     }
     &.is-active {
-        color: $ui-text-strong;
+        color: $gray-900;
         font-weight: 600;
     }
 }
@@ -112,7 +112,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 .details-menu-icon {
     display: inline-flex;
     flex: none;
-    color: $ui-text-subtle;
+    color: $gray-600;
     .icon {
         width: 1rem;
         height: 1rem;
@@ -123,8 +123,8 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     display: flex;
     flex-direction: column;
     small {
-        color: $ui-text-subtle;
-        font-size: $ui-font-size-sm;
+        color: $gray-600;
+        font-size: $font-size-sm;
         font-weight: 400;
     }
 }
@@ -132,30 +132,30 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     flex: none;
     width: 1rem;
     height: 1rem;
-    border: 1px solid $ui-border-strong;
+    border: 1px solid $gray-200;
     border-radius: .25rem;
     .is-active > & {
-        border-color: $ui-text-strong;
-        background: $ui-text-strong $details-menu-check center / 100% no-repeat;
+        border-color: $gray-900;
+        background: $gray-900 $details-menu-check center / 100% no-repeat;
     }
 }
 .details-menu-count {
     margin-left: auto;
-    color: $ui-text-subtle;
+    color: $gray-600;
     font-variant-numeric: tabular-nums;
 }
 .details-menu-divider {
     width: 100%;
     margin: .25rem 0;
     border: 0;
-    border-top: 1px solid $ui-divider;
+    border-top: 1px solid $gray-50;
     opacity: 1;
 }
 .details-menu-label {
     display: block;
     margin-bottom: .2rem;
     padding: 0 .5rem;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-weight: 600;
 }

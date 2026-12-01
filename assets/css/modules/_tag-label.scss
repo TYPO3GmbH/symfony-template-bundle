@@ -7,10 +7,10 @@
 .tag-label {
     display: inline-block;
     padding: 0 .45rem;
-    border: 1px solid $ui-border;
+    border: 1px solid $gray-100;
     border-radius: .35rem;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     font-weight: 600;
     text-decoration: none;
     &.tag-label-bug,
@@ -37,12 +37,12 @@
     // Filled, to tell it apart from the default, for example a backport branch
     &.is-backport {
         border-color: #d9dce1;
-        background: $ui-surface-muted;
-        color: $ui-text-body;
+        background: $gray-50;
+        color: $gray-800;
     }
 }
 a.tag-label:hover,
 a.tag-label:focus-visible {
-    border-color: $ui-border-strong;
-    color: $ui-text-strong;
+    border-color: $gray-200;
+    color: $gray-900;
 }

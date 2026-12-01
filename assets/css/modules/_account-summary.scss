@@ -40,12 +40,12 @@
 }
 .account-summary-name {
     margin: 0;
-    color: $ui-text;
-    font-size: $ui-font-size-lg;
+    color: $body-color;
+    font-size: $font-size-base * 1.125;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
 .account-summary-meta {
     margin: 0;
-    color: $ui-text-subtle;
+    color: $gray-600;
 }

@@ -14,18 +14,18 @@
     gap: .75rem;
     height: 100%;
     padding: 1.25rem 1.5rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-lg;
-    background: $ui-surface;
-    box-shadow: $ui-shadow;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
     color: inherit;
     text-decoration: none;
-    transition: border-color $ui-transition, box-shadow $ui-transition, transform $ui-transition;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
     &:is(a):hover,
     &:is(a):focus-visible {
         transform: translateY(-1px);
         border-color: $primary;
-        box-shadow: $ui-shadow-hover;
+        box-shadow: $box-shadow;
         color: inherit;
         .link-tile-title {
             color: $primary;
@@ -43,12 +43,12 @@
     gap: .2rem;
 }
 .link-tile-title {
-    font-size: $ui-font-size-lg;
+    font-size: $font-size-base * 1.125;
     font-weight: 500;
     text-wrap: balance;
 }
 .link-tile-text {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size;
+    color: $gray-600;
+    font-size: $font-size-base;
     line-height: 1.45;
 }

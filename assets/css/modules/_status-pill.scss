@@ -2,7 +2,7 @@
 // Status pill
 //
 // A rounded pill with a dot before the text, tinted in one of the
-// $ui-tones. .is-solid fills it with the text color, .is-plain drops the
+// $tones. .is-solid fills it with the text color, .is-plain drops the
 // dot, .status-pills sets several side by side.
 //
 // The pill is an inline block and not a flex box, because only a block
@@ -11,14 +11,14 @@
 // without text-box keep the line height.
 //
 .status-pill {
-    --status-color: #{nth(map-get($ui-tones, neutral), 1)};
-    --status-background: #{nth(map-get($ui-tones, neutral), 2)};
+    --status-color: #{nth(map-get($tones, neutral), 1)};
+    --status-background: #{nth(map-get($tones, neutral), 2)};
     display: inline-block;
     padding: .2em .7em .2em .6em;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: var(--status-background);
     color: var(--status-color);
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
@@ -79,7 +79,7 @@
         display: none;
     }
 }
-@each $name, $tone in $ui-tones {
+@each $name, $tone in $tones {
     .status-pill-#{$name} {
         --status-color: #{nth($tone, 1)};
         --status-background: #{nth($tone, 2)};

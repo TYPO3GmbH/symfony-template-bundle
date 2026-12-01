@@ -16,31 +16,31 @@ $view-tab-accents: (
     display: flex;
     gap: .5rem;
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid $ui-border;
+    border-bottom: 1px solid $gray-100;
 }
 .view-tab {
-    --view-tab-accent: #{$ui-accent};
-    --view-tab-accent-strong: #{shade-color($ui-accent, 20%)};
+    --view-tab-accent: #{$primary};
+    --view-tab-accent-strong: #{shade-color($primary, 20%)};
     display: inline-flex;
     gap: .55rem;
     align-items: center;
     margin-bottom: -1px;
     padding: .7rem 1.1rem .8rem;
     border-bottom: 3px solid transparent;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-lg;
+    color: $gray-700;
+    font-size: $font-size-base * 1.125;
     font-weight: 600;
     text-decoration: none;
-    transition: color $ui-transition, border-color $ui-transition;
+    transition: color .15s, border-color .15s;
     &:hover,
     &:focus-visible {
-        color: $ui-text-strong;
+        color: $gray-900;
     }
     &.is-active,
     &[aria-current],
     &[aria-selected="true"] {
         border-bottom-color: var(--view-tab-accent);
-        color: $ui-text-strong;
+        color: $gray-900;
         .view-tab-count {
             background: var(--view-tab-accent-strong);
             color: #ffffff;
@@ -62,10 +62,10 @@ $view-tab-accents: (
 .view-tab-count {
     min-width: 1.6em;
     padding: .05rem .5rem;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: #e5e7eb;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     text-align: center;
 }
@@ -80,7 +80,7 @@ $view-tab-accents: (
         flex: none;
         gap: .4rem;
         padding: .6rem .25rem .7rem;
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
         .icon,
         .view-tab-count,
         .view-tab-long {

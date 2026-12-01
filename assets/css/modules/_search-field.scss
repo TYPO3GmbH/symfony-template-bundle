@@ -24,7 +24,7 @@
     margin: 0 0 1rem;
     .form-control,
     .search-field-closed {
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
     }
 }
 .search-field-small {
@@ -40,7 +40,7 @@
     }
     .form-control,
     .search-field-closed {
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
 }
 .search-field-closed {
@@ -48,9 +48,9 @@
     margin: 0;
     border-right: 0;
     border-left: 0;
-    background: $ui-surface;
-    box-shadow: inset 1px 0 0 $ui-border;
-    color: $ui-text-body;
+    background: $white;
+    box-shadow: inset 1px 0 0 $gray-100;
+    color: $gray-800;
     white-space: nowrap;
     cursor: pointer;
     .form-check-input {
@@ -58,10 +58,10 @@
         cursor: pointer;
     }
     &:hover {
-        color: $ui-text;
+        color: $body-color;
     }
 }
 // With the words in focus the border of the field goes on around the option
 .form-control:focus ~ .search-field-closed {
-    border-color: $ui-focus;
+    border-color: $primary;
 }

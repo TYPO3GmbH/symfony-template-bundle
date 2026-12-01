@@ -21,13 +21,13 @@
     display: inline-flex;
     gap: .375rem;
     align-items: center;
-    color: $ui-text;
+    color: $body-color;
     font-weight: 600;
     white-space: nowrap;
 }
 .section-title {
     margin: 0;
-    color: $ui-text;
+    color: $body-color;
     font-size: 1.5rem;
     font-weight: 500;
     line-height: 1.3;
@@ -36,8 +36,8 @@
 }
 .section-lead {
     margin: .25rem 0 0;
-    color: $ui-text-muted;
-    font-size: $ui-font-size;
+    color: $gray-700;
+    font-size: $font-size-base;
     font-weight: 300;
     line-height: 1.5;
 }
@@ -46,7 +46,7 @@
 }
 .hero-title {
     margin: 0;
-    color: $ui-text;
+    color: $body-color;
     font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
     font-weight: 500;
     line-height: 1.2;
@@ -54,8 +54,8 @@
 }
 .hero-lead {
     margin: .75rem 0 1.5rem;
-    color: $ui-text-body;
-    font-size: $ui-font-size-lg;
+    color: $gray-800;
+    font-size: $font-size-base * 1.125;
     font-weight: 300;
     line-height: 1.5;
     text-wrap: balance;
@@ -80,8 +80,8 @@
     margin: 0;
     figcaption {
         margin-top: .25rem;
-        color: $ui-text-muted;
-        font-size: $ui-font-size-sm;
+        color: $gray-700;
+        font-size: $font-size-sm;
         text-align: center;
     }
 }
@@ -106,7 +106,7 @@
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        transition: transform $ui-transition;
+        transition: transform .15s;
         &:hover,
         &:focus-visible {
             transform: scale(1.06);
@@ -116,7 +116,7 @@
         display: block;
         width: 100%;
         height: 100%;
-        border: 3px solid $ui-surface;
+        border: 3px solid $white;
         border-radius: 50%;
         box-shadow: 0 2px 8px rgba(16, 24, 40, .12);
         object-fit: cover;

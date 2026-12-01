@@ -277,8 +277,8 @@ $dashboard-grid-rowstart-fallbacks: (
     width: 4rem;
     height: 4rem;
     overflow: hidden;
-    border-radius: $ui-radius;
-    background: $ui-surface-muted;
+    border-radius: $border-radius-sm;
+    background: $gray-50;
     img {
         display: block;
         width: 100%;

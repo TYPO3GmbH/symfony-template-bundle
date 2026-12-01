@@ -23,18 +23,18 @@
 // White like the other surfaces, a neutral border and a small shadow; the
 // tone only colours the dot before the text, as on the status pills
 .toast-note {
-    --toast-color: #{nth(map-get($ui-tones, "neutral"), 1)};
-    --toast-background: #{nth(map-get($ui-tones, "neutral"), 2)};
+    --toast-color: #{nth(map-get($tones, "neutral"), 1)};
+    --toast-background: #{nth(map-get($tones, "neutral"), 2)};
     display: flex;
     gap: .625rem;
     align-items: flex-start;
     padding: .625rem .625rem .625rem .875rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius;
-    background: $ui-surface;
-    box-shadow: $ui-shadow, $ui-shadow-hover;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $white;
+    box-shadow: $box-shadow;
+    color: $gray-800;
+    font-size: $font-size-sm;
     line-height: 1.45;
     animation: toast-note-in .2s ease-out;
     &:before {
@@ -56,32 +56,32 @@
     }
 }
 .toast-note-info {
-    --toast-color: #{$ui-accent};
-    --toast-background: #{$ui-surface-accent};
+    --toast-color: #{$primary};
+    --toast-background: #{tint-color($primary, 90%)};
 }
 .toast-note-success {
-    --toast-color: #{nth(map-get($ui-tones, "success"), 1)};
-    --toast-background: #{nth(map-get($ui-tones, "success"), 2)};
+    --toast-color: #{nth(map-get($tones, "success"), 1)};
+    --toast-background: #{nth(map-get($tones, "success"), 2)};
 }
 .toast-note-danger {
-    --toast-color: #{nth(map-get($ui-tones, "danger"), 1)};
-    --toast-background: #{nth(map-get($ui-tones, "danger"), 2)};
+    --toast-color: #{nth(map-get($tones, "danger"), 1)};
+    --toast-background: #{nth(map-get($tones, "danger"), 2)};
 }
 .toast-note-close {
     flex-shrink: 0;
     margin: -.125rem 0;
     padding: .125rem .375rem;
     border: 0;
-    border-radius: $ui-radius;
+    border-radius: $border-radius-sm;
     background: none;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-lg;
+    color: $gray-600;
+    font-size: $font-size-base * 1.125;
     line-height: 1;
-    transition: background-color $ui-transition, color $ui-transition;
+    transition: background-color .15s, color .15s;
     &:hover,
     &:focus-visible {
-        background: $ui-surface-muted;
-        color: $ui-text;
+        background: $gray-50;
+        color: $body-color;
     }
 }
 @keyframes toast-note-in {

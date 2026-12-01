@@ -8,22 +8,22 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     font-variant-numeric: tabular-nums;
     th,
     td {
         padding: .45rem .85rem;
-        border-bottom: 1px solid $ui-divider;
+        border-bottom: 1px solid $gray-50;
         white-space: nowrap;
     }
     thead th {
         position: sticky;
         top: 0;
         z-index: 1;
-        border-bottom-color: $ui-border;
-        background: $ui-surface-subtle;
-        color: $ui-text-subtle;
-        font-size: $ui-font-size-sm;
+        border-bottom-color: $gray-100;
+        background: $lighter;
+        color: $gray-600;
+        font-size: $font-size-sm;
         font-weight: 600;
         text-align: right;
         &:first-child {
@@ -31,12 +31,12 @@
         }
     }
     tbody th {
-        color: $ui-text-body;
+        color: $gray-800;
         font-weight: 500;
         text-align: left;
     }
     td {
-        color: $ui-text;
+        color: $body-color;
         text-align: right;
         &.is-empty {
             color: #c4c9d0;

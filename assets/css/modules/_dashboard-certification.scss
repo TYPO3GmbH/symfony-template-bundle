@@ -8,7 +8,7 @@
 // light gray background, so the white tiles stand out.
 //
 .dashboard-certification-widget {
-    background: linear-gradient(180deg, $ui-surface-subtle 0%, $ui-surface-muted 100%);
+    background: linear-gradient(180deg, $lighter 0%, $gray-50 100%);
 }
 .dashboard-certification {
     display: grid;
@@ -36,14 +36,14 @@
     .award-tile {
         padding: .75rem;
         border: 0;
-        box-shadow: $ui-shadow;
+        box-shadow: $box-shadow-card;
     }
     .award-tile-image {
         width: 3rem;
         height: 3rem;
     }
     .award-tile-title {
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
     .award-tile-meta {
         font-size: .75rem;

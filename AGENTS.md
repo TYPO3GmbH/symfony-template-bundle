@@ -81,8 +81,8 @@ npm run stylelint                 # lint SCSS
   shows, with no differences in layout, components, colors, tones, icons,
   font sizes, or the elements in the headers. Before you change one, read
   how the live app renders it (its templates and frontend code) and copy
-  that. Font sizes may use the nearest `$ui-font-size-*` token instead of
-  odd values. Keep the data as it is: don't change, shorten, or invent
+  that. Font sizes may use the nearest Bootstrap font size variable
+  (`$font-size-sm`, `$font-size-base`) instead of odd values. Keep the data as it is: don't change, shorten, or invent
   content in the data provider. Derive presentation, such as an icon from
   the kind of an entry, in the template.
 - **Styleguide status:** `/styleguide/status` shows which pages still lack
@@ -96,9 +96,12 @@ npm run stylelint                 # lint SCSS
   beside the bundle) and commit `src/Resources/config/styleguide/usage.json`.
 - **Styleguide pages** fill `{% block content %}`, never `body`. Their title
   comes from the `title` and `page_summary` blocks.
-- **UI styling:** new colours, radii and shadows use the `$ui-*` tokens in
-  `assets/css/_variables.scss`. Don't put coloured accent borders on the
-  left of UI elements.
+- **UI styling:** colours, font sizes, radii and shadows use the Bootstrap
+  variables set in `assets/css/_variables.scss` (`$gray-*`, `$primary`,
+  `$font-size-sm`, `$border-radius-*`, `$box-shadow-*`). Tinted elements
+  take their text and background colour from `$tones`. Don't add a parallel
+  set of tokens, and don't put coloured accent borders on the left of UI
+  elements.
 - **Twig extensions** go in `src/Twig/Extension/`. Register each one in
   `src/Resources/config/services.yaml` and document it in `README.md`.
 - **New configuration options** go in `Configuration.php` with a sensible

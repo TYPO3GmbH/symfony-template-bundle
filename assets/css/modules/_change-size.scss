@@ -12,13 +12,13 @@
 .change-size {
     display: inline-flex;
     gap: .4em;
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     .is-added {
-        color: nth(map-get($ui-tones, success), 1);
+        color: nth(map-get($tones, success), 1);
     }
     .is-removed {
-        color: nth(map-get($ui-tones, danger), 1);
+        color: nth(map-get($tones, danger), 1);
     }
 }

@@ -23,8 +23,8 @@
 }
 .list-sort-label {
     margin: 0;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -40,7 +40,7 @@
     max-width: 32rem;
     margin: 0;
     .form-control {
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
     }
     .form-control,
     .btn {

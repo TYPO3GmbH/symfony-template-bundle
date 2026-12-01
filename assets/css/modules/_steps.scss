@@ -10,8 +10,8 @@
     gap: .5rem 1.25rem;
     margin: 0;
     padding: 0;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size;
+    color: $gray-600;
+    font-size: $font-size-base;
     font-weight: 600;
     list-style: none;
 }
@@ -28,7 +28,7 @@
     }
     &.is-current,
     &.is-done {
-        color: $ui-text;
+        color: $body-color;
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -46,8 +46,8 @@
     height: 1.75rem;
     border: 1px solid #d1d5db;
     border-radius: 50%;
-    background: $ui-surface;
-    font-size: $ui-font-size-sm;
+    background: $white;
+    font-size: $font-size-sm;
     .is-current & {
         border-color: $primary;
         background: $primary;
@@ -55,7 +55,7 @@
     }
     .is-done & {
         border-color: #fed7aa;
-        background: $ui-surface-accent;
+        background: tint-color($primary, 90%);
         color: #c2410c;
     }
 }

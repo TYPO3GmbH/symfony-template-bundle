@@ -37,11 +37,11 @@
 //
 .detail {
     overflow: hidden;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-md;
-    background: $ui-surface;
-    box-shadow: $ui-shadow;
-    color: $ui-text;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
+    color: $body-color;
 }
 .detail-header {
     display: flex;
@@ -50,7 +50,7 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: 1.5rem 1.75rem 1.25rem;
-    border-bottom: 1px solid $ui-border;
+    border-bottom: 1px solid $gray-100;
 }
 .detail-header-main {
     flex: 1 1 30rem;
@@ -70,8 +70,8 @@
     gap: .35rem;
     align-items: center;
     margin-right: .25rem;
-    color: var(--row-accent, #{$ui-accent});
-    font-size: $ui-font-size-sm;
+    color: var(--row-accent, #{$primary});
+    font-size: $font-size-sm;
     font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
@@ -90,14 +90,14 @@
 }
 .detail-number {
     margin-right: .5rem;
-    color: $ui-text-muted;
+    color: $gray-700;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
 }
 .detail-count {
     margin-left: .35rem;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     font-weight: 600;
 }
@@ -108,11 +108,11 @@
     gap: .25rem 1rem;
     align-items: center;
     margin: .625rem 0 0;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     strong,
     .user-name {
-        color: $ui-text;
+        color: $body-color;
         font-weight: 600;
     }
 }
@@ -125,7 +125,7 @@
         display: inline-flex;
         gap: .375rem;
         align-items: center;
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
     .btn .icon {
         width: 1rem;
@@ -146,22 +146,22 @@
 .detail-section {
     padding: 1.25rem 1.75rem 1.5rem;
     & + & {
-        border-top: 1px solid $ui-border;
+        border-top: 1px solid $gray-100;
     }
 }
 .detail-section-title {
     margin: 0 0 .875rem;
-    font-size: $ui-font-size-lg;
+    font-size: $font-size-base * 1.125;
     font-weight: 500;
 }
 .detail-empty {
     margin: 0;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
 }
 // Text written by users, as HTML
 .detail-text {
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     line-height: 1.6;
     overflow-wrap: anywhere;
     p,
@@ -180,20 +180,20 @@
     h5,
     h6 {
         margin: 1.25rem 0 .375rem;
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
         font-weight: 700;
         &:first-child {
             margin-top: 0;
         }
     }
     code {
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
     pre {
         padding: .75rem 1rem;
-        border-radius: $ui-radius;
-        background: $ui-surface-subtle;
-        font-size: $ui-font-size-sm;
+        border-radius: $border-radius-sm;
+        background: $lighter;
+        font-size: $font-size-sm;
         white-space: pre-wrap;
     }
     img {
@@ -203,11 +203,11 @@
 // Facts: the label above the value, so long values have the whole width
 .detail-aside {
     padding: 1.25rem 1.5rem 1.5rem;
-    border-top: 1px solid $ui-border;
-    background: $ui-surface-subtle;
+    border-top: 1px solid $gray-100;
+    background: $lighter;
     @media (min-width: 992px) {
         border-top: 0;
-        border-left: 1px solid $ui-border;
+        border-left: 1px solid $gray-100;
     }
 }
 .detail-facts {
@@ -216,27 +216,27 @@
     margin: 0;
     dt {
         margin-bottom: .25rem;
-        color: $ui-text-muted;
-        font-size: $ui-font-size-sm;
+        color: $gray-700;
+        font-size: $font-size-sm;
         font-weight: 600;
     }
     dd {
         margin: 0;
-        color: $ui-text-strong;
-        font-size: $ui-font-size;
+        color: $gray-900;
+        font-size: $font-size-base;
         overflow-wrap: anywhere;
     }
     // Links are dark and underlined, the accent shows on hover
     dd a {
         color: inherit;
         text-decoration: underline;
-        text-decoration-color: $ui-border-strong;
+        text-decoration-color: $gray-200;
         text-decoration-thickness: 1px;
         text-underline-offset: 3px;
         &:hover,
         &:focus-visible {
-            color: $ui-text;
-            text-decoration-color: $ui-accent;
+            color: $body-color;
+            text-decoration-color: $primary;
             text-decoration-thickness: 2px;
         }
     }
@@ -244,11 +244,11 @@
         gap: .5rem;
     }
     .detail-tags .tag-label {
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
         text-decoration: none;
     }
 }
 .detail-fact-note {
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
 }

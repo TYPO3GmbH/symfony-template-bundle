@@ -13,25 +13,25 @@
     gap: .4rem;
     align-items: center;
     padding: .3rem .75rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-pill;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-pill;
     background: #ffffff;
-    color: $ui-text-body;
-    font-size: $ui-font-size;
+    color: $gray-800;
+    font-size: $font-size-base;
     font-weight: 600;
     text-decoration: none;
-    transition: border-color $ui-transition, background-color $ui-transition, color $ui-transition;
+    transition: border-color .15s, background-color .15s, color .15s;
     &:hover {
-        border-color: $ui-border-strong;
-        color: $ui-text-strong;
+        border-color: $gray-200;
+        color: $gray-900;
     }
     &.is-closed {
         border-style: dashed;
-        color: $ui-text-muted;
+        color: $gray-700;
     }
     &.is-active {
-        border-color: $ui-text-strong;
-        background: $ui-text-strong;
+        border-color: $gray-900;
+        background: $gray-900;
         color: #ffffff;
         .chip-count {
             background: rgba(255, 255, 255, .2);
@@ -42,10 +42,10 @@
 .chip-count {
     min-width: 1.4em;
     padding: 0 .4em;
-    border-radius: $ui-radius-pill;
-    background: $ui-surface-muted;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    border-radius: $border-radius-pill;
+    background: $gray-50;
+    color: $gray-700;
+    font-size: $font-size-sm;
     text-align: center;
 }
 // A chip that is a checkbox or a radio button: the input stays for the
@@ -63,9 +63,9 @@ label.chip {
     }
     &:has(input:checked) {
         border-color: $primary;
-        background: $ui-surface-accent;
+        background: tint-color($primary, 90%);
         box-shadow: 0 0 0 1px $primary;
-        color: $ui-text;
+        color: $body-color;
     }
     &:has(input:focus-visible) {
         outline: 2px solid $primary;
@@ -86,12 +86,12 @@ label.chip {
 .chip.is-meta {
     padding: .125rem .5rem;
     border-color: transparent;
-    background: $ui-surface-muted;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    background: $gray-50;
+    color: $gray-800;
+    font-size: $font-size-sm;
     cursor: default;
     &.is-time {
-        background: $ui-surface-accent;
+        background: tint-color($primary, 90%);
         color: #8a3c00;
     }
 }

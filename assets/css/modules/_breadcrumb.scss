@@ -8,9 +8,9 @@
 .breadcrumb.breadcrumb-trail {
     --bs-breadcrumb-margin-bottom: 0;
     --bs-breadcrumb-divider: "\203A";
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     a {
-        color: $ui-text-muted;
+        color: $gray-700;
         text-decoration: none;
         &:hover,
         &:focus-visible {

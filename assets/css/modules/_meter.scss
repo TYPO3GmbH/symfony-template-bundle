@@ -8,9 +8,9 @@
     display: block;
     height: .375rem;
     overflow: hidden;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: #e4e7ea;
-    color: $ui-accent;
+    color: $primary;
     > span {
         display: block;
         height: 100%;
@@ -29,7 +29,7 @@
     min-width: 2px;
     height: .5rem;
     border-radius: 0 4px 4px 0;
-    background: var(--segment-color, #{$ui-accent});
+    background: var(--segment-color, #{$primary});
 }
 
 //
@@ -44,22 +44,22 @@
     height: .6rem;
     overflow: hidden;
     border-radius: 4px;
-    background: $ui-surface-muted;
+    background: $gray-50;
 }
 .segment {
     flex-basis: 0;
     min-width: 4px;
-    background: var(--segment-color, #{$ui-text-subtle});
+    background: var(--segment-color, #{$gray-600});
 }
 .legend {
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     strong {
         margin-left: .15rem;
-        color: $ui-text;
+        color: $body-color;
         font-variant-numeric: tabular-nums;
     }
 }
@@ -72,7 +72,7 @@
     height: .65rem;
     margin-right: .4rem;
     border-radius: 3px;
-    background: var(--segment-color, #{$ui-text-subtle});
+    background: var(--segment-color, #{$gray-600});
 }
 @each $name, $value in $theme-colors {
     .segment-#{$name} {

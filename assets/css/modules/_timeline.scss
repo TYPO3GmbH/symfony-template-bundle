@@ -41,7 +41,7 @@
 // .timeline-with-hidden shows a number while the checkbox is checked, .timeline-without-hidden
 // while it is not. All in CSS with :has(), no JavaScript.
 //
-$timeline-line: $ui-surface-muted;
+$timeline-line: $gray-50;
 .timeline-header {
     display: flex;
     flex-wrap: wrap;
@@ -57,8 +57,8 @@ $timeline-line: $ui-surface-muted;
     display: inline-flex;
     gap: .5rem;
     align-items: center;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
     cursor: pointer;
 }
 .timeline.is-folded:has(.timeline-toggle input:not(:checked)) {
@@ -93,7 +93,7 @@ $timeline-line: $ui-surface-muted;
     gap: .75rem;
     padding: .375rem 0;
     &.is-minor {
-        color: $ui-text-muted;
+        color: $gray-700;
     }
 }
 .timeline-avatar {
@@ -103,7 +103,7 @@ $timeline-line: $ui-surface-muted;
     .avatar {
         width: 100%;
         height: 100%;
-        border: 2px solid $ui-surface;
+        border: 2px solid $white;
         border-radius: 50%;
     }
 }
@@ -117,14 +117,14 @@ $timeline-line: $ui-surface-muted;
     gap: .25rem .5rem;
     align-items: center;
     margin: 0;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
 }
 .timeline-event,
 .timeline-time {
-    color: $ui-text-muted;
+    color: $gray-700;
 }
 .timeline-time {
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
 }
 a.timeline-time {
     text-decoration: none;
@@ -140,26 +140,26 @@ a.timeline-time {
     gap: .25rem;
     align-items: center;
     padding: .0625rem .5rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-pill;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-pill;
+    color: $gray-700;
+    font-size: $font-size-sm;
     s {
         opacity: .75;
     }
 }
 .timeline-change-to {
-    color: $ui-text-body;
+    color: $gray-800;
     font-weight: 600;
 }
 .timeline-comment {
     margin-top: .5rem;
     padding: .625rem .875rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius;
-    background: $ui-surface;
-    color: $ui-text-body;
-    font-size: $ui-font-size;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $white;
+    color: $gray-800;
+    font-size: $font-size-base;
     line-height: 1.6;
     overflow-wrap: anywhere;
     & + & {
@@ -205,8 +205,8 @@ a.timeline-time {
     }
     &:hover .timeline-earlier-label,
     &:focus-visible .timeline-earlier-label {
-        border-color: $ui-border-strong;
-        color: $ui-text-body;
+        border-color: $gray-200;
+        color: $gray-800;
     }
 }
 .timeline-icon {
@@ -217,8 +217,8 @@ a.timeline-time {
     height: 32px;
     border: 2px solid $timeline-line;
     border-radius: 50%;
-    background: $ui-surface;
-    color: $ui-text-muted;
+    background: $white;
+    color: $gray-700;
     .icon {
         width: 1rem;
         height: 1rem;
@@ -226,9 +226,9 @@ a.timeline-time {
 }
 .timeline-earlier-label {
     padding: .125rem .625rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-pill;
-    background: $ui-surface;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-pill;
+    background: $white;
+    color: $gray-700;
+    font-size: $font-size-sm;
 }

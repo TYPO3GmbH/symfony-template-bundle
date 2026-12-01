@@ -10,24 +10,24 @@
     margin: 0;
     dt {
         margin-bottom: .25rem;
-        color: $ui-text-muted;
-        font-size: $ui-font-size;
+        color: $gray-700;
+        font-size: $font-size-base;
         font-weight: 600;
     }
     dd {
         margin: 0;
         color: #1f2937;
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
         overflow-wrap: anywhere;
     }
     dd .tag-label {
         padding: .25em .7em;
-        font-size: $ui-font-size-sm;
+        font-size: $font-size-sm;
     }
     dd a.tag-label:hover,
     dd a.tag-label:focus-visible {
         border-color: $primary;
-        color: $ui-text;
+        color: $body-color;
     }
     dd a:not(.tag-label, .btn) {
         color: inherit;
@@ -37,7 +37,7 @@
         text-underline-offset: 3px;
         &:hover,
         &:focus-visible {
-            color: $ui-text;
+            color: $body-color;
             text-decoration-color: $primary;
             text-decoration-thickness: 2px;
         }
@@ -65,7 +65,7 @@
     }
     dd {
         margin: 0;
-        color: $ui-text-subtle;
-        font-size: $ui-font-size;
+        color: $gray-600;
+        font-size: $font-size-base;
     }
 }

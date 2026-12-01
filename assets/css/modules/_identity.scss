@@ -23,8 +23,8 @@
     font-weight: 600;
 }
 .identity-key {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-weight: 400;
 }
 // The place in a ranking
@@ -41,8 +41,8 @@
     align-items: center;
     min-width: 2.25rem;
     margin-left: .3rem;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     text-align: left;
     .icon {
         width: .7rem;
@@ -55,7 +55,7 @@
         color: #b42318;
     }
     &.is-new {
-        color: shade-color($ui-accent, 20%);
+        color: shade-color($primary, 20%);
         font-weight: 600;
     }
 }
@@ -88,6 +88,6 @@
         background: #f1f3f5;
     }
     thead th.is-sorted a {
-        color: $ui-text;
+        color: $body-color;
     }
 }

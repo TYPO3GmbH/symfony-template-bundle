@@ -8,12 +8,12 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius;
-    background: $ui-surface;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $white;
     list-style: none;
     > li + li {
-        border-top: 1px solid $ui-divider;
+        border-top: 1px solid $gray-50;
     }
 }
 .row-list-item {
@@ -21,14 +21,14 @@
     gap: .875rem;
     align-items: center;
     padding: 1rem;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
 }
 a.row-list-item {
     color: inherit;
     text-decoration: none;
     &:hover,
     &:focus-visible {
-        background: $ui-surface-subtle;
+        background: $lighter;
     }
 }
 .row-list-main {
@@ -40,8 +40,8 @@ a.row-list-item {
 }
 .row-list-title {
     overflow: hidden;
-    color: $ui-text;
-    font-size: $ui-font-size;
+    color: $body-color;
+    font-size: $font-size-base;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -51,25 +51,25 @@ a.row-list-item {
     flex-wrap: wrap;
     gap: .25rem .75rem;
     align-items: center;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
 }
 // The number of a row before its title, followed by a space: muted, in
 // figures of one width
 .row-list-id {
     margin-right: .25rem;
-    color: $ui-text-subtle;
+    color: $gray-600;
     font-variant-numeric: tabular-nums;
 }
 .row-list-aside {
     flex: none;
-    color: $ui-text-subtle;
+    color: $gray-600;
     text-align: right;
 }
 .row-list-panel {
     margin-bottom: 1.5rem;
-    border-radius: $ui-radius-lg;
-    box-shadow: $ui-shadow;
+    border-radius: $border-radius-lg;
+    box-shadow: $box-shadow-card;
     .row-list-item {
         padding: 1.25rem;
     }
@@ -87,13 +87,13 @@ a.row-list-item {
     gap: .5rem 1.5rem;
     align-items: start;
     padding: 1.5rem;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     .row-list-main {
         gap: var(--row-line-gap);
     }
     .row-list-title {
         overflow: visible;
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
         line-height: var(--row-line);
         text-overflow: clip;
         white-space: normal;
@@ -101,7 +101,7 @@ a.row-list-item {
     .row-list-meta {
         gap: 0 .75rem;
         min-height: var(--row-line);
-        font-size: $ui-font-size;
+        font-size: $font-size-base;
         line-height: var(--row-line);
     }
     .tag-label,
@@ -123,7 +123,7 @@ a.row-list-item {
     gap: var(--row-line-gap, .375rem);
     align-items: flex-end;
     min-width: 0;
-    color: $ui-text-subtle;
+    color: $gray-600;
     text-align: right;
     > * {
         display: flex;
@@ -140,7 +140,7 @@ a.row-list-item {
 .row-list-teaser {
     display: -webkit-box;
     overflow: hidden;
-    color: $ui-text-muted;
+    color: $gray-700;
     line-height: var(--row-line, 1.5rem);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -148,8 +148,8 @@ a.row-list-item {
 }
 // Why a row is in the list, below its other lines
 .row-list-note {
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     font-weight: 600;
 }
 // Compact rows for narrow cards: the meta line never wraps, its parts are cut
@@ -179,7 +179,7 @@ a.row-list-item {
 .row-list-kind .icon {
     width: 1em;
     height: 1em;
-    color: var(--row-accent, #{$ui-accent});
+    color: var(--row-accent, #{$primary});
 }
 .row-list-id .icon {
     margin-right: .3em;
@@ -189,8 +189,8 @@ a.row-list-item {
     display: inline-flex;
     gap: .35rem;
     align-items: center;
-    color: var(--row-accent, #{$ui-accent});
-    font-size: $ui-font-size-sm;
+    color: var(--row-accent, #{$primary});
+    font-size: $font-size-sm;
     font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;

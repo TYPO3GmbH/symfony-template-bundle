@@ -6,7 +6,7 @@
 // meta. Both use the states `.is-done`, `.is-current`, `.is-stopped`, `.is-skipped`,
 // `.is-upcoming` (segments also `.is-indeterminate`).
 //
-$step-list-accent: $ui-accent;
+$step-list-accent: $primary;
 $step-list-green: #3f8f5b;
 $step-list-red: #b42318;
 .progress-segments {
@@ -18,8 +18,8 @@ $step-list-red: #b42318;
     position: relative;
     flex: 1 1 0;
     overflow: hidden;
-    border-radius: $ui-radius-pill;
-    background: $ui-surface-accent;
+    border-radius: $border-radius-pill;
+    background: tint-color($primary, 90%);
     &.is-skipped {
         background: repeating-linear-gradient(135deg, #eef0f2 0 4px, #e2e5e9 4px 8px);
     }
@@ -75,7 +75,7 @@ $step-list-red: #b42318;
         bottom: -.15rem;
         left: calc(.75rem - 1px);
         width: 2px;
-        background: $ui-border;
+        background: $gray-100;
     }
     &.is-done:not(:last-child):before {
         background: #bfe0ca;
@@ -88,11 +88,11 @@ $step-list-red: #b42318;
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid $ui-border;
+    border: 2px solid $gray-100;
     border-radius: 50%;
-    background: $ui-surface;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    background: $white;
+    color: $gray-600;
+    font-size: $font-size-sm;
     font-weight: 700;
     .icon {
         width: .75rem;
@@ -107,7 +107,7 @@ $step-list-red: #b42318;
         border-color: $step-list-accent;
         background: $step-list-accent;
         color: #ffffff;
-        box-shadow: 0 0 0 4px $ui-surface-accent;
+        box-shadow: 0 0 0 4px tint-color($primary, 90%);
     }
     .is-stopped > & {
         border-color: $step-list-red;
@@ -128,27 +128,27 @@ $step-list-red: #b42318;
     gap: 1rem;
     align-items: baseline;
     justify-content: space-between;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
 }
 .step-list-name {
-    color: $ui-text-body;
+    color: $gray-800;
     .is-current & {
-        color: $ui-text;
+        color: $body-color;
         font-weight: 600;
     }
     .is-upcoming &,
     .is-skipped & {
-        color: $ui-text-subtle;
+        color: $gray-600;
     }
 }
 .step-list-meta {
     flex-shrink: 0;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     white-space: nowrap;
     .is-current & {
-        color: $ui-text-body;
-        font-size: $ui-font-size-sm;
+        color: $gray-800;
+        font-size: $font-size-sm;
         font-weight: 600;
     }
     .is-stopped & {
@@ -165,7 +165,7 @@ $step-list-red: #b42318;
     border-radius: .4rem;
     background: #fff3dc;
     color: #a15c07;
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     .icon {
         width: .75rem;
         height: .75rem;

@@ -21,19 +21,19 @@
     align-items: center;
     height: 100%;
     padding: 1rem .75rem;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius-md;
-    background: $ui-surface;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
     color: inherit;
     text-align: center;
     text-decoration: none;
 }
 a.award-tile {
-    transition: box-shadow $ui-transition, border-color $ui-transition;
+    transition: box-shadow .15s, border-color .15s;
     &:hover,
     &:focus-visible {
-        border-color: $ui-border-strong;
-        box-shadow: $ui-shadow-hover;
+        border-color: $gray-200;
+        box-shadow: $box-shadow;
         color: inherit;
         text-decoration: none;
         .award-tile-title {
@@ -53,15 +53,15 @@ a.award-tile {
     }
 }
 .award-tile-title {
-    color: $ui-text;
-    font-size: $ui-font-size;
+    color: $body-color;
+    font-size: $font-size-base;
     font-weight: 700;
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
 .award-tile-meta {
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     line-height: 1.3;
 }
 // The status sits at the foot, the tiles of a row line up

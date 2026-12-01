@@ -14,7 +14,7 @@
     list-style: none;
 }
 .bar-row {
-    --bar-color: #{$ui-accent};
+    --bar-color: #{$primary};
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
     gap: .75rem;
@@ -32,7 +32,7 @@
     align-items: center;
     min-width: 0;
     color: inherit;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     span:not(.user-avatar) {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -46,7 +46,7 @@
 .bar-row-track {
     display: block;
     height: .5rem;
-    border-radius: $ui-radius-pill;
+    border-radius: $border-radius-pill;
     background: color-mix(in srgb, var(--bar-color) 15%, #ffffff);
     span {
         display: block;
@@ -56,7 +56,7 @@
     }
 }
 .bar-row-count {
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
 }
 // Bands: a label, a bar (split into segments if needed) and a count
@@ -73,8 +73,8 @@
     }
 }
 .bar-band-label {
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     white-space: nowrap;
 }
 .bar-band-track {
@@ -82,7 +82,7 @@
     height: .875rem;
 }
 .bar-band-bar {
-    --bar-color: #{$ui-accent};
+    --bar-color: #{$primary};
     display: flex;
     gap: 2px;
     min-width: 2px;
@@ -95,8 +95,8 @@
     }
 }
 .bar-band-count {
-    color: $ui-text;
-    font-size: $ui-font-size-sm;
+    color: $body-color;
+    font-size: $font-size-sm;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     text-align: right;

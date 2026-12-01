@@ -35,11 +35,11 @@
         width: 1rem;
         height: 1rem;
         margin-top: -.5rem;
-        border: 2px solid $ui-border;
-        border-top-color: $ui-accent;
+        border: 2px solid $gray-100;
+        border-top-color: $primary;
         border-radius: 50%;
         opacity: 0;
-        transition: opacity $ui-transition ease-in-out;
+        transition: opacity .15s ease-in-out;
         pointer-events: none;
     }
     .is-loading &:after {
@@ -52,7 +52,7 @@
     top: 50%;
     left: .6rem;
     display: flex;
-    color: $ui-text-subtle;
+    color: $gray-600;
     transform: translateY(-50%);
     pointer-events: none;
     svg,
@@ -64,13 +64,13 @@
 .person-search-input {
     padding-right: 2rem;
     padding-left: 2rem;
-    border-color: $ui-border;
-    border-radius: $ui-radius;
-    font-size: $ui-font-size;
-    transition: border-color $ui-transition ease-in-out, box-shadow $ui-transition ease-in-out;
+    border-color: $gray-100;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-base;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
     &:focus {
-        border-color: $ui-focus;
-        box-shadow: 0 0 0 3px $ui-surface-accent;
+        border-color: $primary;
+        box-shadow: 0 0 0 3px tint-color($primary, 90%);
     }
     // The spinner takes the place of the clear button
     &::-webkit-search-cancel-button {
@@ -82,10 +82,10 @@
     margin: .375rem 0 0;
     padding: .25rem;
     overflow-y: auto;
-    border: 1px solid $ui-border;
-    border-radius: $ui-radius;
-    background: $ui-surface;
-    box-shadow: $ui-shadow-hover;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $white;
+    box-shadow: $box-shadow;
     list-style: none;
 }
 .person-search-option {
@@ -93,14 +93,14 @@
     gap: .5rem;
     align-items: center;
     padding: .375rem .5rem;
-    border-radius: $ui-radius;
+    border-radius: $border-radius-sm;
     cursor: pointer;
-    transition: background-color $ui-transition ease-in-out;
+    transition: background-color .15s ease-in-out;
     &.is-active {
-        background: $ui-surface-muted;
+        background: $gray-50;
     }
     &.is-selected .person-search-name {
-        color: $ui-accent;
+        color: $primary;
     }
 }
 .person-search-avatar {
@@ -111,9 +111,9 @@
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background: $ui-surface-accent;
-    color: $ui-text-strong;
-    font-size: $ui-font-size-sm;
+    background: tint-color($primary, 90%);
+    color: $gray-900;
+    font-size: $font-size-sm;
     font-weight: 700;
     object-fit: cover;
 }
@@ -121,7 +121,7 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
-    font-size: $ui-font-size-sm;
+    font-size: $font-size-sm;
     text-overflow: ellipsis;
     white-space: nowrap;
     mark {
@@ -135,17 +135,17 @@
     flex: 0 0 auto;
     min-width: 1.5rem;
     padding: .05rem .4rem;
-    border-radius: $ui-radius-pill;
-    background: $ui-surface-muted;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    border-radius: $border-radius-pill;
+    background: $gray-50;
+    color: $gray-700;
+    font-size: $font-size-sm;
     font-weight: 600;
     text-align: center;
 }
 .person-search-message {
     margin: .5rem .125rem 0;
-    color: $ui-text-muted;
-    font-size: $ui-font-size-sm;
+    color: $gray-700;
+    font-size: $font-size-sm;
 }
 @keyframes person-search-spin {
     to {

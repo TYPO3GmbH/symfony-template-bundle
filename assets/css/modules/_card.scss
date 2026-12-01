@@ -238,8 +238,8 @@ $card-link-hover-color: $link-hover-color !default;
     flex-direction: column;
     gap: .25rem;
     align-items: flex-end;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     text-align: right;
     @include media-breakpoint-down('sm') {
         align-items: flex-start;

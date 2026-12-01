@@ -24,7 +24,7 @@
 }
 .kanban-column {
     padding: .75rem;
-    border-radius: $ui-radius-lg;
+    border-radius: $border-radius-lg;
     background: #f4f5f7;
     scroll-snap-align: start;
 }
@@ -38,11 +38,11 @@
     align-items: center;
     margin: -.75rem -.75rem .75rem;
     padding: .75rem 1rem;
-    border-radius: $ui-radius-lg $ui-radius-lg 0 0;
+    border-radius: $border-radius-lg $border-radius-lg 0 0;
     background: #f4f5f7;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     font-weight: 700;
-    transition: box-shadow $ui-transition, border-radius $ui-transition;
+    transition: box-shadow .15s, border-radius .15s;
     // Set by the application while the head sticks to the top
     &.is-stuck {
         border-radius: 0;
@@ -52,19 +52,19 @@
 .kanban-column-count {
     margin-left: auto;
     padding: .0625rem .5rem;
-    border-radius: $ui-radius-pill;
-    background: $ui-border;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    border-radius: $border-radius-pill;
+    background: $gray-100;
+    color: $gray-800;
+    font-size: $font-size-sm;
     font-weight: 400;
 }
 .kanban-column-empty {
     margin: 0;
     padding: 1.5rem .5rem;
     border: 1px dashed #d1d5db;
-    border-radius: $ui-radius-md;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    border-radius: $border-radius-lg;
+    color: $gray-600;
+    font-size: $font-size-sm;
     text-align: center;
 }
 .kanban-cards {
@@ -80,13 +80,13 @@
     flex-direction: column;
     gap: .375rem;
     padding: .75rem .875rem;
-    border: 1px solid $ui-border;
+    border: 1px solid $gray-100;
     border-radius: .625rem;
-    background: $ui-surface;
+    background: $white;
     box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
-    transition: box-shadow $ui-transition;
+    transition: box-shadow .15s;
     &:hover {
-        box-shadow: $ui-shadow-hover;
+        box-shadow: $box-shadow;
     }
     p {
         margin: 0;
@@ -97,8 +97,8 @@
     gap: .5rem;
     align-items: center;
     min-width: 0;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
     white-space: nowrap;
     > * {
         flex: none;
@@ -125,13 +125,13 @@
     display: -webkit-box;
     margin: 0;
     overflow: hidden;
-    font-size: $ui-font-size;
+    font-size: $font-size-base;
     font-weight: 600;
     line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     a {
-        color: $ui-text;
+        color: $body-color;
         text-decoration: none;
         &:hover,
         &:focus-visible {
@@ -159,8 +159,8 @@
     align-items: center;
     justify-content: space-between;
     min-width: 0;
-    color: $ui-text-subtle;
-    font-size: $ui-font-size-sm;
+    color: $gray-600;
+    font-size: $font-size-sm;
 }
 // The change of an issue as the end of its card: what it still needs and its votes
 .kanban-card-strip {
@@ -170,28 +170,28 @@
     align-items: center;
     margin: .125rem -.875rem -.75rem;
     padding: .5rem .875rem;
-    border-top: 1px solid $ui-border;
+    border-top: 1px solid $gray-100;
     border-radius: 0 0 .625rem .625rem;
     background: #f7f8fa;
-    color: $ui-text-body;
-    font-size: $ui-font-size-sm;
+    color: $gray-800;
+    font-size: $font-size-sm;
     text-decoration: none;
     &:hover,
     &:focus-visible {
         background: #eef0f3;
-        color: $ui-text;
+        color: $body-color;
     }
 }
 .kanban-card-strip-state {
     display: inline-flex;
     gap: .375rem;
     align-items: center;
-    color: $ui-text;
+    color: $body-color;
     font-weight: 700;
 }
 .kanban-card-strip-id {
     flex-basis: 100%;
-    color: $ui-text-subtle;
+    color: $gray-600;
 }
 
 // A board as wide as the window, out of the container of the page: put it
@@ -212,13 +212,13 @@
 .kanban-page {
     padding-top: 1.5rem;
     padding-bottom: 2rem;
-    background: $ui-surface;
+    background: $white;
 }
 // The state of a column: a dot in the color of a tone before its title.
 //
 //   <section class="kanban-column is-warning">
 //       <h2 class="kanban-column-title">In review ...</h2>
-@each $name, $tone in $ui-tones {
+@each $name, $tone in $tones {
     .kanban-column.is-#{$name},
     .kanban-card-strip.is-#{$name} {
         --kanban-accent: #{nth($tone, 1)};
@@ -230,7 +230,7 @@
         width: .65rem;
         height: .65rem;
         border-radius: 50%;
-        background: var(--kanban-accent, $ui-text-subtle);
+        background: var(--kanban-accent, $gray-600);
         content: "";
     }
 }
@@ -239,6 +239,6 @@
     width: .65rem;
     height: .65rem;
     border-radius: 50%;
-    background: var(--kanban-accent, $ui-text-subtle);
+    background: var(--kanban-accent, $gray-600);
     content: "";
 }
