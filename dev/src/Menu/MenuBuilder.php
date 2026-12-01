@@ -12,6 +12,7 @@ namespace T3G\Bundle\TemplateBundle\Dev\Menu;
 use Knp\Menu\ItemInterface;
 use Symfony\Component\HttpFoundation\Request;
 use T3G\Bundle\TemplateBundle\Menu\MenuBuilder as TemplateMenuBuilder;
+use T3G\Bundle\TemplateBundle\Styleguide\Navigation;
 
 /**
  * Demo menus for the dev app, built the same way a consuming application
@@ -27,37 +28,41 @@ final class MenuBuilder extends TemplateMenuBuilder
             'route' => '_template_styleguide',
         ]);
 
-        // A dropdown in groups, each with a heading, its items with icons
-        $components = $menu->addChild('components', [
-            'label' => 'Components',
-            'uri' => '#',
-        ]);
-        foreach ([
-            'Basics' => [
-                'button' => ['Button', 'actions-hand-pointer'],
-                'card' => ['Card', 'actions-square'],
-                'dropdown' => ['Dropdown', 'actions-menu'],
-                'form' => ['Form', 'actions-form-insert-in'],
-                'text' => ['Text', 'actions-file-text'],
-            ],
-            'Data' => [
-                'datatable' => ['Data table', 'actions-table'],
-                'columnchart' => ['Column chart', 'actions-chart-bar'],
-                'rowlist' => ['Row list', 'actions-list'],
-            ],
-            'Documents' => [
-                'pdf_gmbh' => ['PDF GmbH', 'actions-file-pdf'],
-            ],
-        ] as $group => $items) {
-            $components->addChild($this->getHeader($group));
-            foreach ($items as $name => [$label, $icon]) {
-                $components->addChild($name, [
-                    'label' => $label,
-                    'route' => '_template_styleguide_component_' . $name,
-                    'extras' => ['icon' => $icon],
-                ]);
+        // A dropdown per section of the styleguide navigation, with its
+        // groups as headings. The dropdowns don't scroll, which is why the
+        // examples link to the first page of each application only; the
+        // pages lead on to the others with their pager.
+        foreach (Navigation::getSections() as $section => $groups) {
+            $dropdown = $menu->addChild(strtolower($section), ['label' => $section, 'uri' => '#']);
+            if ('Examples' === $section) {
+                foreach ($groups as $application => $entries) {
+                    $dropdown->addChild('examples_' . $entries[0]['key'], [
+                        'label' => $application,
+                        'route' => $entries[0]['route'],
+                        'routeParameters' => $entries[0]['parameters'],
+                        'extras' => ['icon' => 'actions-window'],
+                    ]);
+                }
+                continue;
+            }
+            foreach ($groups as $group => $entries) {
+                if (\count($groups) > 1) {
+                    $dropdown->addChild($this->getHeader($group));
+                }
+                foreach ($entries as $entry) {
+                    $dropdown->addChild($entry['key'], [
+                        'label' => $entry['label'],
+                        'route' => $entry['route'],
+                        'routeParameters' => $entry['parameters'],
+                    ]);
+                }
             }
         }
+
+        $menu->addChild('status', [
+            'label' => 'Status',
+            'route' => '_template_styleguide_status',
+        ]);
 
         $menu->addChild('github', [
             'label' => 'GitHub',

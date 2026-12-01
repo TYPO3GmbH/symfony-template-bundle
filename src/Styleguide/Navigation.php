@@ -109,6 +109,19 @@ final class Navigation
     ];
 
     /**
+     * The groups of COMPONENTS in the sections of the navigation; the
+     * examples form a section of their own, see getSections().
+     *
+     * @var array<string, list<string>>
+     */
+    private const array SECTIONS = [
+        'Basics' => ['Foundations', 'Navigation', 'Actions & forms'],
+        'Feedback' => ['Status & feedback'],
+        'Cards' => ['Cards & tiles'],
+        'Data' => ['Lists & data', 'Charts', 'TYPO3', 'PDF'],
+    ];
+
+    /**
      * Whole pages of the applications that use the bundle, in a group per
      * application. The keys are unique over all groups; the ones of other
      * applications than Forger start with the name of the application.
@@ -173,6 +186,33 @@ final class Navigation
         }
 
         return $groups;
+    }
+
+    /**
+     * The groups of getGroups() in sections, for the navigation of the
+     * styleguide and the main menu of the dev app: Basics, Feedback, Cards
+     * and Data with the components, Examples with a group per application.
+     *
+     * @return array<string, array<string, list<array{key: string, label: string, route: string, parameters: array<string, string>, since: ?string, isNew: bool, isExample: bool}>>>
+     */
+    public static function getSections(): array
+    {
+        $groups = self::getGroups();
+        $sections = [];
+        foreach (self::SECTIONS as $section => $groupNames) {
+            foreach ($groupNames as $groupName) {
+                if (isset($groups[$groupName])) {
+                    $sections[$section][$groupName] = $groups[$groupName];
+                }
+            }
+        }
+        foreach (array_keys(self::EXAMPLES) as $application) {
+            if (isset($groups['Examples: ' . $application])) {
+                $sections['Examples'][$application] = $groups['Examples: ' . $application];
+            }
+        }
+
+        return $sections;
     }
 
     /**

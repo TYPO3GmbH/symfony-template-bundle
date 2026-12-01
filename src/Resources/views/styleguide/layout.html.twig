@@ -67,30 +67,51 @@
 {% endblock %}
 
 {% block sidebar %}
+    {#
+     # The sections of the styleguide, each folds open; the one of the
+     # current page is open. A section with more than one group shows the
+     # name of each group above its pages.
+     #}
     <nav class="styleguide-nav" aria-label="Styleguide">
-        {% for group, entries in styleguideGroups %}
-            {% if entries is not empty %}
-                <div class="styleguide-nav-group">
-                    <h2 class="styleguide-nav-heading">{{ group }}</h2>
-                    <ul class="styleguide-nav-list">
-                        {% for entry in entries %}
-                            {% set active = styleguideCurrent and entry.route == styleguideCurrent.route and entry.key == styleguideCurrent.key %}
-                            <li>
-                                <a class="styleguide-nav-link{{ active ? ' is-active' }}" href="{{ path(entry.route, entry.parameters) }}"{% if active %} aria-current="page"{% endif %}>
-                                    <span>{{ entry.label }}</span>
-                                    {% if entry.isNew %}<span class="styleguide-nav-new" title="New in {{ entry.since }}">New</span>{% endif %}
-                                </a>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
-            {% endif %}
+        {% for section, sectionGroups in styleguide_sections() %}
+            {% set sectionCurrent = false %}
+            {% set sectionCount = 0 %}
+            {% for entries in sectionGroups %}
+                {% set sectionCount = sectionCount + entries|length %}
+                {% for entry in entries %}
+                    {% if styleguideCurrent and entry.route == styleguideCurrent.route and entry.key == styleguideCurrent.key %}
+                        {% set sectionCurrent = true %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+            <details class="styleguide-nav-section"{% if sectionCurrent %} open{% endif %}>
+                <summary class="styleguide-nav-summary">
+                    <span>{{ section }}</span>
+                    <span class="styleguide-nav-count">{{ sectionCount }}</span>
+                </summary>
+                {% for group, entries in sectionGroups %}
+                    <div class="styleguide-nav-group">
+                        {% if sectionGroups|length > 1 %}
+                            <h2 class="styleguide-nav-heading">{{ group }}</h2>
+                        {% endif %}
+                        <ul class="styleguide-nav-list">
+                            {% for entry in entries %}
+                                {% set active = styleguideCurrent and entry.route == styleguideCurrent.route and entry.key == styleguideCurrent.key %}
+                                <li>
+                                    <a class="styleguide-nav-link{{ active ? ' is-active' }}" href="{{ path(entry.route, entry.parameters) }}"{% if active %} aria-current="page"{% endif %}>
+                                        <span>{{ entry.label }}</span>
+                                        {% if entry.isNew %}<span class="styleguide-nav-new" title="New in {{ entry.since }}">New</span>{% endif %}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endfor %}
+            </details>
         {% endfor %}
-        <div class="styleguide-nav-group">
-            <h2 class="styleguide-nav-heading">Styleguide</h2>
-            <ul class="styleguide-nav-list">
-                <li><a class="styleguide-nav-link{{ styleguideRoute == '_template_styleguide_status' ? ' is-active' }}" href="{{ path('_template_styleguide_status') }}">Status</a></li>
-            </ul>
-        </div>
+        <ul class="styleguide-nav-list styleguide-nav-footer">
+            <li><a class="styleguide-nav-link{{ styleguideRoute == '_template_styleguide' ? ' is-active' }}" href="{{ path('_template_styleguide') }}"{% if styleguideRoute == '_template_styleguide' %} aria-current="page"{% endif %}>Overview</a></li>
+            <li><a class="styleguide-nav-link{{ styleguideRoute == '_template_styleguide_status' ? ' is-active' }}" href="{{ path('_template_styleguide_status') }}"{% if styleguideRoute == '_template_styleguide_status' %} aria-current="page"{% endif %}>Status</a></li>
+        </ul>
     </nav>
 {% endblock %}

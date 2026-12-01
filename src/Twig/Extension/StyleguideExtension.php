@@ -37,6 +37,7 @@ final class StyleguideExtension extends AbstractExtension
             new TwigFunction('styleguide_data', [$this, 'getData']),
             new TwigFunction('styleguide_has_data', [$this, 'hasData']),
             new TwigFunction('styleguide_navigation', [Navigation::class, 'getGroups']),
+            new TwigFunction('styleguide_sections', [Navigation::class, 'getSections']),
             new TwigFunction('styleguide_example_pager', [Navigation::class, 'getExamplePager']),
             new TwigFunction('styleguide_current_version', static fn (): string => Navigation::CURRENT_VERSION),
         ];
