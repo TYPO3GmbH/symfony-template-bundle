@@ -144,6 +144,14 @@ $activity-change: #2a78d6;
         padding-left: 2.125rem;
     }
 }
+// The details of an event in its line, cut with an ellipsis as the title
+.activity-event-details {
+    min-width: 0;
+    overflow: hidden;
+    color: $gray-600;
+    font-size: $font-size-sm;
+    text-overflow: ellipsis;
+}
 .activity-event-meta {
     display: inline-flex;
     flex: 0 1 auto;
@@ -157,6 +165,12 @@ $activity-change: #2a78d6;
     .tag-label {
         flex: none;
     }
+    // A long text is cut with an ellipsis, not hard at the edge
+    > :not(.tag-label) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
     @include media-breakpoint-down(sm) {
         display: none;
     }
@@ -166,6 +180,12 @@ $activity-change: #2a78d6;
     color: $gray-600;
     font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
+}
+// The list of .activity-row, as a <ul>/<ol> or a <div>
+.activity-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 // A roomier line for a short list in a card: avatar, two lines of text and a side
 .activity-row {
