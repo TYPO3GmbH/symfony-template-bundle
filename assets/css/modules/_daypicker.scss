@@ -41,8 +41,10 @@
     &:hover {
         border-color: $gray-600;
     }
+    // The end a day clicked sets, as a field that has the focus
     &.is-active {
-        border-color: $gray-900;
+        border-color: $input-focus-border-color;
+        box-shadow: $input-focus-box-shadow;
     }
 }
 .daypicker-end-button {
