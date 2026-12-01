@@ -3,7 +3,7 @@
         <div class="d-grid gap-2">
             <dt class="stat-tile-label">{{ crew.label }}</dt>
             <dd class="m-0">
-                <span class="share-meter" style="--share-color: #2a78d6" aria-hidden="true">
+                <span class="share-meter" style="--share-color: var(--chart-1)" aria-hidden="true">
                     {%- for share in crew.shares %}<span style="width: {{ share }}%" title="{{ share|round }} %"></span>{% endfor -%}
                 </span>
             </dd>

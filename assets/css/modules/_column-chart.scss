@@ -202,8 +202,8 @@
 // dashed line there marks it. The legend takes the colors with
 // .chart-legend-swatch.is-current and .is-previous.
 //
-$column-pairs-current: #184f95;
-$column-pairs-previous: #86b6ef;
+$column-pairs-current: map-get($chart-sequential, 1);
+$column-pairs-previous: map-get($chart-sequential, 3);
 .chart-legend-swatch {
     &.is-current {
         --swatch: #{$column-pairs-current};

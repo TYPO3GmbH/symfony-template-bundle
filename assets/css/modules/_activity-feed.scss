@@ -8,8 +8,8 @@
 // roomier variant with an avatar, for a short list in a card.
 //
 $activity-new: #fff7e6;
-$activity-issue: #eb6834;
-$activity-change: #2a78d6;
+$activity-issue: map-get($chart-colors, 2);
+$activity-change: map-get($chart-colors, 1);
 .activity-days {
     display: flex;
     flex-direction: column;

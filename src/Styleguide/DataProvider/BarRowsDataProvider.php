@@ -28,11 +28,11 @@ final class BarRowsDataProvider implements DemoDataProviderInterface
             ['name' => 'Anna Keller', 'count' => 27],
         ];
         $categories = [
-            ['name' => 'Backend', 'count' => 312, 'color' => '#2a78d6'],
-            ['name' => 'Frontend', 'count' => 205, 'color' => '#1baf7a'],
-            ['name' => 'Indexed Search', 'count' => 118, 'color' => '#eda100'],
-            ['name' => 'DataHandler', 'count' => 87, 'color' => '#eb6834'],
-            ['name' => 'Install Tool', 'count' => 34, 'color' => '#6250d6'],
+            ['name' => 'Backend', 'count' => 312, 'color' => 'var(--chart-1)'],
+            ['name' => 'Frontend', 'count' => 205, 'color' => 'var(--chart-3)'],
+            ['name' => 'Indexed Search', 'count' => 118, 'color' => 'var(--chart-4)'],
+            ['name' => 'DataHandler', 'count' => 87, 'color' => 'var(--chart-2)'],
+            ['name' => 'Install Tool', 'count' => 34, 'color' => 'var(--chart-8)'],
         ];
         $bands = [
             ['label' => 'Under 1 hour', 'count' => 38],
@@ -43,7 +43,7 @@ final class BarRowsDataProvider implements DemoDataProviderInterface
             ['label' => 'Over a week', 'count' => 0],
         ];
         $kinds = [
-            ['key' => 'merged', 'label' => 'Merged', 'color' => '#008300'],
+            ['key' => 'merged', 'label' => 'Merged', 'color' => 'var(--chart-6)'],
             ['key' => 'abandoned', 'label' => 'Abandoned', 'color' => '#9ca3af'],
             ['key' => 'conflict', 'label' => 'Conflict', 'color' => '#c5221f'],
         ];

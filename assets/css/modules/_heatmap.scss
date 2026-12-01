@@ -11,9 +11,9 @@ $heatmap-levels: (
     1: #cde2fb,
     2: #9ec5f4,
     3: #6da7ec,
-    4: #3987e5,
+    4: map-get($chart-sequential, 2),
     5: #256abf,
-    6: #184f95,
+    6: map-get($chart-sequential, 1),
     7: #0d366b,
 );
 // Positioned: it also holds the hidden labels for screen readers

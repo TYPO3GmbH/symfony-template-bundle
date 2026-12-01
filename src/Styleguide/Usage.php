@@ -115,6 +115,7 @@ final class Usage
         'identity' => ['bundle' => ['identity', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move', 'people-who', 'people-match-same', 'people-match-other']],
         'trend' => ['bundle' => ['sparkline', 'stat-tile-delta'], 'own' => ['stream-balance', 'stream-sparkline', 'stream-figure-delta']],
         'barrows' => ['bundle' => ['bar-rows', 'bar-bands'], 'own' => ['stream-partner-rows', 'stream-wait-bands']],
+        'chart' => ['patterns' => ['/var\(--chart-(?:seq-)?\d\)/']],
         'columnchart' => ['bundle' => ['column-chart', 'column-pairs', 'chart-card', 'line-chart', 'net-chart'], 'own' => ['year-chart', 'stream-chart', 'stream-bars', 'stream-bar-stack', 'stream-line-chart', 'stream-net-bars', 'stream-flow-totals']],
         'issue' => ['bundle' => ['issue', 'issue-card', 'issue-meta-item']],
         'pdf_gmbh' => ['patterns' => ['/\bGmbhLayoutPdf\b/', '/new\s+SimplePdf\(\s*\)/']],

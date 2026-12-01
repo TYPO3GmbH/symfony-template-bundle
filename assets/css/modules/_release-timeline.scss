@@ -9,9 +9,9 @@
 // initials of the months above, .release-timeline-key the dots of a legend.
 // A card of a version adds its badge, three figures and its latest release.
 //
-$release-timeline-sprint: #184f95;
-$release-timeline-patch: #3987e5;
-$release-timeline-security: #eb6834;
+$release-timeline-sprint: map-get($chart-sequential, 1);
+$release-timeline-patch: map-get($chart-sequential, 2);
+$release-timeline-security: map-get($chart-colors, 2);
 $release-timeline-line: #eef0f2;
 .release-timeline-row {
     display: grid;

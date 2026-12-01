@@ -14,10 +14,10 @@ use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
 final class ColumnChartDataProvider implements DemoDataProviderInterface
 {
     private const array SERIES = [
-        ['key' => 'created', 'label' => 'Created', 'color' => '#2a78d6', 'off' => false],
-        ['key' => 'commented', 'label' => 'Commented', 'color' => '#eb6834', 'off' => false],
-        ['key' => 'merged', 'label' => 'Merged', 'color' => '#008300', 'off' => false],
-        ['key' => 'voted', 'label' => 'Voted', 'color' => '#e87ba4', 'off' => true],
+        ['key' => 'created', 'label' => 'Created', 'color' => 'var(--chart-1)', 'off' => false],
+        ['key' => 'commented', 'label' => 'Commented', 'color' => 'var(--chart-2)', 'off' => false],
+        ['key' => 'merged', 'label' => 'Merged', 'color' => 'var(--chart-6)', 'off' => false],
+        ['key' => 'voted', 'label' => 'Voted', 'color' => 'var(--chart-5)', 'off' => true],
     ];
 
     /**
@@ -117,7 +117,7 @@ final class ColumnChartDataProvider implements DemoDataProviderInterface
     private function years(array $years): array
     {
         $names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        $colors = ['#184f95', '#3987e5', '#86b6ef'];
+        $colors = ['var(--chart-seq-1)', 'var(--chart-seq-2)', 'var(--chart-seq-3)'];
         $highest = max(1, ...array_filter(array_merge(...array_values($years)), static fn (?int $value): bool => null !== $value));
         $lines = [];
         foreach (array_keys($years) as $index => $year) {

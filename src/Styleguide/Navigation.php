@@ -114,6 +114,7 @@ final class Navigation
             'identity' => ['label' => 'Identity & rank', 'since' => '7.2'],
         ],
         'Charts' => [
+            'chart' => ['label' => 'Chart palette', 'since' => '7.2'],
             'trend' => ['label' => 'Trend & sparkline', 'since' => '7.2'],
             'barrows' => ['label' => 'Bar rows', 'since' => '7.2'],
             'columnchart' => ['label' => 'Column chart', 'since' => '7.2'],

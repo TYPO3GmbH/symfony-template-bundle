@@ -1,0 +1,17 @@
+//
+// Chart
+//
+// What all charts share. The palette of the data at :root: --chart-1 to
+// --chart-8 for the series of a chart, in this order, and --chart-seq-1
+// (dark) to --chart-seq-3 (light) for a sequence of one hue, for example
+// the current year and the years before it. A chart takes them in its own
+// property, like `style="--segment-color: var(--chart-2)"`.
+//
+:root {
+    @each $step, $color in $chart-colors {
+        --chart-#{$step}: #{$color};
+    }
+    @each $step, $color in $chart-sequential {
+        --chart-seq-#{$step}: #{$color};
+    }
+}

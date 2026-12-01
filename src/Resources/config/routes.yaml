@@ -270,6 +270,10 @@ _template_styleguide_component_columnchart:
   path: /styleguide/component/columnchart
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentColumnchart
 
+_template_styleguide_component_chart:
+  path: /styleguide/component/chart
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChart
+
 _template_styleguide_status:
   path: /styleguide/status
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::status

@@ -51,6 +51,28 @@ $primary-light:     tint-color($primary, 20%);
 $component-active-bg: $blue;
 $focus-ring-color:  rgba($blue, .25);
 
+// The colors of the data of charts, the only colors that also exist as
+// custom properties: --chart-1 to --chart-8 and --chart-seq-1 to
+// --chart-seq-3 at :root (modules/_chart.scss), so a script can color a
+// series with var(--chart-<n>). Categorical: one per series, in this
+// order. Sequential: dark to light blue, for example the current year and
+// the years before it.
+$chart-colors: (
+    1: $blue,
+    2: #eb6834,
+    3: #1baf7a,
+    4: #eda100,
+    5: #e87ba4,
+    6: #008300,
+    7: #0088a8,
+    8: #6250d6
+);
+$chart-sequential: (
+    1: #184f95,
+    2: #3987e5,
+    3: #86b6ef
+);
+
 $secondary:         #333333;
 $secondary-dark:    shade-color($secondary, 20%);
 $secondary-light:   tint-color($secondary, 20%);

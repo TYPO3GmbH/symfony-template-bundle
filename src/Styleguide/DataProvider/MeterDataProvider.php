@@ -32,8 +32,8 @@ final class MeterDataProvider implements DemoDataProviderInterface
                 ['percent' => 20, 'tint' => 'danger', 'small' => true],
             ],
             'categories' => [
-                ['name' => 'Backend', 'count' => 128, 'percent' => 100, 'color' => '#eb6834'],
-                ['name' => 'Frontend', 'count' => 74, 'percent' => 58, 'color' => '#2a78d6'],
+                ['name' => 'Backend', 'count' => 128, 'percent' => 100, 'color' => 'var(--chart-2)'],
+                ['name' => 'Frontend', 'count' => 74, 'percent' => 58, 'color' => 'var(--chart-1)'],
                 ['name' => 'Indexed Search', 'count' => 31, 'percent' => 24, 'color' => '#0f8a7e'],
                 ['name' => 'DataHandler', 'count' => 12, 'percent' => 9, 'color' => '#7c3aed'],
             ],

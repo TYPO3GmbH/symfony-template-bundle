@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Chart palette{% endblock %}
+{% block page_summary %}The colors of the data of all charts, as custom properties at <code>:root</code>.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('chart/categorical', {
+        title: 'Categorical',
+        description: '<code>--chart-1</code> to <code>--chart-8</code>, one per series of a chart, in this order. A chart takes them in its own property: <code>style="--segment-color: var(--chart-2)"</code>, <code>--swatch</code>, <code>--bar-color</code>, <code>--line-color</code>, <code>--sparkline-color</code> or <code>--share-color</code>. In SCSS they are <code>$chart-colors</code>; <code>.meter-bar-blue</code> and <code>.meter-bar-orange</code> are <code>--chart-1</code> and <code>--chart-2</code>.',
+    }) }}
+    {{ styleguide_demo('chart/sequential', {
+        title: 'Sequential',
+        description: '<code>--chart-seq-1</code> (dark) to <code>--chart-seq-3</code> (light): one hue for an order, for example the current year and the years before it. In SCSS <code>$chart-sequential</code>; the column pairs and the release timeline take them.',
+    }) }}
+{% endblock %}

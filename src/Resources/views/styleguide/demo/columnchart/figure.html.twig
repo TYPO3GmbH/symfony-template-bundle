@@ -1,7 +1,7 @@
 <div class="widget-grid-container">
     <div class="widget-grid">
         <section class="chart-card widget is-l" aria-label="Open changes">
-            <h3 class="chart-card-title d-flex align-items-center"><span class="chart-legend-swatch" style="--swatch: #2a78d6"></span>Open changes</h3>
+            <h3 class="chart-card-title d-flex align-items-center"><span class="chart-legend-swatch" style="--swatch: var(--chart-1)"></span>Open changes</h3>
             <p class="chart-card-note">Open at the end of each day</p>
             <span class="chart-card-figure">
                 <span class="chart-card-value">{{ line.value }}</span>
@@ -10,7 +10,7 @@
                     since 1 June
                 </span>
             </span>
-            <p class="line-chart-part" style="--line-color: #2a78d6">{{ line.part }} of them work in progress</p>
+            <p class="line-chart-part" style="--line-color: var(--chart-1)">{{ line.part }} of them work in progress</p>
             {{ include('@Template/styleguide/demo/columnchart/line.html.twig') }}
         </section>
         <section class="chart-card widget is-l" aria-label="Changes in and out">

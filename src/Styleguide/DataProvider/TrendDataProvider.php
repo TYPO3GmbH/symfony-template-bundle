@@ -21,17 +21,17 @@ final class TrendDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         $tiles = [
-            ['label' => 'Issues opened', 'value' => '214', 'tone' => 'neutral', 'delta' => '4%', 'icon' => 'actions-arrow-up', 'values' => [6, 9, 7, 11, 8, 12, 10, 9, 14, 11, 13, 12], 'color' => '#eb6834', 'open' => false],
+            ['label' => 'Issues opened', 'value' => '214', 'tone' => 'neutral', 'delta' => '4%', 'icon' => 'actions-arrow-up', 'values' => [6, 9, 7, 11, 8, 12, 10, 9, 14, 11, 13, 12], 'color' => 'var(--chart-2)', 'open' => false],
             ['label' => 'Issues closed', 'value' => '187', 'tone' => 'better', 'delta' => '12%', 'icon' => 'actions-arrow-up', 'values' => [4, 5, 7, 6, 9, 8, 11, 10, 12, 13, 12, 15], 'color' => '#137333', 'open' => false],
             ['label' => 'Open reviews', 'value' => '73', 'tone' => 'worse', 'delta' => '9%', 'icon' => 'actions-arrow-up', 'values' => [31, 34, 33, 38, 40, 39, 44, 47, 46, 52, 55, 61], 'color' => '#c5221f', 'open' => false],
-            ['label' => 'Merged this month', 'value' => '41', 'tone' => 'better', 'delta' => '5%', 'icon' => 'actions-arrow-up', 'values' => [3, 2, 4, 5, 3, 6, 5, 7, 6, 8, 7, 2], 'color' => '#2a78d6', 'open' => true],
+            ['label' => 'Merged this month', 'value' => '41', 'tone' => 'better', 'delta' => '5%', 'icon' => 'actions-arrow-up', 'values' => [3, 2, 4, 5, 3, 6, 5, 7, 6, 8, 7, 2], 'color' => 'var(--chart-1)', 'open' => true],
         ];
 
         return [
             'sparklines' => [
-                $this->sparkline([8, 12, 9, 15, 11, 18, 14, 20, 17, 22], '#2a78d6'),
+                $this->sparkline([8, 12, 9, 15, 11, 18, 14, 20, 17, 22], 'var(--chart-1)'),
                 $this->sparkline([20, 18, 19, 14, 15, 11, 12, 8, 9, 5], '#137333'),
-                $this->sparkline([4, 6, 3, 7, 5, 9, 6, 10, 8, 3], '#eb6834', true),
+                $this->sparkline([4, 6, 3, 7, 5, 9, 6, 10, 8, 3], 'var(--chart-2)', true),
             ],
             'tiles' => array_map(
                 fn (array $tile): array => [

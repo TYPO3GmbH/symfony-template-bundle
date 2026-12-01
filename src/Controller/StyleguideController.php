@@ -724,6 +724,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentChart(): Response
+    {
+        return $this->render('@Template/styleguide/component/chart.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentPdfGmbH(): Response
     {
         $pdf = new SimplePdf(new GmbhLayoutPdf());

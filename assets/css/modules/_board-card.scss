@@ -17,7 +17,7 @@
 //
 $board-state-colors: (
     "blocked": #d03b3b,
-    "open": #2a78d6,
+    "open": map-get($chart-colors, 1),
     "wip": #8b5cf6,
     "review": #fab219,
     "done": #15803d,

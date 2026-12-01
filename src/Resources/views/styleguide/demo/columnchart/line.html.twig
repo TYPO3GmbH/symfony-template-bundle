@@ -4,7 +4,7 @@
         <span>{{ line.axis[1] }}</span>
     </div>
     <div class="line-chart" aria-hidden="true">
-        <svg class="line-chart-line" viewBox="0 0 100 100" preserveAspectRatio="none" style="--line-color: #2a78d6">
+        <svg class="line-chart-line" viewBox="0 0 100 100" preserveAspectRatio="none" style="--line-color: var(--chart-1)">
             <polygon points="{{ line.area }}"></polygon>
             <polyline points="{{ line.line }}"></polyline>
             <polyline class="is-part" points="{{ line.partLine }}"></polyline>
