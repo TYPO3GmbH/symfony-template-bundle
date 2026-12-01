@@ -6,13 +6,8 @@
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Dashboard{% endblock %}
 
-{% block breadcrumb %}
-    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
-    {{ breadcrumb.trail([], {label: 'Forger', url: '#'}) }}
-{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
-{% block page_actions %}<a class="btn btn-default" href="#">{{ icon('actions-history') }} Statistics</a>{% endblock %}
-{% block page_summary %}Where the contribution to the TYPO3 Core stands today.{% endblock %}
+{# Forger shows no trail, no title and no summary on its dashboard, only a title for screen readers #}
+{% set template = template|merge({application: template.application|merge({breadcrumb: template.application.breadcrumb|merge({enabled: false})})}) %}
 
 {#
  # A person inline with the small avatar.
@@ -100,12 +95,15 @@
     {% import _self as ui %}
 
     {% frame %}
-        <form class="mb-4" action="#" method="get" role="search">
+        <h1 class="visually-hidden">Dashboard</h1>
+        {# As in Forger: pulled into the padding of the frame, the key figures 2rem below it #}
+        <form class="search-field mt-n2 mb-5" action="#" method="get" role="search">
             <label class="visually-hidden" for="dashboard-search">Search words</label>
-            <div class="input-group input-group-lg">
+            <div class="input-group">
                 <input type="search" id="dashboard-search" name="query" class="form-control" placeholder="{{ search.placeholder }}">
-                <label class="input-group-text" title="{{ search.closedTitle }}">
-                    <input class="form-check-input me-2" type="checkbox" name="searchClosed" value="1"> Include closed
+                <label class="input-group-text search-field-closed" title="{{ search.closedTitle }}">
+                    <input class="form-check-input" type="checkbox" name="searchClosed" value="1">
+                    Include closed
                 </label>
                 <button type="submit" class="btn btn-default" title="Search">{{ icon('actions-search') }}</button>
             </div>
@@ -120,12 +118,12 @@
         <div class="stat-tiles">
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Open issues</span>
-                <span class="stat-tile-value">{{ figures.openIssues }}</span>
+                <span class="stat-tile-value stat-tile-value-primary">{{ figures.openIssues }}</span>
                 <span class="stat-tile-note">+{{ figures.openedIssues }} opened, {{ figures.resolvedIssues }} resolved in 30 days</span>
             </a>
             <a class="stat-tile stat-tile-wide" href="#">
                 <span class="stat-tile-label">Open Gerrit changes</span>
-                <span class="stat-tile-value">{{ figures.changesTotal }}</span>
+                <span class="stat-tile-value stat-tile-value-info">{{ figures.changesTotal }}</span>
                 <span class="segment-bar" aria-hidden="true">
                     {% for part in figures.changes %}
                         <span class="segment segment-{{ part.state }}" style="flex-grow: {{ part.count }}"></span>
@@ -139,7 +137,7 @@
             </a>
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Waiting over a month</span>
-                <span class="stat-tile-value">{{ figures.waiting }}</span>
+                <span class="stat-tile-value{{ figures.waiting > 0 ? ' stat-tile-value-warning' }}">{{ figures.waiting }}</span>
                 <span class="stat-tile-note">Changes ready for review without activity for 30 days</span>
             </a>
         </div>

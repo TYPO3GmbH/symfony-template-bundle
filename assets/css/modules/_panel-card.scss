@@ -43,7 +43,7 @@ $panel-card-tones: (
 .panel-card {
     --panel-tone: #{$gray-800};
     --panel-tone-soft: #{$gray-50};
-    --panel-space: 1.25rem;
+    --panel-space: 1.5rem;
     // Head, body and foot take a row of the grid of .panel-cards each
     display: grid;
     grid-row: span 3;
@@ -71,7 +71,7 @@ $panel-card-tones: (
     gap: .5rem 1rem;
     align-items: baseline;
     justify-content: space-between;
-    padding: .875rem var(--panel-space);
+    padding: 1rem var(--panel-space);
     border-bottom: 1px solid $gray-100;
 }
 .panel-card-title {
