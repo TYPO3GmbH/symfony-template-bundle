@@ -185,3 +185,42 @@ label {
         margin-bottom: 0;
     }
 }
+
+//
+// Validation
+//
+// A valid field keeps its gray border and its usual focus, only the tick
+// shows it. A checkbox keeps its colors in either state, the border shows
+// an invalid one.
+//
+.form-control,
+.form-select {
+    &.is-valid,
+    .was-validated &:valid {
+        border-color: $input-border-color;
+        &:focus {
+            border-color: $input-focus-border-color;
+            box-shadow: $input-focus-box-shadow;
+        }
+    }
+}
+.form-check-input {
+    &.is-valid,
+    .was-validated &:valid {
+        border: $form-check-input-border;
+        ~ .form-check-label {
+            color: inherit;
+        }
+    }
+    &.is-valid,
+    &.is-invalid,
+    .was-validated &:valid,
+    .was-validated &:invalid {
+        &:checked {
+            background-color: $form-check-input-checked-bg-color;
+        }
+        &:focus {
+            box-shadow: $form-check-input-focus-box-shadow;
+        }
+    }
+}

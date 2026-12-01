@@ -417,3 +417,16 @@ $tones: ();
 @each $name, $color in $tone-colors {
     $tones: map-merge($tones, ($name: (shade-color($color, 45%), tint-color($color, 85%))));
 }
+
+//
+// Validation
+//
+// The feedback below a field in the text color of its tone, so it stays
+// readable. A valid field shows only its tick (see _form.scss); an invalid
+// one a red a step darker than $danger.
+//
+$form-feedback-valid-color: nth(map-get($tones, "success"), 1);
+$form-feedback-invalid-color: nth(map-get($tones, "danger"), 1);
+$form-feedback-icon-valid-color: $success;
+$form-feedback-icon-invalid-color: shade-color($danger, 15%);
+$form-invalid-border-color: shade-color($danger, 15%);
