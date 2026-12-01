@@ -1,0 +1,170 @@
+//
+// Release timeline
+//
+// The releases of a version over a year: a row per minor version, a dot
+// per release where its day stands in the year (left in percent). A
+// sprint release is a larger dot than a patch release, an ELTS release is
+// hollow, one with security fixes has an orange ring. A white ring keeps
+// dots of the same days apart. .release-timeline-months is the row of the
+// initials of the months above, .release-timeline-key the dots of a legend.
+// A card of a version adds its badge, three figures and its latest release.
+//
+$release-timeline-sprint: #184f95;
+$release-timeline-patch: #3987e5;
+$release-timeline-security: #eb6834;
+$release-timeline-line: #eef0f2;
+.release-timeline-row {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: .5rem;
+    align-items: center;
+    min-height: 1.75rem;
+}
+.release-timeline-version {
+    color: $gray-800;
+    font-size: $font-size-base * .8125;
+    font-weight: 600;
+    text-align: right;
+    small {
+        margin-left: .25rem;
+        color: $gray-600;
+        font-size: $font-size-base * .6875;
+        font-weight: 600;
+    }
+}
+.release-timeline-track {
+    position: relative;
+    height: 1.75rem;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid $release-timeline-line;
+    background-image: linear-gradient(to right, $release-timeline-line 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%;
+    list-style: none;
+}
+.release-timeline-months .release-timeline-track {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    height: auto;
+    border-bottom: 0;
+    background: none;
+    color: $gray-600;
+    font-size: $font-size-base * .6875;
+    span {
+        padding-left: .25rem;
+    }
+}
+.release-timeline-release {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    // The whole dot and some room around it is the link
+    a {
+        display: block;
+        padding: .25rem;
+        border-radius: 50%;
+        &:hover,
+        &:focus-visible {
+            background: rgba(0, 0, 0, .08);
+        }
+        &:before {
+            display: block;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px $white;
+            content: "";
+        }
+    }
+    &.is-sprint a:before {
+        width: .875rem;
+        height: .875rem;
+        background: $release-timeline-sprint;
+    }
+    &.is-patch a:before {
+        width: .5rem;
+        height: .5rem;
+        background: $release-timeline-patch;
+    }
+    &.is-elts a:before {
+        background: $white;
+        box-shadow: inset 0 0 0 2px $release-timeline-patch, 0 0 0 2px $white;
+    }
+    &.is-security a:before {
+        box-shadow: 0 0 0 2px $white, 0 0 0 4px $release-timeline-security;
+    }
+    &.is-elts.is-security a:before {
+        box-shadow: inset 0 0 0 2px $release-timeline-patch, 0 0 0 2px $white, 0 0 0 4px $release-timeline-security;
+    }
+}
+.release-timeline-key {
+    display: inline-block;
+    border-radius: 50%;
+    &.is-sprint {
+        width: .875rem;
+        height: .875rem;
+        background: $release-timeline-sprint;
+    }
+    &.is-patch {
+        width: .5rem;
+        height: .5rem;
+        background: $release-timeline-patch;
+    }
+    &.is-elts {
+        background: $white;
+        box-shadow: inset 0 0 0 2px $release-timeline-patch;
+    }
+    &.is-security {
+        margin: 0 .125rem;
+        box-shadow: 0 0 0 2px $white, 0 0 0 4px $release-timeline-security;
+    }
+}
+// The card of a version: header, figures, rows, latest release
+.release-timeline-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    .release-timeline-lines {
+        flex: 1;
+    }
+}
+.release-timeline-badge {
+    padding: .1rem .55rem;
+    border-radius: $border-radius-pill;
+    font-size: $font-size-base * .75;
+    font-weight: 700;
+    white-space: nowrap;
+    &.is-lts {
+        background: #e8f0fb;
+        color: $release-timeline-sprint;
+    }
+    &.is-elts {
+        border: 1px dashed $gray-400;
+        color: $gray-700;
+    }
+}
+.release-timeline-figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    margin: 0;
+    dt {
+        color: $gray-600;
+        font-size: $font-size-base * .8125;
+        font-weight: 600;
+    }
+    dd {
+        margin: .25rem 0 0;
+        color: $body-color;
+        font-size: $font-size-base * 1.75;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+}
+.release-timeline-latest {
+    margin: 0;
+    color: $gray-600;
+    font-size: $font-size-base * .8125;
+    a {
+        color: $body-color;
+        font-weight: 600;
+    }
+}

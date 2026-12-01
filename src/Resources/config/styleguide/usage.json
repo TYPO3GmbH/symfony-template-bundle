@@ -8716,7 +8716,8 @@
                     "via": "bundle",
                     "matches": [
                         "count-table",
-                        "year-people-table"
+                        "year-people-table",
+                        "stream-heatmap"
                     ]
                 }
             ]
@@ -8797,6 +8798,13 @@
                     "matches": [
                         "timeline",
                         "timeline-list"
+                    ]
+                },
+                {
+                    "file": "templates/management/year.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "year-timeline-row"
                     ]
                 }
             ],

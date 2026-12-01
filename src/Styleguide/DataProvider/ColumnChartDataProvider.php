@@ -52,7 +52,37 @@ final class ColumnChartDataProvider implements DemoDataProviderInterface
             'single' => $this->chart($single, [self::SERIES[0]], false),
             'stacked' => ['series' => self::SERIES] + $stackedChart,
             'median' => $median,
+            'pairs' => $this->pairs(
+                [352, 389, 411, 398, 372, 405, 361, 347, 418, 436, 402, 121],
+                [331, 352, 377, 365, 340, 371, 329, 318, 380, 391, 369, 367],
+            ),
         ];
+    }
+
+    /**
+     * The months of a year beside those of the year before, the heights in
+     * percent of the highest value of both.
+     *
+     * @param list<int> $values
+     * @param list<int> $previous
+     *
+     * @return array{maximum: int, months: list<array<string, mixed>>}
+     */
+    private function pairs(array $values, array $previous): array
+    {
+        $names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        $maximum = (int)(ceil(max(max($values), max($previous)) / 50) * 50);
+        $months = [];
+        foreach ($names as $index => $name) {
+            $months[] = [
+                'month' => $name,
+                'height' => round($values[$index] / $maximum * 100, 1),
+                'previousHeight' => round($previous[$index] / $maximum * 100, 1),
+                'title' => $name . ': ' . $values[$index] . ' in 2026, ' . $previous[$index] . ' in 2025',
+            ];
+        }
+
+        return ['maximum' => $maximum, 'months' => $months];
     }
 
     /**

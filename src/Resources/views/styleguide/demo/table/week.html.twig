@@ -1,0 +1,31 @@
+<section class="chart-card" aria-labelledby="demo-week-title">
+    <h3 class="chart-card-title" id="demo-week-title">When people are active</h3>
+    <p class="chart-card-note">Most active on Tue from 8:00 to 9:00. The hours count in UTC.</p>
+    <div class="heatmap-scroll">
+        <table class="heatmap" aria-label="Events per weekday and hour">
+            <thead>
+                <tr>
+                    <td></td>
+                    {% for hour in week.hours %}
+                        <th scope="col"><span{% if hour % 6 != 0 %} class="visually-hidden"{% endif %}>{{ hour }}</span></th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for day in week.days %}
+                    <tr>
+                        <th scope="row">{{ day.name }}</th>
+                        {% for level in day.levels %}
+                            <td class="heatmap-{{ level }}" title="{{ day.name }} {{ loop.index0 }}:00, level {{ level }}"></td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="heatmap-legend" aria-hidden="true">
+        Fewer
+        {% for step in week.levels %}<span class="heatmap-swatch heatmap-{{ step }}"></span>{% endfor %}
+        More
+    </p>
+</section>

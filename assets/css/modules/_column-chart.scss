@@ -150,3 +150,104 @@
         content: "";
     }
 }
+
+//
+// Chart card
+//
+// A card that holds a chart or a table of a dashboard: a title of normal
+// weight, an optional quiet note below it.
+//
+.chart-card {
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
+    @include media-breakpoint-down(sm) {
+        padding: 1rem;
+    }
+}
+.chart-card-title {
+    margin: 0 0 .75rem;
+    color: $body-color;
+    font-size: $font-size-base * 1.125;
+    font-weight: 500;
+    line-height: 1.2;
+}
+.chart-card-note {
+    margin: .15rem 0 0;
+    color: $gray-600;
+    font-size: $font-size-base * .8125;
+}
+// The title with something on its right, for example a badge
+.chart-card-header {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    .chart-card-title {
+        margin: 0;
+    }
+}
+
+//
+// Column pairs
+//
+// A period beside the same one before: per month a thin column of now and
+// one of before, rounded at their ends, on the base line. A period still to
+// come has no column of now. The highest value stands at the top left, the
+// dashed line there marks it. The legend takes the colors with
+// .chart-legend-swatch.is-current and .is-previous.
+//
+$column-pairs-current: #184f95;
+$column-pairs-previous: #86b6ef;
+.chart-legend-swatch {
+    &.is-current {
+        --swatch: #{$column-pairs-current};
+    }
+    &.is-previous {
+        --swatch: #{$column-pairs-previous};
+    }
+}
+.column-chart-frame:has(> .column-pairs) .column-chart-max {
+    font-size: $font-size-base * .75;
+}
+.column-pairs {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px dashed $gray-100;
+    list-style: none;
+}
+.column-pairs-period {
+    display: flex;
+    flex-direction: column;
+    border-radius: $border-radius-sm;
+    &:hover {
+        background: $gray-50;
+    }
+}
+.column-pairs-bars {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    justify-content: center;
+    height: 9rem;
+    border-bottom: 1px solid $gray-200;
+}
+.column-pairs-bar {
+    width: min(.75rem, 35%);
+    border-radius: $border-radius-sm $border-radius-sm 0 0;
+    background: $column-pairs-current;
+    &.is-previous {
+        background: $column-pairs-previous;
+    }
+}
+.column-pairs-label {
+    padding-top: .25rem;
+    color: $gray-600;
+    font-size: $font-size-base * .6875;
+    text-align: center;
+}

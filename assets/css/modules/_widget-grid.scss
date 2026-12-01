@@ -31,6 +31,7 @@
     }
     // A card fills its cell: the cards of a row are as high as the highest
     > .info-card,
+    > .chart-card,
     > .stat-tile {
         height: 100%;
     }
@@ -49,4 +50,8 @@
             grid-column: span 4;
         }
     }
+}
+// The next part of a page starts below a grid with room between them
+.widget-grid-container + .section-heading {
+    margin-top: 2.5rem;
 }

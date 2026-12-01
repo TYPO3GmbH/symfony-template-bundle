@@ -27,6 +27,13 @@ final class StattileDataProvider implements DemoDataProviderInterface
                 ['label' => 'Needs attention', 'value' => '47', 'note' => 'Stale for more than 30 days'],
                 ['label' => 'Merged this month', 'value' => '389', 'note' => '12% more than last month'],
             ],
+            'five' => [
+                ['label' => 'Changes merged', 'value' => 4425, 'delta' => '+1,037', 'tone' => 'better', 'note' => 'Changes merged into any branch'],
+                ['label' => 'Merged into main', 'value' => 2613, 'delta' => '+770', 'tone' => 'better', 'note' => 'Changes merged into the development branch'],
+                ['label' => 'Features', 'value' => 187, 'delta' => '+86', 'tone' => 'better', 'note' => 'Changes "[FEATURE]" merged into main'],
+                ['label' => 'Bugfixes', 'value' => 1057, 'delta' => '+324', 'tone' => 'better', 'note' => 'Changes "[BUGFIX]" merged into main'],
+                ['label' => 'Breaking changes', 'value' => 41, 'delta' => '-16', 'tone' => 'neutral', 'note' => 'Changes with the tag "[!!!]"'],
+            ],
             'plainTiles' => [
                 ['label' => 'Contributors', 'value' => '312', 'note' => 'In the last 90 days'],
                 ['label' => 'Releases', 'value' => '6', 'note' => 'Since January'],

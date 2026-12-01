@@ -11,4 +11,8 @@
         title: 'Hide minor entries',
         description: '<code>.timeline.is-folded</code> hides the entries marked <code>.is-minor</code>, for example those of automated systems, until the checkbox in <code>.timeline-toggle</code> is checked. <code>:has()</code> does it, without JavaScript.',
     }) }}
+    {{ styleguide_demo('timeline/releases', {
+        title: 'Releases over a year',
+        description: '<code>.release-timeline-row</code> per minor version: the <code>.release-timeline-version</code> and a <code>.release-timeline-track</code> with a <code>.release-timeline-release</code> per release, <code>left</code> in percent of the year. <code>.is-sprint</code> is a larger dot than <code>.is-patch</code>, <code>.is-elts</code> is hollow, <code>.is-security</code> has an orange ring. <code>.release-timeline-key</code> are the dots of the legend; a version card adds <code>.release-timeline-card</code>, <code>-badge</code> (<code>.is-lts</code>, <code>.is-elts</code>), <code>-figures</code> and <code>-latest</code>.',
+    }) }}
 {% endblock %}

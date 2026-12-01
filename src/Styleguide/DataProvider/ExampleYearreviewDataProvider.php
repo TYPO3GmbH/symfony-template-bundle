@@ -240,7 +240,7 @@ final class ExampleYearreviewDataProvider implements DemoDataProviderInterface
     }
 
     /**
-     * The events per weekday and hour as five heat levels (0 for none),
+     * The events per weekday and hour as seven heat levels (0 for none),
      * relative to the busiest cell.
      *
      * @return array<string, mixed>
@@ -265,8 +265,9 @@ final class ExampleYearreviewDataProvider implements DemoDataProviderInterface
             $cells = [];
             foreach ($counts[$day] as $hour => $count) {
                 $cells[] = [
-                    'level' => $count > 0 ? max(1, (int)ceil($count / $maximum * 5)) : 0,
-                    'title' => $name . ' ' . $hour . ':00–' . ($hour + 1) . ':00: ' . $count,
+                    'count' => $count,
+                    'level' => $count > 0 ? max(1, (int)ceil($count / $maximum * 7)) : 0,
+                    'title' => substr($name, 0, 3) . ' ' . $hour . ':00–' . ($hour + 1) . ':00: ' . $count,
                 ];
             }
             $rows[] = ['name' => $name, 'cells' => $cells];
@@ -275,11 +276,21 @@ final class ExampleYearreviewDataProvider implements DemoDataProviderInterface
         return [
             'rows' => $rows,
             'hours' => range(0, 23),
-            'levels' => range(1, 5),
+            'levels' => range(0, 7),
             'busiest' => 'Wednesday from 15:00 to 16:00',
             'weekendShare' => 7,
             'timezone' => 'UTC',
         ];
+    }
+
+    /**
+     * Where a day ("Apr 21") stands in the year, in percent.
+     */
+    private function positionInYear(string $date): float
+    {
+        $day = \DateTimeImmutable::createFromFormat('!M j Y', $date . ' 2026');
+
+        return $day === false ? 0.0 : round((int)$day->format('z') / 365 * 100, 2);
     }
 
     /**
@@ -315,6 +326,10 @@ final class ExampleYearreviewDataProvider implements DemoDataProviderInterface
                     $items[] = [
                         'version' => $version,
                         'tone' => $tone,
+                        'type' => $isElts ? 'patch' : $type,
+                        'elts' => $isElts,
+                        'security' => $hasSecurity,
+                        'position' => $this->positionInYear($date),
                         'title' => $version . ', ' . ($isElts ? 'ELTS' : ucfirst($type)) . ', ' . $date . ', 2026' . ($hasSecurity ? ', with security fixes' : ''),
                     ];
                     ++$releases;

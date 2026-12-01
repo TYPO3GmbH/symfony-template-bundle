@@ -9,12 +9,12 @@
 
 {% block page_title %}TYPO3 in {{ year }}{% endblock %}
 
-{% block page_summary %}The TYPO3 Core from {{ period }}: the changes merged, the issues, the people, the security advisories and the releases. The arrows compare with {{ before }}.{% endblock %}
+{% block page_summary %}The TYPO3 Core from {{ period }}: the changes merged in Gerrit, the issues on Forge, the people, the security advisories and the releases. The arrows compare with {{ before }}. The extensions of the TER and the downloads on Packagist are not in Forger.{% endblock %}
 
 {# A row of key figures, each with its change since the window before #}
 {% macro tiles(tiles, compared) %}
     <div class="widget is-full">
-        <div class="stat-tiles">
+        <div class="stat-tiles stat-tiles-5">
             {% for tile in tiles %}
                 <div class="stat-tile">
                     <span class="stat-tile-label">{{ tile.label }}</span>
@@ -36,108 +36,117 @@
     </div>
 {% endmacro %}
 
-{# The twelve months, each next to the same month of the year before #}
+{# The twelve months beside those of the year before: a pair of thin columns per month #}
 {% macro months(chart, year) %}
     <ul class="chart-legend">
-        <li><span class="chart-legend-swatch" style="--swatch: var(--bs-info)"></span>{{ year }}</li>
-        <li><span class="chart-legend-swatch" style="--swatch: #b8d4f0"></span>{{ year - 1 }}</li>
+        <li><span class="chart-legend-swatch is-current"></span>{{ year }}</li>
+        <li><span class="chart-legend-swatch is-previous"></span>{{ year - 1 }}</li>
     </ul>
     <div class="column-chart-frame">
         <span class="column-chart-max" aria-hidden="true">{{ chart.maximum|number_format }}</span>
-        <div class="column-chart">
+        <ol class="column-pairs">
             {% for month in chart.months %}
-                <a class="column-chart-bar{{ month.soFar ? ' is-so-far' }}" href="#" tabindex="-1" title="{{ month.title }}">
-                    <span class="column-chart-stack" style="height: {{ month.height }}%"><span style="--segment-color: var(--bs-info)"></span></span>
-                    <span class="column-chart-tick">{{ month.month }}</span>
-                </a>
-                <a class="column-chart-bar" href="#" tabindex="-1" title="{{ month.title }}">
-                    <span class="column-chart-stack" style="height: {{ month.previousHeight }}%"><span style="--segment-color: #b8d4f0"></span></span>
-                </a>
+                <li class="column-pairs-period" title="{{ month.title }}">
+                    <span class="column-pairs-bars" aria-hidden="true">
+                        <span class="column-pairs-bar" style="height: {{ month.height }}%"></span>
+                        <span class="column-pairs-bar is-previous" style="height: {{ month.previousHeight }}%"></span>
+                    </span>
+                    <span class="column-pairs-label" aria-hidden="true">{{ month.month }}</span>
+                    <span class="visually-hidden">{{ month.title }}</span>
+                </li>
             {% endfor %}
-        </div>
+        </ol>
     </div>
 {% endmacro %}
 
-{# The share of a row beside its count, as a bar without track #}
+{# The share of a row beside its count, as a bar without track: blue for Gerrit, orange for Forge #}
 {% macro bar(share, color) %}
-    <td aria-hidden="true"><span class="meter-bar" style="width: {{ share }}%; --segment-color: {{ color }}"></span></td>
+    <td class="is-bar" aria-hidden="true"><span class="meter-bar meter-bar-{{ color }}" style="width: {{ share }}%"></span></td>
+{% endmacro %}
+
+{% macro count(value) %}
+    {%- if value > 0 -%}
+        {{ value|number_format }}
+    {%- else -%}
+        <span class="count-table-none" aria-label="none">–</span>
+    {%- endif -%}
 {% endmacro %}
 
 {% block body %}
     {% import _self as report %}
     {% set compared = 'in ' ~ before %}
     {% frame with { color: 'lighter', size: 'small' } %}
-        <nav class="toggle-group mb-4" aria-label="Year">
+        <nav class="toggle-group toggle-group-page mb-4" aria-label="Year">
             {% for item in years.shown %}
                 <a class="toggle-item{{ item == year ? ' is-active' }}" href="#"{% if item == year %} aria-current="true"{% endif %}>{{ item }}</a>
             {% endfor %}
-            <a class="toggle-item" href="#" title="Older years" aria-label="Older years">{{ icon('actions-arrow-right') }}</a>
+            {% if years.older %}
+                <a class="toggle-item" href="#" title="Older years" aria-label="Older years">{{ icon('actions-arrow-right') }}</a>
+            {% endif %}
         </nav>
 
         <header class="section-heading">
             <h2 class="section-title" id="year-changes">Changes in the Core</h2>
             <p class="section-lead">The changes merged in Gerrit. A fix merged into main and two versions counts three times, on main once.</p>
         </header>
-        <div class="widget-grid-container">
+        <div class="widget-grid-container mb-3">
             <div class="widget-grid">
                 {{ report.tiles(tiles.changes, compared) }}
-                <div class="widget is-full">
-                    <section class="info-card" aria-labelledby="year-change-months">
-                        <h3 class="info-card-title" id="year-change-months">Merged per month</h3>
-                        {{ report.months(changeMonths, year) }}
-                    </section>
-                </div>
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-change-types">
-                        <h3 class="info-card-title" id="year-change-types">By type</h3>
-                        <p class="info-card-text">By the tags of the subject. A breaking change "[!!!]" has a type, too.</p>
-                        <table class="data-table">
+                <section class="chart-card widget is-full" aria-labelledby="year-change-months">
+                    <h3 class="chart-card-title" id="year-change-months">Merged per month</h3>
+                    {{ report.months(changeMonths, year) }}
+                </section>
+                <section class="chart-card widget is-l" aria-labelledby="year-change-types">
+                    <h3 class="chart-card-title" id="year-change-types">By type</h3>
+                    <p class="chart-card-note">By the tags of the subject. A breaking change "[!!!]" has a type, too.</p>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Type</th>
-                                    <th scope="col">Main</th>
-                                    <th scope="col">Backports</th>
-                                    <th scope="col">All</th>
-                                    <th scope="col"><span class="visually-hidden">Share</span></th>
+                                    <th scope="col" class="is-count">Main</th>
+                                    <th scope="col" class="is-count">Backports</th>
+                                    <th scope="col" class="is-count is-total">All</th>
+                                    <th scope="col" class="is-bar"><span class="visually-hidden">Share</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in typeRows %}
                                     <tr>
                                         <th scope="row">{{ row.label }}</th>
-                                        <td>{{ row.main|number_format }}</td>
-                                        <td>{{ row.backports|number_format }}</td>
-                                        <td><strong>{{ row.total|number_format }}</strong></td>
-                                        {{ report.bar(row.share, 'var(--bs-info)') }}
+                                        <td class="is-count">{{ report.count(row.main) }}</td>
+                                        <td class="is-count">{{ report.count(row.backports) }}</td>
+                                        <td class="is-count is-total">{{ report.count(row.total) }}</td>
+                                        {{ report.bar(row.share, 'blue') }}
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-change-branches">
-                        <h3 class="info-card-title" id="year-change-branches">By branch</h3>
-                        <table class="data-table">
+                    </div>
+                </section>
+                <section class="chart-card widget is-l" aria-labelledby="year-change-branches">
+                    <h3 class="chart-card-title" id="year-change-branches">By branch</h3>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Branch</th>
-                                    <th scope="col">Merged</th>
-                                    <th scope="col"><span class="visually-hidden">Share</span></th>
+                                    <th scope="col" class="is-count">Merged</th>
+                                    <th scope="col" class="is-bar"><span class="visually-hidden">Share</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in branches %}
                                     <tr>
                                         <th scope="row">{{ row.label }}</th>
-                                        <td>{{ row.total|number_format }}</td>
-                                        {{ report.bar(row.share, 'var(--bs-info)') }}
+                                        <td class="is-count">{{ report.count(row.total) }}</td>
+                                        {{ report.bar(row.share, 'blue') }}
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
+                    </div>
+                </section>
                 {{ report.tiles(tiles.lines, compared) }}
                 {{ report.tiles(tiles.reviews, compared) }}
             </div>
@@ -145,171 +154,171 @@
 
         <header class="section-heading">
             <h2 class="section-title" id="year-issues">Issues</h2>
-            <p class="section-lead">The issues of the TYPO3 Core on the forge.</p>
+            <p class="section-lead">The issues of the TYPO3 Core on Forge.</p>
         </header>
-        <div class="widget-grid-container">
+        <div class="widget-grid-container mb-3">
             <div class="widget-grid">
                 {{ report.tiles(tiles.issues, compared) }}
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-issue-months">
-                        <h3 class="info-card-title" id="year-issue-months">Created per month</h3>
-                        {{ report.months(issueMonths, year) }}
-                    </section>
-                </div>
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-issue-trackers">
-                        <h3 class="info-card-title" id="year-issue-trackers">Created by tracker</h3>
-                        <table class="data-table">
+                <section class="chart-card widget is-l" aria-labelledby="year-issue-months">
+                    <h3 class="chart-card-title" id="year-issue-months">Created per month</h3>
+                    {{ report.months(issueMonths, year) }}
+                </section>
+                <section class="chart-card widget is-l" aria-labelledby="year-issue-trackers">
+                    <h3 class="chart-card-title" id="year-issue-trackers">Created by tracker</h3>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Tracker</th>
-                                    <th scope="col">{{ year }}</th>
-                                    <th scope="col">{{ year - 1 }}</th>
-                                    <th scope="col"><span class="visually-hidden">Share</span></th>
+                                    <th scope="col" class="is-count">{{ year }}</th>
+                                    <th scope="col" class="is-count">{{ year - 1 }}</th>
+                                    <th scope="col" class="is-bar"><span class="visually-hidden">Share</span></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in issueTrackers %}
                                     <tr>
                                         <th scope="row">{{ row.label }}</th>
-                                        <td>{{ row.total|number_format }}</td>
-                                        <td>{{ row.previous|number_format }}</td>
-                                        {{ report.bar(row.share, 'var(--bs-orange)') }}
+                                        <td class="is-count">{{ report.count(row.total) }}</td>
+                                        <td class="is-count">{{ report.count(row.previous) }}</td>
+                                        {{ report.bar(row.share, 'orange') }}
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
+                    </div>
+                </section>
             </div>
         </div>
 
         <header class="section-heading has-action">
             <div>
                 <h2 class="section-title" id="year-people">Contributors</h2>
-                <p class="section-lead">The people active on the forge and in Gerrit, without the tools.</p>
+                <p class="section-lead">The people active on Forge and in Gerrit, without the tools.</p>
             </div>
             <a class="section-action" href="#">Leaderboard of {{ year }} {{ icon('actions-arrow-right') }}</a>
         </header>
-        <div class="widget-grid-container">
+        <div class="widget-grid-container mb-3">
             <div class="widget-grid">
                 {{ report.tiles(tiles.people, compared) }}
-                <div class="widget is-full">
-                    <section class="info-card" aria-labelledby="year-most-active">
-                        <h3 class="info-card-title" id="year-most-active">The {{ mostActive|length }} most active people</h3>
-                        <p class="info-card-text">By their events on the forge and in Gerrit, as the leaderboard counts them. The lines are those of their changes merged.</p>
-                        <table class="data-table">
+                <section class="chart-card widget is-full" aria-labelledby="year-most-active">
+                    <h3 class="chart-card-title" id="year-most-active">The {{ mostActive|length }} most active people</h3>
+                    <p class="chart-card-note">By their events on Forge and in Gerrit, as the leaderboard counts them. The lines are those of their changes merged.</p>
+                    <div class="count-table-scroll has-many-counts">
+                        <table class="count-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">#</th>
+                                    <th scope="col" class="is-count">#</th>
                                     <th scope="col">Person</th>
-                                    <th scope="col">Events</th>
-                                    <th scope="col"><span class="visually-hidden">Share</span></th>
-                                    <th scope="col">Changes</th>
-                                    <th scope="col">Merged</th>
-                                    <th scope="col">Reviews</th>
-                                    <th scope="col">Issues</th>
-                                    <th scope="col">Comments</th>
-                                    <th scope="col">Lines</th>
+                                    <th scope="col" class="is-count">Events</th>
+                                    <th scope="col" class="is-bar"><span class="visually-hidden">Share</span></th>
+                                    {% for label in ['Changes', 'Merged', 'Reviews', 'Issues', 'Comments'] %}
+                                        <th scope="col" class="is-count">{{ label }}</th>
+                                    {% endfor %}
+                                    <th scope="col" class="is-count">Lines</th>
                                 </tr>
                             </thead>
                             <tbody>
+                                {% set avatar = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
                                 {% for person in mostActive %}
                                     <tr>
-                                        <td>{{ person.rank }}</td>
-                                        <th scope="row"><a class="user" href="#" title="The activity of {{ person.name }}"><span class="user-name">{{ person.name }}</span></a></th>
-                                        <td>{{ person.events|number_format }}</td>
-                                        {{ report.bar(person.share, 'var(--bs-info)') }}
+                                        <td class="is-count">{{ person.rank }}</td>
+                                        <th scope="row">
+                                            <a class="user" href="#" title="The activity of {{ person.name }}">
+                                                <span class="user-avatar" aria-hidden="true"><img class="avatar" src="{{ avatar }}" width="24" height="24" alt="" loading="lazy"></span>
+                                                <span class="user-name">{{ person.name }}</span>
+                                            </a>
+                                        </th>
+                                        <td class="is-count">{{ report.count(person.events) }}</td>
+                                        {{ report.bar(person.share, 'blue') }}
                                         {% for figure in person.figures %}
-                                            <td>{{ figure|number_format }}</td>
+                                            <td class="is-count">{{ report.count(figure) }}</td>
                                         {% endfor %}
-                                        <td>{{ person.lines|number_format }}</td>
+                                        <td class="is-count">{{ report.count(person.lines) }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
-                <div class="widget is-full">
-                    <section class="info-card" aria-labelledby="year-week-hours">
-                        <h3 class="info-card-title" id="year-week-hours">When people are active</h3>
-                        <p class="info-card-text">Most active on {{ weekHours.busiest }}. {{ weekHours.weekendShare }} % of the activity is on the weekend. The hours count in {{ weekHours.timezone }}, without the tools.</p>
-                        <div class="count-table-frame">
-                            <table class="count-table" aria-label="Events per weekday and hour">
-                                <thead>
+                    </div>
+                </section>
+                <section class="chart-card widget is-full" aria-labelledby="year-week-hours">
+                    <h3 class="chart-card-title" id="year-week-hours">When people are active</h3>
+                    <p class="chart-card-note">Most active on {{ weekHours.busiest }}. {{ weekHours.weekendShare }} % of the activity is on the weekend. The hours count in {{ weekHours.timezone }}, without the tools.</p>
+                    <div class="heatmap-scroll">
+                        <table class="heatmap" aria-label="Events per weekday and hour">
+                            <thead>
+                                <tr>
+                                    <td></td>
+                                    {% for hour in weekHours.hours %}
+                                        <th scope="col"><span{% if hour % 6 != 0 %} class="visually-hidden"{% endif %}>{{ hour }}</span></th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for day in weekHours.rows %}
                                     <tr>
-                                        <th scope="col"><span class="visually-hidden">Weekday</span></th>
-                                        {% for hour in weekHours.hours %}
-                                            <th scope="col" class="is-count"><span{% if hour % 6 != 0 %} class="visually-hidden"{% endif %}>{{ hour }}</span></th>
+                                        <th scope="row">{{ day.name|slice(0, 3) }}</th>
+                                        {% for cell in day.cells %}
+                                            <td class="heatmap-{{ cell.level }}" title="{{ cell.title }}"><span class="visually-hidden">{{ cell.count }}</span></td>
                                         {% endfor %}
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    {% for day in weekHours.rows %}
-                                        <tr>
-                                            <th scope="row">{{ day.name }}</th>
-                                            {% for cell in day.cells %}
-                                                <td class="is-count{{ cell.level ? ' heat-' ~ cell.level }}" title="{{ cell.title }}"></td>
-                                            {% endfor %}
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="heat-legend" aria-hidden="true">
-                            Fewer
-                            {% for step in weekHours.levels %}<span class="heat-legend-step heat-{{ step }}"></span>{% endfor %}
-                            More
-                        </p>
-                    </section>
-                </div>
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-newcomers">
-                        <h3 class="info-card-title" id="year-newcomers">Firsts of new people</h3>
-                        <table class="data-table">
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="heatmap-legend" aria-hidden="true">
+                        Fewer
+                        {% for step in weekHours.levels %}<span class="heatmap-swatch heatmap-{{ step }}"></span>{% endfor %}
+                        More
+                    </p>
+                </section>
+                <section class="chart-card widget is-l" aria-labelledby="year-newcomers">
+                    <h3 class="chart-card-title" id="year-newcomers">Firsts of new people</h3>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">First</th>
-                                    <th scope="col">{{ year }}</th>
-                                    <th scope="col">{{ year - 1 }}</th>
+                                    <th scope="col" class="is-count">{{ year }}</th>
+                                    <th scope="col" class="is-count">{{ year - 1 }}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for row in newcomers %}
                                     <tr>
                                         <th scope="row">{{ row.label }}</th>
-                                        <td>{{ row.now|number_format }}</td>
-                                        <td>{{ row.then|number_format }}</td>
+                                        <td class="is-count">{{ report.count(row.now) }}</td>
+                                        <td class="is-count">{{ report.count(row.then) }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
-                <div class="widget is-l">
-                    <section class="info-card" aria-labelledby="year-carriers">
-                        <h3 class="info-card-title" id="year-carriers">Who carries the review</h3>
-                        <p class="info-card-text">The fewest people who together did half of the work.</p>
-                        <table class="data-table">
+                    </div>
+                </section>
+                <section class="chart-card widget is-l" aria-labelledby="year-carriers">
+                    <h3 class="chart-card-title" id="year-carriers">Who carries the review</h3>
+                    <p class="chart-card-note">The fewest people who together did half of the work.</p>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Work</th>
-                                    <th scope="col">People</th>
-                                    <th scope="col">Half of it</th>
+                                    <th scope="col" class="is-count">People</th>
+                                    <th scope="col" class="is-count">Half of it</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {% for crew in crews %}
                                     <tr>
                                         <th scope="row" title="{{ crew.description }}">{{ crew.label }}</th>
-                                        <td>{{ crew.people|number_format }}</td>
-                                        <td>{{ crew.carriers|number_format }}</td>
+                                        <td class="is-count">{{ report.count(crew.people) }}</td>
+                                        <td class="is-count">{{ report.count(crew.carriers) }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
+                    </div>
+                </section>
             </div>
         </div>
 
@@ -317,13 +326,13 @@
             <h2 class="section-title" id="year-security">Security</h2>
             <p class="section-lead">The security advisories of the TYPO3 Core, by the trailers "Security-Bulletin" and "Security-References" of the security changes.</p>
         </header>
-        <div class="widget-grid-container">
+        <div class="widget-grid-container mb-3">
             <div class="widget-grid">
                 {{ report.tiles(tiles.security, compared) }}
-                <div class="widget is-full">
-                    <section class="info-card" aria-labelledby="year-advisories">
-                        <h3 class="info-card-title" id="year-advisories">Every advisory</h3>
-                        <table class="data-table">
+                <section class="chart-card widget is-full" aria-labelledby="year-advisories">
+                    <h3 class="chart-card-title" id="year-advisories">Every advisory</h3>
+                    <div class="count-table-scroll">
+                        <table class="count-table">
                             <thead>
                                 <tr>
                                     <th scope="col">Advisory</th>
@@ -337,76 +346,72 @@
                                 {% for advisory in advisories %}
                                     <tr>
                                         <th scope="row"><a href="#">{{ advisory.id }}</a></th>
-                                        <td class="text-start">{{ advisory.title }}</td>
-                                        <td class="text-start">{{ advisory.branches }}</td>
-                                        <td class="text-start">{{ advisory.cves }}</td>
-                                        <td class="text-start">{{ advisory.date }}</td>
+                                        <td class="is-text">{{ advisory.title }}</td>
+                                        <td>{{ advisory.branches }}</td>
+                                        <td>{{ advisory.cves }}</td>
+                                        <td>{{ advisory.date }}</td>
                                     </tr>
                                 {% endfor %}
                             </tbody>
                         </table>
-                    </section>
-                </div>
+                    </div>
+                </section>
             </div>
         </div>
 
         <header class="section-heading">
             <h2 class="section-title" id="year-releases">Releases</h2>
-            <p class="section-lead">The releases of the TYPO3 Core with their release notes.</p>
+            <p class="section-lead">The releases of the TYPO3 Core with their release notes on get.typo3.org.</p>
         </header>
-        <div class="widget-grid-container">
+        <div class="widget-grid-container mb-3">
             <div class="widget-grid">
                 {{ report.tiles(tiles.releases, compared) }}
-                <div class="widget is-full">
-                    <ul class="chart-legend">
-                        {% for item in releaseLegend %}
-                            <li><span class="status-pill status-pill-{{ item.tone }}">{{ item.label }}</span></li>
-                        {% endfor %}
-                        <li>Each release leads to its release notes.</li>
-                    </ul>
-                </div>
+                {# The keys of the legend in the order of the provider: sprint, patch, ELTS, with security fixes #}
+                {% set legendKeys = ['is-sprint', 'is-patch', 'is-patch is-elts', 'is-patch is-security'] %}
+                <ul class="chart-legend widget is-full mb-0">
+                    {% for item in releaseLegend %}
+                        <li><span class="release-timeline-key {{ legendKeys[loop.index0] ?? 'is-patch' }}"></span>{{ item.label }}</li>
+                    {% endfor %}
+                    <li>Each release leads to its release notes on get.typo3.org.</li>
+                </ul>
                 {% for major in releaseMajors %}
                     {% set headingId = 'year-version-' ~ major.major|replace({'.': '-'}) %}
-                    <div class="widget is-m">
-                        <section class="info-card" aria-labelledby="{{ headingId }}">
-                            <header class="d-flex align-items-center justify-content-between gap-2 mb-3">
-                                <h3 class="info-card-title mb-0" id="{{ headingId }}">TYPO3 {{ major.major }}</h3>
-                                {% if major.badge %}
-                                    <span class="status-pill status-pill-{{ major.badge.tone }} is-plain">{{ major.badge.label }}</span>
-                                {% endif %}
-                            </header>
-                            <div class="d-flex flex-wrap gap-4 mb-3">
-                                <span class="stat-figure"><span class="stat-figure-value">{{ major.releaseCount }}</span><span class="stat-figure-label">Releases</span></span>
-                                <span class="stat-figure"><span class="stat-figure-value">{{ major.securityCount }}</span><span class="stat-figure-label">Security</span></span>
-                                <span class="stat-figure"><span class="stat-figure-value">{{ major.eltsCount }}</span><span class="stat-figure-label">ELTS</span></span>
-                            </div>
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Version</th>
-                                        <th scope="col">Releases of the year</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for minor in major.minors %}
-                                        <tr>
-                                            <th scope="row">{{ minor.version }}</th>
-                                            <td class="text-start">
-                                                <span class="status-pills">
-                                                    {% for release in minor.releases %}
-                                                        <a class="status-pill status-pill-{{ release.tone }} is-plain" href="#" title="{{ release.title }}">{{ release.version }}</a>
-                                                    {% endfor %}
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                            {% if major.latest %}
-                                <p class="text-muted small mt-3 mb-0">Latest: <a href="#">{{ major.latest.version }}</a> on {{ major.latest.date }}</p>
+                    <section class="chart-card release-timeline-card widget is-m" aria-labelledby="{{ headingId }}">
+                        <header class="chart-card-header">
+                            <h3 class="chart-card-title" id="{{ headingId }}">TYPO3 {{ major.major }}</h3>
+                            {% if major.badge %}
+                                <span class="release-timeline-badge {{ major.badge.label == 'ELTS' ? 'is-elts' : 'is-lts' }}">{{ major.badge.label }}</span>
                             {% endif %}
-                        </section>
-                    </div>
+                        </header>
+                        <dl class="release-timeline-figures">
+                            <div><dt>Releases</dt><dd>{{ major.releaseCount }}</dd></div>
+                            <div><dt>Security</dt><dd>{{ major.securityCount }}</dd></div>
+                            <div><dt>ELTS</dt><dd>{{ major.eltsCount }}</dd></div>
+                        </dl>
+                        <div class="release-timeline-lines">
+                            <div class="release-timeline-row release-timeline-months" aria-hidden="true">
+                                <span class="release-timeline-version"></span>
+                                <span class="release-timeline-track">
+                                    {% for month in changeMonths.months %}<span>{{ month.initial }}</span>{% endfor %}
+                                </span>
+                            </div>
+                            {% for minor in major.minors %}
+                                <div class="release-timeline-row">
+                                    <span class="release-timeline-version">{{ minor.version }}<small>{{ minor.releases|length }}</small></span>
+                                    <ol class="release-timeline-track">
+                                        {% for release in minor.releases %}
+                                            <li class="release-timeline-release is-{{ release.type }}{{ release.elts ? ' is-elts' }}{{ release.security ? ' is-security' }}" style="left: {{ release.position }}%">
+                                                <a href="#" title="{{ release.title }}"><span class="visually-hidden">{{ release.title }}</span></a>
+                                            </li>
+                                        {% endfor %}
+                                    </ol>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if major.latest %}
+                            <p class="release-timeline-latest">Latest: <a href="#">{{ major.latest.version }}</a> on {{ major.latest.date }}</p>
+                        {% endif %}
+                    </section>
                 {% endfor %}
             </div>
         </div>

@@ -67,6 +67,17 @@ a.stat-tile {
     color: $gray-600;
     font-size: $font-size-sm;
 }
+// A segment bar below the value keeps a little distance from its line
+.stat-tile > .segment-bar {
+    margin-top: .25rem;
+}
+// A line in a theme color below the value, `.stat-tile-value-<color>`: the
+// figures of a row told apart, like the parts of a segment bar
+@each $name, $color in $theme-colors {
+    .stat-tile-value-#{$name} {
+        box-shadow: inset 0 -3px 0 $color;
+    }
+}
 // A title on the left and for example a status pill on the right
 .stat-tile-head {
     display: flex;
@@ -91,4 +102,43 @@ a.stat-tile {
 .stat-figure-label {
     color: $gray-600;
     font-size: $font-size-sm;
+}
+
+// Five in a row where the container has room, two below: a row of key
+// figures with their change in a widget grid. Smaller than the tiles of a
+// landing page; between 56 and 64rem a bit tighter still, so a value like
+// "22,069" stands beside its change.
+.stat-tiles-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    @container widget-grid (min-width: 56rem) {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .stat-tile {
+        gap: .5rem;
+        padding: .9rem 1rem;
+    }
+    .stat-tile-label {
+        font-size: $font-size-base * .8125;
+    }
+    .stat-tile-value {
+        font-size: $font-size-base * 1.75;
+        font-variant-numeric: normal;
+        white-space: nowrap;
+    }
+    .stat-tile-note {
+        font-size: $font-size-base * .75;
+        line-height: 1.35;
+    }
+    .stat-tile-delta {
+        font-size: $font-size-base * .75;
+    }
+    @container widget-grid (min-width: 56rem) and (max-width: 63.99rem) {
+        gap: .75rem;
+        .stat-tile {
+            padding: .75rem;
+        }
+        .stat-tile-value {
+            font-size: $font-size-base * 1.375;
+        }
+    }
 }

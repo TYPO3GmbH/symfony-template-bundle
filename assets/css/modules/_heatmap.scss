@@ -1,0 +1,68 @@
+//
+// Heatmap
+//
+// The activity per weekday and hour: weekdays down, hours across, a
+// rounded cell per hour in one of eight blues, .heatmap-0 (none) to
+// .heatmap-7 (most). .heatmap-scroll lets it scroll within itself on a
+// phone, .heatmap-legend explains the shades.
+//
+$heatmap-levels: (
+    0: #f3f4f6,
+    1: #cde2fb,
+    2: #9ec5f4,
+    3: #6da7ec,
+    4: #3987e5,
+    5: #256abf,
+    6: #184f95,
+    7: #0d366b,
+);
+// Positioned: it also holds the hidden labels for screen readers
+.heatmap-scroll {
+    position: relative;
+    overflow-x: auto;
+}
+.heatmap {
+    width: 100%;
+    min-width: 30rem;
+    border-collapse: separate;
+    border-spacing: 2px;
+    table-layout: fixed;
+    font-size: $font-size-base * .75;
+    th {
+        color: $gray-600;
+        font-weight: 600;
+        text-align: left;
+    }
+    thead th {
+        height: 1.25rem;
+    }
+    // The first row sets the widths of a fixed table: its empty cell is
+    // the column of the weekdays
+    thead td {
+        width: 2.75rem;
+    }
+    td {
+        position: relative;
+        height: 1.5rem;
+        border-radius: $border-radius-sm;
+    }
+}
+@each $level, $color in $heatmap-levels {
+    .heatmap-#{$level} {
+        background: $color;
+    }
+}
+.heatmap-legend {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+    margin: .75rem 0 0;
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+}
+.heatmap-swatch {
+    display: inline-block;
+    width: .875rem;
+    height: .875rem;
+    border-radius: 2px;
+}

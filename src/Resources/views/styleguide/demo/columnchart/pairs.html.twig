@@ -1,0 +1,26 @@
+<div class="widget-grid-container">
+    <div class="widget-grid">
+        <section class="chart-card widget is-full" aria-labelledby="demo-pairs-title">
+            <h3 class="chart-card-title" id="demo-pairs-title">Merged per month</h3>
+            <ul class="chart-legend">
+                <li><span class="chart-legend-swatch is-current"></span>2026</li>
+                <li><span class="chart-legend-swatch is-previous"></span>2025</li>
+            </ul>
+            <div class="column-chart-frame">
+                <span class="column-chart-max" aria-hidden="true">{{ pairs.maximum|number_format }}</span>
+                <ol class="column-pairs">
+                    {% for month in pairs.months %}
+                        <li class="column-pairs-period" title="{{ month.title }}">
+                            <span class="column-pairs-bars" aria-hidden="true">
+                                <span class="column-pairs-bar" style="height: {{ month.height }}%"></span>
+                                <span class="column-pairs-bar is-previous" style="height: {{ month.previousHeight }}%"></span>
+                            </span>
+                            <span class="column-pairs-label" aria-hidden="true">{{ month.month }}</span>
+                            <span class="visually-hidden">{{ month.title }}</span>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </section>
+    </div>
+</div>

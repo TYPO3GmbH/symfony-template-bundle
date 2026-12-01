@@ -44,7 +44,6 @@
     height: .6rem;
     overflow: hidden;
     border-radius: $border-radius-sm;
-    background: $gray-50;
 }
 .segment {
     flex-basis: 0;
@@ -77,5 +76,17 @@
 @each $name, $value in $theme-colors {
     .segment-#{$name} {
         --segment-color: #{$value};
+    }
+}
+
+// The colors of a channel, for bars that stand for the changes in Gerrit
+// (blue) or the issues on Forge (orange)
+$meter-bar-colors: (
+    "blue": #2a78d6,
+    "orange": #eb6834,
+);
+@each $name, $color in $meter-bar-colors {
+    .meter-bar-#{$name} {
+        --segment-color: #{$color};
     }
 }
