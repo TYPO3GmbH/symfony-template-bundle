@@ -1,0 +1,13 @@
+<dialog class="confirm-dialog confirm-dialog-info" open style="position: relative; inset: auto; margin: 0;" aria-labelledby="confirm-dialog-tone-title">
+    <form method="dialog" class="confirm-dialog-form">
+        <span class="confirm-dialog-tile" aria-hidden="true">{{ icon('actions-play') }}</span>
+        <div>
+            <h2 class="confirm-dialog-title" id="confirm-dialog-tone-title">{{ confirmTone.title }}</h2>
+            <p class="confirm-dialog-text">{{ confirmTone.text }}</p>
+        </div>
+        <div class="confirm-dialog-buttons">
+            <button type="submit" value="cancel" class="btn btn-default">Cancel</button>
+            <button type="submit" value="confirm" class="btn btn-primary">{{ confirmTone.action }}</button>
+        </div>
+    </form>
+</dialog>

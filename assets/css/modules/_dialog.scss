@@ -102,6 +102,14 @@
     color: #b42318;
     font-size: 1.25rem;
 }
+// The tile is red for a deletion; .confirm-dialog-<tone> tints it in another
+// tone for an action that destroys nothing, such as .confirm-dialog-info
+@each $name, $tone in $tones {
+    .confirm-dialog-#{$name} .confirm-dialog-tile {
+        background: nth($tone, 2);
+        color: nth($tone, 1);
+    }
+}
 .confirm-dialog-title {
     margin: 0 0 .375rem;
     font-size: $font-size-base * 1.125;

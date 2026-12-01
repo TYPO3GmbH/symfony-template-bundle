@@ -29,6 +29,11 @@ final class DialogDataProvider implements DemoDataProviderInterface
                 'title' => 'Delete the sprint "Code Sprint 2026"?',
                 'text' => 'The sprint and its board are gone for good.',
             ],
+            'confirmTone' => [
+                'title' => 'Run "forger:sync:gerrit" now?',
+                'text' => 'The job is queued and starts within a minute.',
+                'action' => 'Run now',
+            ],
             'modal' => [
                 'title' => 'Rotate access token',
                 'label' => 'Production',
