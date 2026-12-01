@@ -74,9 +74,9 @@ final class Status
         ['type' => 'check', 'area' => 'Examples', 'page' => 'example/mywork', 'title' => 'Compare with Forger in the browser', 'note' => 'Needs a login; not in the visual comparison.'],
         ['type' => 'task', 'area' => 'Examples', 'title' => 'Add the reviews views of My Work (Forger)'],
         // Examples: get.typo3.org
-        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'The frames are gray, get.typo3.org shows them white', 'note' => 'The application sets theme.background: white. The same on all get.typo3.org examples.'],
-        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => '"Questions about the TYPO3 CMS?" is part of the content', 'note' => 'get.typo3.org renders it in the block footer. The same on all get.typo3.org examples.'],
-        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'Images are missing', 'note' => 'The key visual of the hero, the AWS and GitLab images and the ELTS logo.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releases', 'title' => 'The frames are gray, get.typo3.org shows them white', 'note' => 'The application sets theme.background: white. The start page sets its frames to white itself; the same is open on the other get.typo3.org examples.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releases', 'title' => '"Questions about the TYPO3 CMS?" is part of the content', 'note' => 'get.typo3.org renders it in the block footer. The start page does so now; the same is open on the releases, the version and the two site package examples.'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/get-start', 'title' => 'Images are missing', 'note' => 'The placeholder image stands in their place and proportions: the key visual of the hero (assets/Images/keyvisual.png of the application), the ELTS logo (elts.svg) and the AWS and GitLab images (try/aws.png, try/gitlab.png). The bundle does not ship them.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releasenotes', 'title' => 'The types of the changes are tag labels', 'note' => 'get.typo3.org writes them as text: "[TASK] ...".'],
         ['type' => 'check', 'area' => 'Examples', 'page' => 'example/get-sitepackage-success', 'title' => 'Compare with get.typo3.org', 'note' => 'The page needs a form post; not in the visual comparison.'],
         // Examples: Reimbursement

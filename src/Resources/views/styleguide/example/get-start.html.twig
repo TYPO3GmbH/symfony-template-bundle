@@ -1,10 +1,23 @@
 {#
  # The start page of get.typo3.org: the current TYPO3 versions as cards, the
  # versions with extended support and ways to try TYPO3 online. All data comes
- # from the provider "example/get-start".
+ # from the provider "example/get-start". The page of get.typo3.org is white
+ # (theme.background), so the frames without a color of their own are white
+ # here. The placeholder image stands where an image of the application is
+ # missing: the key visual, the ELTS logo and the AWS and GitLab images.
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Download TYPO3{% endblock %}
+
+{# From public/assets/Css/additions.css of the application: in a narrow card the two buttons take the whole width #}
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .elts-version-actions { container-type: inline-size; }
+        .elts-version-actions .btn { min-width: max-content; }
+        @container (max-width: 19rem) { .elts-version-actions .btn { width: 100%; } }
+    </style>
+{% endblock %}
 
 {% block body %}
     {% frame with { color: 'dark', height: 'small', center: true, backgroundImage: asset('bundles/template/images/placeholder.png', 'template') } %}
@@ -15,9 +28,9 @@
         </p>
     {% endframe %}
 
-    {% frame with { id: 'download', center: true, title: 'Current Versions', titleSize: 3 } %}
+    {% frame with { id: 'download', color: 'white', center: true, title: 'Current Versions', titleSize: 3 } %}
     {% endframe %}
-    {% frame %}
+    {% frame with { color: 'white' } %}
         <div class="card-group-element card-group-element-align-left card-group-element-columns-{{ versions|length }}">
             {% for version in versions %}
                 <div class="card-group-element-item">
@@ -70,12 +83,16 @@
         </div>
     {% endframe %}
 
-    {% frame with { id: 'download-elts', rulerBefore: true, center: true, title: 'Past Versions with Extended Long&nbsp;Term&nbsp;Support', titleSize: 3 } %}
+    {% frame with { id: 'download-elts', color: 'white', rulerBefore: true, center: true, title: 'Past Versions with Extended Long&nbsp;Term&nbsp;Support', titleSize: 3 } %}
         <p>With TYPO3 CMS, you made the right choice. Now benefit from a total of 7 years of support per version.</p>
         <p>3 years of free support by the TYPO3 core team and the community.<br>4 further years of vendor support with ELTS by TYPO3 GmbH. <span class="text-danger">*</span></p>
     {% endframe %}
-    {% frame %}
-        <div class="card-group-element card-group-element-align-left card-group-element-columns-{{ eltsVersions|length }}">
+    {% frame with { color: 'white' } %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-{{ eltsVersions|length + 1 }}">
+            <div class="card-group-element-item">
+                {# Missing: the ELTS logo of the application (assets/Images/elts.svg), in its proportions #}
+                <a href="#"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" class="img-fluid" width="200" style="display: block; margin: 0 auto; aspect-ratio: 7 / 9; object-fit: cover;" alt="ELTS"></a>
+            </div>
             {% for version in eltsVersions %}
                 <div class="card-group-element-item">
                     <div class="card">
@@ -94,7 +111,7 @@
                                 <li>Version: <strong>{{ version.latest }}</strong></li>
                                 <li>Release Date: <strong>{{ version.released }}</strong></li>
                             </ul>
-                            <div class="d-flex gap-2 flex-wrap">
+                            <div class="elts-version-actions d-flex gap-2 flex-wrap">
                                 <a href="#" class="btn btn-primary">Buy ELTS {{ version.major }}</a>
                                 <a href="#" class="btn btn-light">See ELTS {{ version.major }}</a>
                             </div>
@@ -104,7 +121,7 @@
             {% endfor %}
         </div>
     {% endframe %}
-    {% frame with { indent: true, center: true } %}
+    {% frame with { color: 'white', indent: true, center: true } %}
         <p><strong><span class="text-warning">*</span> Extended Long Term Support prolongs security and compliance support for your expired LTS version,
             and keeps you legally compliant and up-to-date. ELTS support runs for up to 4 years per version (4th year reserved for TYPO3 Partners), starting seamlessly on the day
             official community support for a given LTS version ends.</strong></p>
@@ -127,6 +144,10 @@
             {% for option in tryOptions %}
                 <div class="card-group-element-item">
                     <div class="card">
+                        {# Missing: the image of the application (assets/Images/try/aws.png, gitlab.png), in its proportions #}
+                        <div class="card-img-top">
+                            <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="{{ option.image }}" style="aspect-ratio: 2 / 1; object-fit: cover;">
+                        </div>
                         <div class="card-body">
                             {% for paragraph in option.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
                             {% if option.gitlab is defined %}
@@ -142,7 +163,10 @@
             {% endfor %}
         </div>
     {% endframe %}
+{% endblock %}
 
+{# get.typo3.org renders this in the footer of the page, see its templates/layout.html.twig #}
+{% block footer %}
     {% frame with { color: 'primary' } %}
         <div class="card-group-element card-group-element-align-left card-group-element-columns-2">
             <div class="card-group-element-item">
@@ -156,4 +180,5 @@
             </div>
         </div>
     {% endframe %}
+    {{ parent() }}
 {% endblock %}
