@@ -684,7 +684,8 @@
                     "file": "assets/ts/activity/activity.ts",
                     "via": "bundle",
                     "matches": [
-                        "avatar"
+                        "avatar",
+                        "stream-person-header-avatars"
                     ]
                 },
                 {
@@ -734,6 +735,13 @@
                     "via": "bundle",
                     "matches": [
                         "avatar"
+                    ]
+                },
+                {
+                    "file": "templates/dashboard/_recently_merged.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar-stack"
                     ]
                 },
                 {
@@ -1815,10 +1823,24 @@
                     ]
                 },
                 {
+                    "file": "assets/ts/activity/activity.ts",
+                    "via": "own",
+                    "matches": [
+                        "stream-follow"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/filter.ts",
                     "via": "bundle",
                     "matches": [
                         "btn"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/follow.ts",
+                    "via": "own",
+                    "matches": [
+                        "stream-follow"
                     ]
                 },
                 {
@@ -2025,6 +2047,13 @@
                         "btn",
                         "btn-default",
                         "btn-primary"
+                    ]
+                },
+                {
+                    "file": "templates/my/people.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "stream-follow"
                     ]
                 },
                 {
@@ -6310,9 +6339,16 @@
             "Forger": [
                 {
                     "file": "assets/ts/activity/tooltip.ts",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "stream-tooltip"
+                        "chart-tooltip"
+                    ]
+                },
+                {
+                    "file": "templates/_partials/person_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "var(--chart-1)"
                     ]
                 }
             ]
@@ -8043,10 +8079,25 @@
         "detailsmenu": {
             "Forger": [
                 {
+                    "file": "assets/ts/activity/filter.ts",
+                    "via": "own",
+                    "matches": [
+                        "stream-menu-person"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/menu.ts",
                     "via": "bundle",
                     "matches": [
                         "details-menu"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/patterns.ts",
+                    "via": "own",
+                    "matches": [
+                        "stream-year-choices",
+                        "stream-year-choice"
                     ]
                 }
             ]
@@ -11772,7 +11823,8 @@
                     "matches": [
                         "section-heading",
                         "section-title",
-                        "page-intro"
+                        "page-intro",
+                        "people-person"
                     ]
                 },
                 {
@@ -12009,7 +12061,9 @@
                     "file": "templates/management/people/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "identity"
+                        "identity",
+                        "people-did",
+                        "people-source-link"
                     ]
                 },
                 {
@@ -12223,6 +12277,20 @@
         },
         "livetoggle": {
             "Forger": [
+                {
+                    "file": "assets/ts/activity/statistics.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "live-region"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/stream.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "live-region"
+                    ]
+                },
                 {
                     "file": "templates/management/commands/index.html.twig",
                     "via": "bundle",
@@ -12598,6 +12666,13 @@
                     "matches": [
                         "person-search",
                         "person-search-results"
+                    ]
+                },
+                {
+                    "file": "templates/my/people.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "mywork-following-add"
                     ]
                 },
                 {
@@ -13076,8 +13151,8 @@
                     "file": "assets/ts/activity/exchange.ts",
                     "via": "bundle",
                     "matches": [
-                        "stat-tile",
-                        "stream-exchange"
+                        "stat-tiles",
+                        "stat-tile"
                     ]
                 },
                 {
@@ -13240,8 +13315,8 @@
                     "via": "bundle",
                     "matches": [
                         "data-table",
-                        "calendar-heatmap",
-                        "stream-table-scroll"
+                        "data-table-scroll",
+                        "calendar-heatmap"
                     ]
                 },
                 {
@@ -13249,7 +13324,7 @@
                     "via": "bundle",
                     "matches": [
                         "data-table",
-                        "stream-table-scroll"
+                        "data-table-scroll"
                     ]
                 },
                 {
@@ -13257,7 +13332,7 @@
                     "via": "bundle",
                     "matches": [
                         "data-table",
-                        "stream-table-scroll"
+                        "data-table-scroll"
                     ]
                 },
                 {
@@ -13272,7 +13347,7 @@
                     "via": "bundle",
                     "matches": [
                         "data-table",
-                        "stream-table-scroll"
+                        "data-table-scroll"
                     ]
                 },
                 {
@@ -13308,7 +13383,8 @@
                     "file": "templates/management/people/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "data-table"
+                        "data-table",
+                        "people-table"
                     ]
                 },
                 {
