@@ -52,6 +52,20 @@
         height: .875rem;
     }
 }
+// Smaller and lighter, like a .toggle-group-sm beside it, for example in
+// a .chart-card-header on a white card
+.details-menu-button-sm {
+    padding: .4rem .8rem;
+    background: $gray-50;
+    font-size: $font-size-sm;
+    &:hover {
+        background: $gray-100;
+    }
+    .icon {
+        width: .75rem;
+        height: .75rem;
+    }
+}
 .details-menu-panel {
     position: absolute;
     z-index: 20;
