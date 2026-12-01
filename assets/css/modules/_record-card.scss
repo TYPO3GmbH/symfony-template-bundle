@@ -2,7 +2,8 @@
 // Record card
 //
 // A card about one thing with a state, for example a job of a schedule or
-// a run of it: `.record-card-head` with its name on the left and its
+// a run of it: `.record-card-head` with its name on the left (a
+// `.record-card-title` or a `.code-name`) and its
 // status pills on the right (`.record-card-badges` for several), then its
 // parts one below the other, `.record-card-foot` with its actions at the
 // end. The border shows its state: `.is-danger` needs attention (in the
@@ -53,6 +54,15 @@
     > .status-pill {
         flex-shrink: 0;
     }
+}
+// The name of the thing as a heading
+.record-card-title {
+    min-width: 0;
+    margin: 0;
+    font-size: $font-size-base * 1.125;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 .record-card-badges {
     display: inline-flex;
