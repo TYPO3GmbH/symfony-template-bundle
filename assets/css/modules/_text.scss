@@ -21,6 +21,25 @@ h5 {
 h6 {
     font-size: $h6-font-size-responsive;
 }
+// Line breaks: a heading and a lead break into lines of even length;
+// running text keeps its full lines, but leaves no word alone on the last
+// one. A component sets its own where it needs another.
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.lead {
+    text-wrap: balance;
+}
+p,
+li,
+dd,
+blockquote,
+figcaption {
+    text-wrap: pretty;
+}
 // An icon in a line of text sits on the baseline by default, too high for
 // the eye: an eighth of an em lower it stands in the middle of the
 // lowercase letters. In a flex row the alignment of the row decides.
