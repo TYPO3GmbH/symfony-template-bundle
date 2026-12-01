@@ -1,10 +1,10 @@
 {#
  # The page of a passed exam, after templates/exam/view.html.twig of the exam
- # application: the exam with status and date on a dark frame, the message
- # below the badge of the certification, the result as one ring with its
- # share and the mark to pass beside it, the categories as bars in one card,
- # the checklist of NDA, rules, address and schedule, and the way back. All
- # data comes from the provider "example/exam-result".
+ # application: a hero with the badge of the certification, the message, the
+ # exam, its status and date; the result as one ring with its count and the
+ # mark to pass beside it; the categories as bars in a second card; the
+ # checklist of NDA, rules, address and schedule; and the way back. All data
+ # comes from the provider "example/exam-result".
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Your Exam - {{ exam.name }}{% endblock %}
@@ -19,34 +19,27 @@
     {% set chartColors = ['#5cb85c', '#d9534f'] %}
     {% set chartOptions = {plugins: {legend: {display: false}}} %}
 
-    {% frame with { color: 'dark' } %}
-        <div class="row justify-content-between">
-            <div class="col-auto">
+    {% frame with { color: 'white', rulerAfter: true } %}
+        <div class="d-flex flex-wrap gap-4 align-items-center">
+            {# The badge of the certification, named by the short form in the name of the exam: "(TCCI)" #}
+            {% set badge = exam.name|split('(')|last|trim(')')|lower %}
+            <img class="flex-shrink-0" src="{{ asset('bundles/template/images/badges/certifications/' ~ badge ~ '.svg', 'template') }}" alt="" style="height: 9rem;">
+            <div class="hero flex-grow-1">
                 <span class="text-muted">My Exams / Exam</span>
-                <h1 class="mb-0">{{ exam.name }}</h1>
-                {{ exam.place }}
+                <h1 class="hero-title">{{ exam.message }}</h1>
+                <p class="hero-lead mb-0">{{ exam.name }} · {{ exam.place }}</p>
             </div>
-            <div class="col-auto">
-                <div class="row">
-                    <div class="col-auto">
-                        <small class="text-muted">Status</small><br>
-                        <span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span>
-                    </div>
-                    <div class="col-auto">
-                        <small class="text-muted">Date</small><br>
-                        <strong>{{ exam.date }}</strong><br>
-                        {{ exam.relative }}
-                    </div>
+            <dl class="fact-list is-small ms-auto">
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="status-pill status-pill-{{ exam.tone }}">{{ exam.status }}</span></dd>
                 </div>
-            </div>
+                <div>
+                    <dt>Date</dt>
+                    <dd><strong>{{ exam.date }}</strong><br>{{ exam.relative }}</dd>
+                </div>
+            </dl>
         </div>
-    {% endframe %}
-
-    {% frame with { color: 'white', rulerAfter: true, center: true } %}
-        {# The badge of the certification, named by the short form in the name of the exam: "(TCCI)" #}
-        {% set badge = exam.name|split('(')|last|trim(')')|lower %}
-        <img class="mb-3" src="{{ asset('bundles/template/images/badges/certifications/' ~ badge ~ '.svg', 'template') }}" alt="" style="height: 7rem;">
-        <h2 class="mb-2">{{ exam.message }}</h2>
     {% endframe %}
 
     {% frame with { rulerAfter: true } %}
@@ -71,11 +64,10 @@
                             <span class="position-absolute top-50 start-50 translate-middle fs-3 fw-bold">{{ percent }}%</span>
                         </div>
                         <div>
-                            <p class="stat-figure is-large mb-2"><span class="stat-figure-value">{{ result.correct }}</span><span class="stat-figure-label">of {{ result.total }} questions correct</span></p>
-                            <span class="status-pill status-pill-{{ exam.tone }}">{{ exam.status }}</span>
+                            <p class="stat-figure is-large mb-1"><span class="stat-figure-value">{{ result.correct }}</span><span class="stat-figure-label">of {{ result.total }} questions correct</span></p>
+                            <p class="info-card-text">{{ result.required }} correct answers, {{ (result.required / result.total * 100)|number_format(0) }}%, were needed to pass.</p>
                         </div>
                     </div>
-                    <p class="info-card-text mt-3 mb-0">You needed {{ result.required }} correct answers to pass, {{ (result.required / result.total * 100)|number_format(0) }}% of the questions.</p>
                 </section>
             </div>
             <div class="col-lg-7">
