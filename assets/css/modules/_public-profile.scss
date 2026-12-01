@@ -1,49 +1,45 @@
 //
 // Public profile
 //
-// The public profile of a user on my.typo3.org (/u/{username}). A white
-// shell with rounded corners: a dark header with avatar, name, title,
-// highlighted links and contact and the membership badge on the right,
-// below it the biography and the links, and the certifications on a light
-// gray column beside them. `.protected-hint` covers a part that only users
-// who are logged in may see and blurs what follows it.
+// The public profile of a user on my.typo3.org (/u/{username}), built like
+// the detail page (.detail): one panel with a header that holds avatar,
+// name, title, highlighted links and contact and the membership badge on
+// the right, below it the biography and the links divided by lines, and
+// the certifications in a light gray column beside them.
+// `.protected-hint` covers a part that only users who are logged in may
+// see and blurs what follows it.
 //
 // `.public-profile__layout--single-column` and the `--links-grid` and
 // `--certificates-grid` sections show links or certifications alone in a
 // grid of four over the whole width.
 //
-#public-profile {
-    margin-top: 2.5rem;
-    margin-bottom: 2.5rem;
-}
 .public-profile__container {
     overflow: hidden;
-    font-size: $font-size-base-responsive;
+    color: $body-color;
+    font-size: $font-size-base;
     background-color: $white;
+    border: 1px solid $gray-100;
     border-radius: $border-radius-lg;
-    box-shadow: $box-shadow-lg;
+    box-shadow: $box-shadow-card;
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-        font-weight: $font-weight-normal;
+        font-weight: 500;
     }
     a:not([class]) {
-        &,
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: $gray-200;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
         &:hover,
-        &:focus {
-            color: $black;
-            font-weight: 500;
-            text-decoration: underline;
+        &:focus-visible {
+            color: $body-color;
             text-decoration-color: $primary;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 2px;
-            transition: all .1s ease-in;
-            &:hover {
-                text-decoration-color: currentColor;
-            }
+            text-decoration-thickness: 2px;
         }
     }
 }
@@ -52,30 +48,23 @@
 // Header
 //
 .public-profile__header {
-    padding: 2.5rem;
-    color: $white;
-    background: linear-gradient(45deg, $secondary 0%, mix($white, $secondary, 18%) 100%);
-    a:not([class]) {
-        &,
-        &:hover,
-        &:focus {
-            color: rgba($white, .72);
-            text-decoration: none;
-        }
-        &:hover,
-        &:focus {
-            color: $white;
-        }
-    }
+    padding: 1.5rem 1.75rem 1.25rem;
+    border-bottom: 1px solid $gray-100;
 }
 .public-profile__header-panel {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: center;
 }
 .public-profile__avatar {
     justify-self: start;
+    img {
+        display: block;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+    }
 }
 .public-profile__header-content,
 .public-profile__content,
@@ -89,19 +78,26 @@
     position: relative;
 }
 .public-profile__title {
-    margin-bottom: 0;
+    margin: 0;
+    font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 .public-profile__subtitle {
-    font-size: $font-size-lg;
-    color: $primary;
+    margin: .125rem 0 0;
+    color: $gray-700;
 }
 .public-profile__header-membership {
     justify-self: end;
     .membership-badge {
+        width: auto;
         margin: 0 0 0 auto;
         padding: 0;
         text-align: right;
         img {
+            width: auto;
+            height: 4.5rem;
             margin-right: 0;
             margin-left: auto;
         }
@@ -110,32 +106,33 @@
 .public-profile__header-meta {
     display: grid;
     align-content: start;
-    gap: .5rem;
+    gap: .25rem;
     min-width: min(320px, 100%);
-    margin-top: 1.25rem;
+    margin-top: .625rem;
 }
 .public-profile__header-meta-item {
     display: grid;
-    grid-template-columns: 1.125rem minmax(0, 1fr);
+    grid-template-columns: 1rem minmax(0, 1fr);
     align-items: center;
     align-self: start;
-    column-gap: .625rem;
-    color: rgba($white, .72);
+    column-gap: .5rem;
+    color: $gray-700;
+    font-size: $font-size-sm;
 }
 .public-profile__header-meta-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.125rem;
-    height: 1.125rem;
+    width: 1rem;
+    height: 1rem;
     line-height: 1;
     .icon,
     svg {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 1.125rem;
-        height: 1.125rem;
+        width: 1rem;
+        height: 1rem;
         color: inherit;
         vertical-align: middle;
     }
@@ -143,23 +140,23 @@
 .public-profile__header-meta-link,
 .public-profile__header-meta-text {
     min-width: 0;
-    color: rgba($white, .72);
+    color: $gray-700;
     font-weight: $font-weight-normal;
     line-height: 1.25;
 }
 .public-profile__header-meta-link {
     display: inline-grid;
     grid-column: 1 / -1;
-    grid-template-columns: 1.125rem minmax(0, auto);
+    grid-template-columns: 1rem minmax(0, auto);
     align-items: center;
     justify-self: start;
-    column-gap: .625rem;
+    column-gap: .5rem;
     width: fit-content;
     max-width: 100%;
     text-decoration: none;
     &:hover,
-    &:focus {
-        color: $white;
+    &:focus-visible {
+        color: $body-color;
     }
 }
 
@@ -195,7 +192,7 @@
         text-wrap: balance;
         background: $white;
         border: 1px solid $gray-200;
-        border-radius: $border-radius-lg;
+        border-radius: $border-radius;
         box-shadow: $box-shadow-card;
         transform: translateX(-50%);
     }
@@ -211,8 +208,8 @@
 //
 .public-profile__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(280px, .9fr);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
+    align-items: stretch;
     background: $white;
 }
 .public-profile__layout--single-column {
@@ -220,31 +217,42 @@
 }
 .public-profile__content {
     display: grid;
-    gap: 2rem;
-    padding: 2.5rem;
+    align-content: start;
+}
+.public-profile__content > .public-profile__section {
+    padding: 1.25rem 1.75rem 1.5rem;
+    & + .public-profile__section {
+        border-top: 1px solid $gray-100;
+    }
 }
 .public-profile__aside {
-    padding: 2.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
     background: $white;
 }
 .public-profile__section--bio .public-profile__section-content {
     max-width: 65ch;
+    line-height: 1.6;
+    > :last-child {
+        margin-bottom: 0;
+    }
 }
 .public-profile__section-header {
-    margin-bottom: 1rem;
-    padding-bottom: .75rem;
-    border-bottom: 1px solid $gray-200;
+    margin-bottom: .875rem;
 }
 .public-profile__section-title {
     display: inline-flex;
     align-items: center;
     gap: .5rem;
     margin: 0;
-    font-size: $h3-font-size;
-    line-height: 1.2;
+    font-size: $font-size-base * 1.125;
+    font-weight: 500;
+    line-height: 1.3;
     .icon {
         display: block;
         flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        color: $gray-700;
     }
 }
 
@@ -253,8 +261,9 @@
 //
 .public-profile__section--certificates {
     height: 100%;
-    padding: 2.5rem;
-    background: linear-gradient(180deg, $lighter 0%, $gray-50 100%);
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: $lighter;
+    border-left: 1px solid $gray-100;
 }
 .public-profile__certificates-list,
 .public-profile__links {
@@ -263,12 +272,12 @@
 .public-profile__certificates-list,
 .public-profile__certificates-list .public-profile__protected-group {
     display: grid;
-    gap: 1.875rem;
-    padding-top: .625rem;
+    gap: .875rem;
 }
 .public-profile__section--certificates-grid {
     grid-column: 1 / -1;
     background: $white;
+    border-left: 0;
     .public-profile__certificates-list {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: .875rem;
@@ -280,20 +289,18 @@
     grid-template-columns: auto minmax(0, 1fr);
     gap: .625rem;
     align-items: center;
-    padding: .25rem;
+    padding: .5rem .75rem .75rem .5rem;
     text-align: left;
     background: $white;
-    border-radius: $border-radius-lg;
-    box-shadow: $box-shadow-card;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
 }
 .public-profile__certification-icon {
     align-self: end;
-    margin-top: -.5rem;
-    margin-bottom: -.5rem;
     img {
         display: block;
         width: auto;
-        max-width: 4rem;
+        max-width: 3rem;
         filter: grayscale(100%);
         opacity: .33;
         transition: all .5s ease-in-out;
@@ -324,8 +331,8 @@
 }
 .public-profile__certification-years {
     margin-top: .25rem;
-    color: $primary;
-    font-size: $h6-font-size;
+    color: $gray-700;
+    font-size: $font-size-sm;
     font-weight: 600;
     line-height: 1.2;
 }
@@ -340,7 +347,7 @@
     display: block;
     grid-column: 1 / -1;
     width: 100%;
-    padding: .625rem .625rem 0;
+    padding: .5rem 0 0 .5rem;
 }
 .certification-timeline-progress {
     position: relative;
@@ -379,8 +386,8 @@
     display: flex;
     justify-content: space-between;
     margin-top: .25rem;
-    color: $gray-600;
-    font-size: $h6-font-size * .75;
+    color: $gray-700;
+    font-size: $font-size-sm;
     line-height: 1.2;
 }
 .certification-timeline-legend {
@@ -388,14 +395,14 @@
     flex-wrap: wrap;
     gap: .625rem .875rem;
     align-items: center;
-    padding: 0 1.125rem;
+    padding: 0 .25rem;
 }
 .certification-timeline-legend-item {
     display: inline-flex;
     gap: .5rem;
     align-items: center;
-    color: $gray-600;
-    font-size: $h6-font-size;
+    color: $gray-700;
+    font-size: $font-size-sm;
     line-height: 1.2;
     &:before {
         content: "";
@@ -424,7 +431,7 @@
 // Links
 //
 .public-profile__links {
-    gap: .875rem;
+    gap: .5rem;
 }
 .public-profile__section--links-grid {
     grid-column: 1 / -1;
@@ -439,44 +446,42 @@
 }
 .public-profile__section--links .public-profile-link {
     width: 100%;
-    min-height: 3.5rem;
-    padding: .875rem 1rem;
-    color: $gray-900;
+    gap: .75rem;
+    padding: .5rem .75rem .5rem .5rem;
+    color: $body-color;
     text-decoration: none;
-    background: linear-gradient(180deg, $white 0%, mix($lighter, $white, 16%) 100%);
+    background: $white;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
-    box-shadow: $box-shadow-card;
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+    border-radius: $border-radius;
+    transition: border-color .15s ease, background-color .15s ease;
     .icon,
     svg {
         display: block;
         flex-shrink: 0;
-        width: 2.5rem;
-        height: 2.5rem;
-        padding: .625rem;
-        background: $gray-50;
-        border-radius: $border-radius;
-        transition: background-color .18s ease, color .18s ease, transform .18s ease;
+        width: 2rem;
+        height: 2rem;
+        padding: .5rem;
+        color: $gray-700;
+        background: $lighter;
+        border-radius: $border-radius-sm;
+        transition: background-color .15s ease, color .15s ease;
     }
     &:hover,
-    &:focus-within {
-        background: linear-gradient(180deg, $lighter 0%, $gray-50 100%);
+    &:focus-visible {
+        background: $lighter;
         border-color: $gray-200;
-        box-shadow: $box-shadow-sm;
-        transform: translateY(-1px);
         .icon,
         svg {
             color: $white;
             background: $primary;
-            transform: scale(1.02);
         }
     }
 }
 .public-profile__link-label {
     min-width: 0;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 //
@@ -489,9 +494,6 @@
     }
 }
 @include media-breakpoint-down(lg) {
-    .public-profile__header {
-        background: linear-gradient(180deg, $secondary 0%, mix($white, $secondary, 18%) 100%);
-    }
     .public-profile__header-panel {
         grid-template-columns: 1fr;
         justify-items: center;
@@ -517,14 +519,19 @@
     .public-profile__layout {
         grid-template-columns: 1fr;
     }
+    .public-profile__section--certificates {
+        border-top: 1px solid $gray-100;
+        border-left: 0;
+    }
     .public-profile__section--certificates-grid .public-profile__certificates-list,
     .public-profile__section--links-grid .public-profile__links {
         grid-template-columns: 1fr;
     }
-    .public-profile__content,
+    .public-profile__content > .public-profile__section,
     .public-profile__section--certificates,
     .public-profile__aside,
     .public-profile__header {
-        padding: 2rem;
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
     }
 }
