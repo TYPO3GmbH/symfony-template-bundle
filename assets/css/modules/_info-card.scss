@@ -3,19 +3,24 @@
 //
 // A card that tells about something: a tile with an icon or a number, a
 // bold title, a text and a link at its end. As a link as a whole it lifts
-// a little on hover.
+// a little on hover. It also frames a form.
 //
 .info-card {
     display: flex;
     flex-direction: column;
     gap: .5rem;
-    height: 100%;
     padding: 1.25rem 1.5rem;
     border: 1px solid $gray-100;
     border-radius: $border-radius-lg;
     background: $white;
     box-shadow: $box-shadow-card;
     color: inherit;
+}
+// Alone in its place, for example in a column of a row of cards, it fills
+// the height, so the cards of a row end on one line. Below something else,
+// such as a page intro, it is as high as its content.
+.info-card:only-child {
+    height: 100%;
 }
 a.info-card {
     text-decoration: none;
