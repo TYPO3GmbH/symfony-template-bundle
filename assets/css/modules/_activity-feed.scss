@@ -214,6 +214,10 @@ $activity-change: #2a78d6;
         &:hover {
             text-decoration: underline;
         }
+        // The ellipsis cuts off a ring
+        &:focus-visible {
+            @include focus-underline();
+        }
     }
     .activity-event-who {
         color: $body-color;

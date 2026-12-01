@@ -133,9 +133,12 @@
     a {
         color: $body-color;
         text-decoration: none;
-        &:hover,
-        &:focus-visible {
+        &:hover {
             text-decoration: underline;
+        }
+        // The clamped title cuts off a ring
+        &:focus-visible {
+            @include focus-underline();
         }
     }
 }

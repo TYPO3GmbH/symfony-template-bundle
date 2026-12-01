@@ -404,6 +404,10 @@ $dashboard-grid-rowstart-fallbacks: (
             border-bottom: 1px solid darken($dashboard-list-hover-bg, 5%);
         }
     }
+    // The item clips its round corners, the ring goes inside the entry
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
     &-external {
         &:after {
             background-image: url(svg-inline($dashboard-list-icon-external));

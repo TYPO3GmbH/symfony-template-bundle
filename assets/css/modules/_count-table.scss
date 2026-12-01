@@ -54,6 +54,9 @@
             &:focus-visible {
                 background: tint-color($primary, 90%);
             }
+            &:focus-visible {
+                @include focus-ring(-2px);
+            }
         }
     }
     .is-total {

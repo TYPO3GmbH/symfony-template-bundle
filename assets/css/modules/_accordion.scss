@@ -55,6 +55,10 @@
     }
 }
 .accordion-title-link {
+    // The item clips its round corners, the ring goes inside the title
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
     padding: $card-spacer-y $card-spacer-x;
     padding-right: calc(#{$card-spacer-x} + 2em);
     position: relative;

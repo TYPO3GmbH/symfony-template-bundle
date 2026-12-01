@@ -1,0 +1,33 @@
+//
+// Focus
+//
+// Everything the keyboard reaches shows the same ring, instead of the
+// black outline of the browser. Form controls keep the focus shadow of
+// Bootstrap, as they show it on a click as well.
+//
+:focus-visible {
+    @include focus-ring();
+}
+// Bootstrap draws a pale shadow on these; they take the ring instead
+.btn,
+.btn-close,
+.nav-link,
+.page-link,
+.accordion-button {
+    &:focus-visible {
+        @include focus-ring();
+    }
+}
+.btn-check:focus-visible + .btn {
+    @include focus-ring();
+}
+.accordion-button:focus-visible {
+    z-index: 3;
+    box-shadow: none;
+    outline-offset: -2px;
+}
+.btn-close:focus-visible,
+.nav-link:focus-visible,
+.page-link:focus-visible {
+    box-shadow: none;
+}

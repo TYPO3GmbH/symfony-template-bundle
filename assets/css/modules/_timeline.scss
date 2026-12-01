@@ -214,6 +214,13 @@ a.timeline-time {
         border-color: $gray-200;
         color: $gray-800;
     }
+    // The toggle is the whole line, the ring goes around its pill
+    &:focus-visible {
+        outline: 0;
+        .timeline-earlier-label {
+            @include focus-ring();
+        }
+    }
 }
 .timeline-icon {
     display: inline-flex;
