@@ -4,9 +4,10 @@
 // A title that is edited in place, for example the name of a board in the
 // title of its page: `.title-field` holds the `.title-field-text` and, beside
 // it, a pen, `button.icon-tool.title-field-edit`. A script swaps the text
-// for a `.title-field-input` as large as the title, with the ring of the
-// states around it. `.is-editable` on the text shows on hover that a click
-// edits it; `.is-failed` underlines it in red when the name was not saved.
+// for a `.title-field-input` as large as the title, with the border and
+// the focus of a field. `.is-editable` on the text shows on hover that a click
+// edits it; `.is-failed` frames it in red, as an invalid field, when the name was not
+// saved.
 //
 //   <h1 class="page-intro-title">
 //       <span class="title-field">
@@ -32,7 +33,7 @@
 .title-field-text.is-editable {
     margin: 0 .25rem 0 -.375rem;
     padding: 0 .375rem;
-    border-radius: $border-radius-sm;
+    border-radius: $input-border-radius;
     cursor: text;
     transition: background-color .15s;
     &:hover,
@@ -40,7 +41,7 @@
         background: $gray-50;
     }
     &.is-failed {
-        box-shadow: inset 0 -2px 0 $form-invalid-border-color;
+        box-shadow: inset 0 0 0 $input-border-width $form-invalid-border-color;
     }
 }
 .title-field-edit {
@@ -52,16 +53,21 @@
 // As large as the title and where its text was
 .title-field-input {
     width: min(100%, 36rem);
-    margin: 0 -.375rem;
+    // The border takes a pixel on each side: the text stays where the title
+    // was and the line keeps its height
+    margin: calc(-1 * #{$input-border-width}) calc(-.375rem - #{$input-border-width});
     padding: 0 .375rem;
-    border: 0;
-    border-radius: $border-radius-sm;
-    background: $white;
-    box-shadow: 0 0 0 2px $component-active-bg;
+    border: $input-border-width solid $input-border-color;
+    border-radius: $input-border-radius;
+    background: $input-bg;
+    box-shadow: $input-box-shadow;
     color: inherit;
     font: inherit;
+    transition: $input-transition;
     &:focus {
+        border-color: $input-focus-border-color;
         outline: 0;
+        box-shadow: $input-box-shadow, $input-focus-box-shadow;
     }
     &::placeholder {
         color: $input-placeholder-color;

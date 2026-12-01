@@ -5,10 +5,10 @@
 {% block content %}
     {{ styleguide_demo('titlefield/inline', {
         title: 'Title with a pen',
-        description: '<code>.title-field</code> holds the <code>.title-field-text</code> and a pen, <code>button.icon-tool.title-field-edit</code>. With <code>.is-editable</code> the text shows on hover and focus that a click edits it; give it <code>tabindex="0"</code> and <code>role="button"</code>. <code>.is-failed</code> underlines it in red when the new name was not saved, with the error in its title. The script stays in the application.',
+        description: '<code>.title-field</code> holds the <code>.title-field-text</code> and a pen, <code>button.icon-tool.title-field-edit</code>. With <code>.is-editable</code> the text shows on hover and focus that a click edits it; give it <code>tabindex="0"</code> and <code>role="button"</code>. <code>.is-failed</code> frames it in red, as an invalid field, when the new name was not saved, with the error in its title. The script stays in the application.',
     }) }}
     {{ styleguide_demo('titlefield/input', {
         title: 'Editing',
-        description: 'The script hides the text and the pen and shows a <code>.title-field-input</code> in their place: as large as the title, with the blue ring of the states. Empty, it shows its placeholder, for example for a new board.',
+        description: 'The script hides the text and the pen and shows a <code>.title-field-input</code> in their place: as large as the title, with the border of a field and its blue focus. Empty, it shows its placeholder, for example for a new board.',
     }) }}
 {% endblock %}

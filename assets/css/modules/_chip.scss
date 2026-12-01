@@ -24,6 +24,7 @@
     transition: border-color .15s, background-color .15s, color .15s;
     &:hover {
         border-color: $gray-600;
+        background: $gray-50;
         color: $gray-900;
     }
 }
@@ -32,6 +33,10 @@
     border-color: $component-active-bg;
     background: tint-color($component-active-bg, 90%);
     color: $body-color;
+    &:hover {
+        border-color: $component-active-bg;
+        background: tint-color($component-active-bg, 80%);
+    }
 }
 // A checked chip that leaves a value out: red and struck through
 @mixin chip-excluded() {
@@ -50,6 +55,10 @@
         border-color: $gray-900;
         background: $gray-900;
         color: #ffffff;
+        &:hover {
+            border-color: $gray-800;
+            background: $gray-800;
+        }
         .chip-count {
             background: rgba(255, 255, 255, .2);
             color: #ffffff;
@@ -67,8 +76,7 @@
 }
 // A chip that is a checkbox or a radio button: the input stays for the
 // keyboard and the form, out of sight. Checked, it takes the color of the
-// theme with a ring of the same weight, so the chips beside it stay where
-// they are.
+// states.
 label.chip {
     position: relative;
     cursor: pointer;
