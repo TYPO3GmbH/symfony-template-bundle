@@ -39,6 +39,7 @@ final class Usage
      * @var array<string, array{bundle?: list<string>, own?: list<string>, patterns?: list<string>}>
      */
     public const array SIGNATURES = [
+        'text' => ['bundle' => ['text-pre-wrap', 'text-inherit', 'text-underline'], 'own' => ['timeline-comment-text']],
         'heading' => ['bundle' => ['section-heading', 'section-title', 'hero', 'hero-layout', 'page-intro', 'page-section'], 'own' => ['runs-heading', 'runs-intro', 'runs-section', 'runs-list-header', 'people-person'], 'patterns' => ['/{%\s*block\s+page_title\b/']],
         'frame' => ['patterns' => ['/{%\s*frame\b/']],
         'contentsection' => ['bundle' => ['content-section']],

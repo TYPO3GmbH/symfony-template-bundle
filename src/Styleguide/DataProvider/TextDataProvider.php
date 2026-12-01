@@ -29,6 +29,7 @@ final class TextDataProvider implements DemoDataProviderInterface
                 5 => 'Migration of existing code',
                 6 => 'Further reading',
             ],
+            'comment' => "Done:\n- the list view\n- the inline editing\n\nPatch set 4 is rebased onto main.",
         ];
     }
 }

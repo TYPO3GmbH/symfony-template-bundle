@@ -33,6 +33,12 @@ h6 {
 .text-underline {
     text-decoration: underline;
 }
+// Keeps the line breaks and spaces of a text and wraps its long lines,
+// for example a comment written in a plain text field. Beside the
+// .text-wrap, .text-nowrap and .text-break of Bootstrap.
+.text-pre-wrap {
+    white-space: pre-wrap !important;
+}
 // Muted by opacity, so it works on light and dark grounds alike: .65
 // keeps the text of the page at 4.9:1 at least on the light grounds
 .text-muted {
