@@ -4,8 +4,8 @@
 // A name and the code it stands for below it in small, muted text, for
 // example what a job does and its command: `.code-name` around
 // `.code-name-label` and `code.code-name-code`. `.code-name` can be the
-// cell of a table; as a link the name takes the blue of the states on
-// hover.
+// cell of a table; as a link the name is underlined on hover, like the
+// titles of the other rows that are links.
 //
 .code-name {
     color: $body-color;
@@ -27,9 +27,8 @@ a.code-name {
     &:hover,
     &:focus-visible {
         color: $body-color;
-        // A step darker than the blue of the states, for 4.5:1 on white
         .code-name-label {
-            color: shade-color($component-active-bg, 15%);
+            text-decoration: underline;
         }
     }
 }
