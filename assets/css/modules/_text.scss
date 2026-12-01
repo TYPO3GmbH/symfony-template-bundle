@@ -24,6 +24,12 @@ h5 {
 h6 {
     font-size: $h6-font-size-responsive;
 }
+// An icon in a line of text sits on the baseline by default, too high for
+// the eye: an eighth of an em lower it stands in the middle of the
+// lowercase letters. In a flex row the alignment of the row decides.
+.icon {
+    vertical-align: -.125em;
+}
 .text-inherit {
     color: inherit !important;
     &:hover {

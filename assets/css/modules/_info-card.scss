@@ -81,27 +81,19 @@ a.info-card {
 }
 
 //
-// Info cards in a grid: three in a row, two on tablets, one on phones
+// Info cards in a grid: as many in a row as fit, three at most, each at
+// least 17rem wide. The room counts, not the screen: in a narrow column
+// of a wide page the cards stand two in a row or below each other.
 //
 .info-cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    @include fit-grid(3);
     margin: 0;
     padding: 0;
     list-style: none;
-    @include media-breakpoint-down(lg) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @include media-breakpoint-down(sm) {
-        grid-template-columns: minmax(0, 1fr);
-    }
 }
-// Two in a row on wide screens too, for cards with more in them
+// Two in a row at most, for cards with more in them
 .info-cards-2 {
-    @include media-breakpoint-up(lg) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    @include fit-grid(2);
 }
 
 //
@@ -186,6 +178,8 @@ a.info-card:focus-visible .info-card-clamp {
     gap: .5rem;
     align-items: center;
     min-width: 0;
+    // What does not fit is cut off, it never lies over the end of the foot
+    overflow: hidden;
 }
 .info-card-foot-text {
     overflow: hidden;

@@ -29,16 +29,9 @@ $board-state-colors: (
         --segment-color: #{$color};
     }
 }
+// As many in a row as fit, three at most: the room counts, not the screen
 .board-cards {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    @include media-breakpoint-up('sm') {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @include media-breakpoint-up('lg') {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    @include fit-grid(3, 15rem);
 }
 .board-card {
     display: flex;
