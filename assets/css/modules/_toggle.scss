@@ -50,10 +50,9 @@
     }
 }
 
-// Sizes, like .form-control-sm and .form-control-lg: the choices smaller
-// and a bit wider, or larger
+// Sizes, like .form-control-sm and .form-control-lg: the choices smaller or
+// larger
 .toggle-group-sm .toggle-item {
-    padding: .3rem .8rem;
     font-size: $font-size-sm;
 }
 .toggle-group-lg .toggle-item {
@@ -62,12 +61,13 @@
 }
 
 // On the gray of a page, for example the years above a report: the pill a
-// step darker, and it wraps when the choices do not fit in a row
+// step darker, the choices wider, and it wraps when they do not fit in a row
 .toggle-group-page {
     flex-wrap: wrap;
     border-radius: 1.25rem;
     background: $gray-100;
     .toggle-item {
+        padding: .3rem .8rem;
         color: $gray-600;
         &:hover,
         &.is-active,
