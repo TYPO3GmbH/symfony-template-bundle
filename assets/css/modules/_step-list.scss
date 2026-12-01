@@ -95,7 +95,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 2px solid $gray-100;
+    border: 1px solid $gray-100;
     border-radius: 50%;
     background: $white;
     color: $gray-600;
