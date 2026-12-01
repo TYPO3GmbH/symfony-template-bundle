@@ -5,7 +5,7 @@
 // a confirmation before something is deleted.
 //
 %dialog-base {
-    border: 0;
+    border: 1px solid $gray-100;
     box-shadow: $box-shadow-lg;
     &::backdrop {
         background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
