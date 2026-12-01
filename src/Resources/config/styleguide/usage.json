@@ -6559,6 +6559,24 @@
                 }
             ]
         },
+        "codebox": {
+            "Forger": [
+                {
+                    "file": "templates/_macros/copy.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "detail-command-text"
+                    ]
+                },
+                {
+                    "file": "templates/change/show.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "detail-message"
+                    ]
+                }
+            ]
+        },
         "codename": {
             "Forger": [
                 {
@@ -13408,7 +13426,8 @@
                     "via": "bundle",
                     "matches": [
                         "count-table",
-                        "leaderboard-table"
+                        "leaderboard-table",
+                        "leaderboard-channel"
                     ]
                 },
                 {
@@ -13499,6 +13518,42 @@
                     "via": "bundle",
                     "matches": [
                         "tag-label"
+                    ]
+                }
+            ]
+        },
+        "text": {
+            "Forger": [
+                {
+                    "file": "templates/change/show.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "timeline-comment-text"
+                    ]
+                }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/elts/instances.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "text-inherit"
+                    ]
+                },
+                {
+                    "file": "templates/offer/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "text-underline"
+                    ]
+                }
+            ],
+            "Exam": [
+                {
+                    "file": "templates/admin/question/show.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "text-underline"
                     ]
                 }
             ]
