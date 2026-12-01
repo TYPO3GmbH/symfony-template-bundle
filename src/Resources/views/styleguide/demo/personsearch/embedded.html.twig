@@ -6,16 +6,16 @@
             {{ icon('actions-chevron-down') }}
         </summary>
         <div class="details-menu-panel is-wide" role="group" aria-label="People">
-            <div class="person-search is-embedded">
-                <div class="person-search-field">
-                    <span class="person-search-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
-                    <input type="search" class="form-control form-control-sm person-search-input" value="Ben" aria-label="Search people" readonly>
+            <div class="search-field is-embedded">
+                <div class="search-field-box">
+                    <span class="search-field-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+                    <input type="search" class="form-control form-control-sm search-field-input" value="Ben" aria-label="Search people" readonly>
                 </div>
-                <ul class="person-search-results" role="listbox" aria-label="Search people">
+                <ul class="search-field-results" role="listbox" aria-label="Search people">
                     {% for person in results %}
-                        <li class="person-search-option{{ person.active ? ' is-active' }}" role="option" aria-selected="{{ person.active ? 'true' : 'false' }}">
-                            <img class="person-search-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" alt="">
-                            <span class="person-search-name">{{ person.before }}<mark>{{ person.match }}</mark>{{ person.after }}</span>
+                        <li class="search-field-option{{ person.active ? ' is-active' }}" role="option" aria-selected="{{ person.active ? 'true' : 'false' }}">
+                            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="28" height="28" alt="">
+                            <span class="search-field-label">{{ person.before }}<mark>{{ person.match }}</mark>{{ person.after }}</span>
                         </li>
                     {% endfor %}
                 </ul>

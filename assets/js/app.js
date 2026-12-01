@@ -14,7 +14,7 @@ import './libs/aggregations';
 import './libs/charts';
 import './libs/datepicker';
 import './libs/daypicker';
-import './libs/personsearch';
+import './libs/searchsuggest';
 import './libs/taginput';
 import './libs/codecopy';
 import './libs/searchdialog';

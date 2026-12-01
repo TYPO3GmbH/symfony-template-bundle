@@ -1,173 +1,57 @@
 //
 // Person search
 //
-// An input that finds people and lists them below it. The suggestions open
-// inside the filter, in the flow of the page: a filter clips what sticks out.
+// A person search is a `.search-field` with suggestions whose results are
+// people, see _search-field.scss. The classes below are its former names.
+// They still work, for the applications that write the markup themselves;
+// new markup takes the classes of the search field.
 //
-//   <div class="person-search" data-person-search data-url="/people"
-//        data-filter="author">
-//     <label class="visually-hidden" for="p">Find an author</label>
-//     <div class="person-search-field">
-//       <span class="person-search-icon">...</span>
-//       <input type="search" id="p" class="form-control person-search-input"
-//              role="combobox" aria-expanded="false" aria-controls="p-results">
-//     </div>
-//     <ul class="person-search-results" id="p-results" role="listbox" hidden>
-//     <p class="person-search-message" aria-live="polite" hidden></p>
-//   </div>
-//
-// An option of the list is `li.person-search-option` with
-// `.person-search-avatar` (image or initials), `.person-search-name` (the typed
-// part in a `mark`) and `.person-search-count`. `.is-active` is the one the
-// arrow keys are on, `.is-selected` a person picked already (grey, with a
-// check). `.is-loading` on the container shows the spinner. See
-// assets/js/libs/personsearch.js.
-//
-// `.is-overlay` opens the suggestions and the message below the field over
-// what follows, for a search outside a filter, for example one that adds a
-// person. `.is-embedded` drops the frame of the suggestions, for a search
-// in a panel that is a frame of its own, such as a `.details-menu-panel`.
+//   .person-search          .search-field
+//   .person-search-field    .search-field-box
+//   .person-search-icon     .search-field-icon
+//   .person-search-input    .search-field-input
+//   .person-search-results  .search-field-results
+//   .person-search-option   .search-field-option
+//   .person-search-avatar   .avatar or .avatar-initials
+//   .person-search-name     .search-field-label
+//   .person-search-count    .search-field-count
+//   .person-search-message  .search-field-message
 //
 .person-search {
+    @extend .search-field;
     margin-bottom: .75rem;
 }
 .person-search-field {
-    position: relative;
-    &:after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: .65rem;
-        width: 1rem;
-        height: 1rem;
-        margin-top: -.5rem;
-        border: 2px solid $gray-100;
-        border-top-color: $component-active-bg;
-        border-radius: 50%;
-        opacity: 0;
-        transition: opacity .15s ease-in-out;
-        pointer-events: none;
-    }
-    .is-loading &:after {
-        opacity: 1;
-        animation: person-search-spin .7s linear infinite;
-    }
+    @extend .search-field-box;
 }
 .person-search-icon {
-    position: absolute;
-    top: 50%;
-    left: .6rem;
-    display: flex;
-    color: $gray-600;
-    transform: translateY(-50%);
-    pointer-events: none;
-    svg,
-    img {
-        width: 1rem;
-        height: 1rem;
-    }
+    @extend .search-field-icon;
 }
 .person-search-input {
-    // Room for the icon and the spinner, otherwise a .form-control
-    padding-right: 2rem;
-    padding-left: 2rem;
-    // The spinner takes the place of the clear button
-    &::-webkit-search-cancel-button {
-        display: none;
-    }
+    @extend .search-field-input;
 }
 .person-search-results {
-    max-height: 18rem;
-    margin: .375rem 0 0;
-    padding: .25rem;
-    overflow-y: auto;
-    border: 1px solid $gray-100;
-    border-radius: $border-radius;
-    background: $white;
-    box-shadow: $box-shadow;
-    list-style: none;
+    @extend .search-field-results;
 }
 .person-search-option {
-    display: flex;
-    gap: .5rem;
-    align-items: center;
-    padding: .375rem .5rem;
-    border-radius: $border-radius;
-    cursor: pointer;
-    transition: background-color .15s ease-in-out;
-    &.is-active {
-        background: $gray-50;
-    }
-    // A person picked already: the name steps back and a check stands
-    // before the count. No colour, orange text does not reach the contrast.
-    &.is-selected {
-        .person-search-name {
-            color: $gray-600;
-        }
-        .person-search-count {
-            order: 1;
-        }
-        &:after {
-            content: '';
-            flex: 0 0 auto;
-            width: 1rem;
-            height: 1rem;
-            background-color: $gray-600;
-            mask-image: url(svg-inline('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="none" stroke="#000" stroke-width="2" d="M3.5 8.5l3 3L12.5 5"/></svg>'));
-            mask-position: center;
-            mask-repeat: no-repeat;
-            mask-size: 1rem 1rem;
-        }
-    }
+    @extend .search-field-option;
 }
 .person-search-avatar {
-    display: flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 50%;
-    background: tint-color($primary, 90%);
-    color: $gray-900;
-    font-size: $font-size-sm;
-    font-weight: 700;
-    object-fit: cover;
+    @extend .avatar-initials;
 }
 .person-search-name {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    font-size: $font-size-sm;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    mark {
-        padding: 0;
-        background: none;
-        color: inherit;
-        font-weight: 700;
-    }
+    @extend .search-field-label;
 }
 .person-search-count {
-    flex: 0 0 auto;
-    min-width: 1.5rem;
-    padding: .05rem .4rem;
-    border-radius: $border-radius-pill;
-    background: $gray-50;
-    color: $gray-700;
-    font-size: $font-size-sm;
-    font-weight: 600;
-    text-align: center;
+    @extend .search-field-count;
 }
 .person-search-message {
-    margin: .5rem .125rem 0;
-    color: $gray-700;
-    font-size: $font-size-sm;
+    @extend .search-field-message;
 }
 //
 // Picked people
 //
-// The people picked with a person search, as chips above it:
+// The people picked with a search field, as chips above it:
 // `ul.person-picked` of `li.person-picked-item`, each a `.user` and a
 // round `button.person-picked-remove` that turns red on hover.
 // `.person-picked-title` is the label above them, `.person-picked-empty`
@@ -180,7 +64,7 @@
     padding: 1rem;
     border-radius: $border-radius;
     background: $gray-50;
-    .person-search {
+    .search-field {
         margin: 0;
     }
 }
@@ -238,44 +122,4 @@
 }
 .person-picked-hint {
     margin: .5rem 0 0;
-}
-// The suggestions over what follows the field
-.person-search.is-overlay {
-    position: relative;
-    .person-search-results,
-    .person-search-message {
-        position: absolute;
-        z-index: $zindex-dropdown;
-        top: 100%;
-        right: 0;
-        left: 0;
-    }
-    .person-search-message {
-        margin: .375rem 0 0;
-        padding: .5rem .75rem;
-        border: 1px solid $gray-100;
-        border-radius: $border-radius;
-        background: $white;
-        box-shadow: $box-shadow;
-    }
-}
-// Part of the panel around it: no frame of its own, as long as it needs
-.person-search.is-embedded {
-    margin-bottom: .25rem;
-    .person-search-results {
-        max-height: none;
-        padding: 0;
-        border: 0;
-        box-shadow: none;
-    }
-}
-@keyframes person-search-spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .is-loading .person-search-field:after {
-        animation-duration: 2s;
-    }
 }

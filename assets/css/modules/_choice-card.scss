@@ -12,7 +12,6 @@
     .choice-card.is-active {
         border-color: $color;
         background: tint-color($color, 95%);
-        box-shadow: 0 0 0 1px $color;
     }
     :checked ~ .choice-card-tile,
     .is-active > .choice-card-tile {

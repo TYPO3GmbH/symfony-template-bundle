@@ -1,10 +1,10 @@
-{# Parameters: id, label, peopleJson (static list) or url, filter (optional), class (optional: is-overlay, is-embedded) #}
-<div class="person-search{{ class|default ? ' ' ~ class }}" data-person-search{% if peopleJson|default %} data-people="{{ peopleJson }}"{% endif %}{% if url|default %} data-url="{{ url }}"{% endif %}{% if filter|default %} data-filter="{{ filter }}"{% endif %}>
+{# A search field with suggestions. Parameters: id, label, peopleJson (static list) or url, filter (optional), class (optional: is-overlay, is-embedded), kind (optional: "person" by default, "" for results without an avatar) #}
+<div class="search-field{{ class|default ? ' ' ~ class }}" data-search-suggest="{{ kind ?? 'person' }}"{% if peopleJson|default %} data-items="{{ peopleJson }}"{% endif %}{% if url|default %} data-url="{{ url }}"{% endif %}{% if filter|default %} data-filter="{{ filter }}"{% endif %}>
     <label class="visually-hidden" for="{{ id }}">{{ label }}</label>
-    <div class="person-search-field">
-        <span class="person-search-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
-        <input type="search" id="{{ id }}" class="form-control person-search-input" placeholder="{{ label }}" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ id }}-results">
+    <div class="search-field-box">
+        <span class="search-field-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" id="{{ id }}" class="form-control search-field-input" placeholder="{{ label }}" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="{{ id }}-results">
     </div>
-    <ul class="person-search-results" id="{{ id }}-results" role="listbox" aria-label="{{ label }}" hidden></ul>
-    <p class="person-search-message" aria-live="polite" hidden></p>
+    <ul class="search-field-results" id="{{ id }}-results" role="listbox" aria-label="{{ label }}" hidden></ul>
+    <p class="search-field-message" aria-live="polite" hidden></p>
 </div>

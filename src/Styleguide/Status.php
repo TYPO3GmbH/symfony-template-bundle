@@ -44,7 +44,7 @@ final class Status
         ['type' => 'check', 'area' => 'Components', 'page' => 'detail', 'title' => 'Look at the detail page in the browser'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'timeline', 'title' => 'Look at the timeline in the browser', 'note' => 'Also the checkbox that shows the hidden entries and the earlier entries.'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'searchfield', 'title' => 'Look at the search field in the browser'],
-        ['type' => 'check', 'area' => 'Components', 'page' => 'personsearch', 'title' => 'Try the person search in the browser', 'note' => 'personsearch.js is only checked for its syntax: typing, arrow keys, Enter, Escape, the static list and a URL.'],
+        ['type' => 'check', 'area' => 'Components', 'page' => 'personsearch', 'title' => 'Try the search with a URL in the browser', 'note' => 'searchsuggest.js is checked with a static list: typing, arrow keys, Enter, Escape, a pick. A URL as the source is not.'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'daypicker', 'title' => 'Try the day picker in the browser', 'note' => 'daypicker.js is only checked for its syntax: a day, a range, month and year view, keyboard, Show.'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'changesize', 'title' => 'Look at the change size in the browser'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'timer', 'title' => 'Check the floating timer', 'note' => 'Scroll the timer out of sight: it should float at the top and turn red in the last five minutes.'],

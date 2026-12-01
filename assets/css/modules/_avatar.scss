@@ -2,10 +2,28 @@
 // Avatar
 //
 .avatar {
+    flex: none;
     background-color: #ffffff;
     display: block;
     border-radius: 50%;
     border: 1px solid rgba(20, 30, 40, .15);
+}
+// In the place of an avatar without an image: the initials in a round
+// bubble, 28px by default, `--avatar-size` sets another size. It also fits
+// an image.
+.avatar-initials {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size, 1.75rem);
+    height: var(--avatar-size, 1.75rem);
+    border-radius: 50%;
+    background: tint-color($primary, 90%);
+    color: $gray-900;
+    font-size: $font-size-sm;
+    font-weight: 700;
+    object-fit: cover;
 }
 //
 // Avatar stack

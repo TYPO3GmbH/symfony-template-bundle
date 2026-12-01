@@ -1,18 +1,24 @@
 /**
- * An input that finds people and lists them below it, see css/modules/_person-search.scss.
+ * A search field that lists what it finds below it while the user types, see css/modules/_search-field.scss.
  *
- * <div class="person-search" data-person-search data-url="/people" data-filter="author"> ... </div>
+ * <div class="search-field" data-search-suggest data-url="/categories"> ... </div>
+ * <div class="search-field" data-search-suggest="person" data-url="/people" data-filter="author"> ... </div>
  *
- * Where the people come from:
- *   data-url     an endpoint that answers GET <url>?term=<typed> with a JSON list
- *   data-people  or a static list in the attribute, filtered in the browser
- * A person is {name, key (optional, the name is the default), count (optional), avatar (optional URL)}.
+ * Where the results come from:
+ *   data-url    an endpoint that answers GET <url>?term=<typed> with a JSON list
+ *   data-items  or a static list in the attribute, filtered in the browser
+ * A result is {name, key (optional, the name is the default), count (optional), avatar (optional URL)}. With
+ * data-search-suggest="person" a result without an avatar shows the initials of the name in its place, and the
+ * message says "Nobody matches" instead of "Nothing matches"; data-empty sets another word for it.
  * Other attributes: data-param (the query parameter, "term" by default), data-min-length (2 by default),
- * data-filter (adds a hidden field "filters[<filter>][<key>]" for the person picked) and data-submit (sends the
+ * data-filter (adds a hidden field "filters[<filter>][<key>]" for the result picked) and data-submit (sends the
  * form around the input after a pick).
  *
  * Arrow keys move through the suggestions, Enter picks one, Escape closes them. A pick fills the input with
- * the name and fires "personsearch:pick" (bubbles, detail is the person).
+ * the name and fires "searchfield:pick" (bubbles, detail is the result).
+ *
+ * The former person search still works: data-person-search is data-search-suggest="person", data-people is
+ * data-items, the .person-search-* classes are found as well and "personsearch:pick" fires after a pick.
  */
 (function () {
     'use strict';
@@ -40,19 +46,23 @@
     }
 
     function init(container) {
-        const field = container.querySelector('.person-search-input');
-        const results = container.querySelector('.person-search-results');
-        const message = container.querySelector('.person-search-message');
+        const field = container.querySelector('.search-field-input, .person-search-input');
+        const results = container.querySelector('.search-field-results, .person-search-results');
+        const message = container.querySelector('.search-field-message, .person-search-message');
         if (!field || !results || !message) {
             return;
         }
-        const idPrefix = (field.id || 'person-search') + '-option-';
+        const legacy = container.hasAttribute('data-person-search');
+        const isPerson = legacy || container.dataset.searchSuggest === 'person';
+        const nothing = container.dataset.empty || (isPerson ? 'Nobody' : 'Nothing');
+        const idPrefix = (field.id || 'search-field') + '-option-';
         const minLength = parseInt(container.dataset.minLength || '2', 10);
         const param = container.dataset.param || 'term';
         let staticPeople = null;
-        if (container.dataset.people) {
+        const staticList = container.dataset.items || container.dataset.people;
+        if (staticList) {
             try {
-                staticPeople = JSON.parse(container.dataset.people);
+                staticPeople = JSON.parse(staticList);
             } catch (error) {
                 staticPeople = [];
             }
@@ -81,7 +91,7 @@
         }
 
         function setActive(index) {
-            const options = results.querySelectorAll('.person-search-option');
+            const options = results.querySelectorAll('.search-field-option');
             if (options.length === 0) {
                 return;
             }
@@ -113,7 +123,10 @@
             }
             close();
             showMessage('');
-            container.dispatchEvent(new CustomEvent('personsearch:pick', {bubbles: true, detail: person}));
+            container.dispatchEvent(new CustomEvent('searchfield:pick', {bubbles: true, detail: person}));
+            if (legacy) {
+                container.dispatchEvent(new CustomEvent('personsearch:pick', {bubbles: true, detail: person}));
+            }
             if (container.hasAttribute('data-submit') && field.form) {
                 field.disabled = true;
                 container.classList.add('is-loading');
@@ -124,36 +137,40 @@
         function render(term) {
             close();
             if (people.length === 0) {
-                showMessage('Nobody matches “' + term + '”.');
+                showMessage(nothing + ' matches “' + term + '”.');
                 return;
             }
             showMessage('');
             people.forEach(function (person, index) {
                 const option = document.createElement('li');
-                option.className = 'person-search-option';
+                option.className = 'search-field-option';
                 option.id = idPrefix + index;
                 option.setAttribute('role', 'option');
                 option.setAttribute('aria-selected', 'false');
 
-                let avatar;
                 if (person.avatar) {
-                    avatar = document.createElement('img');
+                    const avatar = document.createElement('img');
+                    avatar.className = 'avatar';
                     avatar.src = person.avatar;
+                    avatar.width = 28;
+                    avatar.height = 28;
                     avatar.alt = '';
-                } else {
-                    avatar = document.createElement('span');
-                    avatar.textContent = initials(person.name);
+                    option.append(avatar);
+                } else if (isPerson) {
+                    const bubble = document.createElement('span');
+                    bubble.className = 'avatar-initials';
+                    bubble.setAttribute('aria-hidden', 'true');
+                    bubble.textContent = initials(person.name);
+                    option.append(bubble);
                 }
-                avatar.className = 'person-search-avatar';
 
                 const name = document.createElement('span');
-                name.className = 'person-search-name';
+                name.className = 'search-field-label';
                 name.append(highlighted(person.name, term));
-
-                option.append(avatar, name);
+                option.append(name);
                 if (person.count !== undefined) {
                     const count = document.createElement('span');
-                    count.className = 'person-search-count';
+                    count.className = 'search-field-count';
                     count.textContent = String(person.count);
                     option.append(count);
                 }
@@ -262,7 +279,7 @@
     }
 
     function initAll() {
-        document.querySelectorAll('[data-person-search]').forEach(init);
+        document.querySelectorAll('[data-search-suggest], [data-person-search]').forEach(init);
     }
 
     if (document.readyState === 'loading') {

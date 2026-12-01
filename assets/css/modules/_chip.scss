@@ -27,18 +27,16 @@
         color: $gray-900;
     }
 }
-// A checked chip: the blue of the states with a ring of the same weight
+// A checked chip: the blue of the states
 @mixin chip-checked() {
     border-color: $component-active-bg;
     background: tint-color($component-active-bg, 90%);
-    box-shadow: 0 0 0 1px $component-active-bg;
     color: $body-color;
 }
 // A checked chip that leaves a value out: red and struck through
 @mixin chip-excluded() {
     border-color: map-get($tone-colors, "danger");
     background: nth(map-get($tones, "danger"), 2);
-    box-shadow: 0 0 0 1px map-get($tone-colors, "danger");
     color: nth(map-get($tones, "danger"), 1);
     text-decoration: line-through;
 }

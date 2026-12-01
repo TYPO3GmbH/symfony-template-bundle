@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Search field{% endblock %}
-{% block page_summary %}A search input with an option as part of the field and a submit button.{% endblock %}
+{% block page_summary %}A search input: with an option as part of the field and a submit button, or with suggestions below it.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('searchfield/default', {
@@ -14,5 +14,9 @@
     {{ styleguide_demo('searchfield/small', {
         title: 'Small, in a toolbar',
         description: '<code>.search-field-small</code> is as high as the controls beside it (<code>--list-control-height</code>) and takes the room the toolbar leaves.',
+    }) }}
+    {{ styleguide_demo('searchfield/suggest', {
+        title: 'With suggestions',
+        description: 'A <code>.search-field</code> with <code>data-search-suggest</code> lists what it finds below the field while the user types, here with two letters of a category. <code>.search-field-box</code> holds the <code>.search-field-icon</code> and the <code>input.search-field-input</code>, <code>ul.search-field-results</code> the suggestions, each a <code>li.search-field-option</code> with a <code>.search-field-label</code> and an optional <code>.search-field-count</code>; <code>p.search-field-message</code> says that nothing matches. <code>data-items</code> holds a static list as JSON, <code>data-url</code> asks an endpoint. A result is <code>{name, key, count, avatar}</code>. A pick fires <code>searchfield:pick</code>. <code>.is-overlay</code> opens the suggestions over what follows, <code>.is-embedded</code> drops their frame: see the <a href="' ~ path('_template_styleguide_component_personsearch') ~ '">person search</a>, the same field with people as results.',
     }) }}
 {% endblock %}

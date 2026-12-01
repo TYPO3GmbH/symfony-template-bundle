@@ -20,7 +20,21 @@ final class SearchFieldDataProvider implements DemoDataProviderInterface
 
     public function getData(): array
     {
+        $categories = [
+            ['name' => 'Backend API', 'count' => 212],
+            ['name' => 'Backend JavaScript', 'count' => 87],
+            ['name' => 'Backend User Interface', 'count' => 431],
+            ['name' => 'Caching', 'count' => 64],
+            ['name' => 'DataHandler aka TCEmain', 'count' => 158],
+            ['name' => 'Fluid', 'count' => 93],
+            ['name' => 'Form Framework', 'count' => 120],
+            ['name' => 'Frontend', 'count' => 176],
+            ['name' => 'Indexed Search', 'count' => 71],
+            ['name' => 'Page Tree', 'count' => 58],
+        ];
+
         return [
+            'categoriesJson' => json_encode($categories, JSON_THROW_ON_ERROR),
             'placeholder' => 'Issue or change number, or search words',
             'query' => 'indexed search',
             'option' => 'Include closed',
