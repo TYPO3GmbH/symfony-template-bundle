@@ -48,6 +48,8 @@
     border-radius: 50%;
     background: $white;
     font-size: $font-size-sm;
+    // One line as high as the text, so the number sits in the middle
+    line-height: 1;
     .is-current & {
         border-color: $component-active-bg;
         background: $component-active-bg;

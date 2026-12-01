@@ -94,6 +94,8 @@ $step-list-red: #b42318;
     color: $gray-600;
     font-size: $font-size-sm;
     font-weight: 700;
+    // One line as high as the text, so the number sits in the middle
+    line-height: 1;
     .icon {
         width: .75rem;
         height: .75rem;
