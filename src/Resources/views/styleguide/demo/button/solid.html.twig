@@ -1,3 +1,5 @@
-{% for color in colors %}
-    <button type="button" class="btn btn-{{ color }}">{{ color }}</button>
-{% endfor %}
+<div class="d-flex flex-wrap align-items-center gap-2">
+    {% for color in colors %}
+        <button type="button" class="btn btn-{{ color }}">{{ color }}</button>
+    {% endfor %}
+</div>
