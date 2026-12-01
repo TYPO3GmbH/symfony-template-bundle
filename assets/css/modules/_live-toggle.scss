@@ -17,7 +17,7 @@ $live-toggle-color: #1d4ed8;
     border-radius: $ui-radius-pill;
     background: $ui-surface;
     box-shadow: $ui-shadow;
-    font-size: .8125rem;
+    font-size: $ui-font-size;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -104,7 +104,7 @@ $live-toggle-color: #1d4ed8;
     gap: .375rem;
     align-items: center;
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
     &:before {
         width: .5rem;

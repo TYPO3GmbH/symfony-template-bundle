@@ -30,7 +30,7 @@ $trend-worse: #c5221f;
     align-items: center;
     padding: .1rem .45rem;
     border-radius: $ui-radius-pill;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

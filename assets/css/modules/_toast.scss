@@ -31,7 +31,7 @@
     background: $ui-surface;
     box-shadow: $ui-shadow-dialog;
     color: $ui-text;
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     animation: toast-note-in .2s ease-out;
     &.is-leaving {
         animation: toast-note-out .2s ease-in forwards;
@@ -52,7 +52,7 @@
     border: 0;
     background: none;
     color: $ui-text-subtle;
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     line-height: 1;
     &:hover,
     &:focus-visible {

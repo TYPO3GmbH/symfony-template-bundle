@@ -24,7 +24,7 @@
 }
 .identity-key {
     color: $ui-text-subtle;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 400;
 }
 // The place in a ranking
@@ -42,7 +42,7 @@
     min-width: 2.25rem;
     margin-left: .3rem;
     color: $ui-text-subtle;
-    font-size: .6875rem;
+    font-size: $ui-font-size-sm;
     text-align: left;
     .icon {
         width: .7rem;

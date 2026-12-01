@@ -92,7 +92,7 @@ $step-list-red: #b42318;
     border-radius: 50%;
     background: $ui-surface;
     color: $ui-text-subtle;
-    font-size: .6875rem;
+    font-size: $ui-font-size-sm;
     font-weight: 700;
     .icon {
         width: .75rem;
@@ -128,7 +128,7 @@ $step-list-red: #b42318;
     gap: 1rem;
     align-items: baseline;
     justify-content: space-between;
-    font-size: .8125rem;
+    font-size: $ui-font-size;
 }
 .step-list-name {
     color: $ui-text-body;
@@ -144,11 +144,11 @@ $step-list-red: #b42318;
 .step-list-meta {
     flex-shrink: 0;
     color: $ui-text-subtle;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     white-space: nowrap;
     .is-current & {
         color: $ui-text-body;
-        font-size: .8125rem;
+        font-size: $ui-font-size-sm;
         font-weight: 600;
     }
     .is-stopped & {
@@ -165,7 +165,7 @@ $step-list-red: #b42318;
     border-radius: .4rem;
     background: #fff3dc;
     color: #a15c07;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     .icon {
         width: .75rem;
         height: .75rem;

@@ -455,20 +455,6 @@
         transform: rotate(180deg);
     }
 }
-.dropdown-menu {
-    max-width: 280px;
-}
-.dropdown-header {
-    font-weight: normal;
-}
-.dropdown-item {
-    display: flex;
-    gap: .4rem;
-    align-items: center;
-    .icon {
-        opacity: .75;
-    }
-}
 .dropdown-item-overflow {
     overflow: hidden;
     text-overflow: ellipsis;

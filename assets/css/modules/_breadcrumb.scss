@@ -8,7 +8,7 @@
 .breadcrumb.breadcrumb-trail {
     --bs-breadcrumb-margin-bottom: 0;
     --bs-breadcrumb-divider: "\203A";
-    font-size: .875rem;
+    font-size: $ui-font-size;
     a {
         color: $ui-text-muted;
         text-decoration: none;

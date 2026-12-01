@@ -193,14 +193,6 @@ $navbar-border-radius: 0;
 $navbar-nav-link-padding-x: 0;
 
 //
-// Dropdown
-// --------------------------------------------------
-$dropdown-link-hover-bg: $gray-50;
-$dropdown-padding-y: .125rem;
-$dropdown-item-padding-y: .5rem;
-$dropdown-box-shadow: $box-shadow-card;
-
-//
 // Border Radius
 //
 $border-radius:             .25rem;
@@ -367,6 +359,11 @@ $choices-border-radius: $border-radius-sm;
 // --------------------------------------------------
 // Shared tokens of the light UI components (chip, tag label, toggle,
 // info card, link tile, count table, view tabs, status pill, ...).
+// Font sizes: 1rem is the base of every component, .875rem the smallest
+// size for meta lines, labels, pills and badges.
+$ui-font-size:              1rem;
+$ui-font-size-sm:           .875rem;
+$ui-font-size-lg:           1.125rem;
 $ui-text:                   #0b0b0b;
 $ui-text-strong:            #111827;
 $ui-text-body:              #374151;
@@ -389,6 +386,38 @@ $ui-shadow-hover:           0 4px 12px rgba(16, 24, 40, .08);
 $ui-shadow-dialog:          0 1.5rem 3rem rgba(0, 0, 0, .25);
 $ui-backdrop:               rgba(20, 24, 31, .45);
 $ui-transition:             .15s;
+
+//
+// Dropdown
+// --------------------------------------------------
+// Shaped like a menu: a panel with a small inset, rows with rounded
+// corners that follow the panel's, quiet group labels, and dividers
+// from edge to edge. Hover is gray, the active entry a light tint of the
+// accent, so the two stay apart when they meet.
+$dropdown-min-width:                11rem;
+$dropdown-padding-x:                .25rem;
+$dropdown-padding-y:                .25rem;
+$dropdown-spacer:                   .25rem;
+$dropdown-font-size:                $ui-font-size;
+$dropdown-color:                    $ui-text-body;
+$dropdown-bg:                       $ui-surface;
+$dropdown-border-color:             $ui-border;
+$dropdown-border-radius:            $ui-radius;
+$dropdown-box-shadow:               $ui-shadow-hover;
+$dropdown-divider-bg:               $ui-border;
+$dropdown-divider-margin-y:         .25rem;
+$dropdown-link-color:               $ui-text-body;
+$dropdown-link-hover-color:         $ui-text-strong;
+$dropdown-link-hover-bg:            $ui-surface-muted;
+$dropdown-link-active-color:        $ui-text-strong;
+$dropdown-link-active-bg:           $ui-surface-accent;
+$dropdown-link-disabled-color:      $ui-text-subtle;
+$dropdown-item-padding-x:           .625rem;
+$dropdown-item-padding-y:           .5rem;
+$dropdown-item-border-radius:       calc(#{$ui-radius} - #{$dropdown-padding-x});
+$dropdown-header-color:             $ui-text-subtle;
+$dropdown-header-padding-x:         $dropdown-item-padding-x;
+$dropdown-header-padding-y:         .375rem;
 
 // Tones of the status pills and other tinted elements: text, background.
 // Every text color reaches a contrast of 4.5:1 on its background.

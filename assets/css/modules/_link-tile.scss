@@ -43,12 +43,12 @@
     gap: .2rem;
 }
 .link-tile-title {
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     font-weight: 500;
     text-wrap: balance;
 }
 .link-tile-text {
     color: $ui-text-subtle;
-    font-size: .875rem;
+    font-size: $ui-font-size;
     line-height: 1.45;
 }

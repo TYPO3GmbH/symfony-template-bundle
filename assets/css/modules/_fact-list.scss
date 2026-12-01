@@ -11,18 +11,18 @@
     dt {
         margin-bottom: .25rem;
         color: $ui-text-muted;
-        font-size: .9375rem;
+        font-size: $ui-font-size;
         font-weight: 600;
     }
     dd {
         margin: 0;
         color: #1f2937;
-        font-size: 1rem;
+        font-size: $ui-font-size;
         overflow-wrap: anywhere;
     }
     dd .tag-label {
         padding: .25em .7em;
-        font-size: .875rem;
+        font-size: $ui-font-size-sm;
     }
     dd a.tag-label:hover,
     dd a.tag-label:focus-visible {
@@ -66,6 +66,6 @@
     dd {
         margin: 0;
         color: $ui-text-subtle;
-        font-size: .875rem;
+        font-size: $ui-font-size;
     }
 }

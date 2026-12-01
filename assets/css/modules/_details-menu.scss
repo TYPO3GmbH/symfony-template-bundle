@@ -28,7 +28,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     border-radius: $ui-radius-pill;
     background: #e4e6ea;
     color: $ui-text-body;
-    font-size: .8125rem;
+    font-size: $ui-font-size;
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
@@ -90,7 +90,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     border-radius: .375rem;
     background: transparent;
     color: $ui-text-body;
-    font-size: .875rem;
+    font-size: $ui-font-size;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -124,7 +124,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     flex-direction: column;
     small {
         color: $ui-text-subtle;
-        font-size: .75rem;
+        font-size: $ui-font-size-sm;
         font-weight: 400;
     }
 }
@@ -156,6 +156,6 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     margin-bottom: .2rem;
     padding: 0 .5rem;
     color: $ui-text-subtle;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
 }

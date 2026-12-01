@@ -1,14 +1,96 @@
 //
 // Dropdown
 //
-// A group heading in a dropdown, a line above every group but the first.
+// Shaped like a menu: the rows sit inset in the panel with rounded corners,
+// group labels are small and quiet, dividers run from edge to edge.
 //
+.dropdown-menu {
+    --bs-dropdown-item-border-radius: #{$dropdown-item-border-radius};
+    max-width: 280px;
+    // A small gap between the rows keeps a highlighted row apart from the
+    // active one next to it.
+    .dropdown-item + .dropdown-item,
+    > li + li > .dropdown-item {
+        margin-top: .125rem;
+    }
+}
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    line-height: 1.25;
+    transition: background-color $ui-transition, color $ui-transition;
+    .icon {
+        flex: none;
+        color: $ui-text-subtle;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: -2px;
+    }
+    &.active,
+    &:active {
+        font-weight: 600;
+        .icon {
+            color: currentcolor;
+        }
+    }
+    // Hovering the active entry darkens its tint a little.
+    &.active:hover,
+    &.active:focus {
+        background-color: shade-color($ui-surface-accent, 4%);
+    }
+}
+// Dividers bleed to the panel edges.
+.dropdown-divider {
+    margin-inline: calc(-1 * var(--bs-dropdown-padding-x));
+}
+// A group heading in a dropdown, a line above every group but the first.
 .dropdown-menu > .dropdown-header {
     padding-top: .5rem;
-    font-size: .75rem;
+    padding-bottom: .25rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
     &:not(:first-child) {
-        margin-top: .35rem;
+        margin-top: .25rem;
+        padding-top: .75rem;
+        margin-inline: calc(-1 * var(--bs-dropdown-padding-x));
+        padding-inline: calc(var(--bs-dropdown-header-padding-x) + var(--bs-dropdown-padding-x));
         border-top: 1px solid $ui-border;
+    }
+}
+// A menu of choices, like a filter: .dropdown-menu-check marks the active
+// entry with a check instead of a background. Every entry keeps the room
+// for the check at the start, and the same room at the end, so the labels
+// line up whether checked or not.
+$dropdown-check-size: 1rem;
+$dropdown-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M3.5 8.5l3 3L12.5 5'/%3E%3C/svg%3E");
+.dropdown-menu-check .dropdown-item {
+    padding-inline-end: calc(var(--bs-dropdown-item-padding-x) + #{$dropdown-check-size} + .625rem);
+    &:before {
+        content: '';
+        flex: none;
+        width: $dropdown-check-size;
+        height: $dropdown-check-size;
+        background-color: currentcolor;
+        mask: $dropdown-check center / contain no-repeat;
+        visibility: hidden;
+    }
+    &.active,
+    &:active {
+        background-color: transparent;
+        color: var(--bs-dropdown-link-color);
+        font-weight: inherit;
+        &:before {
+            visibility: visible;
+        }
+    }
+    &.active:hover,
+    &.active:focus {
+        background-color: var(--bs-dropdown-link-hover-bg);
+        color: var(--bs-dropdown-link-hover-color);
+    }
+    &:active {
+        background-color: var(--bs-dropdown-link-hover-bg);
     }
 }

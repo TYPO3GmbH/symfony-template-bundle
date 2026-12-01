@@ -17,7 +17,7 @@
     border-radius: $ui-radius-pill;
     background: #ffffff;
     color: $ui-text-body;
-    font-size: .8125rem;
+    font-size: $ui-font-size;
     font-weight: 600;
     text-decoration: none;
     transition: border-color $ui-transition, background-color $ui-transition, color $ui-transition;
@@ -45,7 +45,7 @@
     border-radius: $ui-radius-pill;
     background: $ui-surface-muted;
     color: $ui-text-muted;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     text-align: center;
 }
 // A chip that is a checkbox or a radio button: the input stays for the

@@ -11,7 +11,7 @@
     margin: 0;
     padding: 0;
     color: $ui-text-subtle;
-    font-size: .9375rem;
+    font-size: $ui-font-size;
     font-weight: 600;
     list-style: none;
 }
@@ -47,7 +47,7 @@
     border: 1px solid #d1d5db;
     border-radius: 50%;
     background: $ui-surface;
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     .is-current & {
         border-color: $primary;
         background: $primary;

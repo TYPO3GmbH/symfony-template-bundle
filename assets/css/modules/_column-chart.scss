@@ -13,7 +13,7 @@
     margin: 0 0 .75rem;
     padding: 0;
     color: $ui-text-body;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     list-style: none;
     li {
         display: inline-flex;
@@ -70,7 +70,7 @@
     top: 0;
     left: 0;
     color: $ui-text-subtle;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
 }
 .column-chart {
@@ -120,7 +120,7 @@
     left: 0;
     padding-top: .35rem;
     color: $ui-text-subtle;
-    font-size: .6875rem;
+    font-size: $ui-font-size-sm;
     white-space: nowrap;
 }
 // The median: a dashed line across the columns, its height as a share in --median
@@ -142,7 +142,7 @@
     gap: .35rem;
     align-items: center;
     color: $ui-text-subtle;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
     &:before {
         width: 1rem;

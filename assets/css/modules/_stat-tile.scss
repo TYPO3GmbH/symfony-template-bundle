@@ -52,7 +52,7 @@ a.stat-tile {
 }
 .stat-tile-label {
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
 }
 .stat-tile-value {
@@ -65,7 +65,7 @@ a.stat-tile {
 }
 .stat-tile-note {
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
 }
 @each $name, $value in $theme-colors {
     .stat-tile-accent-#{$name} {
@@ -95,5 +95,5 @@ a.stat-tile {
 }
 .stat-figure-label {
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
 }

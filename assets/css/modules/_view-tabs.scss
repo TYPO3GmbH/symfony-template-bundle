@@ -28,7 +28,7 @@ $view-tab-accents: (
     padding: .7rem 1.1rem .8rem;
     border-bottom: 3px solid transparent;
     color: $ui-text-muted;
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     font-weight: 600;
     text-decoration: none;
     transition: color $ui-transition, border-color $ui-transition;
@@ -65,7 +65,7 @@ $view-tab-accents: (
     border-radius: $ui-radius-pill;
     background: #e5e7eb;
     color: $ui-text-body;
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
     text-align: center;
 }
@@ -80,7 +80,7 @@ $view-tab-accents: (
         flex: none;
         gap: .4rem;
         padding: .6rem .25rem .7rem;
-        font-size: .875rem;
+        font-size: $ui-font-size-sm;
         .icon,
         .view-tab-count,
         .view-tab-long {

@@ -8,7 +8,7 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: .8125rem;
+    font-size: $ui-font-size;
     font-variant-numeric: tabular-nums;
     th,
     td {
@@ -23,7 +23,7 @@
         border-bottom-color: $ui-border;
         background: $ui-surface-subtle;
         color: $ui-text-subtle;
-        font-size: .75rem;
+        font-size: $ui-font-size-sm;
         font-weight: 600;
         text-align: right;
         &:first-child {

@@ -22,7 +22,7 @@ $activity-change: #2a78d6;
 .activity-day-title {
     margin: 0 0 .5rem;
     color: $ui-text-body;
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     font-weight: 700;
     letter-spacing: .02em;
     text-transform: uppercase;
@@ -42,7 +42,7 @@ $activity-change: #2a78d6;
     gap: .625rem;
     align-items: center;
     padding: .5rem 1rem;
-    font-size: .875rem;
+    font-size: $ui-font-size;
     white-space: nowrap;
     transition: background-color 1.5s;
     & + & {
@@ -134,7 +134,7 @@ $activity-change: #2a78d6;
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: .6875rem;
+        font-size: $ui-font-size-sm;
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -151,7 +151,7 @@ $activity-change: #2a78d6;
     min-width: 0;
     overflow: hidden;
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     .tag-label {
         flex: none;
     }
@@ -162,7 +162,7 @@ $activity-change: #2a78d6;
 .activity-event-time {
     flex: none;
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
 }
 // A roomier line for a short list in a card: avatar, two lines of text and a side
@@ -172,7 +172,7 @@ $activity-change: #2a78d6;
     gap: .625rem;
     align-items: center;
     padding: .6rem 0;
-    font-size: .875rem;
+    font-size: $ui-font-size;
     transition: background-color 1.5s;
     & + & {
         border-top: 1px solid $ui-divider;
@@ -234,7 +234,7 @@ $activity-change: #2a78d6;
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: .6875rem;
+        font-size: $ui-font-size-sm;
     }
 }
 .activity-row-side {
@@ -243,10 +243,10 @@ $activity-change: #2a78d6;
     gap: .2rem;
     align-items: flex-end;
     color: $ui-text-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 .activity-row-note {
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
 }

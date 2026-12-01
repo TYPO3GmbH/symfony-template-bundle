@@ -16,7 +16,7 @@
 .count-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: .9375rem;
+    font-size: $ui-font-size;
     th,
     td {
         padding: .75rem 1.25rem;
@@ -27,7 +27,7 @@
     thead th {
         border-bottom-color: $ui-border;
         color: $ui-text-muted;
-        font-size: .8125rem;
+        font-size: $ui-font-size-sm;
         font-weight: 600;
         letter-spacing: .03em;
         text-transform: uppercase;
@@ -119,7 +119,7 @@ $heat-shades: (
     justify-content: flex-end;
     margin: .75rem 0 0;
     color: $ui-text-muted;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
 }
 .heat-legend-step {
     display: inline-block;

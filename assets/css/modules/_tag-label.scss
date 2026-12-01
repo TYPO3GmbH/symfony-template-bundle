@@ -10,7 +10,7 @@
     border: 1px solid $ui-border;
     border-radius: .35rem;
     color: $ui-text-body;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
     text-decoration: none;
     &.tag-label-bug,
