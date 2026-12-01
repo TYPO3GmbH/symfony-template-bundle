@@ -100,8 +100,9 @@ a.board-card {
 }
 .board-card-legend {
     display: grid;
-    // At most four in a row, fewer where a name would not fit
-    grid-template-columns: repeat(auto-fill, minmax(max(4.25rem, calc((100% - 1.5rem) / 4)), 1fr));
+    // At most four in a row, fewer where a name would not fit; four still
+    // fit on a phone
+    grid-template-columns: repeat(auto-fill, minmax(max(3.5rem, calc((100% - 1.5rem) / 4)), 1fr));
     gap: .5rem;
     padding-top: .625rem;
     border-top: 1px solid $gray-50;
