@@ -1,7 +1,10 @@
 //
 // Aggregations
 //
-$aggregation-padding: $card-spacer-y $card-spacer-x;
+// The filters beside a list or a search: a step below the rows beside
+// them, so the column of filters is no taller than the list.
+//
+$aggregation-padding: .625rem $card-spacer-x;
 $aggregation-margin: $spacer;
 $aggregation-bg: #ffffff;
 $aggregation-breakpoint: 'lg';
@@ -77,7 +80,9 @@ $aggregation-breakpoint: 'lg';
 .aggregation-title-text {
     position: relative;
     flex-grow: 1;
-    font-weight: bold;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    line-height: 1.5rem;
     min-height: 1.5rem;
     padding-left: 1.5rem;
     &:before,
@@ -116,8 +121,18 @@ $aggregation-breakpoint: 'lg';
         display: block;
     }
 }
+// The values as large as the titles, only lighter, a row each
 .aggregation-body {
-    margin-top: .5rem;
+    margin-top: .375rem;
+    font-size: $font-size-sm;
+    .form-check {
+        min-height: 1.625rem;
+        margin-bottom: 0;
+        line-height: 1.625rem;
+    }
+    .form-check-input {
+        margin-top: .3125rem;
+    }
 }
 
 // A long facet shows its first values: `.show-more-rows` holds the rest
