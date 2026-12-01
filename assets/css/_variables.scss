@@ -301,9 +301,17 @@ $card-box-shadow:           $box-shadow-card;
 //
 // Alerts
 // --------------------------------------------------
-$alert-padding-y:           $card-spacer-y;
-$alert-padding-x:           $card-spacer-x;
+$alert-padding-y:           .875rem;
+$alert-padding-x:           1rem;
 $alert-border-radius:       $border-radius-lg;
+
+//
+// Close Button
+// --------------------------------------------------
+// A smaller X than Bootstrap's, in a box that still has 1.5em (24px) to
+// click on.
+$btn-close-width:           .75em;
+$btn-close-padding-x:       .375em;
 
 //
 // Accordion

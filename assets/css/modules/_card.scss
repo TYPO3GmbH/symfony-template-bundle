@@ -121,7 +121,8 @@ $card-link-hover-color: $link-hover-color !default;
 //
 .card-alerts {
     .alert {
-        padding: $alert-padding-y $alert-padding-x;
+        // In line with the card body around them
+        padding: $card-spacer-y $card-spacer-x;
         border: none;
         border-radius: 0;
         margin-bottom: 0;
