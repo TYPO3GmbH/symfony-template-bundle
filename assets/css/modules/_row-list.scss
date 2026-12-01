@@ -156,7 +156,8 @@ a.row-list-item {
     font-size: $font-size-sm;
     font-weight: 600;
 }
-// Compact rows for narrow cards: the meta line never wraps, its parts are cut
+// Compact rows for narrow cards: the meta line stays one line and cuts the
+// names in it. On a phone it wraps instead, so no pill is cut off.
 .row-list-item.is-compact .row-list-meta {
     flex-wrap: nowrap;
     overflow: hidden;
@@ -175,6 +176,11 @@ a.row-list-item {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+    }
+}
+@include media-breakpoint-down(sm) {
+    .row-list-item.is-compact .row-list-meta {
+        flex-wrap: wrap;
     }
 }
 // The kind of a row at a glance: the icon of its id and its kind label in an

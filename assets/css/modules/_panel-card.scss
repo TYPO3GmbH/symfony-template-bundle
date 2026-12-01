@@ -158,6 +158,12 @@ $panel-card-tones: (
         }
     }
 }
+// On a phone the meta wraps, so no pill is cut off
+@include media-breakpoint-down(sm) {
+    .panel-card .row-list-item .row-list-meta {
+        flex-wrap: wrap;
+    }
+}
 // Nothing to show: centered in the room the rows of the other cards take
 .panel-card-empty {
     display: flex;
