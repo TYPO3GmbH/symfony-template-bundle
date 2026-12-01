@@ -157,7 +157,9 @@ a.row-list-item {
     font-weight: 600;
 }
 // Compact rows for narrow cards: the meta line stays one line and cuts the
-// names in it. On a phone it wraps instead, so no pill is cut off.
+// names in it. On a phone it wraps instead, so no pill is cut off. The rows
+// of a .panel-card take it, too.
+%row-list-meta-one-line,
 .row-list-item.is-compact .row-list-meta {
     flex-wrap: nowrap;
     overflow: hidden;
@@ -179,6 +181,7 @@ a.row-list-item {
     }
 }
 @include media-breakpoint-down(sm) {
+    %row-list-meta-one-line,
     .row-list-item.is-compact .row-list-meta {
         flex-wrap: wrap;
     }

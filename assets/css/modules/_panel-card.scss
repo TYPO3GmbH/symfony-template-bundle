@@ -139,29 +139,11 @@ $panel-card-tones: (
         font-size: $font-size-sm;
         white-space: nowrap;
     }
+    // One line as in a compact row, see _row-list.scss
     .row-list-meta {
+        @extend %row-list-meta-one-line;
         grid-row: 2;
         grid-column: 1 / -1;
-        flex-wrap: nowrap;
-        overflow: hidden;
-        > * {
-            flex-shrink: 0;
-        }
-        > .user {
-            flex-shrink: 1;
-            min-width: 2.5rem;
-        }
-        .user-name {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    }
-}
-// On a phone the meta wraps, so no pill is cut off
-@include media-breakpoint-down(sm) {
-    .panel-card .row-list-item .row-list-meta {
-        flex-wrap: wrap;
     }
 }
 // Nothing to show: centered in the room the rows of the other cards take
