@@ -28,41 +28,21 @@ final class MenuBuilder extends TemplateMenuBuilder
             'route' => '_template_styleguide',
         ]);
 
-        // A dropdown per section of the styleguide navigation, with its
-        // groups as headings. The dropdowns don't scroll, which is why the
-        // examples link to the first page of each application only; the
-        // pages lead on to the others with their pager.
+        // A link per section of the styleguide navigation, to its first
+        // page; the sidebar of the styleguide lists the pages of the current
+        // section. The route voter marks the section of the current page.
         foreach (Navigation::getSections() as $section => $groups) {
-            $dropdown = $menu->addChild(strtolower($section), ['label' => $section, 'uri' => '#']);
-            if ('Examples' === $section) {
-                foreach ($groups as $application => $entries) {
-                    $dropdown->addChild('examples_' . $entries[0]['key'], [
-                        'label' => $application,
-                        'route' => $entries[0]['route'],
-                        'routeParameters' => $entries[0]['parameters'],
-                        'extras' => ['icon' => 'actions-window'],
-                    ]);
-                }
-                continue;
-            }
-            foreach ($groups as $group => $entries) {
-                if (\count($groups) > 1) {
-                    $dropdown->addChild($this->getHeader($group));
-                }
-                foreach ($entries as $entry) {
-                    $dropdown->addChild($entry['key'], [
-                        'label' => $entry['label'],
-                        'route' => $entry['route'],
-                        'routeParameters' => $entry['parameters'],
-                    ]);
-                }
-            }
+            $entries = array_merge(...array_values($groups));
+            $menu->addChild('section_' . strtolower($section), [
+                'label' => $section,
+                'route' => $entries[0]['route'],
+                'routeParameters' => $entries[0]['parameters'],
+                'extras' => ['routes' => array_map(
+                    static fn (array $entry): array => ['route' => $entry['route'], 'parameters' => $entry['parameters']],
+                    $entries
+                )],
+            ]);
         }
-
-        $menu->addChild('status', [
-            'label' => 'Status',
-            'route' => '_template_styleguide_status',
-        ]);
 
         $menu->addChild('github', [
             'label' => 'GitHub',

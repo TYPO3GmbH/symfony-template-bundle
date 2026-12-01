@@ -8,48 +8,6 @@
     margin-bottom: 2rem;
     font-size: $ui-font-size;
 }
-.styleguide-nav-section {
-    border-bottom: 1px solid $ui-border;
-    &[open] {
-        padding-bottom: .75rem;
-    }
-}
-.styleguide-nav-summary {
-    display: flex;
-    gap: .5rem;
-    align-items: center;
-    padding: .5rem .75rem;
-    border-radius: $ui-radius;
-    color: $ui-text;
-    font-weight: 700;
-    list-style: none;
-    cursor: pointer;
-    transition: background-color $ui-transition;
-    &:-webkit-details-marker {
-        display: none;
-    }
-    // A chevron that turns down when the section is open
-    &:before {
-        content: '';
-        flex: none;
-        width: .45rem;
-        height: .45rem;
-        margin-right: .15rem;
-        border-right: 2px solid currentColor;
-        border-bottom: 2px solid currentColor;
-        transform: rotate(-45deg);
-        transition: transform $ui-transition;
-    }
-    [open] > & {
-        &:before {
-            transform: rotate(45deg);
-        }
-    }
-    &:hover,
-    &:focus-visible {
-        background: $ui-surface-muted;
-    }
-}
 .styleguide-nav-count {
     margin-left: auto;
     color: $ui-text-subtle;
@@ -57,10 +15,7 @@
     font-weight: 400;
 }
 .styleguide-nav-group + .styleguide-nav-group {
-    margin-top: .75rem;
-}
-.styleguide-nav-footer {
-    margin-top: .75rem;
+    margin-top: 1.25rem;
 }
 .styleguide-nav-heading {
     margin: 0 0 .25rem;
