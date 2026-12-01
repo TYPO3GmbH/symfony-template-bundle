@@ -102,7 +102,10 @@ npm run stylelint                 # lint SCSS
   take their text and background colour from `$tones`. The orange
   (`$primary`) is for the brand and the main action of a page; states
   (checked, selected, current, focus) and the data of charts take the
-  blue of the charts (`$component-active-bg`, `$blue`). Don't add a parallel
+  blue of the charts (`$component-active-bg`, `$blue`). The goal is less
+  orange, not none: a few states keep it on purpose, such as the current
+  page of the pagination. Keep those, and add a new one only when asked.
+  Don't add a parallel
   set of tokens, and don't put coloured accent borders on the left of UI
   elements.
 - **Twig extensions** go in `src/Twig/Extension/`. Register each one in
