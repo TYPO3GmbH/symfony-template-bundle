@@ -461,10 +461,15 @@ $tone-colors: (
     }
     @return shade-color($color, $shade);
 }
+// The text and background color of the tone of a color, for a color that
+// is not in $tones, such as $primary
+@function tone($color) {
+    $background: tint-color($color, 85%);
+    @return (tone-text-color($color, $background), $background);
+}
 $tones: ();
 @each $name, $color in $tone-colors {
-    $background: tint-color($color, 85%);
-    $tones: map-merge($tones, ($name: (tone-text-color($color, $background), $background)));
+    $tones: map-merge($tones, ($name: tone($color)));
 }
 
 //

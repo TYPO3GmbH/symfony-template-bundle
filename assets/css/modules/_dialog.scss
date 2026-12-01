@@ -103,8 +103,10 @@
     font-size: 1.25rem;
 }
 // The tile is red for a deletion; .confirm-dialog-<tone> tints it in another
-// tone for an action that destroys nothing, such as .confirm-dialog-info
-@each $name, $tone in $tones {
+// tone for an action that destroys nothing, such as .confirm-dialog-info.
+// .confirm-dialog-primary derives its tone from $primary, for the dialog
+// that confirms with a .btn-primary
+@each $name, $tone in map-merge($tones, ("primary": tone($primary))) {
     .confirm-dialog-#{$name} .confirm-dialog-tile {
         background: nth($tone, 2);
         color: nth($tone, 1);
