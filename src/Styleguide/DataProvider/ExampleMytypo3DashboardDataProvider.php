@@ -48,12 +48,24 @@ final class ExampleMytypo3DashboardDataProvider implements DemoDataProviderInter
                 ['date' => '19 Nov 2026', 'title' => 'Security Bulletin: Multiple vulnerabilities in third-party extensions', 'external' => false],
                 ['date' => '11 Nov 2026', 'title' => 'Community Sprint recap: what we merged in November', 'external' => true],
             ],
-            'promo' => [
-                'eyebrow' => 'Special offer',
-                'title' => 'TYPO3 Certification Bundle',
-                'subline' => 'Three exams, one price',
-                'text' => 'Take the Integrator, Developer and Editor exams together and save 20 percent. Vouchers are valid for 12 months.',
-                'action' => 'Get the bundle',
+            'organizations' => ['TYPO3 GmbH', 'TYPO3 Association', 'Example Agency GmbH'],
+            'offers' => [
+                ['number' => 'OF-2026-0142', 'validUntil' => '31.12.2026', 'cents' => 119000, 'items' => 5],
+                ['number' => 'OF-2026-0139', 'validUntil' => '15.12.2026', 'cents' => 29900, 'items' => 1],
+            ],
+            'events' => [
+                ['title' => 'TYPO3 Developer Days 2027', 'address' => "Messe Karlsruhe\nFestplatz 9, 76137 Karlsruhe", 'date' => '12 Aug 2027', 'booked' => 18, 'seats' => 40],
+                ['title' => 'TYPO3 Camp Munich', 'address' => "Werk1\nAtelierstraße 29, 81671 München", 'date' => '24 Apr 2027', 'booked' => 7, 'seats' => 20],
+            ],
+            'suite' => [
+                'subline' => 'Unlock What’s Next in TYPO3',
+                'text' => 'Early access to selected TYPO3 features and extensions. Including support and CRA manufacturer responsibility by the TYPO3 Company. Available through official TYPO3 Partners.',
+                'link' => 'Discover TYPO3 Suite',
+            ],
+            'certificationBundle' => ['price' => '€840.00'],
+            'connectedServices' => [
+                'slack' => null,
+                'discord' => ['name' => 'Jane Doe', 'username' => 'jane.doe'],
             ],
             'addresses' => ['Office Hamburg', 'Home office', 'Invoicing Berlin'],
         ];

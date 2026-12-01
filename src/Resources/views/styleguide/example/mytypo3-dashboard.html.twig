@@ -1,28 +1,25 @@
 {#
- # The dashboard of my.typo3.org: a grid of widgets for the account, the
- # latest orders, the membership, the certifications and the news. All data
- # comes from the provider "example/mytypo3-dashboard".
+ # The dashboard of my.typo3.org for a user, as its widgets render it: the
+ # order and the widths follow the priorities and grid spans of the widgets
+ # in the application. The shop widget is left out, it is behind a feature
+ # flag that is off. All data comes from the provider
+ # "example/mytypo3-dashboard". Like the application it has no breadcrumb
+ # and no page title.
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Dashboard{% endblock %}
-
-{% block breadcrumb %}
-    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
-    {{ breadcrumb.trail([], {label: 'My TYPO3', url: '#'}) }}
-{% endblock %}
-{% block page_title %}Dashboard{% endblock %}
-{% block page_summary %}Your profile, orders, membership and certifications at a glance.{% endblock %}
+{# my.typo3.org shows no trail of the menu, the dev app does #}
+{% set template = template|merge({application: template.application|merge({breadcrumb: template.application.breadcrumb|merge({enabled: false})})}) %}
 
 {% block body %}
     {% frame %}
         <div class="dashboard">
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-4 dashboard-span-xl-4">
                 <h3 class="dashboard-item-title">{{ icon('actions-user') }} Personal Profile</h3>
                 <div class="dashboard-item-body">
                     <div class="account-summary">
                         <div class="account-summary-avatar">
-                            <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="64" height="64">
-                            <span class="badge bg-primary">Partner</span>
+                            <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="100" height="100">
                         </div>
                         <div class="account-summary-body">
                             <p class="account-summary-name">{{ account.name }}</p>
@@ -31,26 +28,164 @@
                     </div>
                     <p>{{ account.text }}</p>
                 </div>
+                <div class="dashboard-item-footer">
+                    <a href="#" class="dashboard-item-footer-link">Manage Profile</a>
+                    <a href="#" class="dashboard-item-footer-link float-end">View Public Profile</a>
+                </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-brand-typo3') }} Association Membership</h3>
+                <div class="dashboard-item-body">
+                    <div class="membership-badge{{ membership.unpaid ? ' membership-unpaid' }}">
+                        <img src="{{ asset(membership.badge, 'template') }}" alt="{{ membership.label }}">
+                    </div>
+                    {% if membership.unpaid %}
+                        <p class="mt-3 text-danger">
+                            Your membership is considered <strong>unpaid</strong> and its <strong>benefits are paused</strong>.<br>
+                            Please manage payment to re-gain your membership benefits.
+                        </p>
+                    {% else %}
+                        <p class="mt-3">Thank you for supporting the TYPO3 Project. Contributions &amp; memberships help to improve the TYPO3 Ecosystem.</p>
+                    {% endif %}
+                </div>
+                <div class="dashboard-item-footer">
+                    {% if membership.unpaid %}
+                        <strong><a class="dashboard-item-footer-link me-2" href="#">Manage Payment</a></strong>
+                    {% endif %}
+                    <a class="dashboard-item-footer-link" href="#">Manage Membership</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-building') }} My Organizations</h3>
+                <div class="dashboard-item-body">
+                    <div class="dashboard-list">
+                        {% for organization in organizations|slice(0, 3) %}
+                            <a class="dashboard-list-entry" href="#">
+                                <span class="dashboard-list-entry-icon"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="32" height="32"></span>
+                                <span class="dashboard-list-entry-title">{{ organization }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a class="dashboard-item-footer-link" href="#">Manage Organizations</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-12 dashboard-span-xl-12 dashboard-start-lg-1 dashboard-certification-widget">
+                <div class="dashboard-certification">
+                    <div class="dashboard-certification-intro">
+                        <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
+                        <div class="dashboard-item-body">
+                            <p>
+                                Prove your TYPO3 expertise with official certifications.
+                                Purchase exams directly here and showcase your certification on typo3.org.
+                            </p>
+                        </div>
+                        <div class="dashboard-item-footer">
+                            <a class="dashboard-item-footer-link" href="#">Certification overview</a>
+                        </div>
+                    </div>
+                    <ul class="dashboard-certification-grid">
+                        {# The application lists the certifications by their type #}
+                        {% for certificate in certificates|sort((a, b) => a.badge <=> b.badge) %}
+                            <li>
+                                <div class="award-tile{{ certificate.active ? ' is-active' }}">
+                                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
+                                    <span class="award-tile-title">{{ certificate.title }}</span>
+                                    {% if certificate.meta %}<span class="award-tile-meta">{{ certificate.meta }}</span>{% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-4 dashboard-span-xl-4 dashboard-start-lg-1 dashboard-promotion-widget">
+                <article class="dashboard-promotion dashboard-promotion-suite">
+                    <div class="dashboard-promotion-content">
+                        <h3 class="dashboard-promotion-title">
+                            <svg viewBox="0 0 168 26" fill="none" xmlns="http://www.w3.org/2000/svg" class="dashboard-promotion-logo" role="img" aria-label="TYPO3 Suite">
+<path d="M18.755 17.3739C18.3803 17.4926 18.0844 17.5322 17.69 17.5322C14.4952 17.5322 9.82121 6.35195 9.82121 2.63181C9.82121 1.26643 10.1368 0.811309 10.6101 0.415548C6.70525 0.850885 2.01157 2.29541 0.512754 4.11591C0.197213 4.57103 0 5.2834 0 6.21344C0 12.0311 6.17277 25.2099 10.5312 25.2099C12.5625 25.2099 15.9545 21.8658 18.755 17.3739ZM16.7237 0C20.7468 0 24.7897 0.653005 24.7897 2.92863C24.7897 7.55902 21.8512 13.1788 20.3721 13.1788C17.7097 13.1788 14.3768 5.73853 14.3768 2.01838C14.3768 0.336396 15.0276 0 16.7237 0Z" fill="#FF8700"/>
+<path d="M38.3182 8.21189V25.2296H35.9516V8.21189H31.751V6.15393H42.4794V8.23168L38.3182 8.21189ZM50.7623 16.3646V25.2296H48.3169V16.3646L43.4457 6.13415H46.0489L49.6382 14.0691L53.2275 6.13415H55.6927L50.7623 16.3646ZM63.2065 18.0267H60.9188V25.2296H58.5522V6.15393C58.5522 6.15393 60.8794 5.95605 63.1473 5.95605C67.2691 5.95605 68.4721 8.5285 68.4721 11.8727C68.4721 16.0084 67.0521 18.0267 63.2065 18.0267ZM63.4826 7.91507C61.9838 7.91507 60.9188 8.07337 60.9188 8.07337V16.0282H63.4826C65.0011 16.0282 66.0661 15.019 66.0661 12.0508C66.0463 9.33981 65.3955 7.91507 63.4826 7.91507ZM77.2875 25.4275C72.8108 25.4275 71.6078 22.1624 71.6078 15.4741C71.6078 9.06277 72.8108 5.95605 77.2875 5.95605C81.7642 5.95605 82.9672 9.06277 82.9672 15.4741C82.9672 22.1427 81.7642 25.4275 77.2875 25.4275ZM77.2875 7.93486C74.8421 7.93486 74.0335 9.59705 74.0335 15.5928C74.0335 21.4501 74.8421 23.4091 77.2875 23.4091C79.7329 23.4091 80.5415 21.4501 80.5415 15.5928C80.5415 9.61684 79.7329 7.93486 77.2875 7.93486ZM90.2641 25.4275C88.9428 25.4275 86.9509 25.0119 86.6946 24.9723V22.9342C87.3454 23.0727 89.0414 23.3695 90.2247 23.3695C91.6052 23.3695 92.5124 22.2218 92.5124 20.1243C92.5124 17.5914 92.0982 16.325 90.1655 16.325H87.9567V14.3264H89.9091C92.1179 14.3264 92.2165 12.0706 92.2165 10.9822C92.2165 8.82532 91.546 7.95464 90.1852 7.95464C88.9822 7.95464 87.6215 8.25147 86.8326 8.40977V6.41118C87.1284 6.35182 88.7259 5.95605 90.1261 5.95605C92.9265 5.95605 94.5239 7.16312 94.5239 11.2197C94.5239 13.0797 93.952 14.7024 92.4532 15.1773C94.2281 15.4147 94.8395 17.1759 94.8395 19.8472C94.8592 23.9038 93.2815 25.4275 90.2641 25.4275Z" fill="currentColor"/>
+<rect x="104.041" y="5.93164" width="1.7514" height="19.2654" fill="currentColor"/>
+<path d="M160.423 19.427C160.476 20.4 160.653 21.0723 160.954 21.4438C161.272 21.7976 161.83 21.9745 162.626 21.9745C163.369 21.9745 164.068 21.9303 164.722 21.8418C165.394 21.7534 165.925 21.6649 166.314 21.5765V24.5485C166.102 24.6016 165.837 24.6635 165.518 24.7343C165.2 24.7873 164.864 24.8316 164.51 24.867C164.156 24.9023 163.811 24.9289 163.475 24.9466C163.156 24.9819 162.873 24.9996 162.626 24.9996C161.67 24.9996 160.83 24.92 160.105 24.7608C159.379 24.6016 158.769 24.2743 158.274 23.779C157.796 23.2836 157.433 22.5937 157.186 21.7092C156.956 20.8069 156.841 19.6128 156.841 18.1268C156.841 16.9061 156.956 15.8624 157.186 14.9955C157.433 14.111 157.787 13.3945 158.247 12.8461C158.725 12.2977 159.3 11.8996 159.972 11.6519C160.644 11.3866 161.414 11.2539 162.281 11.2539C163.289 11.2539 164.112 11.3866 164.749 11.6519C165.403 11.9173 165.916 12.3065 166.288 12.8195C166.659 13.3149 166.916 13.9341 167.057 14.6771C167.216 15.4201 167.296 16.2604 167.296 17.198V19.427H160.423ZM162.228 14.1729C161.679 14.1729 161.264 14.3675 160.98 14.7567C160.715 15.1459 160.538 15.8358 160.45 16.8265H163.899V16.1366C163.899 15.482 163.767 14.9955 163.501 14.6771C163.236 14.3409 162.811 14.1729 162.228 14.1729Z" fill="currentColor"/>
+<path d="M152.074 14.5441V20.7801C152.074 21.2047 152.154 21.5143 152.313 21.7089C152.49 21.8858 152.782 21.9742 153.189 21.9742C153.472 21.9742 153.773 21.9477 154.091 21.8946C154.41 21.8415 154.666 21.7885 154.861 21.7354V24.6809C154.772 24.6986 154.622 24.7251 154.41 24.7605C154.197 24.8136 153.959 24.849 153.693 24.8667C153.428 24.9021 153.154 24.9286 152.871 24.9463C152.588 24.9817 152.322 24.9993 152.074 24.9993C151.331 24.9993 150.73 24.8844 150.27 24.6544C149.81 24.4067 149.447 24.0883 149.182 23.6991C148.934 23.2922 148.766 22.8322 148.678 22.3192C148.589 21.7885 148.545 21.2312 148.545 20.6474V14.5441H146.82V11.4924H148.545V8.30811H152.074V11.4924H154.728V14.5441H152.074Z" fill="currentColor"/>
+<path d="M140.911 9.23721V6.18555H144.706V9.23721H140.911ZM141.044 24.7609V11.4928H144.573V24.7609H141.044Z" fill="currentColor"/>
+<path d="M130.705 11.4932V19.9317C130.705 20.3739 130.74 20.7277 130.811 20.9931C130.882 21.2585 130.979 21.4619 131.103 21.6034C131.227 21.745 131.377 21.8423 131.554 21.8953C131.749 21.9307 131.961 21.9484 132.191 21.9484C132.863 21.9484 133.341 21.7361 133.624 21.3115C133.925 20.887 134.075 20.4358 134.075 19.9582V11.4932H137.604V24.7612H134.739L134.5 23.7263C134.093 24.1155 133.633 24.4251 133.12 24.6551C132.607 24.8851 132.014 25.0001 131.342 25.0001C130.51 25.0001 129.821 24.8939 129.272 24.6816C128.741 24.4693 128.317 24.1509 127.998 23.7263C127.698 23.2841 127.485 22.7445 127.362 22.1076C127.238 21.4531 127.176 20.6924 127.176 19.8255V11.4932H130.705Z" fill="currentColor"/>
+<path d="M125.057 19.2415C125.057 20.4799 124.898 21.4794 124.58 22.2401C124.279 22.9831 123.854 23.5581 123.306 23.965C122.775 24.3719 122.129 24.6372 121.369 24.7611C120.626 24.8849 119.812 24.9468 118.927 24.9468C118.644 24.9468 118.326 24.938 117.972 24.9203C117.636 24.9026 117.291 24.8761 116.937 24.8407C116.601 24.8053 116.274 24.7611 115.955 24.708C115.655 24.6549 115.389 24.6018 115.159 24.5488V21.391C115.372 21.444 115.619 21.4971 115.902 21.5502C116.203 21.6033 116.513 21.6475 116.831 21.6829C117.149 21.7183 117.468 21.7536 117.786 21.789C118.105 21.8067 118.397 21.8156 118.662 21.8156C119.493 21.8156 120.148 21.6475 120.626 21.3114C121.121 20.9575 121.369 20.3561 121.369 19.5069C121.369 19.0293 121.316 18.6224 121.209 18.2862C121.121 17.9501 120.979 17.6759 120.785 17.4636C120.59 17.2513 120.351 17.0833 120.068 16.9594C119.785 16.8356 119.467 16.7383 119.113 16.6675C117.627 16.3668 116.566 15.7918 115.929 14.9427C115.31 14.0935 115 12.8906 115 11.3338C115 10.3431 115.133 9.51162 115.398 8.83937C115.681 8.16712 116.088 7.61871 116.619 7.19413C117.167 6.76955 117.831 6.4688 118.609 6.2919C119.405 6.0973 120.307 6 121.316 6C121.563 6 121.837 6.00885 122.138 6.02654C122.439 6.04423 122.74 6.07961 123.04 6.13268C123.341 6.16806 123.624 6.21229 123.89 6.26536C124.173 6.30074 124.411 6.34497 124.606 6.39804V9.52931C124.376 9.47624 124.102 9.43201 123.783 9.39663C123.483 9.34356 123.164 9.29933 122.828 9.26395C122.51 9.21088 122.191 9.17549 121.873 9.1578C121.554 9.14011 121.28 9.13127 121.05 9.13127C120.29 9.13127 119.706 9.28164 119.299 9.58238C118.892 9.88313 118.689 10.3696 118.689 11.0419C118.689 11.4664 118.715 11.8203 118.768 12.1033C118.839 12.3687 118.954 12.5898 119.113 12.7667C119.272 12.9259 119.485 13.0586 119.75 13.1648C120.015 13.2709 120.36 13.3682 120.785 13.4567C121.422 13.5805 121.997 13.7751 122.51 14.0405C123.04 14.2881 123.492 14.6331 123.863 15.0754C124.252 15.5176 124.544 16.0749 124.739 16.7471C124.951 17.4194 125.057 18.2509 125.057 19.2415Z" fill="currentColor"/>
+</svg>
+                        </h3>
+                        <p class="dashboard-promotion-subline">{{ suite.subline }}</p>
+                        <p class="dashboard-promotion-copy">{{ suite.text }}</p>
+                        <div class="dashboard-promotion-actions">
+                            <a href="#" class="btn btn-primary btn-sm">{{ suite.link }}</a>
+                        </div>
+                    </div>
+                    <div class="dashboard-promotion-image">
+                        {# Stands in for the infographic of the Suite, which is 640 x 218 #}
+                        <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid" style="aspect-ratio: 640 / 218; object-fit: cover">
+                    </div>
+                </article>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-4 dashboard-span-xl-4 dashboard-promotion-widget">
+                <article class="dashboard-promotion dashboard-promotion-analytics">
+                    <div class="dashboard-promotion-content">
+                        <h3 class="dashboard-promotion-title">TYPO3 Analytics</h3>
+                        <p class="dashboard-promotion-subline">Cookieless tracking, native in TYPO3.</p>
+                        <p class="dashboard-promotion-copy">
+                            Privacy-first website analytics directly in your TYPO3 backend. See more of your traffic — without cookies, consent banners, or data blind spots. Hosted in Germany, GDPR-compliant.
+                        </p>
+                        <div class="dashboard-promotion-actions">
+                            <a href="#" class="btn btn-primary btn-sm">Discover TYPO3 Analytics</a>
+                        </div>
+                    </div>
+                    <div class="dashboard-promotion-image">
+                        <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid">
+                    </div>
+                </article>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-lg-4 dashboard-span-xl-4 dashboard-promotion-widget">
+                <article class="dashboard-promotion">
+                    <div class="dashboard-promotion-content">
+                        <h3 class="dashboard-promotion-title">Certification Bundle</h3>
+                        <p class="dashboard-promotion-subline">All certifications. One purchase.</p>
+                        <p class="dashboard-promotion-copy">
+                            {{ certificationBundle.price }} per person* for all TCCx certifications, incl. mock exams and multiple attempts. Valid for two years.
+                            <small><br>* Net price, additional taxes may apply</small>
+                        </p>
+                        <div class="dashboard-promotion-actions">
+                            <a href="#" class="btn btn-primary btn-sm">Get the Bundle</a>
+                        </div>
+                    </div>
+                    <div class="dashboard-promotion-image">
+                        <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" class="img-fluid">
+                    </div>
+                </article>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
                 <h3 class="dashboard-item-title">{{ icon('actions-cart') }} Orders</h3>
                 <div class="dashboard-item-body">
                     <div class="dashboard-list">
-                        {% for order in orders %}
+                        {% for order in orders|slice(0, 3) %}
                             <a class="dashboard-list-entry" href="#" title="View {{ order.number }}">
                                 <div class="dashboard-list-entry-title">
                                     <strong>{{ order.date }}</strong>
                                     <br><small>{{ order.number }}</small>
                                 </div>
-                                <div class="dashboard-list-entry-summary text-end">
+                                <div class="dashboard-list-entry-summary text-right">
                                     &euro;{{ (order.cents / 100)|number_format(2) }}
                                     <br><small>{{ order.items }} Item{{ order.items > 1 ? 's' }}</small>
                                 </div>
                             </a>
                         {% endfor %}
                     </div>
-                    <p><a href="#">{{ moreOrders }} more orders</a></p>
+                    <p><a href="#">{{ moreOrders }} more order{{ moreOrders > 1 ? 's' }}</a></p>
                 </div>
                 <div class="dashboard-item-footer">
                     <a href="#" class="dashboard-item-footer-link">Manage Orders</a>
@@ -58,27 +193,37 @@
                 </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
-                <h3 class="dashboard-item-title">{{ icon('actions-brand-typo3') }} Association Membership</h3>
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-file') }} Offers</h3>
                 <div class="dashboard-item-body">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="{{ asset(membership.badge, 'template') }}" alt="{{ membership.label }}" width="96" height="96">
-                        <span class="status-pill status-pill-{{ membership.unpaid ? 'danger' : 'success' }}">{{ membership.unpaid ? 'Unpaid' : 'Active' }}</span>
+                    <div class="dashboard-list">
+                        {% for offer in offers|slice(0, 3) %}
+                            <a href="#" class="dashboard-list-entry">
+                                <div class="dashboard-list-entry-title">
+                                    <strong>{{ offer.number }}</strong>
+                                    <br><small>until {{ offer.validUntil }}</small>
+                                </div>
+                                <div class="dashboard-list-entry-summary text-right">
+                                    &euro;{{ (offer.cents / 100)|number_format(2) }}
+                                    <br><small>{{ offer.items }} Item{{ offer.items > 1 ? 's' }}</small>
+                                </div>
+                            </a>
+                        {% endfor %}
                     </div>
-                    <p>Thank you for supporting the TYPO3 Project. Contributions &amp; memberships help to improve the TYPO3 Ecosystem.</p>
                 </div>
                 <div class="dashboard-item-footer">
-                    <a href="#" class="dashboard-item-footer-link">Manage Membership</a>
+                    <a href="#" class="dashboard-item-footer-link">Manage Offers</a>
                 </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
                 <h3 class="dashboard-item-title">{{ icon('actions-house') }} Addresses</h3>
                 <div class="dashboard-item-body">
                     <div class="dashboard-list">
-                        {% for address in addresses %}
+                        {% for address in addresses|slice(0, 3) %}
                             <a class="dashboard-list-entry" href="#">
                                 <span class="dashboard-list-entry-title">{{ address }}</span>
+                                <span class="dashboard-list-entry-badge"></span>
                             </a>
                         {% endfor %}
                     </div>
@@ -88,35 +233,36 @@
                 </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-xl-8">
-                <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-marker') }} Upcoming On-Site Certification Events</h3>
                 <div class="dashboard-item-body">
-                    <p>Prove your TYPO3 expertise with official certifications. Purchase exams directly here and showcase your certification on typo3.org.</p>
-                    <ul class="award-tiles">
-                        {% for certificate in certificates %}
-                            <li>
-                                <a class="award-tile{{ certificate.active ? ' is-active' }}" href="#">
-                                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
-                                    <span class="award-tile-title">{{ certificate.title }}</span>
-                                    {% if certificate.meta %}<span class="award-tile-meta">{{ certificate.meta }}</span>{% endif %}
-                                    <span class="status-pill status-pill-{{ certificate.active ? 'success' : 'neutral' }} is-plain">{{ certificate.active ? 'Active' : (certificate.meta ? 'Expired' : 'Not taken') }}</span>
-                                </a>
-                            </li>
+                    <div class="dashboard-list">
+                        {% for event in events|slice(0, 3) %}
+                            <a class="dashboard-list-entry" href="#">
+                                <div class="dashboard-list-entry-title">
+                                    <strong>{{ event.title }}</strong>
+                                    <br><small class="text-muted">{{ event.address|nl2br }}</small>
+                                </div>
+                                <div class="dashboard-list-entry-summary text-right">
+                                    {{ event.date }}
+                                    <br><small>{{ event.booked }}/{{ event.seats }} seats booked</small>
+                                </div>
+                            </a>
                         {% endfor %}
-                    </ul>
+                    </div>
                 </div>
                 <div class="dashboard-item-footer">
-                    <a class="dashboard-item-footer-link" href="#">Certification overview</a>
+                    <a class="dashboard-item-footer-link" href="#">See all events</a>
                 </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-xl-4">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
                 <h3 class="dashboard-item-title">{{ icon('actions-rss') }} News</h3>
                 <div class="dashboard-item-body">
                     <div class="dashboard-list">
                         {% for article in articles %}
-                            <a href="#" class="dashboard-list-entry{{ article.external ? ' dashboard-list-entry-external' }}" title="{{ article.title }}">
-                                <div class="dashboard-list-entry-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" width="80" height="60"></div>
+                            <a href="#" title="{{ article.title }}" class="dashboard-list-entry dashboard-list-entry-external">
+                                <span class="dashboard-list-entry-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" loading="lazy"></span>
                                 <div class="dashboard-list-entry-content">
                                     <small class="text-muted">{{ article.date }}</small><br>
                                     {{ article.title }}
@@ -127,23 +273,54 @@
                 </div>
             </div>
 
-            <div class="dashboard-item dashboard-span-base-12 dashboard-span-xl-12">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-lg-4 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-link') }} Connected Services</h3>
                 <div class="dashboard-item-body">
-                    <div class="promo-card-container">
-                        <div class="promo-card promo-card-primary">
-                            <div class="promo-card-content">
-                                <p class="promo-card-eyebrow">{{ promo.eyebrow }}</p>
-                                <h3 class="promo-card-title">{{ promo.title }}</h3>
-                                <p class="promo-card-subline">{{ promo.subline }}</p>
-                                <p class="promo-card-text">{{ promo.text }}</p>
-                                <div class="promo-card-actions">
-                                    <a href="#" class="btn btn-light">{{ promo.action }}</a>
+                    <div class="dashboard-actions">
+                        {% for service in [
+                            {key: 'slack', title: 'Slack', subtitle: 'Your collaboration place for all things TYPO3', open: 'Open slack'},
+                            {key: 'discord', title: 'Discord', subtitle: 'Your place to talk about TYPO3 and hang out', open: 'Open Discord'},
+                        ] %}
+                            {% set user = connectedServices[service.key] %}
+                            <div class="dashboard-actions-entry">
+                                <div class="dashboard-actions-entry-icon">
+                                    {% if service.key == 'slack' %}
+                                        <svg height="36" width="36" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 2447.6 2452.5" viewBox="0 0 2447.6 2452.5"><g clip-rule="evenodd" fill-rule="evenodd"><path d="m897.4 0c-135.3.1-244.8 109.9-244.7 245.2-.1 135.3 109.5 245.1 244.8 245.2h244.8v-245.1c.1-135.3-109.5-245.1-244.9-245.3.1 0 .1 0 0 0m0 654h-652.6c-135.3.1-244.9 109.9-244.8 245.2-.2 135.3 109.4 245.1 244.7 245.3h652.7c135.3-.1 244.9-109.9 244.8-245.2.1-135.4-109.5-245.2-244.8-245.3z" fill="#36c5f0"/><path d="m2447.6 899.2c.1-135.3-109.5-245.1-244.8-245.2-135.3.1-244.9 109.9-244.8 245.2v245.3h244.8c135.3-.1 244.9-109.9 244.8-245.3zm-652.7 0v-654c.1-135.2-109.4-245-244.7-245.2-135.3.1-244.9 109.9-244.8 245.2v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.3z" fill="#2eb67d"/><path d="m1550.1 2452.5c135.3-.1 244.9-109.9 244.8-245.2.1-135.3-109.5-245.1-244.8-245.2h-244.8v245.2c-.1 135.2 109.5 245 244.8 245.2zm0-654.1h652.7c135.3-.1 244.9-109.9 244.8-245.2.2-135.3-109.4-245.1-244.7-245.3h-652.7c-135.3.1-244.9 109.9-244.8 245.2-.1 135.4 109.4 245.2 244.7 245.3z" fill="#ecb22e"/><path d="m0 1553.2c-.1 135.3 109.5 245.1 244.8 245.2 135.3-.1 244.9-109.9 244.8-245.2v-245.2h-244.8c-135.3.1-244.9 109.9-244.8 245.2zm652.7 0v654c-.2 135.3 109.4 245.1 244.7 245.3 135.3-.1 244.9-109.9 244.8-245.2v-653.9c.2-135.3-109.4-245.1-244.7-245.3-135.4 0-244.9 109.8-244.8 245.1 0 0 0 .1 0 0" fill="#e01e5a"/></g></svg>
+                                    {% else %}
+                                        <svg width="36" height="36" class="datatable-inline-icon" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256px" height="293px" viewBox="0 0 256 293" version="1.1" preserveAspectRatio="xMidYMid"><g><path d="M226.011429,0 L29.9885714,0 C13.4582857,0 0,13.4582857 0,30.1348571 L0,227.913143 C0,244.589714 13.4582857,258.048 29.9885714,258.048 L195.876571,258.048 L188.123429,230.985143 L206.848,248.393143 L224.548571,264.777143 L256,292.571429 L256,30.1348571 C256,13.4582857 242.541714,0 226.011429,0 Z M169.545143,191.049143 C169.545143,191.049143 164.278857,184.758857 159.890286,179.2 C179.053714,173.787429 186.368,161.792 186.368,161.792 C180.370286,165.741714 174.665143,168.521143 169.545143,170.422857 C162.230857,173.494857 155.209143,175.542857 148.333714,176.713143 C134.290286,179.346286 121.417143,178.614857 110.445714,176.566857 C102.107429,174.957714 94.9394286,172.617143 88.9417143,170.276571 C85.5771429,168.96 81.92,167.350857 78.2628571,165.302857 C77.824,165.010286 77.3851429,164.864 76.9462857,164.571429 C76.6537143,164.425143 76.5074286,164.278857 76.3611429,164.132571 C73.728,162.669714 72.2651429,161.645714 72.2651429,161.645714 C72.2651429,161.645714 79.2868571,173.348571 97.8651429,178.907429 C93.4765714,184.466286 88.064,191.049143 88.064,191.049143 C55.7348571,190.025143 43.4468571,168.813714 43.4468571,168.813714 C43.4468571,121.709714 64.512,83.5291429 64.512,83.5291429 C85.5771429,67.7302857 105.618286,68.1691429 105.618286,68.1691429 L107.081143,69.9245714 C80.7497143,77.5314286 68.608,89.088 68.608,89.088 C68.608,89.088 71.8262857,87.3325714 77.2388571,84.8457143 C92.8914286,77.9702857 105.325714,76.0685714 110.445714,75.6297143 C111.323429,75.4834286 112.054857,75.3371429 112.932571,75.3371429 C121.856,74.1668571 131.949714,73.8742857 142.482286,75.0445714 C156.379429,76.6537143 171.300571,80.7497143 186.514286,89.088 C186.514286,89.088 174.957714,78.1165714 150.089143,70.5097143 L152.137143,68.1691429 C152.137143,68.1691429 172.178286,67.7302857 193.243429,83.5291429 C193.243429,83.5291429 214.308571,121.709714 214.308571,168.813714 C214.308571,168.813714 201.874286,190.025143 169.545143,191.049143 Z M101.522286,122.733714 C93.184,122.733714 86.6011429,130.048 86.6011429,138.971429 C86.6011429,147.894857 93.3302857,155.209143 101.522286,155.209143 C109.860571,155.209143 116.443429,147.894857 116.443429,138.971429 C116.589714,130.048 109.860571,122.733714 101.522286,122.733714 M154.916571,122.733714 C146.578286,122.733714 139.995429,130.048 139.995429,138.971429 C139.995429,147.894857 146.724571,155.209143 154.916571,155.209143 C163.254857,155.209143 169.837714,147.894857 169.837714,138.971429 C169.837714,130.048 163.254857,122.733714 154.916571,122.733714" fill="#7289DA"/></g></svg>
+                                    {% endif %}
+                                </div>
+                                <div class="dashboard-actions-entry-content">
+                                    <div class="dashboard-actions-entry-content-section dashboard-actions-entry-content-section--header">
+                                        <h4 class="dashboard-actions-entry-title">{{ service.title }}</h4>
+                                        <div class="dashboard-actions-entry-subtitle">{{ service.subtitle }}</div>
+                                    </div>
+                                    {% if user %}
+                                        <div class="dashboard-actions-entry-content-section dashboard-actions-entry-content-section--body">
+                                            <div class="d-flex align-items-center">
+                                                <div class="pe-1">
+                                                    <img class="avatar" height="32" width="32" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" alt="{{ service.title }} avatar">
+                                                </div>
+                                                <div>
+                                                    <strong>{{ user.name }}</strong><br><small>(@{{ user.username }})</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                    <div class="dashboard-actions-entry-content-section dashboard-actions-entry-content-section--footer">
+                                        {% if user %}
+                                            <a class="btn btn-primary btn-sm" href="#">{{ service.open }}</a>
+                                            <a class="btn btn-light btn-sm ms-2" href="#">Disconnect</a>
+                                        {% else %}
+                                            <a class="btn btn-primary btn-sm" href="#">Connect</a>
+                                            {% if service.key == 'slack' %}
+                                                <a class="btn btn-primary btn-sm ms-2" href="#">Invite me</a>
+                                            {% endif %}
+                                        {% endif %}
+                                    </div>
                                 </div>
                             </div>
-                            <div class="promo-card-image">
-                                <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="">
-                            </div>
-                        </div>
+                        {% endfor %}
                     </div>
                 </div>
             </div>

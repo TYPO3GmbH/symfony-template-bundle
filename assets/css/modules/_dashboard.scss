@@ -200,6 +200,35 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 
 //
+// Membership badge
+//
+// The badge image of a TYPO3 Association membership, centered in a
+// dashboard item. `.membership-unpaid` greys it out.
+//
+.membership-badge {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+    overflow: hidden;
+    @include media-breakpoint-up(sm) {
+        width: 340px;
+    }
+    img {
+        display: block;
+        width: 100%;
+        max-width: 17rem;
+        margin: 0 auto;
+        border-radius: $border-radius-sm;
+    }
+    &.membership-unpaid img {
+        opacity: .33;
+        filter: grayscale(100%);
+    }
+}
+
+//
 // Datatable
 //
 .dashboard-item-datatable {
