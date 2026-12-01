@@ -11,7 +11,7 @@
         </thead>
         <tbody>
         {% for suggestion in suggestions %}
-            <tr{% if not suggestion.same %} class="is-warning"{% endif %}>
+            <tr{% if not suggestion.same %} class="table-warning"{% endif %}>
                 <td class="align-top">
                     <div class="identity">
                         <img class="avatar" src="{{ src }}" width="32" height="32" alt="">

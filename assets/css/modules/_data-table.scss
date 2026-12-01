@@ -15,8 +15,9 @@
 // line below the group, the group lit as one on hover. A `tr.is-folded`
 // stays hidden until the `details.row-toggle` of its group is open.
 //
-// `tr.is-warning` tints a row that needs a closer look in the warning
-// tone, also under the pointer.
+// Bootstrap's contextual rows, such as `tr.table-warning` for a row that
+// needs a closer look, tint the cells as in a `.table`, also under the
+// pointer.
 //
 .data-table {
     width: 100%;
@@ -127,10 +128,15 @@
         padding-top: 0;
     }
 }
-// A row that needs a closer look
-.data-table tbody tr.is-warning > *,
-.data-table tbody tr.is-warning:hover > * {
-    background: nth(map-get($tones, "warning"), 2);
+// The contextual rows of Bootstrap: each variant sets --bs-table-bg and
+// --bs-table-color on its row, the cells take them
+@each $variant, $value in $table-variants {
+    .data-table tbody tr.table-#{$variant} > *,
+    .data-table tbody tr.table-#{$variant}:hover > *,
+    .data-table tbody.is-group:hover > tr.table-#{$variant} > * {
+        background: var(--#{$prefix}table-bg);
+        color: var(--#{$prefix}table-color);
+    }
 }
 // The toggle of the folded detail of a row: a small pill with a chevron
 .row-toggle > summary {
