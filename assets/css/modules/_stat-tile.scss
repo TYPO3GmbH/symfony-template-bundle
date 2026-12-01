@@ -52,7 +52,7 @@ a.stat-tile {
 }
 .stat-tile-label {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: $font-size-base * .8125;
     font-weight: 600;
 }
 .stat-tile-value {
@@ -65,7 +65,7 @@ a.stat-tile {
 }
 .stat-tile-note {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: $font-size-base * .8125;
 }
 // A segment bar below the value keeps a little distance from its line
 .stat-tile > .segment-bar {
