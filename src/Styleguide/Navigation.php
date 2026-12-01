@@ -151,6 +151,7 @@ final class Navigation
             'bymonth' => ['label' => 'Issues by month', 'since' => '7.2', 'original' => '/issues/by-month'],
             'yearreview' => ['label' => 'Year in review', 'since' => '7.2', 'original' => '/management/year/{year}'],
             'statistics' => ['label' => 'Statistics', 'since' => '7.2', 'original' => '/statistics'],
+            'commandruns' => ['label' => 'Command runs', 'since' => '7.2', 'original' => '/management/command-runs'],
             'system' => ['label' => 'System', 'since' => '7.2', 'original' => '/management/system'],
             'getinvolved' => ['label' => 'Get involved', 'since' => '7.2', 'original' => '/get-involved'],
             'reportissue' => ['label' => 'Report an issue', 'since' => '7.2', 'original' => '/report'],
