@@ -1,0 +1,43 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Navigation{% endblock %}
+
+{% block body %}
+
+    {% frame %}
+        <h2>Main navigation</h2>
+        <p>
+            The main navigation at the top of this page shows the menus
+            <code>main-default</code> and <code>main-profile</code>. Above the
+            configured <code>navbar_breakpoint</code> it stays on one line:
+        </p>
+        <ul>
+            <li>Items of <code>main-default</code> that don't fit move, starting from the end, into a <strong>More</strong> dropdown.</li>
+            <li>An item with a submenu becomes a group in that dropdown. It stays a link if it has a page of its own, otherwise it becomes a heading.</li>
+            <li>The <code>main-profile</code> menu always stays visible.</li>
+            <li>If the items don't fit even with the More dropdown, the navigation collapses behind the toggler, as it does below the breakpoint.</li>
+        </ul>
+        <p>
+            Applications don't need to configure anything. The check runs on page
+            load, when the window is resized and when the webfont has loaded.
+        </p>
+    {% endframe %}
+
+    {% frame %}
+        <h2>Try it</h2>
+        <p>
+            Add filler items to the main navigation, then resize the window between
+            992 and 1400&nbsp;pixels. The <code>navbar-items</code> parameter only
+            works in the bundle's dev app. Two filler items have a submenu: the second
+            last one has a page of its own, the fourth last has none.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            {% for count in [0, 4, 8, 12, 30] %}
+                {% set current = app.request.query.getInt('navbar-items') == count %}
+                <a class="btn {{ current ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ path('_template_styleguide_component_navigation', count ? {'navbar-items': count} : {}) }}"{% if current %} aria-current="page"{% endif %}>
+                    {{ count ? count ~ ' filler items' : 'No filler items' }}
+                </a>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+{% endblock %}
