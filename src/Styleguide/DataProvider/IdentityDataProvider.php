@@ -26,6 +26,11 @@ final class IdentityDataProvider implements DemoDataProviderInterface
                 ['name' => 'Lukas Berger', 'key' => 'lukas.berger@example.org'],
                 ['name' => 'Mira Svensson', 'key' => 'msvensson'],
             ],
+            'accounts' => [
+                ['name' => 'Jane Doe', 'key' => 'jane.doe', 'did' => '1,284 events, last 2026', 'link' => null],
+                ['name' => 'Lukas Berger', 'key' => 'forge:36415', 'did' => 'Not found (404)', 'link' => ['label' => 'forge:36415', 'title' => 'The user on Forge']],
+                ['name' => 'Mira Svensson', 'key' => 'msvensson', 'did' => null, 'link' => ['label' => 'my.typo3.org', 'title' => 'The profile on my.typo3.org']],
+            ],
             'ranking' => [
                 ['place' => 1, 'move' => 2, 'name' => 'Lukas Berger', 'key' => 'lukas.berger', 'closed' => 48, 'merged' => 71, 'comments' => 312],
                 ['place' => 2, 'move' => -1, 'name' => 'Mira Svensson', 'key' => 'msvensson', 'closed' => 52, 'merged' => 64, 'comments' => 405],

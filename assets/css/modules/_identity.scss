@@ -27,6 +27,36 @@
     font-size: $font-size-sm;
     font-weight: 400;
 }
+// Only the name is a link, when the line below it holds a link of its own
+a.identity-name {
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+        text-decoration: underline;
+    }
+}
+// A small muted line below the name and the key, for example what the
+// person did or a link to an account elsewhere. The avatar stays at the
+// top, beside the name.
+.identity-note {
+    margin-top: .2rem;
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+    font-weight: 400;
+    a {
+        color: $body-color;
+        text-decoration: underline;
+        text-decoration-color: $gray-300;
+        text-underline-offset: 2px;
+        &:hover,
+        &:focus-visible {
+            text-decoration-color: currentcolor;
+        }
+    }
+}
+.identity:has(> .identity-text > .identity-note) {
+    align-items: flex-start;
+}
 // The place in a ranking
 .rank-place {
     display: inline-block;

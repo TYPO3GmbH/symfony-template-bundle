@@ -112,7 +112,7 @@ final class Usage
         'message' => ['bundle' => ['message-list', 'message']],
         'kanban' => ['bundle' => ['kanban', 'kanban-page', 'kanban-page-manage'], 'own' => ['sprint-board', 'sprint-board-page', 'sprint-board-card', 'board', 'sprint-board-manage']],
         'activityfeed' => ['bundle' => ['activity-events', 'activity-rows'], 'own' => ['stream-row', 'stream-rows', 'stream-events']],
-        'identity' => ['bundle' => ['identity', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move', 'people-who', 'people-match-same', 'people-match-other']],
+        'identity' => ['bundle' => ['identity', 'identity-note', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move', 'people-who', 'people-match-same', 'people-match-other', 'people-did', 'people-source-link']],
         'trend' => ['bundle' => ['sparkline', 'stat-tile-delta'], 'own' => ['stream-balance', 'stream-sparkline', 'stream-figure-delta']],
         'barrows' => ['bundle' => ['bar-rows', 'bar-bands'], 'own' => ['stream-partner-rows', 'stream-wait-bands']],
         'chart' => ['bundle' => ['chart-tooltip'], 'own' => ['stream-tooltip'], 'patterns' => ['/var\(--chart-(?:seq-)?\d\)/']],
