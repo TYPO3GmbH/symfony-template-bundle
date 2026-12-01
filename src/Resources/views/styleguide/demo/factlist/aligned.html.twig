@@ -1,0 +1,14 @@
+<dl class="fact-list is-aligned">
+    {% for account in accounts %}
+        <div>
+            <dt>{{ account.label }}</dt>
+            <dd>
+                {% if account.link %}
+                    <a class="font-monospace text-nowrap" href="#" target="_blank" rel="noopener">{{ account.link }} {{ icon('actions-window-open') }}</a> · {{ account.text }}
+                {% else %}
+                    <span class="text-muted fst-italic">{{ account.none }}</span>
+                {% endif %}
+            </dd>
+        </div>
+    {% endfor %}
+</dl>

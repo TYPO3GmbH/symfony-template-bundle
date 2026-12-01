@@ -6,6 +6,8 @@
 // small muted labels above the values; .fact-list-columns puts them in two
 // columns from md up (small ones on phones too), .fact-list-4 four in a
 // row, two on phones, .fact-list-fit as many as fit, each on one line.
+// .is-aligned puts each label in a column of 8rem with its value beside
+// it, below it on phones.
 //
 .fact-list {
     display: grid;
@@ -69,6 +71,23 @@
         margin-top: .1rem;
         color: $body-color;
         font-size: $font-size-sm;
+    }
+}
+// The labels in a column of their own, the values beside them; on phones
+// each value below its label
+.fact-list.is-aligned {
+    gap: .5rem;
+    > div {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        gap: .75rem;
+        @include media-breakpoint-down(sm) {
+            grid-template-columns: minmax(0, 1fr);
+            gap: .1rem;
+        }
+    }
+    dt {
+        margin-bottom: 0;
     }
 }
 // Four in a row, two on phones

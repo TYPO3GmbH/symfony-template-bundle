@@ -28,6 +28,11 @@ final class FactlistDataProvider implements DemoDataProviderInterface
                 ['label' => 'Created', 'value' => '2026-03-14', 'url' => null],
             ],
             'status' => ['label' => 'In Progress', 'tone' => 'info'],
+            'accounts' => [
+                ['label' => 'TYPO3 account', 'link' => 'jdoe', 'text' => 'Jane Doe · last login here Nov 28, 2026', 'none' => null],
+                ['label' => 'Forge', 'link' => 'forge:36415', 'text' => 'Jane Doe · 1,284 events, 2014–2026', 'none' => null],
+                ['label' => 'Gerrit', 'link' => null, 'text' => null, 'none' => 'No account'],
+            ],
             'tags' => ['cache', 'page tree', 'multi-language'],
             'links' => [
                 ['label' => 'Forge issue #105432', 'url' => '#'],
