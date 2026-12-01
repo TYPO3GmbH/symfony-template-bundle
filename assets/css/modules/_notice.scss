@@ -116,6 +116,23 @@
     align-self: center;
     margin-left: auto;
 }
+// On a phone the action drops below the body, in line with its text
+@include media-breakpoint-down(sm) {
+    .notice:has(> .notice-action) {
+        flex-wrap: wrap;
+        // The body fills the row beside the icon, so the action wraps
+        > .notice-body {
+            flex-basis: calc(100% - 2.75rem);
+        }
+    }
+    .notice-action {
+        align-self: flex-start;
+        margin-left: 0;
+    }
+    .notice-icon ~ .notice-action {
+        margin-left: 2.75rem;
+    }
+}
 // A longer explanation folded below a status
 .help-hint {
     margin-top: .75rem;
