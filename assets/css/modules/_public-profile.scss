@@ -13,7 +13,10 @@
 // `--certificates-grid` sections show links or certifications alone in a
 // grid of four over the whole width.
 //
+// --public-profile-inset is the room around the content of the header, the
+// sections and the column, the same on every side.
 .public-profile__container {
+    --public-profile-inset: 1.75rem;
     overflow: hidden;
     color: $body-color;
     font-size: $font-size-base;
@@ -48,7 +51,7 @@
 // Header
 //
 .public-profile__header {
-    padding: 1.5rem 1.75rem;
+    padding: var(--public-profile-inset);
     color: $white;
     background: linear-gradient(45deg, $secondary 0%, mix($white, $secondary, 18%) 100%);
 }
@@ -221,13 +224,13 @@
     align-content: start;
 }
 .public-profile__content > .public-profile__section {
-    padding: 1.25rem 1.75rem 1.5rem;
+    padding: var(--public-profile-inset);
     & + .public-profile__section {
         border-top: 1px solid $gray-100;
     }
 }
 .public-profile__aside {
-    padding: 1.25rem 1.5rem 1.5rem;
+    padding: var(--public-profile-inset);
     background: $white;
 }
 .public-profile__section--bio .public-profile__section-content {
@@ -262,7 +265,7 @@
 //
 .public-profile__section--certificates {
     height: 100%;
-    padding: 1.25rem 1.5rem 1.5rem;
+    padding: var(--public-profile-inset);
     background: $lighter;
     border-left: 1px solid $gray-100;
 }
@@ -533,11 +536,7 @@
     .public-profile__section--links-grid .public-profile__links {
         grid-template-columns: 1fr;
     }
-    .public-profile__content > .public-profile__section,
-    .public-profile__section--certificates,
-    .public-profile__aside,
-    .public-profile__header {
-        padding-right: 1.25rem;
-        padding-left: 1.25rem;
+    .public-profile__container {
+        --public-profile-inset: 1.25rem;
     }
 }
