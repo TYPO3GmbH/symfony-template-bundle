@@ -8,9 +8,28 @@
 // as the pen beside a `.title-field`. A tool with `hidden`, which a script
 // shows once it can, stays out of sight.
 //
+// `.is-text` makes a tool as wide as its short label instead of an icon,
+// for example B, I or Link in the toolbar of an editor; add
+// `.font-monospace` for a label that stands for code. A `.form-select`
+// in the bar is as high as a tool and has no frame of its own.
+// `.icon-toolbar-group` (`role="group"` with an `aria-label`) holds tools
+// that belong together, a line divides it from the group before. A bar
+// that does not fit wraps its groups to the next line.
+//
+//   <div class="icon-toolbar" role="toolbar" aria-label="Insert">
+//       <div class="icon-toolbar-group" role="group" aria-label="Text">
+//           <button type="button" class="icon-tool is-text" title="Bold"><strong>B</strong></button>
+//       </div>
+//       <div class="icon-toolbar-group" role="group" aria-label="Role">
+//           <button type="button" class="icon-tool is-text font-monospace" title="Role">:role:</button>
+//           <select class="form-select" aria-label="Role">…</select>
+//       </div>
+//   </div>
+//
 .icon-toolbar {
     display: inline-flex;
     flex-shrink: 0;
+    flex-wrap: wrap;
     align-items: center;
     padding: .125rem;
     border: 1px solid $gray-100;
@@ -50,5 +69,47 @@
     }
     &[hidden] {
         display: none;
+    }
+    &.is-text {
+        width: auto;
+        min-width: 2rem;
+        padding: 0 .5rem;
+        font-size: $font-size-sm;
+        line-height: 1;
+        white-space: nowrap;
+    }
+}
+.icon-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: .125rem;
+    & + & {
+        margin-left: .125rem;
+        padding-left: .125rem;
+        border-left: 1px solid $gray-100;
+    }
+}
+.icon-toolbar .form-select {
+    width: auto;
+    height: 2rem;
+    min-height: 0;
+    padding: 0 1.75rem 0 .5rem;
+    border: 0;
+    border-radius: calc(#{$border-radius} - .125rem);
+    background-color: transparent;
+    background-position: right .5rem center;
+    box-shadow: none;
+    color: $gray-700;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    &:hover {
+        background-color: $gray-50;
+        color: $body-color;
+    }
+    &:focus {
+        box-shadow: none;
+    }
+    &:focus-visible {
+        @include focus-ring();
     }
 }

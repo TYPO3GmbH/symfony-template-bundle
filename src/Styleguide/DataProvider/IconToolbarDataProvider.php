@@ -36,6 +36,40 @@ final class IconToolbarDataProvider implements DemoDataProviderInterface
                     ['icon' => 'actions-delete', 'title' => 'Delete the category', 'danger' => true],
                 ],
             ],
+            'editor' => [
+                'label' => 'Insert ReST into the current section',
+                'groups' => [
+                    [
+                        'label' => 'Text',
+                        'tools' => [
+                            ['label' => 'B', 'style' => 'strong', 'title' => 'Bold (Ctrl+B)', 'code' => false],
+                            ['label' => 'I', 'style' => 'em', 'title' => 'Italic (Ctrl+I)', 'code' => false],
+                            ['label' => '``', 'style' => null, 'title' => 'Inline code', 'code' => true],
+                        ],
+                    ],
+                    [
+                        'label' => 'Role',
+                        'tools' => [
+                            ['label' => ':role:', 'style' => null, 'title' => 'Inline code with a role, the selection becomes its content', 'code' => true],
+                        ],
+                        'select' => ['label' => 'Role of the inline code', 'options' => ['php', 'file', 'typoscript', 'yaml', 'js', 'html', 'guilabel', 'ref']],
+                    ],
+                    [
+                        'label' => 'Link and list',
+                        'tools' => [
+                            ['label' => 'Link', 'style' => null, 'title' => 'Link, the selection becomes its text', 'code' => false],
+                            ['label' => 'List', 'style' => null, 'title' => 'Bullet list, every selected line becomes an item', 'code' => false],
+                        ],
+                    ],
+                    [
+                        'label' => 'Code block',
+                        'tools' => [
+                            ['label' => 'Code block', 'style' => null, 'title' => 'Code block, the selection becomes its content', 'code' => false],
+                        ],
+                        'select' => ['label' => 'Language of the code block', 'options' => ['php', 'typoscript', 'yaml', 'html', 'javascript', 'shell', 'xml', 'sql', 'none']],
+                    ],
+                ],
+            ],
         ];
     }
 }

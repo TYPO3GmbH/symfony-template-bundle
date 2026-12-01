@@ -1,0 +1,16 @@
+<div class="icon-toolbar" role="toolbar" aria-label="{{ editor.label }}">
+    {% for group in editor.groups %}
+        <div class="icon-toolbar-group" role="group" aria-label="{{ group.label }}">
+            {% for tool in group.tools %}
+                <button type="button" class="icon-tool is-text{{ tool.code ? ' font-monospace' }}" title="{{ tool.title }}" aria-label="{{ tool.title }}">
+                    {%- if tool.style -%}<{{ tool.style }}>{{ tool.label }}</{{ tool.style }}>{%- else -%}{{ tool.label }}{%- endif -%}
+                </button>
+            {% endfor %}
+            {% if group.select is defined %}
+                <select class="form-select" aria-label="{{ group.select.label }}">
+                    {% for option in group.select.options %}<option>{{ option }}</option>{% endfor %}
+                </select>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>

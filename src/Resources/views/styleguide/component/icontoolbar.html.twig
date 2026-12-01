@@ -11,4 +11,8 @@
         title: 'Tools on their own',
         description: 'An <code>.icon-tool</code> also stands without the frame, for example the tools beside the name of a category, or the pen beside a <code>.title-field</code>.',
     }) }}
+    {{ styleguide_demo('icontoolbar/text', {
+        title: 'Tools with text, in groups',
+        description: '<code>.icon-tool.is-text</code> is as wide as a short label instead of an icon, for example the tools of an editor; with <code>.font-monospace</code> for a label that stands for code. <code>.icon-toolbar-group</code> with <code>role="group"</code> and an <code>aria-label</code> holds tools that belong together, a line divides it from the group before. A <code>.form-select</code> in the bar is as high as a tool and has no frame of its own. Give the bar <code>role="toolbar"</code> and an <code>aria-label</code>, and every tool a title; a tool whose label does not say what it does also gets an <code>aria-label</code>. A bar that does not fit wraps its groups.',
+    }) }}
 {% endblock %}
