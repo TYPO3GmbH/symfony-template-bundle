@@ -26,10 +26,6 @@ final class NoticeDataProvider implements DemoDataProviderInterface
                 ['job' => 'Sync Gerrit changes', 'detail' => 'Last start 40 min ago · last success 5 h ago · planned every 15 min'],
                 ['job' => 'Rebuild Indexed Search', 'detail' => 'Last start 1 d ago · last success 2 d ago · planned daily'],
             ],
-            'errors' => [
-                'Issue #105432 has no category, Backend was assumed.',
-                'The assignee Lukas Berger is not a member of the team.',
-            ],
             'members' => 3,
             'pausedSince' => '09:41',
             'pausedBy' => 'Mira Svensson',

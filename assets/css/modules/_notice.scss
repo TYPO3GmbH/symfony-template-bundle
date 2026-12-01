@@ -3,23 +3,23 @@
 //
 // A message that stays in the page: `.notice.notice-<danger|warning|info|purple>` with
 // `.notice-icon`, `.notice-body` (`.notice-title`, `.notice-list`) and an optional
-// `.notice-action`. `.is-compact` makes it one slim line, `.is-inline` a tinted box
-// without shadow for messages inside a row or card. `details.help-hint` folds a longer
-// explanation below a status.
+// `.notice-action`. `.is-compact` makes it one slim line. `details.help-hint` folds a
+// longer explanation below a status.
 //
 .notice {
     --notice-color: #{nth(map-get($tones, "neutral"), 1)};
     --notice-background: #{nth(map-get($tones, "neutral"), 2)};
+    --notice-border: #{tint-color(map-get($tone-colors, "neutral"), 60%)};
     display: flex;
     gap: .75rem;
     align-items: flex-start;
     margin-bottom: 1rem;
     padding: .875rem 1rem;
-    // A light wash of the tone with a border of it, so the kind of message
-    // shows at a glance without colouring the page
-    border: 1px solid color-mix(in srgb, var(--notice-color) 25%, #{$white});
+    // White like a card; the border, the tone color lightened like the one
+    // of an alert, shows the kind of message without colouring the page
+    border: 1px solid var(--notice-border);
     border-radius: $border-radius;
-    background: color-mix(in srgb, var(--notice-background) 25%, #{$white});
+    background: $white;
     box-shadow: $box-shadow-card;
     font-size: $font-size-base;
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
@@ -47,47 +47,22 @@
             color: inherit;
         }
     }
-    &.is-inline {
-        gap: .5rem;
-        max-width: 90ch;
-        margin: .25rem 0 .35rem;
-        padding: .6rem .85rem;
-        border-color: var(--notice-color);
-        border-radius: $border-radius;
-        background: var(--notice-background);
-        box-shadow: none;
-        font-size: $font-size-base;
-        .notice-list {
-            display: block;
-            padding-left: 1.1rem;
-            list-style: disc;
-            li {
-                display: list-item;
-            }
-            li + li {
-                margin-top: .15rem;
-            }
-        }
-    }
 }
 @each $name, $tone in $tones {
     .notice-#{$name} {
         --notice-color: #{nth($tone, 1)};
         --notice-background: #{nth($tone, 2)};
+        --notice-border: #{tint-color(map-get($tone-colors, $name), 60%)};
     }
 }
+// The icon in the tone, as high as the first line of the title
 .notice-icon {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 50%;
-    background: var(--notice-background);
+    height: calc(#{$font-size-base} * #{$line-height-base});
     color: var(--notice-color);
-    font-size: $font-size-sm;
-    font-weight: 700;
     .icon {
         width: 1rem;
         height: 1rem;
