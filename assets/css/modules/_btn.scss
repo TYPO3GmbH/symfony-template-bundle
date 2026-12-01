@@ -105,17 +105,20 @@ $btn-default-selector: ".btn";
     }
 }
 
-// The orange of the brand with white text reaches only 3.1:1; the filled
-// and the outlined primary button take its darker shade, 4.6:1
+// The filled primary button is the orange of the brand, as on typo3.com.
+// White on it reaches only 3.1:1: the one exception to the rule of 4.5:1
+// for text, made on purpose. Under the pointer the border, and pressed
+// the button, take a darker shade. The outlined button keeps the darker
+// shade for its text on white, 4.6:1.
 .btn-primary {
-    --#{$prefix}btn-bg: #{$primary-dark};
-    --#{$prefix}btn-border-color: #{$primary-dark};
-    --#{$prefix}btn-hover-bg: #{$primary-dark};
-    --#{$prefix}btn-hover-border-color: #{shade-color($primary, 40%)};
-    --#{$prefix}btn-active-bg: #{shade-color($primary, 30%)};
-    --#{$prefix}btn-active-border-color: #{shade-color($primary, 30%)};
-    --#{$prefix}btn-disabled-bg: #{$primary-dark};
-    --#{$prefix}btn-disabled-border-color: #{$primary-dark};
+    --#{$prefix}btn-bg: #{$primary};
+    --#{$prefix}btn-border-color: #{$primary};
+    --#{$prefix}btn-hover-bg: #{$primary};
+    --#{$prefix}btn-hover-border-color: #{$primary-dark};
+    --#{$prefix}btn-active-bg: #{$primary-dark};
+    --#{$prefix}btn-active-border-color: #{$primary-dark};
+    --#{$prefix}btn-disabled-bg: #{$primary};
+    --#{$prefix}btn-disabled-border-color: #{$primary};
 }
 .btn-outline-primary {
     --#{$prefix}btn-color: #{$primary-dark};
