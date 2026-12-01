@@ -77,6 +77,10 @@
 .page-main-container:has(> .page-main-sidebar .styleguide-nav) {
     padding-top: 2rem;
 }
+// Space below the navigation; the sidebar takes the margin of its last child away
+.page-main-sidebar:has(.styleguide-nav) {
+    padding-bottom: 2rem;
+}
 // Frames in a demo keep the inner spacing the page container takes away
 .styleguide-demo-preview .frame-container {
     padding-right: 1rem;
