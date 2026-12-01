@@ -40,6 +40,11 @@ final class PersonSearchDataProvider implements DemoDataProviderInterface
                 ['name' => 'Benni Mack', 'before' => '', 'match' => 'Ben', 'after' => 'ni Mack', 'count' => 53, 'active' => true, 'selected' => false],
                 ['name' => 'Benjamin Franzke', 'before' => '', 'match' => 'Ben', 'after' => 'jamin Franzke', 'count' => 36, 'active' => false, 'selected' => true],
             ],
+            'picked' => [
+                ['name' => 'Benni Mack', 'key' => 'benni'],
+                ['name' => 'Lina Wolf', 'key' => 'lina'],
+                ['name' => 'Oliver Hader', 'key' => 'oliver'],
+            ],
         ];
     }
 }

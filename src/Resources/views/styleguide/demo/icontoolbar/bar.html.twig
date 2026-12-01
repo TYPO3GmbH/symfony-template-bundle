@@ -1,0 +1,17 @@
+<div class="d-flex flex-wrap gap-3 align-items-center">
+    <div class="icon-toolbar">
+        {% for tool in tools %}
+            {% if loop.first %}
+                <button type="button" class="icon-tool" title="{{ tool.title }}">{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></button>
+            {% else %}
+                <a class="icon-tool{{ tool.danger ? ' is-danger' }}" href="#" title="{{ tool.title }}">{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></a>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {# The first tool waits for a script that shows it #}
+    <div class="icon-toolbar">
+        {% for tool in tools %}
+            <button type="button" class="icon-tool{{ tool.danger ? ' is-danger' }}" title="{{ tool.title }}"{{ loop.first ? ' hidden' }}>{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></button>
+        {% endfor %}
+    </div>
+</div>

@@ -43,6 +43,14 @@ final class FormDataProvider implements DemoDataProviderInterface
                 ['value' => 'DE', 'label' => 'Germany'],
                 ['value' => 'CH', 'label' => 'Switzerland'],
             ],
+            'bar' => [
+                'updated' => 'Updated 14:32',
+                'views' => [
+                    ['label' => 'Issues', 'active' => true],
+                    ['label' => 'Reviews', 'active' => false],
+                ],
+                'sorts' => ['Last update', 'Priority', 'Number'],
+            ],
         ];
     }
 }

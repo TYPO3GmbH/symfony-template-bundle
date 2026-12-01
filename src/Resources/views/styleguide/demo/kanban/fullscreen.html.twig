@@ -1,0 +1,29 @@
+{# In the styleguide the page stays in the frame of the demo instead of the width of the window #}
+<div class="kanban-page pt-0" id="kanban-fullscreen-demo" style="width: auto; max-width: none; margin-left: 0">
+    <header class="page-intro-bar pt-0">
+        <div class="page-intro">
+            <h2 class="page-intro-title">{{ head.title }}</h2>
+            <div class="page-intro-actions">
+                <div class="icon-toolbar">
+                    {# A script shows it if the browser can and puts #kanban-fullscreen-demo in full screen #}
+                    <button type="button" class="icon-tool" title="Full screen" onclick="document.getElementById('kanban-fullscreen-demo').requestFullscreen()">{{ icon('actions-fullscreen') }}<span class="visually-hidden">Full screen</span></button>
+                    {% for tool in head.tools %}
+                        <a class="icon-tool kanban-page-manage{{ tool.danger ? ' is-danger' }}" href="#" title="{{ tool.title }}">{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="kanban mt-3">
+        {% for column in columns|slice(0, 3) %}
+            <section class="kanban-column" aria-label="{{ column.title }}">
+                <h3 class="kanban-column-title">{{ column.title }} <span class="kanban-column-count">{{ column.cards|length }}</span></h3>
+                <ul class="kanban-cards">
+                    {% for card in column.cards %}
+                        <li><article class="kanban-card"><h4 class="kanban-card-title"><a href="#">{{ card.title }}</a></h4></article></li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endfor %}
+    </div>
+</div>

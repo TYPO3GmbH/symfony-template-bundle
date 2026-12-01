@@ -1,0 +1,54 @@
+//
+// Icon toolbar
+//
+// Buttons with an icon only, side by side in one white frame:
+// `.icon-toolbar` > `a.icon-tool` or `button.icon-tool`, each with a
+// `.visually-hidden` text and a title. `.is-danger` turns a tool red on
+// hover, for one that deletes. A tool also stands on its own, for example
+// as the pen beside a `.title-field`. A tool with `hidden`, which a script
+// shows once it can, stays out of sight.
+//
+.icon-toolbar {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: .125rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
+    background: $white;
+}
+.icon-tool {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    // The frame around it keeps the same distance on every side
+    border-radius: calc(#{$border-radius} - .125rem);
+    background: none;
+    color: $gray-700;
+    font-size: $font-size-base;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s, color .15s;
+    &:hover,
+    &:focus-visible {
+        background: $gray-50;
+        color: $body-color;
+    }
+    &.is-danger:hover,
+    &.is-danger:focus-visible {
+        background: nth(map-get($tones, "danger"), 2);
+        color: nth(map-get($tones, "danger"), 1);
+    }
+    &:disabled {
+        opacity: .5;
+        cursor: not-allowed;
+    }
+    &[hidden] {
+        display: none;
+    }
+}

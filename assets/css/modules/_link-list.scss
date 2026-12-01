@@ -1,0 +1,44 @@
+//
+// Link list
+//
+// A plain list of links without a frame, for example a few issues as a
+// sample of many: `ul.link-list` of `li`, each with an `a` that may start
+// with a `.link-list-id` and a `.link-list-meta` line below it. The titles
+// wrap, so nothing scrolls sideways in a narrow column. `.link-list-more`
+// below says how many more there are.
+//
+.link-list {
+    display: grid;
+    gap: .625rem;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    list-style: none;
+    a {
+        display: block;
+        color: $body-color;
+        font-size: $font-size-sm;
+        font-weight: 600;
+        line-height: 1.35;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+.link-list-id {
+    color: $gray-600;
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+}
+.link-list-meta {
+    display: block;
+    color: $gray-600;
+    font-size: $font-size-sm;
+}
+.link-list-more {
+    margin: .75rem 0 0;
+    color: $gray-600;
+    font-size: $font-size-sm;
+}

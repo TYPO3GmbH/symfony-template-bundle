@@ -1,0 +1,118 @@
+//
+// Chip select
+//
+// A field to pick several of many values: the values picked as chips with
+// a button that removes each, and an input that suggests the others while
+// typing. A script builds it in place of a select multiple, which keeps
+// the values for the form.
+//
+//   <div class="chip-select">
+//       <ul class="chip-select-chips">
+//           <li class="chip-select-chip">Backend
+//               <button type="button" class="chip-select-remove" aria-label="Remove Backend">...</button></li>
+//       </ul>
+//       <input type="search" class="form-control form-control-sm chip-select-field"
+//              role="combobox" aria-expanded="true">
+//       <ul class="chip-select-menu" role="listbox">
+//           <li class="chip-select-option is-active" role="option">Frontend</li>
+//       </ul>
+//   </div>
+//
+// `.is-active` marks the suggestion the arrow keys are on; `hidden` on the
+// menu closes it. Empty, the frame is as high as a `.form-control`.
+//
+$chip-select-tone: map-get($tones, "info");
+.chip-select {
+    position: relative;
+    padding: .25rem;
+    border: $input-border-width solid $input-border-color;
+    border-radius: $input-border-radius;
+    background: $input-bg;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    &:focus-within {
+        border-color: $input-focus-border-color;
+        box-shadow: $input-focus-box-shadow;
+    }
+    // Without a frame of its own, in the frame of the chips
+    .chip-select-field,
+    input.form-control.chip-select-field {
+        height: calc(#{$input-height} - #{.5rem + $input-border-width * 2});
+        min-height: 0;
+        padding: .25rem .5rem;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}
+.chip-select-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    &:not(:empty) {
+        margin-bottom: .25rem;
+    }
+}
+.chip-select-chip {
+    display: inline-flex;
+    gap: .125rem;
+    align-items: center;
+    padding: .125rem .125rem .125rem .5rem;
+    border-radius: $border-radius-pill;
+    background: nth($chip-select-tone, 2);
+    color: nth($chip-select-tone, 1);
+    font-size: $font-size-sm;
+    font-weight: 600;
+}
+.chip-select-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font-size: $font-size-base * .75;
+    &:hover,
+    &:focus-visible {
+        background: tint-color($component-active-bg, 70%);
+        color: shade-color($component-active-bg, 60%);
+    }
+}
+.chip-select-menu {
+    position: absolute;
+    z-index: $zindex-dropdown;
+    top: calc(100% + .25rem);
+    right: 0;
+    left: 0;
+    max-height: 16rem;
+    margin: 0;
+    padding: .25rem;
+    overflow-y: auto;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
+    background: $white;
+    box-shadow: $box-shadow;
+    list-style: none;
+    &[hidden] {
+        display: none;
+    }
+}
+.chip-select-option {
+    padding: .375rem .5rem;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    &.is-active,
+    &:hover {
+        background: $gray-50;
+    }
+}

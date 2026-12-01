@@ -1,0 +1,32 @@
+<div class="chip-filter">
+    <div class="chip-filter-head">
+        <span class="chip-filter-label" id="chip-filter-demo">Statuses</span>
+        <span class="toggle-group" role="group" aria-labelledby="chip-filter-demo">
+            <button type="button" class="toggle-item">Show only</button>
+            <button type="button" class="toggle-item is-active" aria-pressed="true">Hide</button>
+        </span>
+    </div>
+    <div class="chip-choices is-excluding">
+        <div class="form-group">
+            <legend class="form-label col-form-label visually-hidden">Hide these</legend>
+            <div id="chip-filter-demo-statuses">
+                {% for choice in statusChoices %}
+                    <div class="form-check">
+                        <input type="checkbox" id="chip-filter-demo-statuses-{{ loop.index0 }}" name="excludedStatuses[]" class="form-check-input" value="{{ choice.value }}"{{ choice.checked ? ' checked="checked"' }}>
+                        <label class="form-check-label" for="chip-filter-demo-statuses-{{ loop.index0 }}">{{ choice.label }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <p class="chip-filter-summary" aria-live="polite">{{ statusSummary }}</p>
+</div>
+{# The same with label.chip in .chips #}
+<div class="chips is-excluding">
+    {% for choice in statusChoices %}
+        <label class="chip">
+            <input type="checkbox" name="hidden[]" value="{{ choice.value }}"{{ choice.checked ? ' checked' }}>
+            {{ choice.label }}
+        </label>
+    {% endfor %}
+</div>

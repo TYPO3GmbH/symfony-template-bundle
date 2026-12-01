@@ -67,6 +67,13 @@ final class KanbanDataProvider implements DemoDataProviderInterface
                 ['id' => 105366, 'category' => 'Indexed Search', 'title' => 'Migrate the search form to Fluid components', 'tracker' => 'Task', 'status' => 'Under review', 'tone' => 'warning', 'assignee' => 'Tomas Novak', 'updated' => 'yesterday', 'change' => ['state' => 'Ready to merge', 'tone' => 'info', 'id' => '#88214']],
                 ['id' => 105201, 'category' => 'Frontend', 'title' => 'Fix the sitemap priority for hidden pages', 'tracker' => 'Bug', 'status' => 'Needs feedback', 'tone' => 'purple', 'assignee' => 'Anna Keller', 'updated' => '3 days ago', 'change' => ['state' => 'Conflict', 'tone' => 'danger', 'id' => '#88107']],
             ],
+            'head' => [
+                'title' => 'Sprint 2026-48',
+                'tools' => [
+                    ['icon' => 'actions-open', 'title' => 'Edit the board', 'danger' => false],
+                    ['icon' => 'actions-delete', 'title' => 'Delete the board', 'danger' => true],
+                ],
+            ],
         ];
     }
 }

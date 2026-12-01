@@ -232,6 +232,14 @@
     padding-bottom: 2rem;
     background: $white;
 }
+// The board in full screen, on a shared screen to look at: the page scrolls
+// and the tools that change the board, `.kanban-page-manage`, step aside
+.kanban-page:fullscreen {
+    overflow-y: auto;
+    .kanban-page-manage {
+        display: none;
+    }
+}
 // The state of a column: a dot in the color of a tone before its title.
 //
 //   <section class="kanban-column is-warning">

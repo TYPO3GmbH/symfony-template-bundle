@@ -1,0 +1,20 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Form layout{% endblock %}
+{% block page_summary %}A long form in cards, with a column beside it that shows a preview and the button to save.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('formlayout/layout', {
+        title: 'Form with a side column',
+        description: '<code>.form-layout</code> puts <code>.form-layout-main</code> and a <code>.form-layout-side</code> of 20rem side by side from lg on; the side column stays in view while the page scrolls, below lg it follows the settings. An <code>.alert</code> or <code>.invalid-feedback</code> of the form spans both. The parts are <code>.form-section</code> cards with a <code>.form-section-title</code> and a <code>.form-hint</code> below it; <code>.group-title</code> heads a group (none above the first, <code>.is-tight</code> in a narrow column), <code>.form-grid</code> sets two fields side by side, one on phones. <code>.form-layout-actions</code> holds the main button and a second one beside it. The preview is a <code>.live-region</code>: with <code>aria-busy="true"</code> while it loads, it fades after .2s.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('formlayout/compact', {
+        title: 'Compact fields',
+        description: '<code>.form-compact</code> makes the fields, labels and help texts of a long form quieter than the large ones of the bundle. <code>.form-no-optional</code> leaves out the " - Optional" after the labels, for a form whose fields are optional unless they say otherwise.',
+    }) }}
+    {{ styleguide_demo('formlayout/reveal', {
+        title: 'A part that shows with a choice',
+        description: 'A <code>.reveal-panel</code> in a <code>.reveal-group</code> shows only while an input <code>.reveal-trigger</code> of the group is checked, without a script: pick "Everybody" and the people go. Here it is a <code>.person-picker</code>, see the person search.',
+        plain: true,
+    }) }}
+{% endblock %}

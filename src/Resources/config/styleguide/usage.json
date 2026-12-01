@@ -6309,17 +6309,9 @@
                     ]
                 },
                 {
-                    "file": "assets/ts/sprint/chip-select.ts",
-                    "via": "own",
-                    "matches": [
-                        "chip-select-chip"
-                    ]
-                },
-                {
                     "file": "templates/_partials/short_list.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "chips",
                         "chip"
                     ]
                 },
@@ -6388,7 +6380,11 @@
                     "file": "templates/sprint/_board_form_issue_filters.html.twig",
                     "via": "own",
                     "matches": [
-                        "board-form-chips"
+                        "board-form-chips",
+                        "board-form-trackers",
+                        "board-form-trackers-head",
+                        "board-form-label",
+                        "board-form-trackers-summary"
                     ]
                 },
                 {
@@ -6404,6 +6400,29 @@
                     "matches": [
                         "chips",
                         "chip"
+                    ]
+                }
+            ]
+        },
+        "chipselect": {
+            "Forger": [
+                {
+                    "file": "assets/ts/sprint/chip-select.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "chip-select",
+                        "chip-select-chips",
+                        "chip-select-chip",
+                        "chip-select-field",
+                        "chip-select-menu",
+                        "chip-select-option"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_form_issue_filters.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "chip-select-remove"
                     ]
                 }
             ]
@@ -8516,7 +8535,8 @@
                     "file": "templates/sprint/_board_header.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "form-select"
+                        "form-select",
+                        "sprint-board-sort"
                     ]
                 },
                 {
@@ -9696,6 +9716,65 @@
                     "via": "bundle",
                     "matches": [
                         "{{ form("
+                    ]
+                }
+            ]
+        },
+        "formlayout": {
+            "Forger": [
+                {
+                    "file": "templates/sprint/_board_form_access.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-form-section",
+                        "board-form-section-title",
+                        "board-access"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_form_issue_filters.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-form-grid"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_form_reviews.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-form-section",
+                        "board-form-section-title",
+                        "board-form-hint",
+                        "board-form-grid"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_review_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-title"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_wizard_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-title"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/wizard.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-form",
+                        "board-form-main",
+                        "board-form-side",
+                        "board-form-actions",
+                        "board-form-section",
+                        "board-form-section-title",
+                        "board-form-hint",
+                        "board-form-grid",
+                        "board-form-preview"
                     ]
                 }
             ]
@@ -11772,6 +11851,40 @@
                 }
             ]
         },
+        "icontoolbar": {
+            "Forger": [
+                {
+                    "file": "templates/sprint/_board_header.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-tools",
+                        "sprint-board-tool"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/index.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-delete"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/overview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-tool",
+                        "sprint-board-delete"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/wizard.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-tool"
+                    ]
+                }
+            ]
+        },
         "identity": {
             "Forger": [
                 {
@@ -11880,6 +11993,13 @@
                     "via": "bundle",
                     "matches": [
                         "kanban-page"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_header.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-manage"
                     ]
                 },
                 {
@@ -12047,14 +12167,16 @@
                     "file": "templates/sprint/_review_preview.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "segment-bar"
+                        "segment-bar",
+                        "board-preview-columns"
                     ]
                 },
                 {
                     "file": "templates/sprint/_wizard_preview.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "segment-bar"
+                        "segment-bar",
+                        "board-preview-columns"
                     ]
                 }
             ]
@@ -12286,11 +12408,41 @@
                     ]
                 },
                 {
+                    "file": "assets/ts/sprint/board-members.ts",
+                    "via": "own",
+                    "matches": [
+                        "board-members-item"
+                    ]
+                },
+                {
                     "file": "templates/_partials/person_search.html.twig",
                     "via": "bundle",
                     "matches": [
                         "person-search",
                         "person-search-results"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_form_access.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-members",
+                        "board-members-list",
+                        "board-members-item",
+                        "board-members-remove",
+                        "board-members-title",
+                        "board-members-empty",
+                        "board-members-hint"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_form_reviews.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-members-list",
+                        "board-members-item",
+                        "board-members-remove",
+                        "board-owners"
                     ]
                 }
             ]
@@ -12639,6 +12791,26 @@
                     ]
                 },
                 {
+                    "file": "templates/sprint/_review_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-issues",
+                        "board-preview-issue-id",
+                        "board-preview-issue-meta",
+                        "board-preview-more"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_wizard_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-issues",
+                        "board-preview-issue-id",
+                        "board-preview-issue-meta",
+                        "board-preview-more"
+                    ]
+                },
+                {
                     "file": "templates/utility/backport.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -12767,6 +12939,20 @@
                     "matches": [
                         "stat-tiles",
                         "stat-tile"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_review_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-total"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_wizard_preview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "board-preview-total"
                     ]
                 }
             ]
@@ -13110,6 +13296,35 @@
                     "via": "own",
                     "matches": [
                         "exam-timer"
+                    ]
+                }
+            ]
+        },
+        "titlefield": {
+            "Forger": [
+                {
+                    "file": "assets/ts/sprint/inline-rename.ts",
+                    "via": "own",
+                    "matches": [
+                        "sprint-board-name-field"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_header.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "title-field-edit",
+                        "sprint-board-name"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/wizard.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "title-field",
+                        "title-field-text",
+                        "title-field-edit",
+                        "board-form-name"
                     ]
                 }
             ]

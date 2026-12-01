@@ -319,3 +319,19 @@ _template_styleguide_component_recordcard:
 _template_styleguide_component_logview:
   path: /styleguide/component/logview
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLogView
+
+_template_styleguide_component_icontoolbar:
+  path: /styleguide/component/icontoolbar
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentIconToolbar
+
+_template_styleguide_component_titlefield:
+  path: /styleguide/component/titlefield
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTitleField
+
+_template_styleguide_component_formlayout:
+  path: /styleguide/component/formlayout
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFormLayout
+
+_template_styleguide_component_chipselect:
+  path: /styleguide/component/chipselect
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChipSelect

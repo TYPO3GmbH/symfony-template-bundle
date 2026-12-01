@@ -500,6 +500,38 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentIconToolbar(): Response
+    {
+        return $this->render('@Template/styleguide/component/icontoolbar.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTitleField(): Response
+    {
+        return $this->render('@Template/styleguide/component/titlefield.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentFormLayout(): Response
+    {
+        return $this->render('@Template/styleguide/component/formlayout.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentChipSelect(): Response
+    {
+        return $this->render('@Template/styleguide/component/chipselect.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentBreadcrumb(): Response
     {
         return $this->render('@Template/styleguide/component/breadcrumb.html.twig');

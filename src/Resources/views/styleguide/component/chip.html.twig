@@ -18,4 +18,12 @@
         title: 'Facts',
         description: '<code>.chip.is-meta</code> states a fact, for example what a task takes (<code>.is-time</code>) or needs. It is smaller and not clickable.',
     }) }}
+    {{ styleguide_demo('chip/choices', {
+        title: 'Choice fields of Symfony as chips',
+        description: '<code>.chip-choices</code> around <code>form_row()</code> of a choice field with <code>expanded</code> (on the row with <code>row_attr</code> or on the widget with <code>attr</code> as well) turns its <code>.form-check</code>s into chips with the look of a <code>label.chip</code>. The form theme stays as it is.',
+    }) }}
+    {{ styleguide_demo('chip/exclude', {
+        title: 'Values to leave out',
+        description: '<code>.is-excluding</code> on <code>.chip-choices</code> or on <code>.chips</code> turns a checked chip red and strikes it through, for the values a filter hides. <code>.chip-filter</code> heads such a filter with a <code>.chip-filter-head</code>: its <code>.chip-filter-label</code> and a <code>.toggle-group</code> that switches between showing and hiding. <code>.chip-filter-summary</code> says what the chips mean together and hides while it is empty.',
+    }) }}
 {% endblock %}

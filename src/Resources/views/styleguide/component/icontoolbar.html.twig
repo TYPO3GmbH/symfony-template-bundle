@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Icon toolbar{% endblock %}
+{% block page_summary %}Buttons with an icon only, side by side in one white frame, for example the tools in the head of a board.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('icontoolbar/bar', {
+        title: 'Toolbar',
+        description: '<code>.icon-toolbar</code> holds <code>a.icon-tool</code> or <code>button.icon-tool</code>, each 2rem square with a <code>.visually-hidden</code> text and a title. <code>.is-danger</code> turns a tool red on hover and focus, for one that deletes. A tool with <code>hidden</code> stays out of sight until a script shows it, like the full screen button in the second bar. Beside a <code>.toggle-group</code> or a <code>.form-select.is-quiet</code> it is as high as they are, see the form page.',
+    }) }}
+    {{ styleguide_demo('icontoolbar/single', {
+        title: 'Tools on their own',
+        description: 'An <code>.icon-tool</code> also stands without the frame, for example the tools beside the name of a category, or the pen beside a <code>.title-field</code>.',
+    }) }}
+{% endblock %}

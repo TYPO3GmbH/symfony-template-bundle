@@ -39,7 +39,7 @@
                     </nav>
                     <form action="#" method="get">
                         <label class="visually-hidden" for="sprint-board-sort">Order of the cards</label>
-                        <select id="sprint-board-sort" name="sort" class="form-select form-select-sm" title="Order of the cards">
+                        <select id="sprint-board-sort" name="sort" class="form-select form-select-sm is-quiet" title="Order of the cards">
                             {% for sort in sorts %}
                                 <option{{ sort.selected ? ' selected' }}>{{ sort.label }}</option>
                             {% endfor %}
@@ -60,7 +60,9 @@
                         </div>
                     </details>
                     {% endif %}
-                    <button type="button" class="btn btn-default btn-sm" title="Full screen">{{ icon('actions-window-maximize') }}<span class="visually-hidden">Full screen</span></button>
+                    <div class="icon-toolbar">
+                        <button type="button" class="icon-tool" title="Full screen">{{ icon('actions-fullscreen') }}<span class="visually-hidden">Full screen</span></button>
+                    </div>
                 </div>
                 <p class="page-intro-summary">
                     <strong>{{ (done * 100 / total)|round }}%</strong> done &middot; {{ done }} of {{ total }} issues

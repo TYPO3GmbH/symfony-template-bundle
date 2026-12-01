@@ -1,0 +1,29 @@
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="person-picker mt-0">
+            <label class="person-picked-title" for="person-picked-demo">Shared with</label>
+            <ul class="person-picked">
+                {% for person in picked %}
+                    <li class="person-picked-item" data-key="{{ person.key }}">
+                        <span class="user">
+                            <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24"></span>
+                            <span class="user-name">{{ person.name }}</span>
+                        </span>
+                        <button type="button" class="person-picked-remove" title="Remove">{{ icon('actions-close') }}<span class="visually-hidden">Remove {{ person.name }}</span></button>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% include '@Template/styleguide/demo/personsearch/_field.html.twig' with {id: 'person-picked-demo', label: 'Add a person by name or username', peopleJson: peopleJson} only %}
+            <p class="person-picked-hint">They see the board after they log in. They cannot change it.</p>
+        </div>
+    </div>
+    <div class="col-md-5">
+        {# Without the panel, as a field of a form; nobody picked yet #}
+        <div class="form-group">
+            <label class="form-label" for="person-picked-demo-owners">Owners</label>
+            <ul class="person-picked"></ul>
+            <p class="person-picked-empty">Nobody yet. The board shows the changes of everybody.</p>
+            {% include '@Template/styleguide/demo/personsearch/_field.html.twig' with {id: 'person-picked-demo-owners', label: 'Add an owner by name or username', peopleJson: peopleJson} only %}
+        </div>
+    </div>
+</div>

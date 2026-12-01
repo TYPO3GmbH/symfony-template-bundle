@@ -1,0 +1,12 @@
+<div style="max-width: 18rem">
+    <span class="segment-bar" aria-hidden="true">
+        {% for column in boardColumns|filter(column => column.count > 0) %}
+            <span class="segment board-state-{{ column.key }}" style="flex-grow: {{ column.count }}"></span>
+        {% endfor %}
+    </span>
+    <ul class="legend is-list">
+        {% for column in boardColumns %}
+            <li class="legend-item{{ column.count == 0 ? ' is-empty' }}"><span class="legend-swatch board-state-{{ column.key }}"></span>{{ column.label }} <strong>{{ column.count }}</strong></li>
+        {% endfor %}
+    </ul>
+</div>

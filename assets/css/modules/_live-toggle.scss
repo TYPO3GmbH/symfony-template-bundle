@@ -4,7 +4,7 @@
 // A pill with a pulsing dot and a switch to turn an auto refresh on or off:
 // `label.live-toggle` > `.live-toggle-dot` + `.live-toggle-text` + `input.switch[role=switch]`.
 // The switch also works on its own. `.live-indicator` is a quiet "updated" line with a green dot.
-// `.live-region` dims what a reload replaces while an element around it has aria-busy="true".
+// `.live-region` dims what a reload replaces while it or an element around it has aria-busy="true".
 //
 $live-toggle-color: $component-active-bg;
 .live-toggle {
@@ -124,6 +124,12 @@ $live-toggle-color: $component-active-bg;
 [aria-busy="true"] .live-region {
     opacity: .6;
     transition: opacity .15s;
+}
+// Or the region is busy itself: it fades only when the load takes longer
+// than .2s, so a quick one does not flicker
+.live-region[aria-busy="true"] {
+    opacity: .6;
+    transition: opacity .15s .2s;
 }
 @media (prefers-reduced-motion: reduce) {
     .live-toggle-dot:after {

@@ -45,6 +45,21 @@ final class ChipDataProvider implements DemoDataProviderInterface
                 ['value' => 'indexed-search', 'label' => 'Indexed Search', 'checked' => false],
                 ['value' => 'datahandler', 'label' => 'DataHandler', 'checked' => false],
             ],
+            'trackerChoices' => [
+                ['value' => 'bug', 'label' => 'Bug', 'checked' => true],
+                ['value' => 'feature', 'label' => 'Feature', 'checked' => true],
+                ['value' => 'task', 'label' => 'Task', 'checked' => false],
+                ['value' => 'story', 'label' => 'Story', 'checked' => false],
+                ['value' => 'epic', 'label' => 'Epic', 'checked' => false],
+            ],
+            'statusChoices' => [
+                ['value' => 'new', 'label' => 'New', 'checked' => false],
+                ['value' => 'accepted', 'label' => 'Accepted', 'checked' => false],
+                ['value' => 'resolved', 'label' => 'Resolved', 'checked' => false],
+                ['value' => 'closed', 'label' => 'Closed', 'checked' => true],
+                ['value' => 'rejected', 'label' => 'Rejected', 'checked' => true],
+            ],
+            'statusSummary' => 'The board hides issues that are Closed or Rejected.',
         ];
     }
 }

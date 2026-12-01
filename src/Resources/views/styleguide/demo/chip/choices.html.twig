@@ -1,0 +1,14 @@
+{# What form_row() renders for a ChoiceType with expanded and multiple, in .chip-choices #}
+<div class="chip-choices">
+    <div class="form-group">
+        <legend class="form-label col-form-label">Trackers</legend>
+        <div id="chip-choices-demo">
+            {% for choice in trackerChoices %}
+                <div class="form-check">
+                    <input type="checkbox" id="chip-choices-demo-{{ loop.index0 }}" name="trackers[]" class="form-check-input" value="{{ choice.value }}"{{ choice.checked ? ' checked="checked"' }}>
+                    <label class="form-check-label" for="chip-choices-demo-{{ loop.index0 }}">{{ choice.label }}</label>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

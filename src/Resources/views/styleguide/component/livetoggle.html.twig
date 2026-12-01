@@ -26,4 +26,9 @@
     {{ styleguide_demo('livetoggle/context', {
         title: 'In context',
         description: 'Toggle and indicator in the actions of a page intro.',
-    }) }}{% endblock %}
+    }) }}
+    {{ styleguide_demo('livetoggle/busy', {
+        title: 'A busy region',
+        description: '<code>aria-busy="true"</code> on the <code>.live-region</code> itself fades it as well, but only after .2s, so a quick load does not flicker.',
+    }) }}
+{% endblock %}

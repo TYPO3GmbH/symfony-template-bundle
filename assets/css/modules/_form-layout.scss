@@ -1,0 +1,134 @@
+//
+// Form layout
+//
+// A long form with a side column: `.form-layout` > `.form-layout-main` +
+// `.form-layout-side`. The settings on the left, in `.form-section` cards
+// with a `.form-section-title`; on the right a column of 20rem, for
+// example a preview and the button to save, that stays in view while the
+// page scrolls. Below a laptop the column follows the settings. An
+// `.alert` or `.invalid-feedback` of the form spans both.
+//
+// Inside, `.group-title` heads a group of fields, `.form-grid` sets fields
+// side by side, `.form-hint` is a line below a title and
+// `.form-layout-actions` holds the main button and a smaller one beside
+// it. `.form-compact` on the form makes its fields quieter than the large
+// ones of the bundle, `.form-no-optional` leaves out the " - Optional"
+// after the labels, for a form whose fields are optional unless they say
+// otherwise.
+//
+.form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 1.25rem;
+    align-items: start;
+    > .alert,
+    > .invalid-feedback {
+        grid-column: 1 / -1;
+    }
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.form-layout-main {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+}
+.form-layout-side {
+    position: sticky;
+    top: 1rem;
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    @include media-breakpoint-down(lg) {
+        position: static;
+    }
+}
+// The main button takes the room, the other one beside it its own width
+.form-layout-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+}
+
+// A part of a form as a card
+.form-section {
+    padding: 1.25rem 1.5rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
+}
+.form-section-title {
+    margin: 0 0 1rem;
+    font-size: $font-size-lg;
+    font-weight: 700;
+}
+// A line about the part, close below its title
+.form-hint {
+    margin: -.5rem 0 1rem;
+    color: $gray-600;
+    font-size: $font-size-sm;
+}
+
+// A small title over a group, for example of the fields that include and
+// those that leave out: a line above it parts it from what comes before,
+// except for the first. `.is-tight` keeps less room around it, in a narrow
+// column.
+.group-title {
+    margin: 1.25rem 0 .75rem;
+    padding-top: 1rem;
+    border-top: 1px solid $gray-50;
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    &.is-tight {
+        margin: 1rem 0 .5rem;
+    }
+    &:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+// Fields side by side, each as high as its content; one column on phones
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.25rem;
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// Quieter fields, labels and help texts
+.form-compact {
+    .form-control,
+    .form-select {
+        min-height: 2.5rem;
+        padding-top: .375rem;
+        padding-bottom: .375rem;
+    }
+    // A chip select keeps its own field
+    input.form-control:not(.input-group .form-control, .chip-select-field) {
+        height: 2.5rem;
+    }
+    .form-label,
+    legend.col-form-label {
+        margin-bottom: .375rem;
+        padding: 0;
+        font-size: $font-size-sm;
+        font-weight: 600;
+    }
+    .form-text {
+        font-size: $font-size-sm;
+        line-height: 1.4;
+    }
+}
+.form-no-optional .form-group > label:not(.required):after,
+.form-no-optional .form-group > legend.col-form-label:not(.required):after {
+    content: none;
+}

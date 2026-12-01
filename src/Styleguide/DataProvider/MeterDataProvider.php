@@ -54,6 +54,13 @@ final class MeterDataProvider implements DemoDataProviderInterface
                 ['at' => '2026-11-30 10:40', 'label' => 'Success', 'tone' => 'success', 'skipped' => false],
                 ['at' => '2026-11-30 10:45', 'label' => 'Running', 'tone' => 'info', 'skipped' => false],
             ],
+            'boardColumns' => [
+                ['key' => 'blocked', 'label' => 'Blocked', 'count' => 2],
+                ['key' => 'open', 'label' => 'Open', 'count' => 18],
+                ['key' => 'wip', 'label' => 'In progress', 'count' => 9],
+                ['key' => 'review', 'label' => 'In review', 'count' => 0],
+                ['key' => 'done', 'label' => 'Done', 'count' => 13],
+            ],
         ];
     }
 }

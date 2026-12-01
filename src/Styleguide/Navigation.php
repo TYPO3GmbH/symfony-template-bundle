@@ -43,9 +43,13 @@ final class Navigation
         ],
         'Actions & forms' => [
             'button' => ['label' => 'Button'],
+            'icontoolbar' => ['label' => 'Icon toolbar', 'since' => '7.2'],
             'form' => ['label' => 'Form'],
+            'formlayout' => ['label' => 'Form layout', 'since' => '7.2'],
+            'titlefield' => ['label' => 'Title field', 'since' => '7.2'],
             'optionswitch' => ['label' => 'Optionswitch'],
             'chip' => ['label' => 'Chip', 'since' => '7.2'],
+            'chipselect' => ['label' => 'Chip select', 'since' => '7.2'],
             'daypicker' => ['label' => 'Day picker', 'since' => '7.2'],
             'personsearch' => ['label' => 'Person search', 'since' => '7.2'],
             'searchfield' => ['label' => 'Search field', 'since' => '7.2'],

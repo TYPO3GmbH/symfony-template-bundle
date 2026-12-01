@@ -1,0 +1,16 @@
+<div class="form-group" style="max-width: 24rem; padding-bottom: 11rem">
+    <label class="form-label" for="chip-select-demo-search">{{ label }}</label>
+    <div class="chip-select">
+        <ul class="chip-select-chips">
+            {% for value in picked %}
+                <li class="chip-select-chip">{{ value }}<button type="button" class="chip-select-remove" aria-label="Remove {{ value }}">{{ icon('actions-close') }}</button></li>
+            {% endfor %}
+        </ul>
+        <input type="search" id="chip-select-demo-search" class="form-control form-control-sm chip-select-field" value="{{ term }}" placeholder="Search and add …" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="chip-select-demo-menu">
+        <ul class="chip-select-menu" id="chip-select-demo-menu" role="listbox">
+            {% for value in suggestions %}
+                <li class="chip-select-option{{ loop.first ? ' is-active' }}" role="option"{{ loop.first ? ' aria-selected="true"' }}>{{ value }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>

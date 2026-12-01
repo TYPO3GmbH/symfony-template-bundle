@@ -87,6 +87,12 @@ final class RowlistDataProvider implements DemoDataProviderInterface
             ],
             'sorts' => ['Last update', 'Created', 'Relevance'],
             'pages' => ['current' => 2, 'last' => 13],
+            'links' => [
+                ['id' => 105824, 'subject' => 'Allow to configure the default sorting of the record list', 'meta' => 'Feature · Under Review · In review'],
+                ['id' => 105811, 'subject' => 'Page tree loses its state after a drag and drop', 'meta' => 'Bug · New · Open'],
+                ['id' => 105790, 'subject' => 'Migrate the FormEngine to web components', 'meta' => 'Task · Accepted · In progress'],
+            ],
+            'linksMore' => 39,
         ];
     }
 }

@@ -1,0 +1,15 @@
+<div class="d-flex flex-column gap-4">
+    {# Open for editing: the text and the pen hide, the field takes their place #}
+    <h1 class="page-intro-title">
+        <span class="title-field">
+            <span class="title-field-text" hidden>{{ name }}</span>
+            <button type="button" class="icon-tool title-field-edit" title="Rename the board" hidden>{{ icon('actions-open') }}<span class="visually-hidden">Rename the board</span></button>
+            <input type="text" class="title-field-input" value="{{ name }}" aria-label="{{ placeholder }}" placeholder="{{ placeholder }}" autocomplete="off">
+        </span>
+    </h1>
+    <h1 class="page-intro-title">
+        <span class="title-field">
+            <input type="text" class="title-field-input" value="" aria-label="{{ placeholder }}" placeholder="{{ placeholder }}" autocomplete="off">
+        </span>
+    </h1>
+</div>

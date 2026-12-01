@@ -73,6 +73,40 @@
     border-radius: $border-radius-sm * .75;
     background: var(--segment-color, #{$gray-600});
 }
+// The legend as a list, a row per part with its count on the right, for
+// example the columns of a board below its segment bar: `ul.legend.is-list`
+// of `li.legend-item`. `.is-empty` fades a part without any; its text stays
+// at 4.5:1.
+.legend.is-list {
+    flex-flow: column nowrap;
+    gap: 0;
+    margin: .75rem 0 0;
+    padding: 0;
+    color: $gray-800;
+    font-size: $font-size-sm;
+    list-style: none;
+    .legend-item {
+        display: flex;
+        gap: .5rem;
+        padding: .25rem 0;
+    }
+    .legend-swatch {
+        flex: none;
+        margin-right: 0;
+    }
+    strong {
+        margin-left: auto;
+    }
+    .legend-item.is-empty {
+        color: $gray-600;
+        strong {
+            color: $gray-600;
+        }
+        .legend-swatch {
+            opacity: .5;
+        }
+    }
+}
 @each $name, $value in $theme-colors {
     .segment-#{$name} {
         --segment-color: #{$value};

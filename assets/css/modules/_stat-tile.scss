@@ -118,6 +118,19 @@ a.stat-tile {
     color: $gray-600;
     font-size: $font-size-sm;
 }
+// A large figure with its label beside it, for example the total of a
+// preview: `.stat-figure.is-large`
+.stat-figure.is-large {
+    margin: 0 0 .625rem;
+    .stat-figure-value {
+        font-size: $font-size-base * 2;
+        line-height: 1;
+    }
+    .stat-figure-label {
+        color: $gray-700;
+        font-size: $font-size-base;
+    }
+}
 
 // Five in a row where the container has room, two below: a row of key
 // figures with their change in a widget grid. Smaller than the tiles of a

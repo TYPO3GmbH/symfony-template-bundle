@@ -1,0 +1,15 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Chip select{% endblock %}
+{% block page_summary %}A field to pick several of many values: the values picked as chips, and an input that suggests the others while typing.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('chipselect/field', {
+        title: 'Values and suggestions',
+        description: 'A script builds <code>.chip-select</code> in place of a <code>select multiple</code>, which stays hidden in the form and keeps the values. <code>ul.chip-select-chips</code> holds a <code>.chip-select-chip</code> per value, tinted in the blue of the states, with a round <code>.chip-select-remove</code>. The input <code>.chip-select-field</code> has no frame of its own; <code>ul.chip-select-menu</code> lists the suggestions below the field, <code>.chip-select-option.is-active</code> is the one the arrow keys are on. <code>hidden</code> closes the menu. The script stays in the application.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('chipselect/empty', {
+        title: 'Without values',
+        description: 'Empty, the frame is as high as a <code>.form-control</code> beside it, and it takes its border and focus ring.',
+    }) }}
+{% endblock %}

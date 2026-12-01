@@ -8,7 +8,8 @@
     flex-wrap: wrap;
     gap: .4rem;
 }
-.chip {
+// The look of a chip, also for the labels of a `.chip-choices` group
+@mixin chip() {
     display: inline-flex;
     gap: .4rem;
     align-items: center;
@@ -25,6 +26,24 @@
         border-color: $gray-200;
         color: $gray-900;
     }
+}
+// A checked chip: the blue of the states with a ring of the same weight
+@mixin chip-checked() {
+    border-color: $component-active-bg;
+    background: tint-color($component-active-bg, 90%);
+    box-shadow: 0 0 0 1px $component-active-bg;
+    color: $body-color;
+}
+// A checked chip that leaves a value out: red and struck through
+@mixin chip-excluded() {
+    border-color: map-get($tone-colors, "danger");
+    background: nth(map-get($tones, "danger"), 2);
+    box-shadow: 0 0 0 1px map-get($tone-colors, "danger");
+    color: nth(map-get($tones, "danger"), 1);
+    text-decoration: line-through;
+}
+.chip {
+    @include chip();
     &.is-closed {
         border-style: dashed;
         color: $gray-700;
@@ -62,10 +81,7 @@ label.chip {
         pointer-events: none;
     }
     &:has(input:checked) {
-        border-color: $component-active-bg;
-        background: tint-color($component-active-bg, 90%);
-        box-shadow: 0 0 0 1px $component-active-bg;
-        color: $body-color;
+        @include chip-checked();
     }
     &:has(input:focus-visible) {
         @include focus-ring(1px);
@@ -92,5 +108,96 @@ label.chip {
     &.is-time {
         background: tint-color($component-active-bg, 90%);
         color: shade-color($component-active-bg, 45%);
+    }
+}
+
+// The values a filter leaves out, for example the trackers a board hides:
+// `.is-excluding` on `.chips` or on `.chip-choices` turns a checked chip
+// red and strikes it through.
+.chips.is-excluding label.chip:has(input:checked),
+.chip-choices.is-excluding .form-check-input:checked + .form-check-label {
+    @include chip-excluded();
+}
+
+//
+// Chip choices
+//
+// A choice field of Symfony with several checkboxes or radio buttons
+// (expanded) as chips: `.chip-choices` around its row, on the row
+// (`row_attr`) or on the widget (`attr`). The form theme renders each
+// choice as `.form-check` with an input and its `.form-check-label`; the
+// input stays for the keyboard and the form, out of sight, the label takes
+// the look of a `label.chip`.
+//
+//   <div class="chip-choices">{{ form_row(form.trackers) }}</div>
+//
+.chip-choices:has(> .form-check),
+.chip-choices :has(> .form-check) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+.chip-choices {
+    .form-check {
+        position: relative;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+    .form-check-input {
+        position: absolute;
+        margin: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .form-check-label {
+        @include chip();
+        cursor: pointer;
+        user-select: none;
+    }
+    .form-check-input:checked + .form-check-label {
+        @include chip-checked();
+    }
+    .form-check-input:focus-visible + .form-check-label {
+        @include focus-ring(1px);
+    }
+    .form-check-input:disabled + .form-check-label {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+}
+//
+// Chip filter
+//
+// A filter that picks values or leaves them out, like the trackers of a
+// board: `.chip-filter` holds a `.chip-filter-head` with the
+// `.chip-filter-label` and a `.toggle-group` that switches between the two,
+// the `.chip-choices` (those that leave out with `.is-excluding`) and a
+// `.chip-filter-summary`, a line that says what the chips mean together.
+// It hides while it is empty.
+//
+.chip-filter {
+    margin-bottom: 1rem;
+    .form-group {
+        margin: 0;
+    }
+}
+.chip-filter-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
+    align-items: center;
+    margin-bottom: .5rem;
+}
+.chip-filter-label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+}
+.chip-filter-summary {
+    margin: .5rem 0 0;
+    color: $gray-800;
+    font-size: $font-size-sm;
+    &:empty {
+        display: none;
     }
 }
