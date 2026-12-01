@@ -44,11 +44,12 @@
         font-size: $font-size-sm;
     }
 }
-// The checkbox sits in the line of the text, on the middle of its capital
-// letters (Source Sans: cap height .66em, so .33em above the baseline; the
-// checkbox is 1em high). Centred with flexbox each on its own, the text moved
+// The checkbox sits in the line of the text, its middle .39em above the
+// baseline: a little above the middle of the capitals (Source Sans: cap
+// height .66em), where the ascenders put the weight of the text; the
+// checkbox is 1em high. Centred with flexbox each on its own, the text moved
 // up and down with the rounding of the font, and on the middle of the small
-// letters the checkbox looks too low beside the ascenders.
+// letters or of the capitals the checkbox looked too low.
 .search-field-closed {
     display: block;
     align-content: center;
@@ -62,7 +63,7 @@
     cursor: pointer;
     .form-check-input {
         margin: 0 .5rem 0 0;
-        vertical-align: -.17em;
+        vertical-align: -.11em;
         cursor: pointer;
     }
     &:hover {
