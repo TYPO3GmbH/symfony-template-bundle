@@ -60,6 +60,12 @@ $timeline-line: $gray-50;
     color: $gray-700;
     font-size: $font-size-sm;
     cursor: pointer;
+    // Centered on the text by the flex box: without the margin on top of
+    // a checkbox in a .form-check
+    .form-check-input {
+        flex: none;
+        margin: 0;
+    }
 }
 .timeline.is-folded:has(.timeline-toggle input:not(:checked)) {
     .timeline-entry.is-minor,
