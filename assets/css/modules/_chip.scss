@@ -44,6 +44,12 @@
     background: nth(map-get($tones, "danger"), 2);
     color: nth(map-get($tones, "danger"), 1);
     text-decoration: line-through;
+    &:hover {
+        border-color: map-get($tone-colors, "danger");
+        background: shade-color(nth(map-get($tones, "danger"), 2), 6%);
+        // Darker with the background, for 4.5:1
+        color: shade-color(nth(map-get($tones, "danger"), 1), 20%);
+    }
 }
 .chip {
     @include chip();
