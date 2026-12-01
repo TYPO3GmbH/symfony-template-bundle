@@ -1,0 +1,16 @@
+{% set person = people|first %}
+<ul class="info-cards info-cards-2">
+    <li>
+        <section class="info-card" aria-labelledby="info-card-action-name">
+            <div class="info-card-head">
+                <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="48" height="48">
+                <span class="info-card-who">
+                    <h2 class="info-card-name" id="info-card-action-name">{{ person.name }}</h2>
+                    <span class="info-card-meta">{{ person.meta }}</span>
+                </span>
+                <a class="btn btn-default btn-sm" href="#">Manage</a>
+            </div>
+            <p class="info-card-text">{{ person.text }}</p>
+        </section>
+    </li>
+</ul>

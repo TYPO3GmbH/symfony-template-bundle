@@ -104,8 +104,12 @@ a.info-card {
 // line below it and for example a tag on the right, a text of two lines at
 // most and a foot below a line, its start shortened with an ellipsis.
 //
+// Where the room is short, as on a phone, a button at the end wraps below
+// the name, so the name keeps the width of the card. A tag or a close
+// button is small and stays beside it.
 .info-card-head {
     display: flex;
+    flex-wrap: wrap;
     gap: .75rem;
     align-items: center;
     min-width: 0;
@@ -125,6 +129,9 @@ a.info-card {
     flex: 1;
     flex-direction: column;
     min-width: 0;
+}
+.info-card-head:has(> .btn) > .info-card-who {
+    flex-basis: 10rem;
 }
 .info-card-name {
     overflow: hidden;
