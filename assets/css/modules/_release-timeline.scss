@@ -125,6 +125,10 @@ $release-timeline-line: #eef0f2;
     .release-timeline-lines {
         flex: 1;
     }
+    // The gap of the card sets the space
+    .chart-card-header {
+        margin-bottom: 0;
+    }
 }
 .release-timeline-badge {
     padding: .1rem .55rem;

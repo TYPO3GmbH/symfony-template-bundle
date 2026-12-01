@@ -162,7 +162,7 @@
                 {# What came in and went out per day #}
                 {% for flow in flows %}
                     <section class="chart-card widget is-l" aria-label="{{ flow.title }}">
-                        <header class="chart-card-header mb-3">
+                        <header class="chart-card-header">
                             <div>
                                 <h3 class="chart-card-title">{{ flow.title }}</h3>
                                 <p class="chart-card-note">{{ flow.note }}</p>
@@ -197,7 +197,7 @@
 
                 {# The new contributors, who waits first #}
                 <section class="chart-card widget is-full" aria-label="New contributors">
-                    <header class="chart-card-header mb-3">
+                    <header class="chart-card-header">
                         <div>
                             <h3 class="chart-card-title">New contributors</h3>
                             <p class="chart-card-note">First issues, first changes and first merges. Who waits comes first.</p>
@@ -234,7 +234,7 @@
 
                 {# The events per day #}
                 <section class="chart-card widget is-full" aria-label="Activity over time">
-                    <header class="chart-card-header mb-3">
+                    <header class="chart-card-header">
                         <div>
                             <h3 class="chart-card-title">Activity over time</h3>
                             <p class="chart-card-note">Events per day, in Europe/Berlin</p>
@@ -262,7 +262,7 @@
 
                 {# How many people did half of the work #}
                 <section class="chart-card widget is-m" aria-label="Who carries the review">
-                    <header class="chart-card-header mb-3">
+                    <header class="chart-card-header">
                         <div>
                             <h3 class="chart-card-title">Who carries the review</h3>
                             <p class="chart-card-note">How many people did half of the work. The more, the better.</p>
@@ -291,7 +291,7 @@
 
                 {# The events per weekday and hour #}
                 <section class="chart-card widget is-xl" aria-label="When people are active">
-                    <header class="chart-card-header mb-3">
+                    <header class="chart-card-header">
                         <div>
                             <h3 class="chart-card-title">When people are active</h3>
                             <p class="chart-card-note">Events per weekday and hour, in Europe/Berlin</p>
@@ -333,7 +333,7 @@
 
                 {# The events per day of the last 12 months #}
                 <section class="chart-card widget is-full" aria-label="Over the year">
-                    <header class="chart-card-header mb-3">
+                    <header class="chart-card-header">
                         <div>
                             <h3 class="chart-card-title">Over the year</h3>
                             <p class="chart-card-note">Events per day, in Europe/Berlin</p>
@@ -377,7 +377,7 @@
                 {# What was closed per year, month by month #}
                 {% for chart in closed %}
                     <section class="chart-card widget is-l" aria-label="{{ chart.title }}">
-                        <header class="chart-card-header mb-3">
+                        <header class="chart-card-header">
                             <div>
                                 <h3 class="chart-card-title">{{ chart.title }}</h3>
                                 <p class="chart-card-note">{{ chart.note }}</p>

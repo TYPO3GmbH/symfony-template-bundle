@@ -179,12 +179,15 @@
     color: $gray-600;
     font-size: $font-size-base * .8125;
 }
-// The title with something on its right, for example a badge
+// The title with something on its right, for example a badge, a toggle or
+// a menu; on a narrow card that drops below the title
 .chart-card-header {
     display: flex;
+    flex-wrap: wrap;
     gap: .5rem;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 1rem;
     .chart-card-title {
         margin: 0;
     }

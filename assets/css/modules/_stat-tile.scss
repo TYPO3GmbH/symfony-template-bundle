@@ -50,10 +50,20 @@ a.stat-tile {
         grid-column: auto;
     }
 }
+// A flex row, so a .chart-legend-swatch in front of the text shows
 .stat-tile-label {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    min-width: 0;
     color: $gray-600;
     font-size: $font-size-base * .8125;
     font-weight: 600;
+    .chart-legend-swatch {
+        flex-shrink: 0;
+        width: .5rem;
+        height: .5rem;
+    }
 }
 .stat-tile-value {
     align-self: flex-start;
