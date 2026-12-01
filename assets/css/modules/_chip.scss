@@ -174,12 +174,17 @@ label.chip {
 // `.chip-filter-label` and a `.toggle-group` that switches between the two,
 // the `.chip-choices` (those that leave out with `.is-excluding`) and a
 // `.chip-filter-summary`, a line that says what the chips mean together.
-// It hides while it is empty.
+// It hides while it is empty. `.has-switch`, set once the switch works,
+// hides the legends of the chip rows from sight, since the switch names
+// them; screen readers still read them.
 //
 .chip-filter {
     margin-bottom: 1rem;
     .form-group {
         margin: 0;
+    }
+    &.has-switch .form-group > legend {
+        @include visually-hidden;
     }
 }
 .chip-filter-head {
