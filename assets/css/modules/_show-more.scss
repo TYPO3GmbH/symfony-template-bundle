@@ -40,9 +40,15 @@ button.show-more[aria-expanded="true"] .show-more-closed,
 button.show-more:not([aria-expanded="true"]) .show-more-open {
     display: none;
 }
-// In a framed list the toggle is its last row
+// In a framed list the toggle is its last row. It takes the lower corners
+// of the frame, so the frame cuts nothing off its focus ring.
 .show-more.is-row {
     border-top: 1px solid $gray-50;
+    &:last-child,
+    &:last-child > summary {
+        border-bottom-right-radius: inherit;
+        border-bottom-left-radius: inherit;
+    }
     > summary {
         display: flex;
         padding: .5rem 1rem;

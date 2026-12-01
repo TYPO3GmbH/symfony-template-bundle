@@ -1,12 +1,14 @@
 <div class="row-list">
-    {% for row in rows|slice(0, visibleRows) %}
-        <div class="row-list-item{{ loop.first ? '' : ' border-top' }}">{{ row.title }}</div>
-    {% endfor %}
-    <div class="show-more-rows">
-        {% for row in rows|slice(visibleRows) %}
-            <div class="row-list-item border-top">{{ row.title }}</div>
+    <ul>
+        {% for row in rows|slice(0, visibleRows) %}
+            <li class="row-list-item">{{ row.title }}</li>
         {% endfor %}
-    </div>
+    </ul>
+    <ul class="show-more-rows">
+        {% for row in rows|slice(visibleRows) %}
+            <li class="row-list-item">{{ row.title }}</li>
+        {% endfor %}
+    </ul>
     <details class="show-more is-row">
         <summary><span class="show-more-closed">Show {{ rows|length - visibleRows }} more</span><span class="show-more-open">Show less</span> {{ icon('actions-chevron-down') }}</summary>
     </details>
