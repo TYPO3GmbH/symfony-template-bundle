@@ -1,0 +1,15 @@
+<div class="promo-card-container">
+    <div class="promo-card">
+        <div class="promo-card-content">
+            <p class="promo-card-eyebrow">{{ promo.eyebrow }}</p>
+            <h3 class="promo-card-title">{{ promo.title }}</h3>
+            <p class="promo-card-subline">{{ promo.subline }}</p>
+            <p class="promo-card-text">{{ promo.text }}</p>
+            <div class="promo-card-actions">
+                <a class="btn btn-primary" href="#">{{ promo.action }}</a>
+                <a class="btn btn-light" href="#">{{ promo.secondary }}</a>
+            </div>
+        </div>
+        <div class="promo-card-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt=""></div>
+    </div>
+</div>

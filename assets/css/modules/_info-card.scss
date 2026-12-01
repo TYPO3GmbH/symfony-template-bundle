@@ -40,14 +40,14 @@ a.info-card {
     color: $ui-text;
     font-size: 1.25rem;
     &.is-number {
-        font-size: 1.125rem;
+        font-size: $ui-font-size-lg;
         font-weight: 700;
     }
 }
 .info-card-title {
     margin: 0;
     color: $ui-text;
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     font-weight: 700;
     line-height: 1.2;
     text-wrap: balance;
@@ -55,7 +55,7 @@ a.info-card {
 .info-card-text {
     margin: 0;
     color: $ui-text-muted;
-    font-size: 1rem;
+    font-size: $ui-font-size;
     line-height: 1.5;
 }
 .info-card-link {
@@ -73,4 +73,111 @@ a.info-card {
         color: $ui-text;
         text-decoration: underline;
     }
+}
+
+//
+// Info cards in a grid: three in a row, two on tablets, one on phones
+//
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+// Two in a row on wide screens too, for cards with more in them
+.info-cards-2 {
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+//
+// A card about a person or a thing: a head with an avatar, a name with a
+// line below it and for example a tag on the right, a text of two lines at
+// most and a foot below a line, its start shortened with an ellipsis.
+//
+.info-card-head {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    min-width: 0;
+    > .tag-label,
+    > .status-pill {
+        flex: none;
+        align-self: flex-start;
+    }
+    .avatar {
+        display: block;
+        flex: none;
+        border-radius: 50%;
+    }
+}
+.info-card-who {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+.info-card-name {
+    overflow: hidden;
+    color: $ui-text;
+    font-size: $ui-font-size-lg;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.info-card-meta {
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+}
+// Two lines at most; put the whole text into the title of the card
+.info-card-clamp {
+    display: -webkit-box;
+    flex: 1;
+    overflow: hidden;
+    color: $ui-text-body;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+a.info-card:hover .info-card-clamp,
+a.info-card:focus-visible .info-card-clamp {
+    text-decoration: underline;
+}
+.info-card-foot {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: .75rem;
+    border-top: 1px solid $ui-divider;
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+}
+.info-card-foot-start {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    min-width: 0;
+}
+.info-card-foot-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.info-card-foot-end {
+    display: flex;
+    flex: none;
+    gap: .5rem;
+    align-items: center;
 }

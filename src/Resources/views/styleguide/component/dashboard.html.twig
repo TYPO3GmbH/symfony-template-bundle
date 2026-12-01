@@ -1,5 +1,10 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
-{% block title %}Dashboard{% endblock %}
+{% block title %}Dashboard    {{ styleguide_demo('dashboard/news', {
+        title: 'List with thumbnails',
+        plain: true,
+        description: '<code>.dashboard-list-entry-image</code> puts a thumbnail at the start of an entry; <code>.dashboard-list-entry-external</code> marks a link to another site.',
+    }) }}
+{% endblock %}
 {% block page_summary %}A 12-column grid of items with titles, lists and actions for overview pages.{% endblock %}
 
 {% block content %}

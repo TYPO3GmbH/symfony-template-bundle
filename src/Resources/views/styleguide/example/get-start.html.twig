@@ -1,0 +1,147 @@
+{#
+ # The start page of get.typo3.org: the current TYPO3 versions as cards, the
+ # versions with extended support and ways to try TYPO3 online. All data comes
+ # from the provider "example/get-start".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Download TYPO3{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'dark', height: 'small', center: true, backgroundImage: asset('bundles/template/images/placeholder.png', 'template') } %}
+        <h1>Build Blazingly&nbsp;Fast, Flexible&nbsp;Websites</h1>
+        <p class="lead">
+            <a href="#download" class="btn btn-lg btn-primary">Download TYPO3</a>
+            <a href="#try-online" class="btn btn-lg btn-light">Try TYPO3</a>
+        </p>
+    {% endframe %}
+
+    {% frame with { id: 'download', center: true, title: 'Current Versions', titleSize: 3 } %}
+    {% endframe %}
+    {% frame %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-{{ versions|length }}">
+            {% for version in versions %}
+                <div class="card-group-element-item">
+                    <div class="card{{ loop.first ? ' card-inverse' }}">
+                        <div class="card-header">
+                            <h4 class="card-title">
+                                {{ version.title }}
+                                <span class="ms-2 badge rounded-pill bg-{{ version.badgeTone }} fs-6">{{ version.badge }}*</span>
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="fs-6 fst-italic pb-1">* {{ version.hint }}</p>
+                            <p>{{ version.text }}</p>
+                            <ul class="list-check">
+                                {% for feature in version.features %}<li>{{ feature }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                        <div class="card-footer">
+                            <h5>System requirements</h5>
+                            <ul class="list-info">
+                                {% for requirement in version.requirements %}<li>{{ requirement }}</li>{% endfor %}
+                            </ul>
+                            <a href="#">Detailed list of requirements</a>
+                            <hr>
+                            <h5>End of support</h5>
+                            <ul class="list-unstyled">
+                                <li>Free: <strong>{{ version.freeUntil }}</strong></li>
+                                <li>ELTS: <strong>{{ version.eltsUntil }}</strong></li>
+                            </ul>
+                            <hr>
+                            <h5>Current version</h5>
+                            <ul class="list-unstyled">
+                                <li>Version: <strong>{{ version.latest }}</strong></li>
+                                <li>Released: <strong>{{ version.released }}</strong></li>
+                            </ul>
+                            <a href="#" class="btn btn-{{ version.primary ? 'primary' : 'light' }}">Get version {{ version.major }}</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+    {% frame with { id: 'download-elts', rulerBefore: true, center: true, title: 'Past Versions with Extended Long&nbsp;Term&nbsp;Support', titleSize: 3 } %}
+        <p>With TYPO3 CMS, you made the right choice. Now benefit from a total of 7 years of support per version.</p>
+        <p>3 years of free support by the TYPO3 core team and the community.<br>4 further years of vendor support with ELTS by TYPO3 GmbH. <span class="text-danger">*</span></p>
+    {% endframe %}
+    {% frame %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-{{ eltsVersions|length }}">
+            {% for version in eltsVersions %}
+                <div class="card-group-element-item">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">{{ version.title }}</h4>
+                        </div>
+                        <div class="card-footer">
+                            <h5>Supported until</h5>
+                            <ul class="list-unstyled">
+                                <li>Free: <strong>{{ version.freeUntil }}</strong></li>
+                                <li>ELTS: <strong>{{ version.eltsUntil }} <span class="text-warning">*</span></strong></li>
+                            </ul>
+                            <hr>
+                            <h5>Current version</h5>
+                            <ul class="list-unstyled">
+                                <li>Version: <strong>{{ version.latest }}</strong></li>
+                                <li>Release date: <strong>{{ version.released }}</strong></li>
+                            </ul>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a href="#" class="btn btn-primary">Buy ELTS {{ version.major }}</a>
+                                <a href="#" class="btn btn-light">See ELTS {{ version.major }}</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endframe %}
+    {% frame with { indent: true, center: true } %}
+        <p><strong><span class="text-warning">*</span> Extended Long Term Support prolongs security and compliance support for your expired LTS version,
+            and keeps you legally compliant and up-to-date. ELTS support runs for up to 4 years per version, starting seamlessly on the day
+            official community support for a given LTS version ends.</strong></p>
+    {% endframe %}
+
+    {% frame with { id: 'try-online', color: 'lighter', indent: true, center: true, title: 'Try it online', titleSize: 3 } %}
+        <p>
+            Want to explore TYPO3 right away without installing anything? In the online demo, you can try out a full
+            TYPO3 installation, access the backend, and even make changes and see the result.
+            All changes will be reset after 30 minutes.
+        </p>
+        <p><a href="#" class="btn btn-primary btn-lg">Go to the TYPO3 online Demo</a></p>
+        <p>
+            Or, install a complete Apache / MySQL / PHP environment with a TYPO3 package remotely as a SaaS/cloud-based
+            infrastructure to get started quickly.
+        </p>
+    {% endframe %}
+    {% frame with { color: 'light' } %}
+        <div class="card-group-element card-group-element-align-center card-group-element-columns-2">
+            {% for option in tryOptions %}
+                <div class="card-group-element-item">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">{{ option.title }}</h4>
+                            <p>{{ option.text }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" class="btn btn-primary"><span class="btn-text">{{ option.action }}</span></a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+    {% frame with { color: 'primary' } %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-2">
+            <div class="card-group-element-item">
+                <p class="lead">Questions about the TYPO3 CMS?</p>
+                <a class="btn btn-dark" href="#">Ask the community at TYPO3 Talk</a>
+                <a class="btn btn-dark" href="#">Ask at Stack Overflow</a>
+            </div>
+            <div class="card-group-element-item">
+                <p class="lead">Want to contribute to this website or report feedback?</p>
+                <a class="btn btn-dark" href="#">Go to our GitHub repository</a>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

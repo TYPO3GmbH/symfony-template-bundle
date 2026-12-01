@@ -1,0 +1,56 @@
+//
+// Timer
+//
+// The time left, for example of an exam: a label and the time in figures of
+// one width. `timer.js` counts it down from `data-timer-end` (a date in ISO
+// 8601), sets `.is-ending` in the last `data-timer-warning` seconds (300)
+// and `.is-expired` at the end. In `.timer-anchor` it floats at the top of
+// the window while its place is scrolled out of sight (`.is-floating`).
+//
+.timer {
+    display: inline-flex;
+    flex-direction: column;
+    gap: .125rem;
+    line-height: 1.15;
+}
+.timer-label {
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+}
+.timer-time {
+    color: $ui-text;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.timer.is-ending .timer-time {
+    color: nth(map-get($ui-tones, "danger"), 1);
+}
+.timer.is-expired .timer-time {
+    color: $ui-text-subtle;
+}
+// Keeps the place of the timer while it floats
+.timer-anchor {
+    min-height: 2.75rem;
+}
+.timer.is-floating {
+    position: fixed;
+    z-index: $zindex-sticky;
+    top: 0;
+    left: 50%;
+    flex-direction: row;
+    gap: .5rem;
+    align-items: baseline;
+    padding: .5rem 1rem;
+    border-radius: 0 0 $ui-radius $ui-radius;
+    background: $primary;
+    box-shadow: $ui-shadow-hover;
+    transform: translateX(-50%);
+    .timer-label,
+    .timer-time {
+        color: $white;
+    }
+    &.is-ending {
+        background: nth(map-get($ui-tones, "danger"), 1);
+    }
+}

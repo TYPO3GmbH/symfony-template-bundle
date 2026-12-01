@@ -24,11 +24,10 @@ final class Status
      * @var list<array{area: string, title: string, note?: string}>
      */
     public const array OPEN = [
-        ['area' => 'Components', 'title' => 'Port the hero with people beside it from Forger', 'note' => '.hero-layout and .hero-people of "Get involved"; the example stacks them plainly for now.'],
         ['area' => 'Components', 'title' => 'Add a detail page layout and a timeline', 'note' => 'The issue example uses Bootstrap columns and a row list for the history.'],
         ['area' => 'Components', 'title' => 'Add a search field with options', 'note' => 'Search with "Include closed" as part of the field; the examples use an input group.'],
         ['area' => 'Components', 'title' => 'Status pills with icons for marks and comments', 'note' => 'Regression, good first issue, unresolved comments.'],
-        ['area' => 'Examples', 'title' => 'Check the examples against Forger in the browser', 'note' => 'Sprint board: restricted notice and the foot of the cards; system and year in review: details.'],
+        ['area' => 'Examples', 'title' => 'Check the examples against Forger in the browser', 'note' => 'Dashboard and sprint board are done; system and year in review: details.'],
         ['area' => 'Examples', 'title' => 'Add the My Work overview and reviews views'],
         ['area' => 'Documentation', 'title' => 'Document the new component classes in README.md'],
         ['area' => 'Forger', 'title' => 'Replace the own modules of Forger by the classes of the bundle', 'note' => 'Also remove its header code, the breadcrumb macro and App\\Menu\\Breadcrumb, and set breadcrumb.enabled.'],

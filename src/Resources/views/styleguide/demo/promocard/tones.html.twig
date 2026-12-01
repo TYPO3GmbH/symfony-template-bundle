@@ -1,0 +1,16 @@
+<div class="row g-3">
+    {% for item in tones %}
+        <div class="col-md-6">
+            <div class="promo-card-container h-100">
+                <div class="promo-card promo-card-{{ item.tone }}">
+                    <div class="promo-card-content">
+                        <p class="promo-card-eyebrow">{{ item.eyebrow }}</p>
+                        <h3 class="promo-card-title">{{ item.title }}</h3>
+                        <div class="promo-card-actions"><a class="btn btn-light btn-sm" href="#">Learn more</a></div>
+                    </div>
+                    <div class="promo-card-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt=""></div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

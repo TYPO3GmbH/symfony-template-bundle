@@ -1,0 +1,70 @@
+//
+// Award tile
+//
+// A badge someone earned or can earn, for example a certification: the
+// image, a title, a line about its validity and a status. Grey until it
+// is earned; `.is-active` shows it in color. Put them into `.award-tiles`:
+// as many in a row as fit, each at least 9rem wide.
+//
+.award-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.award-tile {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    align-items: center;
+    height: 100%;
+    padding: 1rem .75rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-md;
+    background: $ui-surface;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+}
+a.award-tile {
+    transition: box-shadow $ui-transition, border-color $ui-transition;
+    &:hover,
+    &:focus-visible {
+        border-color: $ui-border-strong;
+        box-shadow: $ui-shadow-hover;
+        color: inherit;
+        text-decoration: none;
+        .award-tile-title {
+            text-decoration: underline;
+        }
+    }
+}
+.award-tile-image {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+    opacity: .4;
+    filter: grayscale(100%);
+    .is-active > & {
+        opacity: 1;
+        filter: none;
+    }
+}
+.award-tile-title {
+    color: $ui-text;
+    font-size: $ui-font-size;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.award-tile-meta {
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+    line-height: 1.3;
+}
+// The status sits at the foot, the tiles of a row line up
+.award-tile > .status-pill {
+    margin-top: auto;
+}

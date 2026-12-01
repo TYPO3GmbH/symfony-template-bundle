@@ -1,0 +1,16 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Timer{% endblock %}
+{% block page_summary %}The time left, for example of an exam, counted down in the browser.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('timer/states', {
+        title: 'Running, ending, expired',
+        description: '<code>.timer</code> with <code>data-timer-end</code> (ISO 8601), a <code>.timer-label</code> and a <code>.timer-time</code>. It turns red with <code>.is-ending</code> in the last <code>data-timer-warning</code> seconds (300) and shows <code>data-timer-expired</code> at the end. Each second it sends the event <code>timer:change</code> with the seconds left.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('timer/floating', {
+        title: 'Floating at the top',
+        description: 'In a <code>.timer-anchor</code> the timer floats at the top of the window while its place is out of sight. Scroll down to see it.',
+        plain: true,
+    }) }}
+{% endblock %}

@@ -1,0 +1,152 @@
+{#
+ # The dashboard of my.typo3.org: a grid of widgets for the account, the
+ # latest orders, the membership, the certifications and the news. All data
+ # comes from the provider "example/mytypo3-dashboard".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([], {label: 'My TYPO3', url: '#'}) }}
+{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_summary %}Your profile, orders, membership and certifications at a glance.{% endblock %}
+
+{% block body %}
+    {% frame %}
+        <div class="dashboard">
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-user') }} Personal Profile</h3>
+                <div class="dashboard-item-body">
+                    <div class="account-summary">
+                        <div class="account-summary-avatar">
+                            <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="64" height="64">
+                            <span class="badge bg-primary">Partner</span>
+                        </div>
+                        <div class="account-summary-body">
+                            <p class="account-summary-name">{{ account.name }}</p>
+                            <p class="account-summary-meta">{{ account.username }}</p>
+                        </div>
+                    </div>
+                    <p>{{ account.text }}</p>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-cart') }} Orders</h3>
+                <div class="dashboard-item-body">
+                    <div class="dashboard-list">
+                        {% for order in orders %}
+                            <a class="dashboard-list-entry" href="#" title="View {{ order.number }}">
+                                <div class="dashboard-list-entry-title">
+                                    <strong>{{ order.date }}</strong>
+                                    <br><small>{{ order.number }}</small>
+                                </div>
+                                <div class="dashboard-list-entry-summary text-end">
+                                    &euro;{{ (order.cents / 100)|number_format(2) }}
+                                    <br><small>{{ order.items }} Item{{ order.items > 1 ? 's' }}</small>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                    <p><a href="#">{{ moreOrders }} more orders</a></p>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a href="#" class="dashboard-item-footer-link">Manage Orders</a>
+                    <a href="#" class="dashboard-item-footer-link">Discount Codes</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-brand-typo3') }} Association Membership</h3>
+                <div class="dashboard-item-body">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="{{ asset(membership.badge, 'template') }}" alt="{{ membership.label }}" width="96" height="96">
+                        <span class="status-pill status-pill-{{ membership.unpaid ? 'danger' : 'success' }}">{{ membership.unpaid ? 'Unpaid' : 'Active' }}</span>
+                    </div>
+                    <p>Thank you for supporting the TYPO3 Project. Contributions &amp; memberships help to improve the TYPO3 Ecosystem.</p>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a href="#" class="dashboard-item-footer-link">Manage Membership</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-house') }} Addresses</h3>
+                <div class="dashboard-item-body">
+                    <div class="dashboard-list">
+                        {% for address in addresses %}
+                            <a class="dashboard-list-entry" href="#">
+                                <span class="dashboard-list-entry-title">{{ address }}</span>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a href="#" class="dashboard-item-footer-link">Manage Addresses</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-xl-8">
+                <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
+                <div class="dashboard-item-body">
+                    <p>Prove your TYPO3 expertise with official certifications. Purchase exams directly here and showcase your certification on typo3.org.</p>
+                    <ul class="award-tiles">
+                        {% for certificate in certificates %}
+                            <li>
+                                <a class="award-tile{{ certificate.active ? ' is-active' }}" href="#">
+                                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
+                                    <span class="award-tile-title">{{ certificate.title }}</span>
+                                    {% if certificate.meta %}<span class="award-tile-meta">{{ certificate.meta }}</span>{% endif %}
+                                    <span class="status-pill status-pill-{{ certificate.active ? 'success' : 'neutral' }} is-plain">{{ certificate.active ? 'Active' : (certificate.meta ? 'Expired' : 'Not taken') }}</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a class="dashboard-item-footer-link" href="#">Certification overview</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-12 dashboard-span-xl-4">
+                <h3 class="dashboard-item-title">{{ icon('actions-rss') }} News</h3>
+                <div class="dashboard-item-body">
+                    <div class="dashboard-list">
+                        {% for article in articles %}
+                            <a href="#" class="dashboard-list-entry{{ article.external ? ' dashboard-list-entry-external' }}" title="{{ article.title }}">
+                                <div class="dashboard-list-entry-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="" width="80" height="60"></div>
+                                <div class="dashboard-list-entry-content">
+                                    <small class="text-muted">{{ article.date }}</small><br>
+                                    {{ article.title }}
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-xl-12">
+                <div class="dashboard-item-body">
+                    <div class="promo-card-container">
+                        <div class="promo-card promo-card-primary">
+                            <div class="promo-card-content">
+                                <p class="promo-card-eyebrow">{{ promo.eyebrow }}</p>
+                                <h3 class="promo-card-title">{{ promo.title }}</h3>
+                                <p class="promo-card-subline">{{ promo.subline }}</p>
+                                <p class="promo-card-text">{{ promo.text }}</p>
+                                <div class="promo-card-actions">
+                                    <a href="#" class="btn btn-light">{{ promo.action }}</a>
+                                </div>
+                            </div>
+                            <div class="promo-card-image">
+                                <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Action banner{% endblock %}
+{% block page_summary %}A wide invitation below a section: an icon, a line of text and an action on the right.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('actionbanner/default', {
+        title: 'Invitation',
+        description: '<code>.action-banner</code> with <code>.action-banner-icon</code>, <code>.action-banner-text</code> (a bold start in <code>strong</code>) and <code>.action-banner-action</code>. The action moves below the text when there is no room. As a link its border takes the primary color on hover.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('actionbanner/tones', {
+        title: 'Tones',
+        description: '<code>.action-banner-&lt;tone&gt;</code> tints it in a tone of <code>$ui-tones</code>: neutral, info, teal, success, warning, orange, danger, purple, dark.',
+        plain: true,
+    }) }}
+{% endblock %}

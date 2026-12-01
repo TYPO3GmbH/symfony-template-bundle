@@ -1,0 +1,100 @@
+{#
+ # One step of a running exam: the category with its counters and the timer,
+ # the progress of the whole exam, a card per question with its answers and
+ # the pager between the categories. All data comes from the provider
+ # "example/exam-examination".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Exams', url: '#'}], {label: 'Examination', url: '#'}) }}
+{% endblock %}
+{% block page_title %}{{ category.name }}{% endblock %}
+{% block page_summary %}{{ category.exam }}{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'lighter' } %}
+        <div class="row justify-content-between">
+            <div class="col-auto">
+                <h2 class="mb-0">{{ category.name }}</h2>
+                <p class="mb-0">{{ category.exam }}</p>
+            </div>
+            <div class="col-auto">
+                <div class="row mt-3 mt-md-0">
+                    <div class="col-auto">
+                        Current Category<br>
+                        <strong class="fs-5">{{ step }} of {{ totalSteps }}</strong>
+                    </div>
+                    <div class="col-auto">
+                        Questions answered<br>
+                        <strong class="fs-5">{{ answered }} of {{ inStep }}</strong>
+                    </div>
+                    <div class="col-auto">
+                        <div class="timer-anchor">
+                            <div class="timer" data-timer-end="{{ timerEnd }}" data-timer-warning="300">
+                                <span class="timer-label">Time left</span>
+                                <span class="timer-time">{{ timer }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="progress position-relative">
+                    <div class="progress-bar progress-bar-striped bg-primary" role="progressbar" style="width: {{ progress.answered / progress.total * 100 }}%" aria-valuenow="{{ progress.answered }}" aria-valuemin="0" aria-valuemax="{{ progress.total }}"></div>
+                    <div class="progress-text">
+                        <div class="progress-text-inner">Total exam progress: {{ progress.answered }} of {{ progress.total }} questions answered</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <form action="#" method="post">
+            {% for question in questions %}
+                <div class="card card-hassidebar mb-4">
+                    <div class="card-sidebar card-sidebar-{{ question.checked is empty ? 'secondary' : 'success' }}">
+                        <span>Question {{ question.number }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ question.text }}</h3>
+                        <p class="text-muted">{{ question.hint }}</p>
+                        <ul class="list-bubble list-bubble-alpha">
+                            {% for answer in question.answers %}
+                                <li>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="q{{ question.number }}-a{{ loop.index }}" name="q{{ question.number }}[]"{{ (loop.index0 in question.checked) ? ' checked' }}>
+                                        <label class="form-check-label" for="q{{ question.number }}-a{{ loop.index }}">{{ answer }}</label>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </form>
+
+        <div class="d-md-flex justify-content-md-between">
+            <nav aria-label="Categories">
+                <ul class="pagination">
+                    <li class="page-item"><a class="page-link" href="#">Previous category</a></li>
+                    {% for i in 1..totalSteps %}
+                        <li class="page-item{{ i == step ? ' active' }}"><a class="page-link" href="#">{{ i }}</a></li>
+                    {% endfor %}
+                    <li class="page-item"><a class="page-link" href="#">Next category</a></li>
+                </ul>
+            </nav>
+            <nav aria-label="Finish">
+                <ul class="pagination">
+                    <li class="page-item"><a class="page-link" href="#">Questions with missing answers</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Finalize</a></li>
+                </ul>
+            </nav>
+        </div>
+    {% endframe %}
+{% endblock %}

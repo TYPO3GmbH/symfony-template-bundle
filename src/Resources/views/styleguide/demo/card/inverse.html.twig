@@ -1,0 +1,11 @@
+<div class="card-group-element card-group-element-align-left card-group-element-columns-3">
+    {% for version in [{title: 'TYPO3 14 LTS', inverse: true}, {title: 'TYPO3 13 LTS', inverse: false}, {title: 'TYPO3 12 LTS', inverse: false}] %}
+        <div class="card-group-element-item">
+            <div class="card{{ version.inverse ? ' card-inverse' }}">
+                <div class="card-header"><h4 class="card-title">{{ version.title }}</h4></div>
+                <div class="card-body"><p>Long-term support with bug fixes and security updates.</p></div>
+                <div class="card-footer"><a class="btn {{ version.inverse ? 'btn-primary' : 'btn-light' }}" href="#">Get it</a></div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

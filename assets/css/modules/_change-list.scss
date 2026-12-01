@@ -1,0 +1,43 @@
+//
+// Change list
+//
+// The changes of a release, one per line: the type as a tag label, the
+// subject and the short hash of the commit in a monospace font.
+//
+.change-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-md;
+    background: $ui-surface;
+}
+.change-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    align-items: baseline;
+    padding: .625rem 1rem;
+    & + & {
+        border-top: 1px solid $ui-divider;
+    }
+    > .tag-label {
+        flex: none;
+        min-width: 5.5rem;
+        text-align: center;
+    }
+}
+.change-list-subject {
+    flex: 1 1 20rem;
+    min-width: 0;
+    color: $ui-text;
+}
+.change-list-hash {
+    flex: none;
+    color: $ui-text-subtle;
+    font-family: $font-family-monospace;
+    font-size: $ui-font-size-sm;
+    @at-root a#{&} {
+        color: inherit;
+    }
+}

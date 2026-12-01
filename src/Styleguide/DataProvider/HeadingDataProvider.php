@@ -37,6 +37,7 @@ final class HeadingDataProvider implements DemoDataProviderInterface
             'hero' => [
                 'title' => 'Get involved in TYPO3',
                 'lead' => 'Find an issue to work on, review a change or join a sprint.',
+                'people' => ['Jane Doe', 'Lukas Berger', 'Mira Svensson', 'Tomas Novak', 'Aiko Tanaka', 'Noor Haddad', 'Priya Nair', 'Felix Wagner', 'Camille Laurent'],
             ],
         ];
     }

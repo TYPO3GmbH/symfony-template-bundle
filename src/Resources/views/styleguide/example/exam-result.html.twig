@@ -1,0 +1,97 @@
+{#
+ # The page of a passed exam: status and date, the message, the result as
+ # three key figures and a tile per category, and the checklist of NDA, rules
+ # and address. All data comes from the provider "example/exam-result".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Your Exam{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'My Exams', url: '#'}], {label: 'Exam', url: '#'}) }}
+{% endblock %}
+{% block page_title %}{{ exam.name }}{% endblock %}
+{% block page_actions %}<a class="btn btn-default" href="#">{{ icon('actions-arrow-left-alt') }} Back to my exams</a>{% endblock %}
+{% block page_summary %}{{ exam.place }}{% endblock %}
+
+{% block body %}
+    {% frame %}
+        <div class="row justify-content-between align-items-end">
+            <div class="col-auto">
+                <h2 class="mb-0">{{ exam.message }}</h2>
+            </div>
+            <div class="col-auto">
+                <div class="row">
+                    <div class="col-auto">
+                        <small class="text-muted">Status</small><br>
+                        <span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span>
+                    </div>
+                    <div class="col-auto">
+                        <small class="text-muted">Date</small><br>
+                        <strong>{{ exam.date }}</strong><br>
+                        {{ exam.relative }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame with { rulerAfter: true } %}
+        <h3 class="text-center">Results</h3>
+        <div class="stat-tiles mt-3 mb-5">
+            <div class="stat-tile">
+                <span class="stat-tile-label">Total questions</span>
+                <span class="stat-tile-value">{{ result.total }}</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-tile-label">Required correct questions</span>
+                <span class="stat-tile-value">{{ result.required }}</span>
+                <span class="stat-tile-note">{{ (result.required / result.total * 100)|round }}%</span>
+            </div>
+            <div class="stat-tile">
+                <span class="stat-tile-label">Correct questions</span>
+                <span class="stat-tile-value">{{ result.correct }}</span>
+                <span class="stat-tile-note">{{ (result.correct / result.total * 100)|round }}%</span>
+            </div>
+        </div>
+
+        <h4 class="text-center mb-3">Categories</h4>
+        <div class="dashboard justify-content-center">
+            {% for category in result.categories %}
+                {% set percent = (category.correct / category.total * 100)|round %}
+                <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-4">
+                    <div class="dashboard-item-body">
+                        <ol class="bar-rows">
+                            <li class="bar-row">
+                                <span class="bar-row-name"><span>{{ category.name }}</span></span>
+                                <span class="bar-row-track" aria-hidden="true"><span style="width: {{ percent }}%"></span></span>
+                                <span class="bar-row-count">{{ percent }}%</span>
+                            </li>
+                        </ol>
+                        <span class="meter{{ percent < 75 ? ' text-warning' }} mt-2" role="img" aria-label="{{ percent }} percent"><span style="width: {{ percent }}%"></span></span>
+                    </div>
+                    <div class="dashboard-item-footer text-center">
+                        {{ category.correct }} out of {{ category.total }} correct
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <div class="dashboard">
+            {% for check in checks %}
+                <div class="dashboard-item dashboard-item-severity-{{ check.ok ? 'success' : 'danger' }} dashboard-span-base-12 dashboard-span-md-4">
+                    <h3 class="dashboard-item-title">
+                        {{ icon(check.ok ? 'actions-check-circle-alt' : 'actions-exclamation-circle-alt') }}
+                        {{ check.title }}
+                    </h3>
+                    <div class="dashboard-item-body">{{ check.text|nl2br }}</div>
+                    <div class="dashboard-item-footer">
+                        <a href="#" class="dashboard-item-footer-link">{{ check.link }}</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endframe %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{#
+ # The release notes of one TYPO3 release on get.typo3.org: a hero with a
+ # version selector, the notes with news and upgrading hints and the list of
+ # changes. All data comes from the provider "example/get-releasenotes".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Release Notes {{ current.release }}{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'dark', height: 'small', center: true } %}
+        <h1>TYPO3 {{ current.release }}</h1>
+        <p class="lead">Release Notes</p>
+    {% endframe %}
+
+    {% frame with { color: 'lighter', size: 'small' } %}
+        <form action="#">
+            <div class="row">
+                <div class="col-sm-auto">
+                    <div class="input-group">
+                        <span class="input-group-text">TYPO3 {{ current.release }}</span>
+                        <select class="form-control form-select" aria-label="Choose a different version">
+                            <option>Choose a different version</option>
+                            {% for version in versions %}
+                                <option value="{{ version }}">{{ version }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </form>
+    {% endframe %}
+
+    {% frame with { title: 'Release Notes for TYPO3 CMS ' ~ current.release } %}
+        <p>{{ current.text }}</p>
+        <p><a href="#" class="btn btn-primary">Download TYPO3 {{ current.release }}</a></p>
+    {% endframe %}
+
+    {% frame with { color: 'lighter', title: 'News' } %}
+        <p>{{ news }}</p>
+    {% endframe %}
+
+    {% frame with { title: 'Upgrading' } %}
+        <p>{{ upgrading }}</p>
+    {% endframe %}
+
+    {% frame with { color: 'lighter', title: 'Changes' } %}
+        <ul class="change-list">
+            {% for change in changes %}
+                <li class="change-list-item">
+                    <span class="tag-label tag-label-{{ change.type }}">{{ change.type|capitalize }}</span>
+                    <span class="change-list-subject">{{ change.subject }}</span>
+                    <code class="change-list-hash">{{ change.hash }}</code>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endframe %}
+{% endblock %}

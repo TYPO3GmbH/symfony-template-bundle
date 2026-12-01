@@ -1,0 +1,177 @@
+{#
+ # The start page of the exam platform: the exams that are current or
+ # upcoming, what can be scheduled with the bundle or a single access, the
+ # next on-site events and the certifications of the person. All data comes
+ # from the provider "example/exam-dashboard".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([], {label: 'Exams', url: '#'}) }}
+{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_actions %}<a class="btn btn-default" href="#">{{ icon('actions-graduation-cap') }} My exams</a>{% endblock %}
+{% block page_summary %}Your exams, what you can schedule next and your certifications.{% endblock %}
+
+{% block body %}
+    {% frame %}
+        <div class="dashboard">
+            {% for group in groups %}
+                <div class="dashboard-item dashboard-span-base-12">
+                    <h3 class="dashboard-item-title">
+                        {{ icon('actions-graduation-cap') }}
+                        {{ group.title }}
+                    </h3>
+                    <div class="dashboard-item-body">
+                        <div class="dashboard-actions">
+                            {% for exam in group.exams %}
+                                <div class="dashboard-actions-entry">
+                                    <div class="dashboard-actions-entry-icon">
+                                        {{ icon('actions-graduation-cap') }}
+                                    </div>
+                                    <div class="dashboard-actions-entry-content">
+                                        <a href="#"><strong>{{ exam.title }}{% if exam.mock %} [MOCK]{% endif %}</strong></a>
+                                        <br><small>{{ exam.place }}</small>
+                                        <br>{{ exam.date }}
+                                        <br><small>{{ exam.relative }}</small>
+                                    </div>
+                                    <div class="dashboard-actions-entry-actions">
+                                        {% if exam.action %}
+                                            <a class="datatable-action datatable-action-{{ exam.action.tone }}" href="#">
+                                                <span class="datatable-action-label">{{ exam.action.label }}</span>
+                                            </a>
+                                        {% else %}
+                                            <span class="badge badge-{{ exam.status.tone }}">{{ exam.status.label }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6">
+                <h3 class="dashboard-item-title">
+                    {{ icon('actions-book') }}
+                    Schedule an exam
+                </h3>
+                <div class="dashboard-item-body">
+                    <p>You have access to the following certifications. Schedule your exam now, for online or an on-location event.</p>
+                    <div class="dashboard-actions">
+                        <div class="dashboard-actions-entry">
+                            <div class="dashboard-actions-entry-icon">
+                                {{ icon('actions-graduation-cap') }}
+                            </div>
+                            <div class="dashboard-actions-entry-content">
+                                <strong>{{ schedule.bundle.title }}</strong><br>
+                                <small class="text-muted">Bundle properties</small>
+                                <ul class="mb-0 pt-1">
+                                    <li>Used online exams: <strong>{{ schedule.bundle.usedOnline }} of {{ schedule.bundle.maxOnline }}</strong></li>
+                                    <li>Available certifications: <strong>{{ schedule.bundle.available }}</strong></li>
+                                    <li>Passed exam: <strong>{{ schedule.bundle.passed }}</strong></li>
+                                </ul>
+                                <div class="pt-2">
+                                    <span class="badge badge-{{ schedule.bundle.validityTone }}">Valid until: <strong>{{ schedule.bundle.validUntil }}</strong></span>
+                                </div>
+                                <small class="d-block pt-2 text-muted">When scheduling, you can choose the certification type in the next step.</small>
+                            </div>
+                            <div class="dashboard-actions-entry-actions">
+                                <a class="datatable-action datatable-action-primary" href="#">
+                                    <span class="datatable-action-label">Schedule</span>
+                                </a>
+                            </div>
+                        </div>
+                        {% for access in schedule.accesses %}
+                            <div class="dashboard-actions-entry">
+                                <div class="dashboard-actions-entry-icon">
+                                    {{ icon('actions-graduation-cap') }}
+                                </div>
+                                <div class="dashboard-actions-entry-content">
+                                    <strong>{{ access.title }}</strong><br>
+                                    <small>Single certification purchase</small><br>
+                                    <div class="pt-1">
+                                        <span class="badge badge-{{ access.validityTone }}">Valid until: <strong>{{ access.validUntil }}</strong></span>
+                                    </div>
+                                    {% if access.blocked %}
+                                        <small class="d-block pt-2 text-muted">Scheduling is currently unavailable because a certification process for this type is already in progress.</small>
+                                    {% endif %}
+                                </div>
+                                <div class="dashboard-actions-entry-actions">
+                                    {% if access.blocked %}
+                                        <button class="datatable-action disabled" disabled type="button"><span class="datatable-action-label">Schedule</span></button>
+                                    {% else %}
+                                        <a class="datatable-action datatable-action-primary" href="#"><span class="datatable-action-label">Schedule</span></a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a class="dashboard-item-footer-link" href="#">Purchase exam access</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12 dashboard-span-md-6">
+                <h3 class="dashboard-item-title">
+                    {{ icon('actions-calendar') }}
+                    Upcoming On-Site Events
+                </h3>
+                <div class="dashboard-item-body">
+                    <p>The next TYPO3 events with on-site certification opportunities.</p>
+                    <div class="dashboard-actions">
+                        {% for event in events %}
+                            <div class="dashboard-actions-entry">
+                                <div class="dashboard-actions-entry-icon">
+                                    {{ icon('actions-calendar') }}
+                                </div>
+                                <div class="dashboard-actions-entry-content">
+                                    <a class="link-underline-notice" href="#"><strong>{{ event.title }}</strong></a>
+                                    <span class="d-block mb-1 fw-bold">{{ event.date }}</span>
+                                    <small class="text-muted">{{ event.address|nl2br }}</small><br>
+                                    <span class="badge badge-{{ event.badge.tone }}">{{ event.badge.label }}</span>
+                                </div>
+                                <div class="dashboard-actions-entry-actions">
+                                    <a class="datatable-action datatable-action-tertiary" href="#">
+                                        <span class="datatable-action-label">Show more details</span>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="dashboard-item-footer">
+                    <a class="dashboard-item-footer-link" href="#">See all upcoming events</a>
+                </div>
+            </div>
+
+            <div class="dashboard-item dashboard-span-base-12">
+                <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
+                <div class="dashboard-item-body">
+                    <ul class="award-tiles">
+                        {% for certification in certifications %}
+                            <li>
+                                <div class="award-tile{{ certification.state == 'active' ? ' is-active' }}">
+                                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certification.type ~ '.svg', 'template') }}" alt="">
+                                    <span class="award-tile-title">{{ certification.title }}</span>
+                                    {% if certification.state == 'active' %}
+                                        <span class="award-tile-meta">Valid until {{ certification.date }}</span>
+                                        <span class="status-pill status-pill-success is-plain">Active</span>
+                                    {% elseif certification.state == 'expired' %}
+                                        <span class="award-tile-meta">Expired on {{ certification.date }}</span>
+                                        <span class="status-pill status-pill-neutral is-plain">Expired</span>
+                                    {% else %}
+                                        <span class="status-pill status-pill-neutral is-plain">Not certified yet</span>
+                                    {% endif %}
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

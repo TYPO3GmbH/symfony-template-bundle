@@ -236,6 +236,21 @@ $card-link-hover-color: $link-hover-color !default;
         margin-bottom: 0;
     }
 }
+// Facts on the right of the title, for example a runtime and a status: small,
+// muted, one per line
+.card-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    align-items: flex-end;
+    color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+    text-align: right;
+    @include media-breakpoint-down('sm') {
+        align-items: flex-start;
+        text-align: left;
+    }
+}
 .card-header-actions {
     flex-shrink: 0;
     display: flex;
@@ -428,5 +443,44 @@ $card-link-hover-color: $link-hover-color !default;
     }
     @include media-breakpoint-up('xl') {
         grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+
+//
+// Inverse
+//
+// A dark card that stands out among light ones, for example the recommended
+// one of a group. Links and lists inside take its light text color.
+//
+.card.card-inverse {
+    --bs-card-bg: #{$secondary};
+    --bs-card-color: #{$white};
+    --bs-card-border-color: #{$secondary};
+    --bs-card-cap-bg: transparent;
+    --frame-link-color: #{$white};
+    --frame-link-hover-color: #{$white};
+    color: $white;
+    .card-header,
+    .card-footer {
+        border-color: rgba($white, .15);
+    }
+    .card-title,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        color: $white;
+    }
+    hr {
+        border-color: rgba($white, .25);
+        opacity: 1;
+    }
+    .text-muted {
+        color: $white !important;
+    }
+    a:not([class]) {
+        color: $white;
     }
 }

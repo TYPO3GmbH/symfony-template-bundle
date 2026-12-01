@@ -37,9 +37,31 @@ h6 {
     color: inherit !important;
     opacity: .5;
 }
-.page-main p a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action),
-.modal-body a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action),
-.dashboard-item-body a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action) {
+// Links that are a component of their own, like a button or a tile, keep
+// their look: the underlined text links skip them.
+$text-link-exclude: (
+    "btn",
+    "dropdown-item",
+    "page-link",
+    "card-footer-link",
+    "dashboard-item-footer-link",
+    "datatable-action",
+    "action-banner",
+    "award-tile",
+    "chip",
+    "info-card",
+    "link-tile",
+    "panel-card-action",
+    "row-list-item",
+    "stat-tile"
+);
+$text-link-not: "";
+@each $class in $text-link-exclude {
+    $text-link-not: "#{$text-link-not}:not(.#{$class})";
+}
+.page-main p a#{$text-link-not},
+.modal-body a#{$text-link-not},
+.dashboard-item-body a#{$text-link-not} {
     text-decoration-line: underline;
     text-decoration-color: $primary;
     text-decoration-thickness: 2px;
@@ -52,7 +74,7 @@ h6 {
         text-decoration-color: currentColor;
     }
 }
-.page-main .frame[class*="frame-background-"] p a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action):not(.card *) {
+.page-main .frame[class*="frame-background-"] p a#{$text-link-not}:not(.card *) {
     color: var(--frame-link-color);
     text-decoration-line: underline;
     text-decoration-color: var(--frame-link-decoration-color);
@@ -63,8 +85,8 @@ h6 {
         text-decoration-color: var(--frame-link-decoration-hover-color);
     }
 }
-.page-main .frame[class*="frame-background-"] .card-inverse p a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action),
-.page-main .card-inverse p a:not(.btn):not(.dropdown-item):not(.page-link):not(.card-footer-link):not(.dashboard-item-footer-link):not(.datatable-action) {
+.page-main .frame[class*="frame-background-"] .card-inverse p a#{$text-link-not},
+.page-main .card-inverse p a#{$text-link-not} {
     color: $white;
     text-decoration-color: $white;
     border-bottom: 0;

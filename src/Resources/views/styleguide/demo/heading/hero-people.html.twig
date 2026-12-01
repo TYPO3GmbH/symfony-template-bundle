@@ -1,0 +1,20 @@
+<section class="hero-layout">
+    <div class="hero">
+        <h1 class="hero-title">{{ hero.title }}</h1>
+        <p class="hero-lead">{{ hero.lead }}</p>
+        <p class="hero-actions"><a class="btn btn-primary" href="#">Find a task</a></p>
+    </div>
+    <figure class="hero-people">
+        <ul class="hero-people-faces">
+            {% for name in hero.people %}
+                <li class="hero-face hero-face-{{ loop.index }}">
+                    <a href="#" title="{{ name }}">
+                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" alt="" width="128" height="128">
+                        <span class="visually-hidden">{{ name }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        <figcaption>The people behind the last merges</figcaption>
+    </figure>
+</section>

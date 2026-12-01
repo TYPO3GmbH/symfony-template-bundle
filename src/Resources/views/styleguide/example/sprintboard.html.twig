@@ -17,10 +17,7 @@
                 <h1 class="page-intro-title">
                     {{ board.title }}
                     {% if board.restricted %}
-                        <span class="notice notice-warning is-compact is-inline" title="Only {{ board.members }} people, the managers and the admins see this board.">
-                            <span class="notice-icon" aria-hidden="true">{{ icon('actions-lock') }}</span>
-                            <span class="notice-body">Restricted</span>
-                        </span>
+                        <span class="status-pill status-pill-warning" title="Only {{ board.members }} people, the managers and the admins see this board.">{{ icon('actions-lock') }} Restricted</span>
                     {% endif %}
                 </h1>
                 <div class="page-intro-actions">
@@ -82,8 +79,8 @@
                                     <article class="kanban-card">
                                         <p class="kanban-card-head">
                                             <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
-                                            <span>#{{ card.id }}</span>
-                                            <span title="Category">{{ card.category }}</span>
+                                            <span class="kanban-card-id">#{{ card.id }}</span>
+                                            <span class="kanban-card-category" title="Category">{{ card.category }}</span>
                                         </p>
                                         <h3 class="kanban-card-title"><a href="#" title="{{ card.subject }}">{{ card.subject }}</a></h3>
                                         <p class="kanban-card-meta">
@@ -96,13 +93,11 @@
                                             {% endif %}
                                         </p>
                                         {% if card.change %}
-                                            <a class="kanban-card-foot" href="#" title="Change {{ card.change.id }}">
-                                                <span><span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span> {{ card.change.state }}</span>
-                                                <span class="status-pills">
-                                                    <span class="status-pill status-pill-{{ card.change.cr_tone }} is-plain is-fixed" title="Code review">CR {{ card.change.cr }}</span>
-                                                    <span class="status-pill status-pill-{{ card.change.v_tone }} is-plain is-fixed" title="Verified">V {{ card.change.v }}</span>
-                                                </span>
-                                                <span>{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}{% if card.change.branch != 'main' %} &middot; {{ card.change.branch }}{% endif %}</span>
+                                            <a class="kanban-card-strip" href="#" title="Change {{ card.change.id }}">
+                                                <span class="kanban-card-strip-state"><span class="legend-swatch segment-{{ card.change.color }}" aria-hidden="true"></span>{{ card.change.state }}</span>
+                                                <span class="status-pill status-pill-{{ card.change.cr_tone }} is-plain is-fixed" title="Code review">CR {{ card.change.cr }}</span>
+                                                <span class="status-pill status-pill-{{ card.change.v_tone }} is-plain is-fixed" title="Verified">V {{ card.change.v }}</span>
+                                                <span class="kanban-card-strip-id">{{ icon('actions-code-pull-request') }} Change {{ card.change.id }}{% if card.change.branch != 'main' %} &middot; {{ card.change.branch }}{% endif %}</span>
                                             </a>
                                         {% endif %}
                                     </article>

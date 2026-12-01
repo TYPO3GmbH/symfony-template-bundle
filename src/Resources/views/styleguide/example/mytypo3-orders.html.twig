@@ -1,0 +1,103 @@
+{#
+ # The order list of my.typo3.org: a card with a filter in its header, a
+ # datatable of orders with items and invoice downloads, and the pagination
+ # in the footer. All data comes from the provider "example/mytypo3-orders".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Orders{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([], {label: 'My TYPO3', url: '#'}) }}
+{% endblock %}
+{% block page_title %}Orders{% endblock %}
+{% block page_summary %}Everything you ordered, with its invoices.{% endblock %}
+
+{% block body %}
+    {% frame %}
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-bar">
+                    <div class="card-header-form">
+                        <form name="filter" method="get" novalidate="novalidate">
+                            <div class="form-group">
+                                <input type="search" name="filter[search]" class="form-control" placeholder="{{ filter.placeholder }}" aria-label="{{ filter.placeholder }}">
+                            </div>
+                            <div class="form-group">
+                                <select name="filter[year]" class="form-select" aria-label="Year">
+                                    <option selected>All years</option>
+                                    {% for year in filter.years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="datatable">
+                <table class="datatable-table">
+                    <thead>
+                        <tr>
+                            <th data-type="title">Date</th>
+                            <th>Amount</th>
+                            <th>Items</th>
+                            <th>Invoices</th>
+                            <th data-type="actions"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                            <tr>
+                                <th data-type="title">
+                                    {{ order.date }}<br>
+                                    {% if order.link %}<a class="datatable-link-highlight" href="{{ order.link }}">{{ order.number }}</a>{% else %}{{ order.number }}{% endif %}
+                                </th>
+                                <td data-type="number">&euro;{{ (order.cents / 100)|number_format(2) }}</td>
+                                <td>
+                                    <ul class="list-unstyled mb-0">
+                                        {% for item in order.items %}
+                                            <li><span class="badge badge-primary">{{ item[0] }}x</span> {{ item[1] }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td>
+                                    <ul class="list-unstyled mb-0">
+                                        {% for invoice in order.invoices %}
+                                            <li><a href="#">{{ icon('actions-download') }} {{ invoice[0] }} ({{ invoice[1] }})</a></li>
+                                        {% endfor %}
+                                    </ul>
+                                </td>
+                                <td data-type="actions" data-label="Actions">
+                                    {% if order.link %}
+                                        <a class="datatable-action" title="View" href="{{ order.link }}">
+                                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
+                                            <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer">
+                <nav class="pagination-section" aria-label="Pages">
+                    <p class="pagination-count"><strong>{{ total }}</strong> orders</p>
+                    <ul class="pagination">
+                        <li class="page-item disabled"><a class="page-link" href="#" aria-label="Previous">{{ icon('actions-arrow-left') }}</a></li>
+                        {% for page in 1..3 %}
+                            <li class="page-item{{ page == pages.current ? ' active' }}">
+                                {% if page == pages.current %}<span class="page-link">{{ page }}</span>{% else %}<a class="page-link" href="#">{{ page }}</a>{% endif %}
+                            </li>
+                        {% endfor %}
+                        <li class="page-item disabled page-gap"><span class="page-link">&hellip;</span></li>
+                        <li class="page-item page-edge"><a class="page-link" href="#">{{ pages.last }}</a></li>
+                        <li class="page-item"><a class="page-link" href="#" aria-label="Next">{{ icon('actions-arrow-right') }}</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

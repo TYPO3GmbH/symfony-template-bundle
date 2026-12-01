@@ -1,0 +1,81 @@
+{#
+ # The list of all releases of one TYPO3 version on get.typo3.org. Security
+ # releases are marked in the table. All data comes from the provider
+ # "example/get-releases".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}List of releases for TYPO3 v{{ current.major }}{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'dark', height: 'small', center: true } %}
+        <h1>{{ current.title }}</h1>
+        <p class="lead">{{ current.subtitle }}</p>
+    {% endframe %}
+
+    {% frame with { color: 'lighter', size: 'small' } %}
+        <form action="#">
+            <div class="row">
+                <div class="col-sm-auto">
+                    <div class="input-group">
+                        <span class="input-group-text">{{ current.title }}</span>
+                        <select class="form-control form-select" aria-label="Choose a different version">
+                            <option>Choose a different version</option>
+                            {% for version in activeVersions %}
+                                <option value="{{ version.version }}">{{ version.title }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                
+            </div>
+        </form>
+    {% endframe %}
+
+    {% frame with { id: 'releases-list', title: 'List of releases for ' ~ current.title } %}
+        <div class="card">
+            <div class="datatable">
+                <table class="datatable-table">
+                    <thead>
+                        <tr>
+                            <th>Version</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for release in releases %}
+                            <tr{% if release.type == 'security' %} class="datatable-severity-danger"{% endif %}>
+                                <th data-type="title">{{ release.version }}</th>
+                                <td>{{ release.date }}</td>
+                                <td>{{ release.type }}</td>
+                                <td data-type="actions">
+                                    <a class="datatable-action" title="Release Notes" href="#">
+                                        <span class="datatable-action-label">Release Notes</span>
+                                    </a>
+                                    <a class="datatable-action" title="Download" href="#">
+                                        <span class="datatable-action-label">Download</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame with { color: 'primary' } %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-2">
+            <div class="card-group-element-item">
+                <p class="lead">Questions about the TYPO3 CMS?</p>
+                <a class="btn btn-dark" href="#">Ask the community at TYPO3 Talk</a>
+                <a class="btn btn-dark" href="#">Ask at Stack Overflow</a>
+            </div>
+            <div class="card-group-element-item">
+                <p class="lead">Want to contribute to this website or report feedback?</p>
+                <a class="btn btn-dark" href="#">Go to our GitHub repository</a>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

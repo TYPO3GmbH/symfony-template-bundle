@@ -1,0 +1,92 @@
+//
+// Promo card
+//
+// An offer on a dark ground, for example in a dashboard: an eyebrow, a
+// title, a subline, a text, actions and an image. The image moves beside
+// the text when the card is wider than 34rem (container query).
+// `.promo-card-<tone>` takes another ground: dark, primary, info.
+//
+.promo-card-container {
+    container: promo-card / inline-size;
+}
+.promo-card {
+    --promo-card-background: #{$secondary};
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+    border-radius: $ui-radius-lg;
+    background: var(--promo-card-background);
+    color: $white;
+    @container promo-card (min-width: 34rem) {
+        grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+        align-items: stretch;
+    }
+}
+.promo-card-dark {
+    --promo-card-background: #243746;
+}
+.promo-card-primary {
+    --promo-card-background: #{shade-color($primary, 25%)};
+}
+.promo-card-info {
+    --promo-card-background: #{nth(map-get($ui-tones, "info"), 1)};
+}
+.promo-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 1.5rem;
+}
+.promo-card-eyebrow {
+    margin: 0 0 .25rem;
+    color: rgba($white, .75);
+    font-size: $ui-font-size-sm;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.promo-card-title {
+    margin: 0 0 .5rem;
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.promo-card-subline {
+    margin: 0 0 .75rem;
+    font-weight: 700;
+}
+.promo-card-text {
+    margin: 0 0 1rem;
+    color: rgba($white, .9);
+}
+.promo-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: auto;
+    padding-top: .5rem;
+}
+.promo-card-image {
+    min-width: 0;
+    height: 10rem;
+    padding: 0 1.5rem 1.5rem;
+    @container promo-card (min-width: 34rem) {
+        height: auto;
+        min-height: 12rem;
+        padding: 1rem 1rem 1rem 0;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: $ui-radius;
+        object-fit: cover;
+    }
+    // An image with text up to its edges, like an infographic, is not cut
+    &.is-contained img {
+        object-fit: contain;
+    }
+}

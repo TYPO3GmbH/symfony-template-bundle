@@ -48,6 +48,19 @@
     &.is-fixed {
         cursor: default;
     }
+    // A choice that cannot be made now
+    &.is-disabled {
+        border-style: dashed;
+        background: $ui-surface-subtle;
+        color: $ui-text-subtle;
+        cursor: not-allowed;
+        &:hover {
+            border-color: $ui-border;
+        }
+        .choice-card-tile {
+            opacity: .5;
+        }
+    }
 }
 a.choice-card {
     color: inherit;
@@ -63,7 +76,7 @@ a.choice-card {
     border-radius: .625rem;
     background: #f3f4f6;
     color: $ui-text-body;
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     :checked ~ &,
     .is-active > & {
         background: $ui-surface-accent;
@@ -78,7 +91,7 @@ a.choice-card {
     line-height: 1.35;
     small {
         color: $ui-text-subtle;
-        font-size: .8125rem;
+        font-size: $ui-font-size-sm;
     }
 }
 // A check in a circle on the card that is chosen
@@ -92,7 +105,7 @@ a.choice-card {
     border: 1px solid #d1d5db;
     border-radius: 50%;
     color: transparent;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     :checked ~ &,
     .is-active > & {
         border-color: $primary;

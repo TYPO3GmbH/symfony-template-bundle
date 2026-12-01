@@ -1,0 +1,33 @@
+<ul class="info-cards">
+    {% for person in people %}
+        <li>
+            <a class="info-card" href="#" title="{{ person.text }}">
+                <span class="info-card-head">
+                    <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40">
+                    <span class="info-card-who">
+                        <span class="info-card-name">{{ person.name }}</span>
+                        <span class="info-card-meta">{{ person.meta }}</span>
+                    </span>
+                    <span class="tag-label tag-label-{{ person.tag.severity }}">{{ person.tag.label }}</span>
+                </span>
+                <span class="info-card-clamp">{{ person.text }}</span>
+                <span class="info-card-foot">
+                    <span class="info-card-foot-start">
+                        {% if person.reviewers %}
+                            <span class="avatar-stack" aria-hidden="true">
+                                {%- for reviewer in person.reviewers|slice(0, 4) -%}
+                                    <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24">
+                                {%- endfor -%}
+                            </span>
+                            <span class="info-card-foot-text">{{ person.reviewers|join(', ') }}</span>
+                        {% endif %}
+                    </span>
+                    <span class="info-card-foot-end">
+                        <span class="tag-label{{ person.branch != 'main' ? ' is-backport' }}">{{ person.branch }}</span>
+                        {% if person.number %}<span>{{ person.number }}</span>{% endif %}
+                    </span>
+                </span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

@@ -275,6 +275,54 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentActionBanner(): Response
+    {
+        return $this->render('@Template/styleguide/component/actionbanner.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentAwardTile(): Response
+    {
+        return $this->render('@Template/styleguide/component/awardtile.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentChangeList(): Response
+    {
+        return $this->render('@Template/styleguide/component/changelist.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTimer(): Response
+    {
+        return $this->render('@Template/styleguide/component/timer.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentAccountSummary(): Response
+    {
+        return $this->render('@Template/styleguide/component/accountsummary.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentPromoCard(): Response
+    {
+        return $this->render('@Template/styleguide/component/promocard.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentLinkTile(): Response
     {
         return $this->render('@Template/styleguide/component/linktile.html.twig');

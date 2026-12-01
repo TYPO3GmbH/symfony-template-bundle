@@ -117,7 +117,7 @@
             </div>
             <a class="section-action" href="#">Statistics {{ icon('actions-arrow-right') }}</a>
         </header>
-        <div class="stat-tiles stat-tiles-3">
+        <div class="stat-tiles">
             <a class="stat-tile" href="#">
                 <span class="stat-tile-label">Open issues</span>
                 <span class="stat-tile-value stat-tile-accent-primary">{{ figures.openIssues|number_format }}</span>
@@ -153,7 +153,7 @@
             </div>
             <a class="section-action" href="#">My Work {{ icon('actions-arrow-right') }}</a>
         </header>
-        <div class="panel-cards">
+        <div class="panel-cards panel-cards-3">
             {% for card in personal.cards %}
                 <section class="panel-card panel-card-{{ card.tone }}">
                     <header class="panel-card-head">
@@ -187,48 +187,44 @@
             <h2 class="section-title">Recently merged</h2>
             <p class="section-lead">Every merge is the work of the people who wrote, tested and reviewed it.</p>
         </header>
-        <div class="card-grid" data-grid-columns="3">
+        <ul class="info-cards">
             {% for change in recentlyMerged %}
-                <a class="info-card" href="#" title="{{ change.title }}">
-                    <span class="d-flex gap-3 align-items-center">
-                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40">
-                        <span class="d-flex flex-column flex-grow-1">
-                            <strong>{{ change.owner }}</strong>
-                            <small class="text-muted">merged {{ change.merged }}</small>
+                <li>
+                    <a class="info-card" href="#" title="{{ change.title }}">
+                        <span class="info-card-head">
+                            <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40">
+                            <span class="info-card-who">
+                                <span class="info-card-name">{{ change.owner }}</span>
+                                <span class="info-card-meta">merged {{ change.merged }}</span>
+                            </span>
+                            <span class="tag-label tag-label-{{ change.type.severity }}">{{ change.type.label }}</span>
                         </span>
-                        <span class="tag-label tag-label-{{ change.type.severity }}">{{ change.type.label }}</span>
-                    </span>
-                    <span class="info-card-title">{{ change.title }}</span>
-                    <span class="d-flex gap-3 align-items-center justify-content-between mt-auto pt-3 text-muted small">
-                        <span class="d-flex gap-2 align-items-center" title="Reviewed by {{ change.reviewers|join(', ') }}">
-                            {% if change.reviewers %}
-                                <span class="avatar-stack" aria-hidden="true">
-                                    {% for reviewer in change.reviewers|slice(0, 4) %}
-                                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24">
-                                    {% endfor %}
-                                    {% if change.reviewers|length > 4 %}<span class="avatar-stack-more">+{{ change.reviewers|length - 4 }}</span>{% endif %}
-                                </span>
-                                <span class="visually-hidden">Reviewed by</span> {{ change.reviewers|first }}{% if change.reviewers|length > 1 %} and {{ change.reviewers|length - 1 }} more{% endif %}
-                            {% endif %}
+                        <span class="info-card-clamp">{{ change.title }}</span>
+                        <span class="info-card-foot">
+                            <span class="info-card-foot-start" title="Reviewed by {{ change.reviewers|join(', ') }}">
+                                {% if change.reviewers %}
+                                    <span class="avatar-stack" aria-hidden="true">
+                                        {%- for reviewer in change.reviewers|slice(0, 4) -%}
+                                            <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="24" height="24">
+                                        {%- endfor -%}
+                                    </span>
+                                    <span class="info-card-foot-text"><span class="visually-hidden">Reviewed by</span> {{ change.reviewers|join(', ') }}</span>
+                                {% endif %}
+                            </span>
+                            <span class="info-card-foot-end">
+                                <span class="tag-label{{ change.branch != 'main' ? ' is-backport' }}" title="Branch">{{ change.branch }}</span>
+                                {% if change.resolves %}<span title="The issues it resolves">{{ change.resolves|map(number => '#' ~ number)|join(', ') }}</span>{% endif %}
+                            </span>
                         </span>
-                        <span class="d-flex gap-2 align-items-center">
-                            <span class="tag-label{{ change.branch != 'main' ? ' is-backport' }}" title="Branch">{{ change.branch }}</span>
-                            {% if change.resolves %}<span title="The issues it resolves">{% for number in change.resolves %}#{{ number }}{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
-                        </span>
-                    </span>
-                </a>
+                    </a>
+                </li>
             {% endfor %}
-        </div>
-        <div class="link-tiles mt-4">
-            <a class="link-tile" href="#">
-                <span class="link-tile-icon">{{ icon('actions-heart') }}</span>
-                <span class="link-tile-body">
-                    <span class="link-tile-title">{{ invite.strong }}</span>
-                    <span class="link-tile-text">{{ invite.text }}</span>
-                </span>
-                <span>{{ invite.action }} {{ icon('actions-arrow-right') }}</span>
-            </a>
-        </div>
+        </ul>
+        <a class="action-banner" href="#">
+            <span class="action-banner-icon" aria-hidden="true">{{ icon('actions-heart') }}</span>
+            <span class="action-banner-text"><strong>{{ invite.strong }}</strong> {{ invite.text }}</span>
+            <span class="action-banner-action">{{ invite.action }} {{ icon('actions-arrow-right') }}</span>
+        </a>
     {% endframe %}
 
     {% frame %}
@@ -268,18 +264,22 @@
                     <a class="panel-card-action" href="#">Show all</a>
                 </header>
                 <div class="panel-card-body">
-                    <ol class="activity-events">
+                    <div class="activity-rows">
                         {% for event in activity %}
-                            <li class="activity-event {{ event.state }}">
-                                <span class="activity-event-icon">{{ icon(event.icon) }}</span>
-                                <span class="activity-event-who">{{ event.who }}</span>
-                                <span class="activity-event-what">{{ event.what }}</span>
-                                <a class="activity-event-title" href="#">{{ event.title }}</a>
-                                <span class="activity-event-meta">{{ event.meta }}</span>
-                                <time class="activity-event-time">{{ event.time }}</time>
-                            </li>
+                            <div class="activity-row{{ event.new ? ' is-new' }}">
+                                <span class="activity-event-icon is-{{ event.channel }}">{{ icon(event.icon) }}</span>
+                                <img class="activity-row-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="32" height="32" alt="">
+                                <div class="activity-row-main">
+                                    <span class="activity-row-head"><a class="activity-event-who" href="#">{{ event.who }}</a> {{ event.what }}</span>
+                                    <a class="activity-row-title" href="#">
+                                        <span class="tag-label tag-label-{{ event.tag|lower }}">{{ event.tag }}</span>
+                                        <span class="activity-event-subject">{{ event.title }}</span>
+                                    </a>
+                                </div>
+                                <span class="activity-row-side"><time>{{ event.time }}</time></span>
+                            </div>
                         {% endfor %}
-                    </ol>
+                    </div>
                 </div>
             </section>
         </div>
@@ -290,9 +290,9 @@
             <h2 class="section-title">What needs attention</h2>
         </header>
         <div class="panel-cards">
-            {{ ui.card('Ready to merge', readyToMerge.items, readyToMerge.total, 'No changes are ready to merge.', 'blue') }}
-            {{ ui.card('Waiting over a month', waiting.items, waiting.total, 'No change ready for review waits for a month.', 'orange') }}
-            {{ ui.card('Open regressions', regressions.items, regressions.total, 'There is no open regression.', 'red') }}
+            {{ ui.card('Ready to merge', readyToMerge.items, readyToMerge.total, 'No changes are ready to merge.') }}
+            {{ ui.card('Waiting over a month', waiting.items, waiting.total, 'No change ready for review waits for a month.') }}
+            {{ ui.card('Open regressions', regressions.items, regressions.total, 'There is no open regression.') }}
             {{ ui.card('New issues', newIssues.items, newIssues.total, 'There are no open issues.') }}
         </div>
     {% endframe %}

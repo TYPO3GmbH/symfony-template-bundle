@@ -2,17 +2,36 @@
  # The examples of the styleguide: whole pages as an application builds them
  # from the components, with the data of the provider "example/<name>". They
  # use the page layout as it is, with their own breadcrumb and title. A bar
- # above says it is an example, the source and the data follow at the end.
+ # above says it is an example and leads to the one before and after it, the
+ # source and the data follow at the end.
  #}
 {% extends '@Template/layout.html.twig' %}
 
 {% block subnavigation %}
     <div class="styleguide-example-bar">
         <div class="frame-container frame-container-default">
+            {% set pager = styleguide_example_pager(exampleName) %}
             <span class="status-pill status-pill-info is-plain">Example</span>
-            <span class="styleguide-example-bar-text">{{ block('title') }} with made-up data</span>
+            <span class="styleguide-example-bar-text">
+                {%- if pager %}{{ pager.group }} · {% endif %}{{ block('title') }} with made-up data
+            </span>
             <a href="#example-source">{{ icon('actions-code') }} Source</a>
-            <a href="{{ path('_template_styleguide') }}">{{ icon('actions-arrow-left') }} Styleguide</a>
+            <a href="{{ path('_template_styleguide') }}">{{ icon('actions-viewmode-tiles') }} Styleguide</a>
+            {% if pager %}
+                <nav class="styleguide-example-pager" aria-label="Examples">
+                    {% if pager.previous %}
+                        <a href="{{ path('_template_styleguide_example', {name: pager.previous.key}) }}" rel="prev" title="{{ pager.previous.group }}: {{ pager.previous.label }}">{{ icon('actions-arrow-left') }}<span class="visually-hidden">Previous example: </span><span class="styleguide-example-pager-label">{{ pager.previous.label }}</span></a>
+                    {% else %}
+                        <span class="styleguide-example-pager-end" aria-hidden="true">{{ icon('actions-arrow-left') }}</span>
+                    {% endif %}
+                    <span class="styleguide-example-pager-position">{{ pager.position }} / {{ pager.total }}</span>
+                    {% if pager.next %}
+                        <a href="{{ path('_template_styleguide_example', {name: pager.next.key}) }}" rel="next" title="{{ pager.next.group }}: {{ pager.next.label }}"><span class="visually-hidden">Next example: </span><span class="styleguide-example-pager-label">{{ pager.next.label }}</span>{{ icon('actions-arrow-right') }}</a>
+                    {% else %}
+                        <span class="styleguide-example-pager-end" aria-hidden="true">{{ icon('actions-arrow-right') }}</span>
+                    {% endif %}
+                </nav>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

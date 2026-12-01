@@ -1,0 +1,9 @@
+<ul class="change-list">
+    {% for change in changes %}
+        <li class="change-list-item">
+            <span class="tag-label tag-label-{{ change.type }}">{{ change.label }}</span>
+            <span class="change-list-subject">{{ change.subject }}</span>
+            <code class="change-list-hash">{{ change.hash }}</code>
+        </li>
+    {% endfor %}
+</ul>

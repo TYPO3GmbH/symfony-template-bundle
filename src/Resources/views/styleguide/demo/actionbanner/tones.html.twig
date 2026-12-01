@@ -1,0 +1,7 @@
+{% for banner in tones %}
+    <a class="action-banner action-banner-{{ banner.tone }}" href="#">
+        <span class="action-banner-icon" aria-hidden="true">{{ icon(banner.icon) }}</span>
+        <span class="action-banner-text"><strong>{{ banner.strong }}</strong> {{ banner.text }}</span>
+        <span class="action-banner-action">{{ banner.action }} {{ icon('actions-arrow-right') }}</span>
+    </a>
+{% endfor %}

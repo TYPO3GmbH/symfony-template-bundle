@@ -1,0 +1,113 @@
+{#
+ # The exams of a person, grouped by status: upcoming, current and in
+ # preparation as decks of cards, the past ones as a table. All data comes
+ # from the provider "example/exam-myexams".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}My Exams{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([], {label: 'Exams', url: '#'}) }}
+{% endblock %}
+{% block page_title %}My Exams{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="#">{{ icon('actions-book') }} Schedule an exam</a>{% endblock %}
+{% block page_summary %}All exams you have scheduled, taken or are preparing for.{% endblock %}
+
+{#
+ # A deck of exam cards. With an action the footer has the primary button,
+ # otherwise the card links to the exam.
+ #}
+{% macro deck(exams) %}
+    <div class="card-deck">
+        {% for exam in exams %}
+            <div class="card card-size-w12 card-size-md-w6 card-size-lg-w4">
+                <div class="card-body flex-grow-0">
+                    <h3 class="mb-0">{{ exam.title }}</h3>
+                    <span class="badge badge-secondary">{{ exam.info }}</span>
+                    <br><span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="mt-2 d-flex">
+                        <div class="me-2">{{ icon('actions-calendar') }}</div>
+                        <div>
+                            <strong>{{ exam.place }}</strong>
+                            <br>{{ exam.date }}
+                            <br>{{ exam.relative }}
+                        </div>
+                    </div>
+                    {% if exam.address %}
+                        <div class="mt-2 d-flex">
+                            <div class="me-2">{{ icon('actions-marker') }}</div>
+                            <div>{{ exam.address|nl2br }}</div>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-footer">
+                    {% if exam.action %}
+                        <a class="btn btn-primary" href="#">{{ exam.action }} {{ icon('actions-arrow-right') }}</a>
+                    {% else %}
+                        <a class="btn btn-secondary" href="#">{{ icon('actions-eye') }} View Exam</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endmacro %}
+
+{% block body %}
+    {% import _self as ui %}
+
+    {% frame %}
+        <h2>Upcoming</h2>
+        {{ ui.deck(upcoming) }}
+    {% endframe %}
+
+    {% frame %}
+        <h2>Current</h2>
+        {{ ui.deck(current) }}
+    {% endframe %}
+
+    {% frame %}
+        <h2>Preparation</h2>
+        {{ ui.deck(preparation) }}
+    {% endframe %}
+
+    {% frame %}
+        <h2>Past</h2>
+        <div class="card">
+            <div class="datatable">
+                <table class="datatable-table">
+                    <thead>
+                        <tr>
+                            <th colspan="3">Exam</th>
+                            <th>Date</th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for exam in past %}
+                            <tr>
+                                <th data-type="icon">{{ icon('actions-graduation-cap') }}</th>
+                                <th data-type="title">
+                                    <a href="#"><strong>{{ exam.title }}</strong></a>
+                                    <br><small>{{ exam.place }}</small>
+                                </th>
+                                <th data-type="badge"><span class="badge badge-{{ exam.tone }}">{{ exam.status }}</span></th>
+                                <td>{{ exam.date }}<br><small>{{ exam.relative }}</small></td>
+                                <td data-type="fill"></td>
+                                <td data-type="actions">
+                                    <a class="datatable-action" title="Show" href="#">
+                                        <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
+                                        <span class="datatable-action-label datatable-visually-hidden">Show</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{#
+ # The form of get.typo3.org that creates a site package: base package,
+ # TYPO3 version, title and the author. The choices come from the provider
+ # "example/get-sitepackage".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Create your very own TYPO3 site package{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'dark', height: 'small', center: true, indent: true } %}
+        <h1>Create your very own Site Package</h1>
+        <p class="lead">
+            Awesome - you made it here! We just need a bit more information about your project and then your very own
+            site package will be ready to download.
+        </p>
+    {% endframe %}
+
+    {% frame with { indent: true } %}
+        <h2>Configuration</h2>
+        <form action="#" novalidate>
+            <div class="form-group">
+                <label for="sitepackage-base" class="form-label required">Base package</label>
+                <select id="sitepackage-base" class="form-select">
+                    {% for package in basePackages %}<option value="{{ package.value }}">{{ package.label }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sitepackage-version" class="form-label required">TYPO3 version</label>
+                <select id="sitepackage-version" class="form-select">
+                    {% for version in typo3Versions %}<option value="{{ version }}">{{ version }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sitepackage-title" class="form-label required">Title</label>
+                <input type="text" class="form-control" id="sitepackage-title" aria-describedby="sitepackage-title-help" value="My Site Package">
+                <div id="sitepackage-title-help" class="form-text">The title of the extension, shown in the Extension Manager.</div>
+            </div>
+            <div class="form-group">
+                <label for="sitepackage-description" class="form-label">Description</label>
+                <textarea class="form-control" id="sitepackage-description" rows="3" placeholder="A site package for the relaunch of example.org"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="sitepackage-repository" class="form-label">Repository URL</label>
+                <input type="url" class="form-control" id="sitepackage-repository" aria-describedby="sitepackage-repository-help" placeholder="https://github.com/example/my-site-package">
+                <div id="sitepackage-repository-help" class="form-text">Where the code of the site package will live, if you know it already.</div>
+            </div>
+            <fieldset class="form-group">
+                <legend class="h3">Author</legend>
+                <div class="form-group">
+                    <label for="sitepackage-author-name" class="form-label required">Name</label>
+                    <input type="text" class="form-control" id="sitepackage-author-name" value="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label for="sitepackage-author-email" class="form-label required">Email address</label>
+                    <input type="email" class="form-control" id="sitepackage-author-email" value="jane.doe@example.org">
+                </div>
+                <div class="form-group">
+                    <label for="sitepackage-author-company" class="form-label">Company</label>
+                    <input type="text" class="form-control" id="sitepackage-author-company" value="Example Agency GmbH">
+                </div>
+                <div class="form-group">
+                    <label for="sitepackage-author-homepage" class="form-label">Homepage</label>
+                    <input type="url" class="form-control" id="sitepackage-author-homepage" value="https://example.org">
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary">Create site package</button>
+            </div>
+        </form>
+    {% endframe %}
+    {% frame with { color: 'primary' } %}
+        <div class="card-group-element card-group-element-align-left card-group-element-columns-2">
+            <div class="card-group-element-item">
+                <p class="lead">Questions about the TYPO3 CMS?</p>
+                <a class="btn btn-dark" href="#">Ask the community at TYPO3 Talk</a>
+                <a class="btn btn-dark" href="#">Ask at Stack Overflow</a>
+            </div>
+            <div class="card-group-element-item">
+                <p class="lead">Want to contribute to this website or report feedback?</p>
+                <a class="btn btn-dark" href="#">Go to our GitHub repository</a>
+            </div>
+        </div>
+    {% endframe %}
+{% endblock %}

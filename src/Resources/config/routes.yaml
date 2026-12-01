@@ -110,6 +110,30 @@ _template_styleguide_component_infocard:
   path: /styleguide/component/infocard
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentInfoCard
 
+_template_styleguide_component_actionbanner:
+  path: /styleguide/component/actionbanner
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentActionBanner
+
+_template_styleguide_component_awardtile:
+  path: /styleguide/component/awardtile
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentAwardTile
+
+_template_styleguide_component_promocard:
+  path: /styleguide/component/promocard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPromoCard
+
+_template_styleguide_component_accountsummary:
+  path: /styleguide/component/accountsummary
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentAccountSummary
+
+_template_styleguide_component_timer:
+  path: /styleguide/component/timer
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTimer
+
+_template_styleguide_component_changelist:
+  path: /styleguide/component/changelist
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChangeList
+
 _template_styleguide_component_linktile:
   path: /styleguide/component/linktile
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLinkTile

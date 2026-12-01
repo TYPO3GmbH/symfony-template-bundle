@@ -1,0 +1,12 @@
+<ul class="award-tiles">
+    {% for award in awards %}
+        <li>
+            <a class="award-tile{{ award.active ? ' is-active' }}" href="#">
+                <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ award.image ~ '.svg', 'template') }}" alt="">
+                <span class="award-tile-title">{{ award.title }}</span>
+                {% if award.meta %}<span class="award-tile-meta">{{ award.meta }}</span>{% endif %}
+                <span class="status-pill status-pill-{{ award.status.tone }} is-plain">{{ award.status.label }}</span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

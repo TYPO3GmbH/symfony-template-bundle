@@ -1,0 +1,11 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Change list{% endblock %}
+{% block page_summary %}The changes of a release, one per line, with their type and the hash of the commit.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('changelist/default', {
+        title: 'Changes of a release',
+        description: '<code>.change-list</code> of <code>.change-list-item</code>: a tag label for the type, <code>.change-list-subject</code> and <code>code.change-list-hash</code>.',
+        plain: true,
+    }) }}
+{% endblock %}

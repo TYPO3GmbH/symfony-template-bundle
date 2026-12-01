@@ -28,6 +28,9 @@ final class ExampleGetinvolvedDataProvider implements DemoDataProviderInterface
                 ['name' => 'Tomas Novak', 'deed' => 'Tomas Novak merged a documentation task'],
                 ['name' => 'Anna Keller', 'deed' => 'Anna Keller reviewed a change of Indexed Search'],
                 ['name' => 'Jonas Weber', 'deed' => 'Jonas Weber merged a fix for the backend login'],
+                ['name' => 'Aiko Tanaka', 'deed' => 'Aiko Tanaka merged a feature of the form editor'],
+                ['name' => 'Noor Haddad', 'deed' => 'Noor Haddad reviewed a change of the scheduler'],
+                ['name' => 'Priya Nair', 'deed' => 'Priya Nair tested a change of the install tool'],
             ],
             'steps' => [
                 [

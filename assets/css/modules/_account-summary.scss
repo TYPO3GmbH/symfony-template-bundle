@@ -1,0 +1,51 @@
+//
+// Account summary
+//
+// Who is signed in, at the start of a dashboard: a large avatar with an
+// optional badge on its lower edge, the name and a line below it.
+//
+.account-summary {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    line-height: 1.25;
+}
+.account-summary-avatar {
+    position: relative;
+    flex: none;
+    width: 3.5rem;
+    @include media-breakpoint-up(lg) {
+        width: 5rem;
+    }
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 50%;
+    }
+    > .badge,
+    > .status-pill {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translate(-50%, 50%);
+        white-space: nowrap;
+    }
+}
+.account-summary-body {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    min-width: 0;
+}
+.account-summary-name {
+    margin: 0;
+    color: $ui-text;
+    font-size: $ui-font-size-lg;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.account-summary-meta {
+    margin: 0;
+    color: $ui-text-subtle;
+}

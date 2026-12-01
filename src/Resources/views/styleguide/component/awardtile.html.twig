@@ -1,0 +1,11 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Award tile{% endblock %}
+{% block page_summary %}A badge someone earned or can earn, for example a certification, with its validity and status.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('awardtile/default', {
+        title: 'Certifications',
+        description: '<code>.award-tile</code> with <code>.award-tile-image</code>, <code>.award-tile-title</code>, <code>.award-tile-meta</code> and a status pill at its foot. The image is grey until the tile has <code>.is-active</code>. <code>.award-tiles</code> puts as many in a row as fit, each at least 9rem wide.',
+        plain: true,
+    }) }}
+{% endblock %}

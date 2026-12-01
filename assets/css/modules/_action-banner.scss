@@ -1,0 +1,64 @@
+//
+// Action banner
+//
+// A wide invitation below a section: an icon, a line of text with a bold
+// start and an action on the right, which moves below the text when there
+// is no room. As a link as a whole its border takes the primary color on
+// hover. `.action-banner-<tone>` tints it in a tone of `$ui-tones`.
+//
+.action-banner {
+    --action-banner-color: #{$primary};
+    --action-banner-border: #{tint-color($primary, 75%)};
+    --action-banner-background: #{$ui-surface-accent};
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--action-banner-border);
+    border-radius: $ui-radius-lg;
+    background: linear-gradient(135deg, var(--action-banner-background) 0%, $ui-surface 70%);
+    box-shadow: $ui-shadow;
+    color: inherit;
+    text-decoration: none;
+}
+a.action-banner {
+    transition: box-shadow $ui-transition, border-color $ui-transition;
+    &:hover,
+    &:focus-visible {
+        border-color: var(--action-banner-color);
+        box-shadow: $ui-shadow-hover;
+        color: inherit;
+        .action-banner-action {
+            text-decoration: underline;
+        }
+    }
+}
+@each $name, $tone in $ui-tones {
+    .action-banner-#{$name} {
+        --action-banner-color: #{nth($tone, 1)};
+        --action-banner-border: #{mix(nth($tone, 1), nth($tone, 2), 25%)};
+        --action-banner-background: #{nth($tone, 2)};
+    }
+}
+.action-banner-icon {
+    display: flex;
+    color: var(--action-banner-color);
+    font-size: 1.25rem;
+}
+.action-banner-text {
+    flex: 1 1 20rem;
+    color: $ui-text-body;
+    strong {
+        color: $ui-text;
+    }
+}
+.action-banner-action {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+    color: $ui-text;
+    font-weight: 700;
+    white-space: nowrap;
+}

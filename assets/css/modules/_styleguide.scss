@@ -6,7 +6,7 @@
 //
 .styleguide-nav {
     margin-bottom: 2rem;
-    font-size: 1rem;
+    font-size: $ui-font-size;
 }
 .styleguide-nav-group + .styleguide-nav-group {
     margin-top: 1.25rem;
@@ -15,7 +15,7 @@
     margin: 0 0 .25rem;
     padding: 0 .75rem;
     color: $ui-text-subtle;
-    font-size: 1rem;
+    font-size: $ui-font-size;
     font-weight: 600;
 }
 .styleguide-nav-list {
@@ -56,7 +56,7 @@
     border-radius: $ui-radius-pill;
     background: nth(map-get($ui-tones, "success"), 2);
     color: nth(map-get($ui-tones, "success"), 1);
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 700;
     line-height: 1.5;
 }
@@ -75,7 +75,7 @@
 }
 .page-main-content:has(~ .page-main-sidebar .styleguide-nav),
 .page-main-sidebar:has(.styleguide-nav) + .page-main-content {
-    font-size: 1rem;
+    font-size: $ui-font-size;
     > h2,
     > .frame h2:not([class]) {
         margin: 2.5rem 0 .75rem;
@@ -111,7 +111,7 @@
     max-width: 48rem;
     margin: 0;
     color: $ui-text-muted;
-    font-size: 1rem;
+    font-size: $ui-font-size;
     line-height: 1.5;
 }
 
@@ -128,7 +128,7 @@
 }
 .styleguide-demo-title {
     margin: 0 0 .25rem;
-    font-size: 1.125rem;
+    font-size: $ui-font-size-lg;
     font-weight: 600;
     line-height: 1.3;
     a {
@@ -143,22 +143,31 @@
 .styleguide-demo-description {
     margin: 0;
     color: $ui-text-muted;
-    font-size: .9375rem;
+    font-size: $ui-font-size;
     line-height: 1.5;
     code {
         font-size: .875em;
     }
 }
 .styleguide-demo-frame {
-    overflow: hidden;
     border: 1px solid $ui-border;
     border-radius: $ui-radius-md;
     background: $ui-surface;
     box-shadow: $ui-shadow;
+    // The frame doesn't clip, so an open dropdown or popover of a demo can
+    // reach out of it; its parts take the rounded corners themselves.
+    > :first-child {
+        border-top-left-radius: calc(#{$ui-radius-md} - 1px);
+        border-top-right-radius: calc(#{$ui-radius-md} - 1px);
+    }
+    > :last-child {
+        border-bottom-left-radius: calc(#{$ui-radius-md} - 1px);
+        border-bottom-right-radius: calc(#{$ui-radius-md} - 1px);
+    }
 }
 .styleguide-demo-preview {
     padding: 1.5rem;
-    font-size: 1rem;
+    font-size: $ui-font-size;
     > :last-child {
         margin-bottom: 0;
     }
@@ -168,6 +177,7 @@
     }
 }
 .styleguide-demo-code {
+    overflow: hidden;
     border-top: 1px solid $ui-border;
     background: $ui-surface-subtle;
     &[open] .show-more-closed,
@@ -181,11 +191,11 @@
     align-items: center;
     padding: .5rem 1rem;
     color: $ui-text-body;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
     list-style: none;
     cursor: pointer;
-    &::-webkit-details-marker {
+    &:-webkit-details-marker {
         display: none;
     }
     &:hover,
@@ -197,7 +207,7 @@
     margin-left: auto;
     color: $ui-text-subtle;
     font-family: $font-family-monospace;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 400;
 }
 .styleguide-demo-code-body {
@@ -210,7 +220,7 @@
         margin: 0;
         padding: 1rem 1.25rem;
         border-radius: 0;
-        font-size: .8125rem;
+        font-size: $ui-font-size-sm;
         line-height: 1.55;
         tab-size: 4;
     }
@@ -228,7 +238,7 @@
     border-radius: $ui-radius $ui-radius 0 0;
     background: none;
     color: $ui-text-muted;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
     &:hover,
     &:focus-visible {
@@ -254,7 +264,7 @@
     border-radius: $ui-radius;
     background: rgba(255, 255, 255, .08);
     color: #ffffff;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
     &:hover,
     &:focus-visible {
@@ -275,7 +285,7 @@
     width: 1.25rem;
     height: 1.25rem;
     border-radius: 50%;
-    font-size: .75rem;
+    font-size: $ui-font-size-sm;
     &.is-yes {
         background: nth(map-get($ui-tones, "success"), 2);
         color: nth(map-get($ui-tones, "success"), 1);
@@ -292,7 +302,7 @@
 .styleguide-example-bar {
     border-top: 1px solid $ui-border;
     background: $ui-surface-subtle;
-    font-size: .8125rem;
+    font-size: $ui-font-size-sm;
     .frame-container {
         display: flex;
         flex-wrap: wrap;
@@ -318,4 +328,32 @@
 .styleguide-example-bar-text {
     margin-right: auto;
     color: $ui-text-muted;
+}
+// Previous and next example, with the position among all of them
+.styleguide-example-pager {
+    display: inline-flex;
+    gap: .75rem;
+    align-items: center;
+    padding-left: 1rem;
+    border-left: 1px solid $ui-border;
+    a {
+        max-width: 12rem;
+    }
+}
+.styleguide-example-pager-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    @include media-breakpoint-down(md) {
+        display: none;
+    }
+}
+.styleguide-example-pager-position {
+    color: $ui-text-subtle;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.styleguide-example-pager-end {
+    display: inline-flex;
+    color: $ui-border-strong;
 }

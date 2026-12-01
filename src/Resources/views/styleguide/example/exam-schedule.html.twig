@@ -1,0 +1,49 @@
+{#
+ # The first step to schedule an exam: a dark hero with the question and two
+ # choice cards, online or at an event, of which one is disabled. All data
+ # comes from the provider "example/exam-schedule".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Schedule Your Certification Exam{% endblock %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Exams', url: '#'}], {label: 'Schedule', url: '#'}) }}
+{% endblock %}
+{% block page_title %}Schedule Your Certification Exam{% endblock %}
+
+{% block body %}
+    {% frame with { color: 'dark' } %}
+        <h1>How would you like to take your certification?</h1>
+        <p class="lead">Choose between flexible online exams or join us at a TYPO3 community event. Your certifications are ready to be scheduled!</p>
+    {% endframe %}
+
+    {% frame %}
+        <ul class="info-cards info-cards-2">
+            {% for choice in choices %}
+                <li>
+                    <div class="info-card h-100">
+                        <div class="choice-cards" role="group" aria-label="{{ choice.title }}">
+                            <span class="choice-card{{ choice.disabled ? ' is-disabled' }}">
+                                <span class="choice-card-tile" aria-hidden="true">{{ icon(choice.icon) }}</span>
+                                <span class="choice-card-text">
+                                    <strong>{{ choice.title }}</strong>
+                                    <small>{{ choice.lead }}</small>
+                                </span>
+                            </span>
+                        </div>
+                        <p class="mt-3">{{ choice.text }}</p>
+                        {% if choice.note %}
+                            <div class="alert alert-info">{{ choice.note }}</div>
+                        {% endif %}
+                        {% if choice.disabled %}
+                            <a class="btn btn-primary disabled" href="#" aria-disabled="true" tabindex="-1">{{ choice.action }}</a>
+                        {% else %}
+                            <a class="btn btn-primary" href="#">{{ choice.action }}</a>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endframe %}
+{% endblock %}

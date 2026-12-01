@@ -52,6 +52,7 @@ final class Navigation
         'Status & feedback' => [
             'alert' => ['label' => 'Alert'],
             'badge' => ['label' => 'Badge'],
+            'timer' => ['label' => 'Timer', 'since' => '7.2'],
             'status' => ['label' => 'Status'],
             'statuspill' => ['label' => 'Status pill', 'since' => '7.2'],
             'taglabel' => ['label' => 'Tag label', 'since' => '7.2'],
@@ -66,6 +67,10 @@ final class Navigation
             'card' => ['label' => 'Card'],
             'infocard' => ['label' => 'Info card', 'since' => '7.2'],
             'linktile' => ['label' => 'Link tile', 'since' => '7.2'],
+            'actionbanner' => ['label' => 'Action banner', 'since' => '7.2'],
+            'awardtile' => ['label' => 'Award tile', 'since' => '7.2'],
+            'promocard' => ['label' => 'Promo card', 'since' => '7.2'],
+            'accountsummary' => ['label' => 'Account summary', 'since' => '7.2'],
             'stattile' => ['label' => 'Stat tile', 'since' => '7.2'],
             'pricing' => ['label' => 'Pricing'],
             'dashboard' => ['label' => 'Dashboard'],
@@ -75,6 +80,7 @@ final class Navigation
         ],
         'Lists & data' => [
             'rowlist' => ['label' => 'Row list', 'since' => '7.2'],
+            'changelist' => ['label' => 'Change list', 'since' => '7.2'],
             'table' => ['label' => 'Table', 'since' => '7.2'],
             'datatable' => ['label' => 'DataTable'],
             'factlist' => ['label' => 'Fact list', 'since' => '7.2'],
@@ -102,20 +108,50 @@ final class Navigation
     ];
 
     /**
-     * @var array<string, array{label: string, since?: string}>
+     * Whole pages of the applications that use the bundle, in a group per
+     * application. The keys are unique over all groups; the ones of other
+     * applications than Forger start with the name of the application.
+     *
+     * @var array<string, array<string, array{label: string, since?: string}>>
      */
     private const array EXAMPLES = [
-        'dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
-        'mywork' => ['label' => 'My work', 'since' => '7.2'],
-        'issues' => ['label' => 'Issue list', 'since' => '7.2'],
-        'issue' => ['label' => 'Issue detail', 'since' => '7.2'],
-        'bycategory' => ['label' => 'Issues by category', 'since' => '7.2'],
-        'bymonth' => ['label' => 'Issues by month', 'since' => '7.2'],
-        'yearreview' => ['label' => 'Year in review', 'since' => '7.2'],
-        'system' => ['label' => 'System', 'since' => '7.2'],
-        'getinvolved' => ['label' => 'Get involved', 'since' => '7.2'],
-        'reportissue' => ['label' => 'Report an issue', 'since' => '7.2'],
-        'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2'],
+        'Forger' => [
+            'dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
+            'mywork' => ['label' => 'My work', 'since' => '7.2'],
+            'issues' => ['label' => 'Issue list', 'since' => '7.2'],
+            'issue' => ['label' => 'Issue detail', 'since' => '7.2'],
+            'bycategory' => ['label' => 'Issues by category', 'since' => '7.2'],
+            'bymonth' => ['label' => 'Issues by month', 'since' => '7.2'],
+            'yearreview' => ['label' => 'Year in review', 'since' => '7.2'],
+            'system' => ['label' => 'System', 'since' => '7.2'],
+            'getinvolved' => ['label' => 'Get involved', 'since' => '7.2'],
+            'reportissue' => ['label' => 'Report an issue', 'since' => '7.2'],
+            'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2'],
+        ],
+        'my.typo3.org' => [
+            'mytypo3-dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
+            'mytypo3-orders' => ['label' => 'Orders', 'since' => '7.2'],
+            'mytypo3-subscriptions' => ['label' => 'Subscriptions', 'since' => '7.2'],
+            'mytypo3-elts-plans' => ['label' => 'ELTS plans', 'since' => '7.2'],
+            'mytypo3-shop' => ['label' => 'Shop', 'since' => '7.2'],
+            'mytypo3-addresses' => ['label' => 'Addresses', 'since' => '7.2'],
+        ],
+        'Exam' => [
+            'exam-dashboard' => ['label' => 'Dashboard', 'since' => '7.2'],
+            'exam-myexams' => ['label' => 'My exams', 'since' => '7.2'],
+            'exam-result' => ['label' => 'Exam result', 'since' => '7.2'],
+            'exam-schedule' => ['label' => 'Schedule an exam', 'since' => '7.2'],
+            'exam-examination' => ['label' => 'Examination', 'since' => '7.2'],
+            'exam-admin-exams' => ['label' => 'Exams (admin)', 'since' => '7.2'],
+        ],
+        'get.typo3.org' => [
+            'get-start' => ['label' => 'Start page', 'since' => '7.2'],
+            'get-version' => ['label' => 'Version download', 'since' => '7.2'],
+            'get-releases' => ['label' => 'Release list', 'since' => '7.2'],
+            'get-releasenotes' => ['label' => 'Release notes', 'since' => '7.2'],
+            'get-sitepackage' => ['label' => 'Site package form', 'since' => '7.2'],
+            'get-sitepackage-success' => ['label' => 'Site package result', 'since' => '7.2'],
+        ],
     ];
 
     /**
@@ -129,8 +165,10 @@ final class Navigation
                 $groups[$group][] = self::entry($key, $item, '_template_styleguide_component_' . $key, [], false);
             }
         }
-        foreach (self::EXAMPLES as $key => $item) {
-            $groups['Examples'][] = self::entry($key, $item, '_template_styleguide_example', ['name' => $key], true);
+        foreach (self::EXAMPLES as $application => $items) {
+            foreach ($items as $key => $item) {
+                $groups['Examples: ' . $application][] = self::entry($key, $item, '_template_styleguide_example', ['name' => $key], true);
+            }
         }
 
         return $groups;
@@ -144,9 +182,44 @@ final class Navigation
         return array_merge(...array_values(self::getGroups()));
     }
 
+    /**
+     * The example before and after the one with the key, over all groups in
+     * the order of the navigation, and where it stands.
+     *
+     * @return array{group: string, position: int, total: int, previous: ?array{key: string, label: string, group: string}, next: ?array{key: string, label: string, group: string}}|null
+     */
+    public static function getExamplePager(string $key): ?array
+    {
+        $examples = [];
+        foreach (self::EXAMPLES as $application => $items) {
+            foreach ($items as $itemKey => $item) {
+                $examples[] = ['key' => $itemKey, 'label' => $item['label'], 'group' => $application];
+            }
+        }
+        foreach ($examples as $index => $example) {
+            if ($example['key'] === $key) {
+                return [
+                    'group' => $example['group'],
+                    'position' => $index + 1,
+                    'total' => \count($examples),
+                    'previous' => $examples[$index - 1] ?? null,
+                    'next' => $examples[$index + 1] ?? null,
+                ];
+            }
+        }
+
+        return null;
+    }
+
     public static function hasExample(string $key): bool
     {
-        return isset(self::EXAMPLES[$key]);
+        foreach (self::EXAMPLES as $items) {
+            if (isset($items[$key])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

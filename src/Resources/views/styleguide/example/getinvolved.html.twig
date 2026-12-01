@@ -28,11 +28,11 @@
                 </p>
             </div>
             <figure class="hero-people">
-                <ul class="avatar-stack">
-                    {% for person in people %}
-                        <li>
+                <ul class="hero-people-faces">
+                    {% for person in people|slice(0, 9) %}
+                        <li class="hero-face hero-face-{{ loop.index }}">
                             <a href="#" title="{{ person.deed }}">
-                                <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="64" height="64">
+                                <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" alt="" width="128" height="128">
                                 <span class="visually-hidden">{{ person.deed }}</span>
                             </a>
                         </li>
@@ -73,7 +73,7 @@
                     <p class="section-lead">Your first contribution does not have to be code. A good test counts just as much.</p>
                 </div>
             </header>
-            <div class="card-grid" data-grid-columns="3">
+            <div class="info-cards">
                 {% for task in tasks %}
                     <section class="info-card" aria-labelledby="{{ task.id }}">
                         <span class="info-card-tile" aria-hidden="true">{{ icon(task.icon) }}</span>

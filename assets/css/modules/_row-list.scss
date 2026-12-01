@@ -21,7 +21,7 @@
     gap: .875rem;
     align-items: center;
     padding: 1rem;
-    font-size: .875rem;
+    font-size: $ui-font-size;
 }
 a.row-list-item {
     color: inherit;
@@ -41,7 +41,7 @@ a.row-list-item {
 .row-list-title {
     overflow: hidden;
     color: $ui-text;
-    font-size: .9375rem;
+    font-size: $ui-font-size;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -52,6 +52,14 @@ a.row-list-item {
     gap: .25rem .75rem;
     align-items: center;
     color: $ui-text-subtle;
+    font-size: $ui-font-size-sm;
+}
+// The number of a row before its title, followed by a space: muted, in
+// figures of one width
+.row-list-id {
+    margin-right: .25rem;
+    color: $ui-text-subtle;
+    font-variant-numeric: tabular-nums;
 }
 .row-list-aside {
     flex: none;
@@ -79,13 +87,13 @@ a.row-list-item {
     gap: .5rem 1.5rem;
     align-items: start;
     padding: 1.5rem;
-    font-size: .9375rem;
+    font-size: $ui-font-size;
     .row-list-main {
         gap: var(--row-line-gap);
     }
     .row-list-title {
         overflow: visible;
-        font-size: 1.0625rem;
+        font-size: $ui-font-size;
         line-height: var(--row-line);
         text-overflow: clip;
         white-space: normal;
@@ -93,7 +101,7 @@ a.row-list-item {
     .row-list-meta {
         gap: 0 .75rem;
         min-height: var(--row-line);
-        font-size: .9375rem;
+        font-size: $ui-font-size;
         line-height: var(--row-line);
     }
     .tag-label,
@@ -141,7 +149,7 @@ a.row-list-item {
 // Why a row is in the list, below its other lines
 .row-list-note {
     color: $ui-text-body;
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     font-weight: 600;
 }
 // Compact rows for narrow cards: the meta line never wraps, its parts are cut
@@ -182,7 +190,7 @@ a.row-list-item {
     gap: .35rem;
     align-items: center;
     color: var(--row-accent, #{$ui-focus});
-    font-size: .875rem;
+    font-size: $ui-font-size-sm;
     font-weight: 700;
     letter-spacing: .04em;
     text-transform: uppercase;
