@@ -413,12 +413,13 @@ $dropdown-header-padding-x:         $dropdown-item-padding-x;
 $dropdown-header-padding-y:         .375rem;
 
 // Tones of the status pills and other tinted elements. Each tone is a
-// Bootstrap color; $tones holds its text and background color: the
-// color darkened and lightened, so the text reaches a contrast of at
-// least 4.5:1 on the background.
+// Bootstrap color; $tones holds its text and background color: the color
+// lightened for the background, and darkened only as far as the text needs
+// for a contrast of 4.5:1 on it, so each tone keeps its own hue. Info takes
+// the blue of the states.
 $tone-colors: (
     "neutral": $gray-600,
-    "info": $info,
+    "info": $blue,
     "teal": $teal,
     "success": $success,
     "warning": $warning,
@@ -427,9 +428,17 @@ $tone-colors: (
     "purple": $purple,
     "dark": $dark,
 );
+@function tone-text-color($color, $background) {
+    $shade: 0%;
+    @while contrast-ratio($background, shade-color($color, $shade)) < 4.6 {
+        $shade: $shade + 1%;
+    }
+    @return shade-color($color, $shade);
+}
 $tones: ();
 @each $name, $color in $tone-colors {
-    $tones: map-merge($tones, ($name: (shade-color($color, 45%), tint-color($color, 85%))));
+    $background: tint-color($color, 85%);
+    $tones: map-merge($tones, ($name: (tone-text-color($color, $background), $background)));
 }
 
 //
