@@ -77,8 +77,8 @@ label.chip {
 }
 
 // A chip that only states a fact, such as the time a task takes or the skill
-// it needs: smaller, without border, not clickable. The tone of the time
-// chip is the accent of the theme.
+// it needs: smaller, without border, not clickable. The time chip takes the
+// blue of the charts, its text darkened as in $tones.
 //
 //   <span class="chip is-meta is-time">2 hours</span>
 //   <span class="chip is-meta">PHP</span>
@@ -91,6 +91,6 @@ label.chip {
     cursor: default;
     &.is-time {
         background: tint-color($component-active-bg, 90%);
-        color: #8a3c00;
+        color: shade-color($component-active-bg, 45%);
     }
 }
