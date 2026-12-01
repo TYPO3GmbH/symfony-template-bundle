@@ -21,6 +21,11 @@ final class TableDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'suggestions' => [
+                ['account' => ['name' => 'Jane Doe', 'key' => 'forge:36415', 'did' => '1,284 events, last 2026'], 'person' => ['name' => 'Jane Doe', 'key' => 'jdoe'], 'same' => true],
+                ['account' => ['name' => 'L. Berger-Meyer', 'key' => 'gerrit:1047', 'did' => '87 events, last 2025'], 'person' => ['name' => 'Lukas Berger', 'key' => 'lberger'], 'same' => false],
+                ['account' => ['name' => 'Mira Svensson', 'key' => 'forge:52210', 'did' => 'no events'], 'person' => ['name' => 'Mira Svensson', 'key' => 'msvensson'], 'same' => true],
+            ],
             'calendar' => $this->calendar(),
             'trackers' => ['Bug', 'Feature', 'Task'],
             'categories' => [

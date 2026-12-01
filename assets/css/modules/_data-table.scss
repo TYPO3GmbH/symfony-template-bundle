@@ -15,6 +15,9 @@
 // line below the group, the group lit as one on hover. A `tr.is-folded`
 // stays hidden until the `details.row-toggle` of its group is open.
 //
+// `tr.is-warning` tints a row that needs a closer look in the warning
+// tone, also under the pointer.
+//
 .data-table {
     width: 100%;
     border-collapse: separate;
@@ -123,6 +126,11 @@
     tr.is-detail > td {
         padding-top: 0;
     }
+}
+// A row that needs a closer look
+.data-table tbody tr.is-warning > *,
+.data-table tbody tr.is-warning:hover > * {
+    background: nth(map-get($tones, "warning"), 2);
 }
 // The toggle of the folded detail of a row: a small pill with a chevron
 .row-toggle > summary {

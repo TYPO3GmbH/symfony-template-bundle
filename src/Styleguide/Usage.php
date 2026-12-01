@@ -99,7 +99,7 @@ final class Usage
         'rowlist' => ['bundle' => ['row-list', 'row-list-item', 'link-list'], 'own' => ['task-card-items', 'task-card-empty', 'overview-list-item', 'overview-list-items', 'system-list-item', 'board-preview-issues', 'board-preview-issue-id', 'board-preview-issue-meta', 'board-preview-more']],
         'timeline' => ['bundle' => ['timeline', 'timeline-list', 'timeline-entry', 'release-timeline-row'], 'own' => ['certification-timeline', 'comments', 'year-timeline-row']],
         'changelist' => ['bundle' => ['change-list'], 'own' => ['changelog']],
-        'table' => ['bundle' => ['count-table', 'data-table', 'data-table-scroll', 'heatmap', 'calendar-heatmap'], 'own' => ['month-table', 'overview-data-table', 'leaderboard-table', 'year-people-table', 'stream-heatmap', 'stream-calendar', 'runs-table', 'runs-table-card', 'runs-log-toggle', 'stream-table-scroll']],
+        'table' => ['bundle' => ['count-table', 'data-table', 'data-table-scroll', 'heatmap', 'calendar-heatmap'], 'own' => ['people-table', 'month-table', 'overview-data-table', 'leaderboard-table', 'year-people-table', 'stream-heatmap', 'stream-calendar', 'runs-table', 'runs-table-card', 'runs-log-toggle', 'stream-table-scroll']],
         'datatable' => ['bundle' => ['datatable', 'datatable-table', 'datatable-action']],
         'factlist' => ['bundle' => ['fact-list', 'fact-tiles'], 'own' => ['system-facts', 'help-facts', 'detail-facts', 'runs-facts', 'people-accounts']],
         'codename' => ['bundle' => ['code-name'], 'own' => ['runs-job']],
