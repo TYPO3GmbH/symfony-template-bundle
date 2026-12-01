@@ -1,0 +1,178 @@
+//
+// Notice
+//
+// A message that stays in the page: `.notice.notice-<danger|warning|info|purple>` with
+// `.notice-icon`, `.notice-body` (`.notice-title`, `.notice-list`) and an optional
+// `.notice-action`. `.is-compact` makes it one slim line, `.is-inline` a tinted box
+// without shadow for messages inside a row or card. `details.help-hint` folds a longer
+// explanation below a status.
+//
+.notice {
+    --notice-color: #{nth(map-get($ui-tones, "neutral"), 1)};
+    --notice-background: #{nth(map-get($ui-tones, "neutral"), 2)};
+    --notice-border: #{$ui-border-strong};
+    display: flex;
+    gap: .9rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--notice-border);
+    border-radius: $ui-radius-md;
+    background: $ui-surface;
+    box-shadow: $ui-shadow;
+    font-size: .9375rem;
+    p {
+        margin: 0;
+    }
+    .text-muted {
+        font-weight: 400;
+    }
+    &.is-compact {
+        gap: .5rem;
+        margin-bottom: 0;
+        padding: .375rem .625rem;
+        border-radius: $ui-radius;
+        background: var(--notice-background);
+        box-shadow: none;
+        font-size: .8125rem;
+        font-weight: 600;
+        .icon {
+            flex: none;
+            margin-top: .125rem;
+        }
+        a {
+            margin-left: .25rem;
+            color: inherit;
+        }
+    }
+    &.is-inline {
+        gap: .5rem;
+        max-width: 90ch;
+        margin: .25rem 0 .35rem;
+        padding: .6rem .85rem;
+        border-color: var(--notice-color);
+        border-radius: .4rem;
+        background: var(--notice-background);
+        box-shadow: none;
+        font-size: .8125rem;
+        .notice-list {
+            display: block;
+            padding-left: 1.1rem;
+            list-style: disc;
+            li {
+                display: list-item;
+            }
+            li + li {
+                margin-top: .15rem;
+            }
+        }
+    }
+}
+@each $name, $tone in $ui-tones {
+    .notice-#{$name} {
+        --notice-color: #{nth($tone, 1)};
+        --notice-background: #{nth($tone, 2)};
+        --notice-border: #{mix(nth($tone, 1), #ffffff, 30%)};
+    }
+}
+.notice-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--notice-background);
+    color: var(--notice-color);
+    font-size: .875rem;
+    font-weight: 700;
+}
+.notice-body {
+    flex: 1;
+    min-width: 0;
+}
+.notice-title {
+    margin: 0 0 .35rem;
+    color: $ui-text;
+    font-size: .9375rem;
+    font-weight: 700;
+    .text-muted {
+        margin-left: .35rem;
+        font-weight: 400;
+    }
+    :last-child > & {
+        margin-bottom: 0;
+    }
+}
+// The thing left, its details in one column beside it
+.notice-list {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    font-size: .8125rem;
+    list-style: none;
+    li {
+        display: contents;
+    }
+    @media (max-width: 575.98px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .15rem;
+        .text-muted {
+            margin-bottom: .5rem;
+        }
+    }
+}
+.notice-action {
+    flex-shrink: 0;
+    align-self: center;
+    margin-left: auto;
+}
+// A longer explanation folded below a status
+.help-hint {
+    margin-top: .75rem;
+    > summary {
+        display: inline-flex;
+        gap: .4rem;
+        align-items: center;
+        padding: .3rem .6rem .3rem .45rem;
+        border-radius: $ui-radius-pill;
+        background: #eef4fc;
+        color: #1d5fae;
+        font-size: .8125rem;
+        font-weight: 600;
+        list-style: none;
+        cursor: pointer;
+        transition: background-color $ui-transition;
+        &::-webkit-details-marker {
+            display: none;
+        }
+        &:hover,
+        &:focus-visible {
+            background: #dbe8f8;
+        }
+        .icon {
+            transition: transform $ui-transition;
+        }
+    }
+    &[open] > summary .icon:last-child {
+        transform: rotate(180deg);
+    }
+}
+.help-hint-text {
+    margin: .5rem 0 0;
+    padding: .65rem .85rem;
+    border-radius: $ui-radius;
+    background: #f6f8fb;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+    .help-hint > summary,
+    .help-hint > summary .icon {
+        transition: none;
+    }
+}

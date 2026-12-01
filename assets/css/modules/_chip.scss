@@ -1,0 +1,78 @@
+//
+// Chip
+//
+// Filter chips: a click sets a filter or removes it.
+//
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+.chip {
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+    padding: .3rem .75rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-pill;
+    background: #ffffff;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color $ui-transition, background-color $ui-transition, color $ui-transition;
+    &:hover {
+        border-color: $ui-border-strong;
+        color: $ui-text-strong;
+    }
+    &.is-closed {
+        border-style: dashed;
+        color: $ui-text-muted;
+    }
+    &.is-active {
+        border-color: $ui-text-strong;
+        background: $ui-text-strong;
+        color: #ffffff;
+        .chip-count {
+            background: rgba(255, 255, 255, .2);
+            color: #ffffff;
+        }
+    }
+}
+.chip-count {
+    min-width: 1.4em;
+    padding: 0 .4em;
+    border-radius: $ui-radius-pill;
+    background: $ui-surface-muted;
+    color: $ui-text-muted;
+    font-size: .75rem;
+    text-align: center;
+}
+// A chip that is a checkbox or a radio button: the input stays for the
+// keyboard and the form, out of sight. Checked, it takes the color of the
+// theme with a ring of the same weight, so the chips beside it stay where
+// they are.
+label.chip {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+    &:has(input:checked) {
+        border-color: $primary;
+        background: $ui-surface-accent;
+        box-shadow: 0 0 0 1px $primary;
+        color: $ui-text;
+    }
+    &:has(input:focus-visible) {
+        outline: 2px solid $primary;
+        outline-offset: 1px;
+    }
+    &:has(input:disabled) {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+}

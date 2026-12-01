@@ -1,0 +1,74 @@
+//
+// Show more
+//
+// The rest of a list or of a long text on a click, without JavaScript:
+// an empty <details class="show-more"> after what it opens. A button with
+// aria-expanded works as well.
+//
+.show-more > summary,
+button.show-more {
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    padding: .35rem 0;
+    border: 0;
+    background: none;
+    color: $ui-text-body;
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+        display: none;
+    }
+    &:hover,
+    &:focus-visible {
+        color: $ui-text;
+    }
+}
+.show-more[open] .icon,
+.show-more[aria-expanded="true"] .icon {
+    transform: rotate(180deg);
+}
+.show-more[open] .show-more-closed,
+.show-more:not([open]) .show-more-open {
+    display: none;
+}
+button.show-more[aria-expanded="true"] .show-more-closed,
+button.show-more:not([aria-expanded="true"]) .show-more-open {
+    display: none;
+}
+// In a framed list the toggle is its last row
+.show-more.is-row {
+    border-top: 1px solid $ui-divider;
+    > summary {
+        display: flex;
+        padding: .5rem 1rem;
+        &:hover,
+        &:focus-visible {
+            background: $ui-surface-subtle;
+        }
+    }
+}
+.show-more-rows {
+    border-top: 1px solid $ui-divider;
+    &:not(:has(~ .show-more[open])) {
+        display: none;
+    }
+}
+// A long text: about eight lines, fading out
+.show-more-text:not(:has(~ .show-more[open])) {
+    position: relative;
+    max-height: 13rem;
+    overflow: hidden;
+    &:after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 2rem;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), $ui-surface);
+        content: "";
+    }
+}

@@ -1,0 +1,25 @@
+//
+// Breadcrumb
+//
+// A small trail with "›" as divider, see the template
+// @Template/breadcrumb/breadcrumb.html.twig. Opt in with .breadcrumb-trail
+// on a .breadcrumb list.
+//
+.breadcrumb.breadcrumb-trail {
+    --bs-breadcrumb-margin-bottom: 0;
+    --bs-breadcrumb-divider: "\203A";
+    font-size: .875rem;
+    a {
+        color: $ui-text-muted;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            color: $black;
+            text-decoration: underline;
+        }
+    }
+    .breadcrumb-item.active {
+        color: $black;
+        font-weight: 600;
+    }
+}

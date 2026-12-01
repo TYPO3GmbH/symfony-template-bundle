@@ -1,0 +1,51 @@
+//
+// List toolbar
+//
+// The bar above a list: a count or a search on the left, the sort field
+// on the right.
+//
+.list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    > :last-child {
+        margin-left: auto;
+    }
+}
+.list-sort {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    margin: 0;
+}
+.list-sort-label {
+    margin: 0;
+    color: $ui-text-muted;
+    font-size: .875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.list-sort-select {
+    width: auto;
+    height: 2.25rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+// A small search field in the toolbar, as high as the sort field
+.list-search {
+    flex: 1 1 18rem;
+    max-width: 32rem;
+    margin: 0;
+    .form-control {
+        font-size: .875rem;
+    }
+    .form-control,
+    .btn {
+        height: 2.25rem;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}

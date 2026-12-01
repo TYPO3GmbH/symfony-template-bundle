@@ -1,0 +1,161 @@
+//
+// Details menu
+//
+// A menu on a native details element: the summary is a gray pill like a
+// toggle, the panel holds links or checkable choices. The button turns dark
+// (.is-active) while the menu has a choice other than its default. The panel
+// opens below the button; .details-menu-end aligns it to the right edge. On a
+// phone it becomes a sheet at the bottom of the screen.
+//
+$details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' d='M4 8.5l2.5 2.5L12 5'/%3E%3C/svg%3E");
+.details-menu {
+    position: relative;
+    display: inline-block;
+    > summary {
+        list-style: none;
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+}
+.details-menu-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: .35rem;
+    align-items: center;
+    padding: .5rem .9rem;
+    border: 0;
+    border-radius: $ui-radius-pill;
+    background: #e4e6ea;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color $ui-transition, color $ui-transition;
+    &:hover {
+        background: #d8dbe0;
+        color: $ui-text;
+    }
+    &.is-active {
+        background: $ui-text-strong;
+        color: #ffffff;
+        &:hover {
+            background: $ui-text-body;
+        }
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 1px;
+    }
+    .icon {
+        width: .875rem;
+        height: .875rem;
+    }
+}
+.details-menu-panel {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + .35rem);
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 14rem;
+    max-height: min(34rem, 80vh);
+    padding: .4rem;
+    overflow-y: auto;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius;
+    background: $ui-surface;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
+    .details-menu-end > & {
+        right: 0;
+        left: auto;
+    }
+    // A sheet at the bottom of the screen
+    @include media-breakpoint-down(sm) {
+        position: fixed;
+        inset: auto .75rem .75rem;
+        min-width: 0;
+    }
+}
+.details-menu-item {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    padding: .4rem .5rem;
+    border: 0;
+    border-radius: .375rem;
+    background: transparent;
+    color: $ui-text-body;
+    font-size: .875rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover {
+        background: #f3f4f6;
+        color: $ui-text-strong;
+        text-decoration: none;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: -2px;
+    }
+    &.is-active {
+        color: $ui-text-strong;
+        font-weight: 600;
+    }
+}
+// The icon of a choice: plain, so only the check box looks like a control
+.details-menu-icon {
+    display: inline-flex;
+    flex: none;
+    color: $ui-text-subtle;
+    .icon {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+// A choice with a line that explains it
+.details-menu-text {
+    display: flex;
+    flex-direction: column;
+    small {
+        color: $ui-text-subtle;
+        font-size: .75rem;
+        font-weight: 400;
+    }
+}
+.details-menu-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid $ui-border-strong;
+    border-radius: .25rem;
+    .is-active > & {
+        border-color: $ui-text-strong;
+        background: $ui-text-strong $details-menu-check center / 100% no-repeat;
+    }
+}
+.details-menu-count {
+    margin-left: auto;
+    color: $ui-text-subtle;
+    font-variant-numeric: tabular-nums;
+}
+.details-menu-divider {
+    width: 100%;
+    margin: .25rem 0;
+    border: 0;
+    border-top: 1px solid $ui-divider;
+    opacity: 1;
+}
+.details-menu-label {
+    display: block;
+    margin-bottom: .2rem;
+    padding: 0 .5rem;
+    color: $ui-text-subtle;
+    font-size: .75rem;
+    font-weight: 600;
+}

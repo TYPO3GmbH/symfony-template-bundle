@@ -1,0 +1,51 @@
+//
+// Data table
+//
+// A light table of figures, for example the data of a chart: lines only
+// between the rows, numbers on the right, the head sticky.
+//
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+    th,
+    td {
+        padding: .45rem .85rem;
+        border-bottom: 1px solid $ui-divider;
+        white-space: nowrap;
+    }
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        border-bottom-color: $ui-border;
+        background: $ui-surface-subtle;
+        color: $ui-text-subtle;
+        font-size: .75rem;
+        font-weight: 600;
+        text-align: right;
+        &:first-child {
+            text-align: left;
+        }
+    }
+    tbody th {
+        color: $ui-text-body;
+        font-weight: 500;
+        text-align: left;
+    }
+    td {
+        color: $ui-text;
+        text-align: right;
+        &.is-empty {
+            color: #c4c9d0;
+        }
+    }
+    tbody tr:last-child > * {
+        border-bottom: 0;
+    }
+    tbody tr:hover > * {
+        background: #f7f8fa;
+    }
+}

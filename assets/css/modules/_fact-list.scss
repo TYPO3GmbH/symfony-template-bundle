@@ -1,0 +1,71 @@
+//
+// Fact list
+//
+// Labels and values in a <dl>, each pair in a <div>: .fact-list stacks
+// them, .fact-tiles sets them as tiles in a grid.
+//
+.fact-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    dt {
+        margin-bottom: .25rem;
+        color: $ui-text-muted;
+        font-size: .9375rem;
+        font-weight: 600;
+    }
+    dd {
+        margin: 0;
+        color: #1f2937;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+    dd .tag-label {
+        padding: .25em .7em;
+        font-size: .875rem;
+    }
+    dd a.tag-label:hover,
+    dd a.tag-label:focus-visible {
+        border-color: $primary;
+        color: $ui-text;
+    }
+    dd a:not(.tag-label, .btn) {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: #d1d5db;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+        &:hover,
+        &:focus-visible {
+            color: $ui-text;
+            text-decoration-color: $primary;
+            text-decoration-thickness: 2px;
+        }
+    }
+}
+// Two columns of facts from md up
+.fact-list-columns {
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.5rem;
+    }
+}
+.fact-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: .75rem;
+    margin: 0;
+    > div {
+        padding: .9rem 1rem;
+        border-radius: .6rem;
+        background: #f7f8fa;
+    }
+    dt {
+        margin-bottom: .2rem;
+    }
+    dd {
+        margin: 0;
+        color: $ui-text-subtle;
+        font-size: .875rem;
+    }
+}

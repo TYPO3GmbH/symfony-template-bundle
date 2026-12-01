@@ -1,0 +1,93 @@
+//
+// Identity & rank
+//
+// A person with a name and a key below it (.identity), the place in a
+// ranking with its move (.rank-place, .rank-move), the sign of two names that
+// match or differ (.match-badge) and a sorted column of a data table.
+//
+.identity {
+    display: inline-flex;
+    gap: .6rem;
+    align-items: center;
+    color: inherit;
+    .avatar {
+        flex: none;
+        border-radius: 50%;
+    }
+}
+.identity-text {
+    display: grid;
+    line-height: 1.25;
+}
+.identity-name {
+    font-weight: 600;
+}
+.identity-key {
+    color: $ui-text-subtle;
+    font-size: .75rem;
+    font-weight: 400;
+}
+// The place in a ranking
+.rank-place {
+    display: inline-block;
+    min-width: 1.5rem;
+    font-weight: 700;
+    text-align: right;
+}
+// How the place changed since the window before
+.rank-move {
+    display: inline-flex;
+    gap: .1rem;
+    align-items: center;
+    min-width: 2.25rem;
+    margin-left: .3rem;
+    color: $ui-text-subtle;
+    font-size: .6875rem;
+    text-align: left;
+    .icon {
+        width: .7rem;
+        height: .7rem;
+    }
+    &.is-up {
+        color: #1a7f37;
+    }
+    &.is-down {
+        color: #b42318;
+    }
+    &.is-new {
+        color: #1d5fb8;
+        font-weight: 600;
+    }
+}
+// The sign of two names: the same or another one
+.match-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    font-weight: 700;
+    &.is-same {
+        background: #dcfce7;
+        color: #1a7f37;
+    }
+    &.is-other {
+        background: #fef3c7;
+        color: #b45309;
+    }
+}
+// The sorted column of a table stands out a little
+.data-table {
+    th.is-sorted,
+    td.is-sorted {
+        background: #f7f8fa;
+        font-weight: 700;
+    }
+    tbody tr:hover .is-sorted {
+        background: #f1f3f5;
+    }
+    thead th.is-sorted a {
+        color: $ui-text;
+    }
+}

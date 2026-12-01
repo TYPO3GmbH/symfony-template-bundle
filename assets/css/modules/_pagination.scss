@@ -1,0 +1,57 @@
+//
+// Pagination section
+//
+// The count of the results above a list and the pages below it. Gaps
+// between the pages are no buttons; a phone shows only the pages around
+// the current one.
+//
+.pagination-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    .pagination {
+        --bs-pagination-disabled-bg: var(--bs-pagination-bg);
+        margin: 0;
+    }
+    .page-link {
+        --icon-color-primary: currentcolor;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.625rem;
+        height: 100%;
+        .icon {
+            opacity: 1;
+        }
+    }
+    .page-gap .page-link {
+        min-width: 0;
+        padding-inline: .5rem;
+        color: var(--bs-pagination-disabled-color);
+    }
+    @include media-breakpoint-down(sm) {
+        .page-edge,
+        .page-gap {
+            display: none;
+        }
+    }
+    &:not(:has(.pagination-count)) {
+        justify-content: flex-end;
+        margin-top: 1rem;
+    }
+    &:empty {
+        display: none;
+    }
+}
+.pagination-count {
+    margin: 0;
+    color: $ui-text-body;
+    font-size: 1rem;
+    strong {
+        color: $ui-text;
+        font-weight: 600;
+    }
+}

@@ -1,0 +1,183 @@
+//
+// Kanban board
+//
+// Columns of cards side by side, as wide as the page. Below a laptop each
+// column keeps the width of a card and the board scrolls sideways, so the
+// columns never stack. A card has a head (number and category), a title, a
+// meta line with labels and a foot; the strip at its end can show the
+// state of a linked change.
+//
+.kanban {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: .75rem;
+    align-items: start;
+    @include media-breakpoint-down(xl) {
+        grid-auto-columns: 15rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+    @include media-breakpoint-down(sm) {
+        grid-auto-columns: 85%;
+    }
+}
+.kanban-column {
+    padding: .75rem;
+    border-radius: $ui-radius-lg;
+    background: #f4f5f7;
+    scroll-snap-align: start;
+}
+// The head of a column stays at the top while its cards scroll by
+.kanban-column-title {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin: -.75rem -.75rem .75rem;
+    padding: .75rem 1rem;
+    border-radius: $ui-radius-lg $ui-radius-lg 0 0;
+    background: #f4f5f7;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: box-shadow $ui-transition, border-radius $ui-transition;
+    // Set by the application while the head sticks to the top
+    &.is-stuck {
+        border-radius: 0;
+        box-shadow: 0 6px 8px -6px rgba(16, 24, 40, .25);
+    }
+}
+.kanban-column-count {
+    margin-left: auto;
+    padding: .0625rem .5rem;
+    border-radius: $ui-radius-pill;
+    background: $ui-border;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    font-weight: 400;
+}
+.kanban-column-empty {
+    margin: 0;
+    padding: 1.5rem .5rem;
+    border: 1px dashed #d1d5db;
+    border-radius: $ui-radius-md;
+    color: $ui-text-subtle;
+    font-size: .875rem;
+    text-align: center;
+}
+.kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kanban-card {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    padding: .75rem .875rem;
+    border: 1px solid $ui-border;
+    border-radius: .625rem;
+    background: $ui-surface;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    transition: box-shadow $ui-transition;
+    &:hover {
+        box-shadow: $ui-shadow-hover;
+    }
+    p {
+        margin: 0;
+    }
+}
+.kanban-card-head {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    min-width: 0;
+    color: $ui-text-subtle;
+    font-size: .8125rem;
+}
+.kanban-card-id {
+    font-weight: 600;
+}
+.kanban-card-category {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+// The subject in at most three lines
+.kanban-card-title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    a {
+        color: $ui-text;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+.kanban-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .375rem;
+    align-items: center;
+}
+// A person as a face on the right, the name in its title: the columns are narrow
+.kanban-card-meta .user:last-child {
+    margin-left: auto;
+}
+.kanban-card-meta .user-name,
+.kanban-card-foot .user-name {
+    display: none;
+}
+.kanban-card-foot {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    color: $ui-text-subtle;
+    font-size: .8125rem;
+}
+// The change of an issue as the end of its card: what it still needs and its votes
+.kanban-card-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .375rem;
+    align-items: center;
+    margin: .125rem -.875rem -.75rem;
+    padding: .5rem .875rem;
+    border-top: 1px solid $ui-border;
+    border-radius: 0 0 .625rem .625rem;
+    background: #f7f8fa;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+        background: #eef0f3;
+        color: $ui-text;
+    }
+}
+.kanban-card-strip-state {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+    color: $ui-text;
+    font-weight: 700;
+}
+.kanban-card-strip-id {
+    flex-basis: 100%;
+    color: $ui-text-subtle;
+}

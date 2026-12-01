@@ -1,0 +1,99 @@
+//
+// Stat tile
+//
+// Key figures in a grid of four, two on tablets and one on phones: a
+// label, a large value and a note. A tile can be a link and span two
+// columns. .stat-tile-accent-<name> underlines the value in a color.
+//
+.stat-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 1rem;
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+// Three in a row, for tiles with more in them
+.stat-tiles-3 {
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.stat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-lg;
+    background: $ui-surface;
+    box-shadow: $ui-shadow;
+    color: inherit;
+    text-decoration: none;
+}
+a.stat-tile {
+    transition: box-shadow $ui-transition, transform $ui-transition;
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-1px);
+        box-shadow: $ui-shadow-hover;
+        color: inherit;
+    }
+}
+.stat-tile-wide {
+    grid-column: span 2;
+    @include media-breakpoint-down(sm) {
+        grid-column: auto;
+    }
+}
+.stat-tile-label {
+    color: $ui-text-subtle;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+.stat-tile-value {
+    align-self: flex-start;
+    color: $ui-text;
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+.stat-tile-note {
+    color: $ui-text-subtle;
+    font-size: .8125rem;
+}
+@each $name, $value in $theme-colors {
+    .stat-tile-accent-#{$name} {
+        box-shadow: inset 0 -3px 0 $value;
+    }
+}
+// A title on the left and for example a status pill on the right
+.stat-tile-head {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+}
+// A smaller figure with its label beside it, for example below a value
+.stat-figure {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .15rem .5rem;
+    align-items: baseline;
+}
+.stat-figure-value {
+    color: $ui-text;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.stat-figure-label {
+    color: $ui-text-subtle;
+    font-size: .8125rem;
+}

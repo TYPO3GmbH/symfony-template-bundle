@@ -1,0 +1,63 @@
+//
+// Status pill
+//
+// A rounded pill with a dot before the text, tinted in one of the
+// $ui-tones. .is-solid fills it with the text color, .is-plain drops the
+// dot, .status-pills sets several side by side.
+//
+.status-pill {
+    --status-color: #{nth(map-get($ui-tones, neutral), 1)};
+    --status-background: #{nth(map-get($ui-tones, neutral), 2)};
+    display: inline-flex;
+    gap: .4em;
+    align-items: center;
+    padding: .2em .7em .2em .6em;
+    border-radius: $ui-radius-pill;
+    background: var(--status-background);
+    color: var(--status-color);
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: middle;
+    &:before {
+        width: .5em;
+        height: .5em;
+        border-radius: 50%;
+        background: currentcolor;
+        content: "";
+    }
+    &.is-plain,
+    &:has(> .icon) {
+        padding: .2em .6em;
+        font-variant-numeric: tabular-nums;
+        &:before {
+            display: none;
+        }
+    }
+    // The same width in every row, for example votes like "CR +2"
+    &.is-fixed {
+        justify-content: center;
+        min-width: 3.25em;
+    }
+    &.is-solid {
+        background: var(--status-color);
+        color: #ffffff;
+    }
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+}
+@each $name, $tone in $ui-tones {
+    .status-pill-#{$name} {
+        --status-color: #{nth($tone, 1)};
+        --status-background: #{nth($tone, 2)};
+    }
+}
+.status-pills {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: .25rem;
+    align-items: center;
+}

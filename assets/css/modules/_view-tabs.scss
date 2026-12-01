@@ -1,0 +1,93 @@
+//
+// View tabs
+//
+// Large tabs between the views of a page, each with an optional icon and
+// count, in an accent color of its own. On a phone they scroll and show
+// .view-tab-short instead of .view-tab-long.
+//
+$view-tab-accents: (
+    "blue": (#2a78d6, #1d5fb8),
+    "orange": (#eb6834, #b54708),
+    "purple": (#7c3aed, #6d28d9),
+    "teal": (#0f8a7e, #0f766e),
+    "red": (#b4234c, #9f1239),
+);
+.view-tabs {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid $ui-border;
+}
+.view-tab {
+    --view-tab-accent: #{$ui-focus};
+    --view-tab-accent-strong: #1d5fb8;
+    display: inline-flex;
+    gap: .55rem;
+    align-items: center;
+    margin-bottom: -1px;
+    padding: .7rem 1.1rem .8rem;
+    border-bottom: 3px solid transparent;
+    color: $ui-text-muted;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color $ui-transition, border-color $ui-transition;
+    &:hover,
+    &:focus-visible {
+        color: $ui-text-strong;
+    }
+    &.is-active,
+    &[aria-current],
+    &[aria-selected="true"] {
+        border-bottom-color: var(--view-tab-accent);
+        color: $ui-text-strong;
+        .view-tab-count {
+            background: var(--view-tab-accent-strong);
+            color: #ffffff;
+        }
+    }
+    .icon {
+        color: var(--view-tab-accent);
+    }
+}
+@each $name, $accent in $view-tab-accents {
+    .view-tab-#{$name} {
+        --view-tab-accent: #{nth($accent, 1)};
+        --view-tab-accent-strong: #{nth($accent, 2)};
+    }
+}
+.view-tab-short {
+    display: none;
+}
+.view-tab-count {
+    min-width: 1.6em;
+    padding: .05rem .5rem;
+    border-radius: $ui-radius-pill;
+    background: #e5e7eb;
+    color: $ui-text-body;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+@include media-breakpoint-down(sm) {
+    .view-tabs {
+        justify-content: space-between;
+        gap: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+    .view-tab {
+        flex: none;
+        gap: .4rem;
+        padding: .6rem .25rem .7rem;
+        font-size: .875rem;
+        .icon,
+        .view-tab-count,
+        .view-tab-long {
+            display: none;
+        }
+        .view-tab-short {
+            display: inline;
+        }
+    }
+}

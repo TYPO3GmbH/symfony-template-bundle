@@ -1,0 +1,203 @@
+//
+// Panel card
+//
+// A card with a head (title, count, link), a body that holds a row-list
+// and an optional foot with a "show all" link. Put several in .panel-cards:
+// the heads, bodies and foots of a row of cards line up (subgrid). The tone
+// modifiers .panel-card-<blue|orange|purple|teal|red> tint the count.
+//
+$panel-card-tones: (
+    "blue": (#1d5fae, #e8f1fc),
+    "orange": (#9a4a06, #fff1e6),
+    "purple": (#6d28d9, #f1ebfe),
+    "teal": (#0b6b62, #e2f4f1),
+    "red": (#9f1239, #fde8ee),
+);
+.panel-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    @include media-breakpoint-up(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.panel-card {
+    --panel-tone: #{$ui-text-body};
+    --panel-tone-soft: #{$ui-surface-muted};
+    --panel-space: 1.25rem;
+    // Head, body and foot take a row of the grid of .panel-cards each
+    display: grid;
+    grid-row: span 3;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    overflow: hidden;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-lg;
+    background: $ui-surface;
+    box-shadow: $ui-shadow;
+}
+// A card on its own, outside of .panel-cards
+:not(.panel-cards) > .panel-card {
+    grid-template-rows: auto 1fr auto;
+}
+@each $name, $tone in $panel-card-tones {
+    .panel-card-#{$name} {
+        --panel-tone: #{nth($tone, 1)};
+        --panel-tone-soft: #{nth($tone, 2)};
+    }
+}
+.panel-card-head {
+    display: flex;
+    gap: .5rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: .875rem var(--panel-space);
+    border-bottom: 1px solid $ui-border;
+}
+.panel-card-title {
+    margin: 0;
+    color: $ui-text;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-wrap: balance;
+}
+.panel-card-count {
+    margin-left: .25rem;
+    padding: .0625rem .5rem;
+    border-radius: $ui-radius-pill;
+    background: var(--panel-tone-soft);
+    color: var(--panel-tone);
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.panel-card-action {
+    flex: none;
+    font-size: .875rem;
+    font-weight: 600;
+}
+.panel-card-body {
+    min-width: 0;
+    // The rows have no frame of their own, the card is the frame
+    .row-list {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+// Two lines per row: the title and the aside, below them the meta over the
+// whole width. The rows start at the edge of the head.
+.panel-card .row-list-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .125rem .75rem;
+    align-items: baseline;
+    padding: .625rem var(--panel-space);
+    .row-list-main {
+        display: contents;
+    }
+    .row-list-title {
+        grid-column: 1;
+        font-size: .9375rem;
+    }
+    .row-list-aside {
+        grid-row: 1;
+        grid-column: 2;
+        font-size: .8125rem;
+        white-space: nowrap;
+    }
+    .row-list-meta {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        > * {
+            flex-shrink: 0;
+        }
+        > .user {
+            flex-shrink: 1;
+            min-width: 2.5rem;
+        }
+        .user-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+// Nothing to show: centered in the room the rows of the other cards take
+.panel-card-empty {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 4.5rem;
+    padding: 1rem var(--panel-space);
+    color: $ui-text-subtle;
+    font-size: .875rem;
+    text-align: center;
+    p {
+        max-width: 22rem;
+        margin: 0;
+    }
+    p > .icon {
+        margin-right: .25rem;
+        color: nth(map-get($ui-tones, "success"), 1);
+    }
+}
+.panel-card-foot {
+    padding: .625rem var(--panel-space);
+    border-top: 1px solid $ui-divider;
+    background: $ui-surface-subtle;
+    font-size: .875rem;
+    font-weight: 600;
+    text-align: center;
+    a {
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+//
+// Avatar stack
+//
+// Round avatars that overlap a little, with an optional "+N" bubble.
+//
+.avatar-stack {
+    display: flex;
+    flex: none;
+    align-items: center;
+    .avatar {
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 2px solid $ui-surface;
+        border-radius: 50%;
+        & + .avatar,
+        & + .avatar-stack-more {
+            margin-left: -.5rem;
+        }
+    }
+}
+.avatar-stack-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 .25rem;
+    border: 2px solid $ui-surface;
+    border-radius: $ui-radius-pill;
+    background: $ui-surface-muted;
+    color: $ui-text-body;
+    font-size: .6875rem;
+    font-weight: 700;
+}

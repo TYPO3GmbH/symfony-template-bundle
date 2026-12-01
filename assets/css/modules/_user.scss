@@ -1,0 +1,25 @@
+//
+// User
+//
+// A person inline: a small round avatar and the name.
+//
+.user {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+}
+.user-avatar .avatar {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid $ui-border;
+    border-radius: 50%;
+    background: #f3f4f6;
+}
+.user-large {
+    gap: .5rem;
+    .user-avatar .avatar {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}

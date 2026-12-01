@@ -1,0 +1,92 @@
+//
+// Steps
+//
+// The steps of a wizard in a row, joined by lines: numbered circles, the
+// current one filled, the done ones tinted. On a phone they stack.
+//
+.steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    color: $ui-text-subtle;
+    font-size: .9375rem;
+    font-weight: 600;
+    list-style: none;
+}
+.step {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    & + &:before {
+        width: 1.5rem;
+        height: 1px;
+        margin-right: .75rem;
+        background: #d1d5db;
+        content: "";
+    }
+    &.is-current,
+    &.is-done {
+        color: $ui-text;
+    }
+    @include media-breakpoint-down(sm) {
+        flex-basis: 100%;
+        & + &:before {
+            content: none;
+        }
+    }
+}
+.step-number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    background: $ui-surface;
+    font-size: .875rem;
+    .is-current & {
+        border-color: $primary;
+        background: $primary;
+        color: #ffffff;
+    }
+    .is-done & {
+        border-color: #fed7aa;
+        background: $ui-surface-accent;
+        color: #c2410c;
+    }
+}
+
+//
+// Step cards
+//
+// Numbered info cards in a row of four, two on tablets and one on phones,
+// where the number stands beside the text.
+//
+.step-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: minmax(0, 1fr);
+        > .info-card {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: .375rem .875rem;
+            padding: 1.25rem;
+            > .info-card-tile {
+                grid-row: span 3;
+                margin-bottom: 0;
+            }
+        }
+    }
+}

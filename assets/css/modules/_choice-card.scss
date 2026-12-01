@@ -1,0 +1,107 @@
+//
+// Choice card
+//
+// Big cards to choose one option, in a grid: `.choice-cards` > `label.choice-card` with a
+// hidden radio, `.choice-card-tile` (icon), `.choice-card-text` and `.choice-card-check`.
+// Use `a.choice-card.is-active` for links, `.is-fixed` for a choice that is shown, not made.
+//
+.choice-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    @media (max-width: 767.98px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.choice-card {
+    position: relative;
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    margin: 0;
+    padding: .875rem 1rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-md;
+    background: $ui-surface;
+    cursor: pointer;
+    transition: border-color $ui-transition, background-color $ui-transition;
+    &:hover {
+        border-color: $ui-border-strong;
+    }
+    // The radio stays for the keyboard and the form, out of sight
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+    &:has(input:focus-visible) {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+    &:has(input:checked),
+    &.is-active {
+        border-color: $primary;
+        background: #fffaf5;
+        box-shadow: 0 0 0 1px $primary;
+    }
+    // A choice that is shown, not made
+    &.is-fixed {
+        cursor: default;
+    }
+}
+a.choice-card {
+    color: inherit;
+    text-decoration: none;
+}
+.choice-card-tile {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .625rem;
+    background: #f3f4f6;
+    color: $ui-text-body;
+    font-size: 1.125rem;
+    :checked ~ &,
+    .is-active > & {
+        background: $ui-surface-accent;
+        color: $ui-text;
+    }
+}
+.choice-card-text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.35;
+    small {
+        color: $ui-text-subtle;
+        font-size: .8125rem;
+    }
+}
+// A check in a circle on the card that is chosen
+.choice-card-check {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    color: transparent;
+    font-size: .75rem;
+    :checked ~ &,
+    .is-active > & {
+        border-color: $primary;
+        background: $primary;
+        color: #ffffff;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .choice-card {
+        transition: none;
+    }
+}

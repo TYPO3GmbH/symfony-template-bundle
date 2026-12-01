@@ -1,0 +1,81 @@
+//
+// Meter
+//
+// A thin bar that shows a share: the fill takes its width inline and the
+// current text color, so a text color class tints it.
+//
+.meter {
+    display: block;
+    height: .375rem;
+    overflow: hidden;
+    border-radius: $ui-radius-pill;
+    background: #e4e7ea;
+    color: $ui-focus;
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: currentcolor;
+    }
+}
+.meter-sm {
+    height: .25rem;
+}
+
+// A bar without track, for example in a table cell: its width inline,
+// flat on its start, round on its end
+.meter-bar {
+    display: block;
+    min-width: 2px;
+    height: .5rem;
+    border-radius: 0 4px 4px 0;
+    background: var(--segment-color, #{$ui-focus});
+}
+
+//
+// Segment bar
+//
+// A bar split into parts, each as large as its inline flex-grow, with a
+// legend below it.
+//
+.segment-bar {
+    display: flex;
+    gap: 2px;
+    height: .6rem;
+    overflow: hidden;
+    border-radius: 4px;
+    background: $ui-surface-muted;
+}
+.segment {
+    flex-basis: 0;
+    min-width: 4px;
+    background: var(--segment-color, #{$ui-text-subtle});
+}
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    color: $ui-text-muted;
+    font-size: .8125rem;
+    strong {
+        margin-left: .15rem;
+        color: $ui-text;
+        font-variant-numeric: tabular-nums;
+    }
+}
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+}
+.legend-swatch {
+    width: .65rem;
+    height: .65rem;
+    margin-right: .4rem;
+    border-radius: 3px;
+    background: var(--segment-color, #{$ui-text-subtle});
+}
+@each $name, $value in $theme-colors {
+    .segment-#{$name} {
+        --segment-color: #{$value};
+    }
+}

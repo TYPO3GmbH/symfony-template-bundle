@@ -1,0 +1,152 @@
+//
+// Column chart
+//
+// Columns over time, one per hour, day or week, the series stacked with a
+// gap between them. The frame holds the highest value (.column-chart-max)
+// and the optional median line. A chart legend names the series; its
+// entries can be buttons that switch a series on and off.
+//
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    margin: 0 0 .75rem;
+    padding: 0;
+    color: $ui-text-body;
+    font-size: .8125rem;
+    list-style: none;
+    li {
+        display: inline-flex;
+        gap: .4rem;
+        align-items: center;
+    }
+}
+.chart-legend-swatch {
+    width: .75rem;
+    height: .75rem;
+    border-radius: 3px;
+    background: var(--swatch, #{$ui-focus});
+}
+// A series of a legend to switch on and off: its swatch is hollow while it is off
+.chart-legend-toggle {
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+    padding: .1rem .4rem .1rem .25rem;
+    border: 0;
+    border-radius: .375rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    .chart-legend-swatch {
+        box-sizing: border-box;
+        border: 2px solid var(--swatch, #{$ui-focus});
+    }
+    &:hover:not(:disabled) {
+        background: #f3f4f6;
+    }
+    &.is-off {
+        color: $ui-text-subtle;
+        .chart-legend-swatch {
+            background: transparent;
+        }
+    }
+    &:disabled {
+        cursor: default;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 1px;
+    }
+}
+.column-chart-frame {
+    position: relative;
+    padding-top: 1.25rem;
+}
+// The highest value, at the top left
+.column-chart-max {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: $ui-text-subtle;
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+.column-chart {
+    position: relative;
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+    height: 12rem;
+    padding-bottom: 1.5rem;
+    border-top: 1px dashed #e1e0d9;
+    border-bottom: 1px solid $ui-border-strong;
+}
+.column-chart-bar {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 0;
+    color: inherit;
+    &:hover .column-chart-stack {
+        filter: brightness(.88);
+    }
+    // The last column of a window that ends now: its time is not over
+    &.is-so-far .column-chart-stack {
+        opacity: .45;
+    }
+}
+// The series stacked, the height set as a share of the highest column
+.column-chart-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 4px 4px 0 0;
+    span {
+        flex: 1 1 0;
+        min-height: 1px;
+        background: var(--segment-color, #{$ui-focus});
+    }
+}
+.column-chart-tick {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: .35rem;
+    color: $ui-text-subtle;
+    font-size: .6875rem;
+    white-space: nowrap;
+}
+// The median: a dashed line across the columns, its height as a share in --median
+.column-chart-median {
+    position: absolute;
+    right: 0;
+    bottom: calc(1.5rem + (100% - 1.5rem) * var(--median));
+    left: 0;
+    z-index: 1;
+    border-top: 1px dashed $ui-text-body;
+    pointer-events: none;
+}
+// The key of the median line, above the columns opposite the scale
+.column-chart-median-key {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    color: $ui-text-subtle;
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+    &:before {
+        width: 1rem;
+        border-top: 1px dashed $ui-text-body;
+        content: "";
+    }
+}

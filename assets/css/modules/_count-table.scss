@@ -1,0 +1,153 @@
+//
+// Count table
+//
+// A table of counts: the counts centered, each cell optionally a quiet
+// link over its whole area. .heat-1 to .heat-5 shade a cell like a
+// heatmap, .heat-legend explains the shades.
+//
+.count-table-frame {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-md;
+    background: $ui-surface;
+    box-shadow: $ui-shadow;
+}
+.count-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9375rem;
+    th,
+    td {
+        padding: .75rem 1.25rem;
+        border-bottom: 1px solid $ui-divider;
+        text-align: left;
+        white-space: nowrap;
+    }
+    thead th {
+        border-bottom-color: $ui-border;
+        color: $ui-text-muted;
+        font-size: .8125rem;
+        font-weight: 600;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+    }
+    tbody th {
+        font-weight: 600;
+        white-space: normal;
+    }
+    tbody tr:hover {
+        background: $ui-surface-subtle;
+    }
+    .is-count {
+        width: 1%;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+    }
+    tbody td.is-count:has(> a) {
+        padding: 0;
+        > a {
+            display: block;
+            padding: .75rem 1.25rem;
+            transition: background-color $ui-transition;
+            &:hover,
+            &:focus-visible {
+                background: $ui-surface-accent;
+            }
+        }
+    }
+    .is-total {
+        border-left: 1px solid $ui-border;
+        font-weight: 700;
+    }
+    .is-muted th,
+    .is-muted th a {
+        color: $ui-text-muted;
+        font-style: italic;
+        font-weight: 400;
+    }
+    a {
+        color: $ui-text;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+            text-decoration-color: $primary;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+        }
+    }
+    tfoot th,
+    tfoot td {
+        border-top: 1px solid $ui-border;
+        border-bottom: 0;
+        background: $ui-surface-subtle;
+        font-weight: 700;
+    }
+    tbody td.is-count[class*="heat-"]:has(> a) > a:hover,
+    tbody td.is-count[class*="heat-"]:has(> a) > a:focus-visible {
+        background: rgba(0, 0, 0, .08);
+    }
+}
+.count-table-none {
+    color: #c4c9d0;
+}
+
+//
+// Heat shades, dark text on the light ones, white on the dark ones
+//
+$heat-shades: (
+    1: (#fef3ea, $ui-text),
+    2: (#fde0c7, $ui-text),
+    3: (#fbbf8c, $ui-text),
+    4: (#f08a3e, $ui-text),
+    5: (#b54708, #ffffff),
+);
+@each $step, $shade in $heat-shades {
+    .heat-#{$step} {
+        background: nth($shade, 1);
+        color: nth($shade, 2);
+        a {
+            color: nth($shade, 2);
+        }
+    }
+}
+.heat-legend {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+    justify-content: flex-end;
+    margin: .75rem 0 0;
+    color: $ui-text-muted;
+    font-size: .8125rem;
+}
+.heat-legend-step {
+    display: inline-block;
+    width: 1.5rem;
+    height: .75rem;
+    border-radius: .2rem;
+    &:first-of-type {
+        margin-left: .25rem;
+    }
+    &:last-of-type {
+        margin-right: .25rem;
+    }
+}
+
+//
+// Color dot, for example the color of an issue type before its name
+//
+.color-dot {
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    margin-right: .4rem;
+    border-radius: 50%;
+    background: #c4c9d0;
+    vertical-align: .05em;
+}
+@each $name, $value in map-merge($theme-colors, $issue-colors) {
+    .color-dot-#{$name} {
+        background: $value;
+    }
+}

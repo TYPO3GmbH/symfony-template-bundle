@@ -1,0 +1,14 @@
+//
+// Dropdown
+//
+// A group heading in a dropdown, a line above every group but the first.
+//
+.dropdown-menu > .dropdown-header {
+    padding-top: .5rem;
+    font-size: .75rem;
+    font-weight: 600;
+    &:not(:first-child) {
+        margin-top: .35rem;
+        border-top: 1px solid $ui-border;
+    }
+}

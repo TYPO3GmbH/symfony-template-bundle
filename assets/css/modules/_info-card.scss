@@ -1,0 +1,76 @@
+//
+// Info card
+//
+// A card that tells about something: a tile with an icon or a number, a
+// bold title, a text and a link at its end. As a link as a whole it lifts
+// a little on hover.
+//
+.info-card {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    height: 100%;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid $ui-border;
+    border-radius: $ui-radius-lg;
+    background: $ui-surface;
+    box-shadow: $ui-shadow;
+    color: inherit;
+}
+a.info-card {
+    text-decoration: none;
+    transition: box-shadow $ui-transition, transform $ui-transition;
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-1px);
+        box-shadow: $ui-shadow-hover;
+        color: inherit;
+    }
+}
+.info-card-tile {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: .5rem;
+    border-radius: .625rem;
+    background: $ui-surface-accent;
+    color: $ui-text;
+    font-size: 1.25rem;
+    &.is-number {
+        font-size: 1.125rem;
+        font-weight: 700;
+    }
+}
+.info-card-title {
+    margin: 0;
+    color: $ui-text;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+.info-card-text {
+    margin: 0;
+    color: $ui-text-muted;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.info-card-link {
+    display: flex;
+    gap: .375rem;
+    align-items: center;
+    margin-top: auto;
+    padding-top: .875rem;
+    border-top: 1px solid $ui-divider;
+    color: $ui-text;
+    font-weight: 600;
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+        color: $ui-text;
+        text-decoration: underline;
+    }
+}

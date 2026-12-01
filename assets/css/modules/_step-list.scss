@@ -1,0 +1,180 @@
+//
+// Step list
+//
+// Progress in phases. `.progress-segments` is a slim bar with one `.progress-segment`
+// per phase; `.step-list` is the same phases as a vertical list with a marker, name and
+// meta. Both use the states `.is-done`, `.is-current`, `.is-stopped`, `.is-skipped`,
+// `.is-upcoming` (segments also `.is-indeterminate`).
+//
+$step-list-blue: #2a78d6;
+$step-list-green: #3f8f5b;
+$step-list-red: #b42318;
+.progress-segments {
+    display: flex;
+    gap: 4px;
+    height: .5rem;
+}
+.progress-segment {
+    position: relative;
+    flex: 1 1 0;
+    overflow: hidden;
+    border-radius: $ui-radius-pill;
+    background: #e7efff;
+    &.is-skipped {
+        background: repeating-linear-gradient(135deg, #eef0f2 0 4px, #e2e5e9 4px 8px);
+    }
+    // Without a total the segment only shows that something happens
+    &.is-indeterminate .progress-segment-fill {
+        width: 30% !important;
+        animation: progress-segment-indeterminate 1.4s ease-in-out infinite;
+    }
+}
+.progress-segment-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $step-list-blue;
+    transition: width .4s;
+    .is-done > & {
+        background: $step-list-green;
+    }
+    .is-stopped > & {
+        background: $step-list-red;
+    }
+    .is-upcoming > &,
+    .is-skipped > & {
+        display: none;
+    }
+}
+@keyframes progress-segment-indeterminate {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(340%);
+    }
+}
+.step-list {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    margin: .75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.step-list-item {
+    position: relative;
+    display: flex;
+    gap: .75rem;
+    padding-bottom: .5rem;
+    // The line from one step to the next
+    &:not(:last-child):before {
+        content: '';
+        position: absolute;
+        top: 1.5rem;
+        bottom: -.15rem;
+        left: calc(.75rem - 1px);
+        width: 2px;
+        background: $ui-border;
+    }
+    &.is-done:not(:last-child):before {
+        background: #bfe0ca;
+    }
+}
+.step-list-marker {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid $ui-border;
+    border-radius: 50%;
+    background: $ui-surface;
+    color: $ui-text-subtle;
+    font-size: .6875rem;
+    font-weight: 700;
+    .icon {
+        width: .75rem;
+        height: .75rem;
+    }
+    .is-done > & {
+        border-color: $step-list-green;
+        background: $step-list-green;
+        color: #ffffff;
+    }
+    .is-current > & {
+        border-color: $step-list-blue;
+        background: $step-list-blue;
+        color: #ffffff;
+        box-shadow: 0 0 0 4px #e7efff;
+    }
+    .is-stopped > & {
+        border-color: $step-list-red;
+        background: $step-list-red;
+        color: #ffffff;
+    }
+    .is-skipped > & {
+        border-style: dashed;
+    }
+}
+.step-list-body {
+    flex: 1;
+    min-width: 0;
+    padding-top: .15rem;
+}
+.step-list-head {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: .8125rem;
+}
+.step-list-name {
+    color: $ui-text-body;
+    .is-current & {
+        color: $ui-text;
+        font-weight: 600;
+    }
+    .is-upcoming &,
+    .is-skipped & {
+        color: $ui-text-subtle;
+    }
+}
+.step-list-meta {
+    flex-shrink: 0;
+    color: $ui-text-subtle;
+    font-size: .75rem;
+    white-space: nowrap;
+    .is-current & {
+        color: $ui-text-body;
+        font-size: .8125rem;
+        font-weight: 600;
+    }
+    .is-stopped & {
+        color: $step-list-red;
+    }
+}
+// A step that waits, for a rate limit for example
+.step-list-waiting {
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    margin-top: .35rem;
+    padding: .15rem .5rem;
+    border-radius: .4rem;
+    background: #fff3dc;
+    color: #a15c07;
+    font-size: .75rem;
+    .icon {
+        width: .75rem;
+        height: .75rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .progress-segment.is-indeterminate .progress-segment-fill {
+        width: 100% !important;
+        opacity: .5;
+        animation: none;
+    }
+}

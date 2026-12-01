@@ -1,0 +1,78 @@
+//
+// Trend
+//
+// Extends the stat tile with a change to the time before (.stat-tile-delta)
+// and a sparkline. .stat-tile.has-sparkline gives label, value line and
+// sparkline a row each, so the sparklines of a row of tiles line up. The
+// line takes its color from --sparkline-color.
+//
+$trend-better: #137333;
+$trend-worse: #c5221f;
+.stat-tile.has-sparkline {
+    display: grid;
+    grid-template-rows: auto auto 2rem;
+    gap: .5rem;
+    align-content: start;
+}
+// The value and its change on one line
+.stat-tile-line {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+}
+// The change to the time before: green when the figure got better, red when worse
+.stat-tile-delta {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: .15rem;
+    align-items: center;
+    padding: .1rem .45rem;
+    border-radius: $ui-radius-pill;
+    font-size: .75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    .icon {
+        width: .75rem;
+        height: .75rem;
+    }
+    &.is-better {
+        background: color-mix(in srgb, #{$trend-better} 12%, #ffffff);
+        color: $trend-better;
+    }
+    &.is-worse {
+        background: color-mix(in srgb, #{$trend-worse} 12%, #ffffff);
+        color: $trend-worse;
+    }
+    &.is-neutral {
+        background: color-mix(in srgb, #{$ui-text-muted} 12%, #ffffff);
+        color: $ui-text-muted;
+    }
+}
+svg.sparkline {
+    --sparkline-color: #{$ui-focus};
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    overflow: visible;
+    polyline {
+        fill: none;
+        stroke: var(--sparkline-color);
+        stroke-width: 2;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+    }
+    // A light area below the line, in its color
+    polygon {
+        fill: var(--sparkline-color);
+        fill-opacity: .12;
+        stroke: none;
+    }
+    // The last bit of a window that ends now: its time is not over
+    .is-so-far {
+        stroke-dasharray: 2 4;
+    }
+}

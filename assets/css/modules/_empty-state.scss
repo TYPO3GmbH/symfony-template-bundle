@@ -1,0 +1,34 @@
+//
+// Empty state
+//
+// What a list or card shows when there is nothing: a dashed box with a
+// text, a hint and optionally a button.
+//
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    align-items: center;
+    padding: 2rem;
+    border: 1px dashed $ui-border-strong;
+    border-radius: $ui-radius-md;
+    color: $ui-text-subtle;
+    text-align: center;
+    > * {
+        max-width: 32rem;
+        margin: 0;
+    }
+    .icon {
+        color: $ui-text-subtle;
+    }
+}
+.empty-state-title {
+    color: $ui-text-body;
+    font-weight: 600;
+}
+.empty-state-hint strong {
+    color: #1f2937;
+}
+.empty-state-plain {
+    border: 0;
+}

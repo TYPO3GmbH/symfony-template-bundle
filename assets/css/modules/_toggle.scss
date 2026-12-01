@@ -1,0 +1,44 @@
+//
+// Toggle
+//
+// A segmented switch: a gray pill, the active choice white on it. For
+// example chart or table, or the view of a list.
+//
+.toggle-group {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0;
+    padding: .2rem;
+    border: 0;
+    border-radius: $ui-radius-pill;
+    background: $ui-surface-muted;
+}
+.toggle-item {
+    padding: .2rem .7rem;
+    border: 0;
+    border-radius: $ui-radius-pill;
+    background: transparent;
+    color: $ui-text-muted;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color $ui-transition, color $ui-transition;
+    &:hover {
+        background: transparent;
+        color: $ui-text;
+        text-decoration: none;
+    }
+    &:focus-visible {
+        outline: 2px solid $ui-focus;
+        outline-offset: 1px;
+    }
+    &.is-active,
+    &[aria-pressed="true"],
+    &[aria-current] {
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
+        color: $ui-text;
+    }
+}

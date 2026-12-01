@@ -1,0 +1,120 @@
+//
+// Dialog
+//
+// Native <dialog> elements: a search centered like a command palette and
+// a confirmation before something is deleted.
+//
+%dialog-base {
+    border: 0;
+    box-shadow: $ui-shadow-dialog;
+    &::backdrop {
+        background-color: $ui-backdrop;
+    }
+}
+
+//
+// Search dialog
+//
+.search-dialog {
+    @extend %dialog-base;
+    width: min(42rem, calc(100% - 2rem));
+    margin: 15vh auto auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: $ui-radius-md;
+}
+.search-dialog-form {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: box-shadow $ui-transition;
+    &:focus-within {
+        box-shadow: inset 0 -2px 0 var(--bs-primary, #{$primary});
+    }
+}
+.search-dialog-icon {
+    display: flex;
+    color: $ui-text-muted;
+    .icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}
+.search-dialog-input {
+    flex: 1;
+    min-width: 0;
+    padding: .25rem 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: $ui-text;
+    font-size: 1.125rem;
+    &::placeholder {
+        color: $ui-text-subtle;
+        opacity: 1;
+    }
+}
+.search-dialog-hint {
+    padding: .1rem .45rem;
+    border: 1px solid #d1d5db;
+    border-radius: .3rem;
+    background-color: #f3f4f6;
+    color: $ui-text-body;
+    font-family: inherit;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+.search-dialog-help {
+    margin: 0;
+    padding: .625rem 1.25rem;
+    border-top: 1px solid $ui-border;
+    background: $ui-surface-subtle;
+    color: $ui-text-muted;
+    font-size: .875rem;
+}
+
+//
+// Confirm dialog
+//
+.confirm-dialog {
+    @extend %dialog-base;
+    width: min(28rem, calc(100% - 2rem));
+    margin: 20vh auto auto;
+    padding: 1.5rem;
+    border-radius: $ui-radius-lg;
+}
+.confirm-dialog-form {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+}
+.confirm-dialog-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: .625rem;
+    background: #fef2f2;
+    color: #b42318;
+    font-size: 1.25rem;
+}
+.confirm-dialog-title {
+    margin: 0 0 .375rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.confirm-dialog-text {
+    margin: 0;
+    color: $ui-text-muted;
+}
+.confirm-dialog-buttons {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: .5rem;
+    justify-content: flex-end;
+}

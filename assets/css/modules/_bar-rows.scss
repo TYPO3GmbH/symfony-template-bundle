@@ -1,0 +1,103 @@
+//
+// Bar rows
+//
+// Horizontal bars for a ranking or a distribution. .bar-rows is a list of
+// rows with a name, a bar as long as the share of the largest one and a
+// count. .bar-bands is a grid of bands: the bar can be split into segments.
+// The color comes from --bar-color.
+//
+.bar-rows {
+    display: grid;
+    gap: .6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.bar-row {
+    --bar-color: #{$ui-focus};
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
+    gap: .75rem;
+    align-items: center;
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        .bar-row-track {
+            display: none;
+        }
+    }
+}
+.bar-row-name {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    min-width: 0;
+    color: inherit;
+    font-size: .875rem;
+    span:not(.user-avatar) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .avatar {
+        flex: none;
+        border-radius: 50%;
+    }
+}
+.bar-row-track {
+    display: block;
+    height: .5rem;
+    border-radius: $ui-radius-pill;
+    background: color-mix(in srgb, var(--bar-color) 15%, #ffffff);
+    span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--bar-color);
+    }
+}
+.bar-row-count {
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+// Bands: a label, a bar (split into segments if needed) and a count
+.bar-bands {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: .4rem .75rem;
+    align-items: center;
+}
+.bar-band {
+    display: contents;
+    &:hover .bar-band-bar {
+        filter: brightness(.88);
+    }
+}
+.bar-band-label {
+    color: $ui-text-body;
+    font-size: .8125rem;
+    white-space: nowrap;
+}
+.bar-band-track {
+    display: block;
+    height: .875rem;
+}
+.bar-band-bar {
+    --bar-color: #{$ui-focus};
+    display: flex;
+    gap: 2px;
+    min-width: 2px;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0 4px 4px 0;
+    // A single bar, or segments with their own color
+    > span {
+        background: var(--segment-color, var(--bar-color));
+    }
+}
+.bar-band-count {
+    color: $ui-text;
+    font-size: .8125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
