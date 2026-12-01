@@ -66,7 +66,7 @@
         <div class="kanban mt-4">
             {% for column in columns %}
                 <section class="kanban-column" aria-labelledby="sprint-board-column-{{ column.key }}">
-                    <h2 class="kanban-column-title{{ column.stuck ? ' is-stuck' }}" id="sprint-board-column-{{ column.key }}">
+                    <h2 class="kanban-column-title" id="sprint-board-column-{{ column.key }}">
                         <span class="legend-swatch board-state-{{ column.key }}" aria-hidden="true"></span>
                         {{ column.title }}
                         <span class="kanban-column-count">{{ column.count }}</span>

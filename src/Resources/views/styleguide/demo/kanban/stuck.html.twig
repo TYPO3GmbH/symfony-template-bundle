@@ -1,7 +1,9 @@
 {% set column = columns[1] %}
-<div class="kanban" style="max-width: 18rem">
+{# A box that scrolls: scroll it and the title sticks #}
+<div style="max-width: 18rem; max-height: 20rem; overflow-y: auto" tabindex="0" role="region" aria-label="Column that scrolls">
+<div class="kanban">
     <section class="kanban-column" aria-label="{{ column.title }}">
-        <h3 class="kanban-column-title is-stuck">
+        <h3 class="kanban-column-title">
             {{ column.title }}
             <span class="kanban-column-count">{{ column.cards|length }}</span>
         </h3>
@@ -17,4 +19,5 @@
             {% endfor %}
         </ul>
     </section>
+</div>
 </div>

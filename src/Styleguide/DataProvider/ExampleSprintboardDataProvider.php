@@ -57,7 +57,6 @@ final class ExampleSprintboardDataProvider implements DemoDataProviderInterface
                 [
                     'key' => 'blocked',
                     'title' => 'Blocked',
-                    'stuck' => true,
                     'count' => 3,
                     'cards' => [
                         $card('Task', '102695', 'Revise taborder of the pagetree area', 'Backend User Interface', 'Needs Feedback', 'purple', null, null),
@@ -71,7 +70,6 @@ final class ExampleSprintboardDataProvider implements DemoDataProviderInterface
                 [
                     'key' => 'open',
                     'title' => 'Open',
-                    'stuck' => false,
                     'count' => 35,
                     'cards' => [
                         $card('Bug', '106150', 'Improve contrast in backend dark mode for Better Usability', 'Backend User Interface', 'New', 'danger', null, null),
@@ -116,7 +114,6 @@ final class ExampleSprintboardDataProvider implements DemoDataProviderInterface
                 [
                     'key' => 'wip',
                     'title' => 'In progress',
-                    'stuck' => false,
                     'count' => 1,
                     'cards' => [
                         $card('Task', '104796', 'Use buttons instead of anchors for javascript handled actions', 'Backend User Interface', 'In Progress', 'info', null, null),
@@ -128,7 +125,6 @@ final class ExampleSprintboardDataProvider implements DemoDataProviderInterface
                 [
                     'key' => 'review',
                     'title' => 'In review',
-                    'stuck' => false,
                     'count' => 28,
                     'cards' => [
                         $card('Bug', '103849', 'Media inline relations can not be re-ordered via keyboard', 'Backend User Interface', 'Under Review', 'warning', null, ['id' => '96869', 'state' => 'Unchecked', 'cr' => '0', 'cr_tone' => 'neutral', 'cr_solid' => false, 'v' => '0', 'v_tone' => 'neutral']),
@@ -166,7 +162,6 @@ final class ExampleSprintboardDataProvider implements DemoDataProviderInterface
                 [
                     'key' => 'done',
                     'title' => 'Done',
-                    'stuck' => false,
                     'count' => 18,
                     'cards' => [
                         $card('Bug', '92945', 'Copyright notice on login screen has accessibility issues', 'Backend User Interface', 'Resolved', 'success', 'Martin Kutschker', null),

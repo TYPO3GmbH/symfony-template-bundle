@@ -47,7 +47,8 @@
     font-size: $font-size-base;
     font-weight: 700;
     transition: box-shadow .15s, border-radius .15s;
-    // Set by the application while the head sticks to the top
+    // Set by the script of the bundle (libs/kanban.js) while the head sticks
+    // to the top
     &.is-stuck {
         border-radius: 0;
         box-shadow: 0 6px 8px -6px rgba(16, 24, 40, .25);
