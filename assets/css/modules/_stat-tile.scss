@@ -77,9 +77,13 @@ a.stat-tile {
     color: $gray-600;
     font-size: $font-size-base * .8125;
 }
-// A segment bar below the value keeps a little distance from its line
-.stat-tile > .segment-bar {
-    margin-top: .25rem;
+// A bar below the value, a segment bar or a meter, keeps a little distance
+// from its line and parts it from what follows, for example a fact list
+.stat-tile > :is(.segment-bar, .meter) {
+    margin: .25rem 0 .5rem;
+}
+.stat-tile > :is(.segment-bar, .meter):last-child {
+    margin-bottom: 0;
 }
 // A line in a theme color below the value, `.stat-tile-value-<color>`: the
 // figures of a row told apart, like the parts of a segment bar

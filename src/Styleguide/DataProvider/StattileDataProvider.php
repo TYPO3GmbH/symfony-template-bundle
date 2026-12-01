@@ -50,6 +50,21 @@ final class StattileDataProvider implements DemoDataProviderInterface
                 ['name' => 'TYPO3 12.4', 'tone' => 'warning', 'status' => 'Security only', 'value' => 41, 'label' => 'issues open', 'done' => 92, 'done_label' => 'fixed'],
             ],
             'preview' => ['total' => 42, 'label' => 'issues'],
+            'round' => [
+                'name' => 'Gerrit changes', 'tone' => 'success', 'status' => 'OK', 'share' => 64, 'label' => 'compared with Gerrit in this round',
+                'facts' => [
+                    ['label' => 'Started', 'value' => '1 Dec 2026, 09:30'],
+                    ['label' => 'Down to', 'value' => '14 Mar 2025'],
+                    ['label' => 'Missing', 'value' => '12'],
+                    ['label' => 'Removed', 'value' => '3'],
+                ],
+                'last' => [
+                    ['label' => 'Started', 'value' => '30 Nov 2026, 21:00'],
+                    ['label' => 'Finished', 'value' => '30 Nov 2026, 21:34'],
+                    ['label' => 'Missing', 'value' => '0'],
+                    ['label' => 'Removed', 'value' => '0'],
+                ],
+            ],
         ];
     }
 }

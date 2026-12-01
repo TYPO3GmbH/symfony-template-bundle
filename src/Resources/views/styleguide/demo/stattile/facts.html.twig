@@ -1,0 +1,24 @@
+<div class="stat-tiles stat-tiles-3">
+    <article class="stat-tile">
+        <div class="stat-tile-head">
+            <span class="stat-tile-label">{{ round.name }}</span>
+            <span class="status-pill status-pill-{{ round.tone }}">{{ round.status }}</span>
+        </div>
+        <span class="stat-figure">
+            <span class="stat-figure-value">{{ round.share }} %</span>
+            <span class="stat-figure-label">{{ round.label }}</span>
+        </span>
+        <span class="meter" role="img" aria-label="{{ round.share }} percent {{ round.label }}"><span style="width: {{ round.share }}%"></span></span>
+        <dl class="fact-list fact-list-columns is-small">
+            {% for fact in round.facts %}
+                <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+            {% endfor %}
+        </dl>
+        <h4 class="group-title is-tight">Last complete round</h4>
+        <dl class="fact-list fact-list-columns is-small">
+            {% for fact in round.last %}
+                <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+            {% endfor %}
+        </dl>
+    </article>
+</div>
