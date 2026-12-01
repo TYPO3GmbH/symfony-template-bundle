@@ -15,7 +15,7 @@ namespace T3G\Bundle\TemplateBundle\Styleguide;
  * it consists of ("bundle"), the classes an application builds the same
  * thing with on its own ("own") and patterns in Twig or PHP code that use
  * it ("patterns", they count as bundle). dev/bin/styleguide-usage scans the
- * templates and PHP code of the applications with scan() and writes what it
+ * templates, PHP and frontend code of the applications with scan() and writes what it
  * found to USAGE_FILE; the component pages show it with get().
  */
 final class Usage
@@ -42,69 +42,69 @@ final class Usage
         'frame' => ['patterns' => ['/{%\s*frame\b/']],
         'navigation' => ['patterns' => ['/extends\s+[\\\\\w]*\\\\TemplateBundle\\\\Menu\\\\MenuBuilder|use T3G\\\\Bundle\\\\TemplateBundle\\\\Menu\\\\MenuBuilder/']],
         'breadcrumb' => ['bundle' => ['breadcrumb-trail'], 'own' => ['breadcrumb-nav'], 'patterns' => ['/breadcrumb\.trail\(|template_breadcrumb\(/']],
-        'viewtabs' => ['bundle' => ['view-tabs', 'view-tab'], 'own' => ['search-tabs']],
+        'viewtabs' => ['bundle' => ['view-tabs', 'view-tab', 'view-tab-count'], 'own' => ['search-tabs']],
         'steps' => ['bundle' => ['step-cards', 'steps'], 'own' => ['get-involved-steps', 'report-issue-steps']],
         'dropdown' => ['bundle' => ['dropdown-menu', 'dropdown-toggle']],
-        'toggle' => ['bundle' => ['toggle-group', 'toggle-item']],
-        'detailsmenu' => ['bundle' => ['details-menu']],
-        'button' => ['bundle' => ['btn']],
-        'form' => ['bundle' => ['form-control', 'form-select', 'form-check'], 'patterns' => ['/form_start\(|form_row\(|{{\s*form\(/']],
+        'toggle' => ['bundle' => ['toggle-group', 'toggle-item'], 'own' => ['stream-segmented', 'overview-view-toggle', 'runs-filters', 'rst-segmented', 'rst-switch', 'review-board-types']],
+        'detailsmenu' => ['bundle' => ['details-menu'], 'own' => ['stream-menu']],
+        'button' => ['bundle' => ['btn', 'btn-default', 'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-light']],
+        'form' => ['bundle' => ['form-control', 'form-select', 'form-check', 'form-check-input', 'form-check-label'], 'patterns' => ['/form_start\(|form_row\(|{{\s*form\(/']],
         'optionswitch' => ['bundle' => ['optionswitch']],
-        'chip' => ['bundle' => ['chips', 'chip'], 'own' => ['effort-chip', 'rst-chips', 'task-card-chips']],
+        'chip' => ['bundle' => ['chips', 'chip'], 'own' => ['effort-chip', 'rst-chips', 'task-card-chips', 'board-form-chips', 'chip-select-chip']],
         'daypicker' => ['bundle' => ['daypicker'], 'own' => ['stream-daypicker', 'stream-calendar']],
-        'personsearch' => ['bundle' => ['person-search']],
+        'personsearch' => ['bundle' => ['person-search', 'person-search-results']],
         'searchfield' => ['bundle' => ['search-field']],
-        'dialog' => ['bundle' => ['search-dialog', 'confirm-dialog'], 'own' => ['runs-confirm', 'checkout-modal']],
-        'livetoggle' => ['bundle' => ['live-toggle', 'live-indicator']],
-        'choicecard' => ['bundle' => ['choice-cards', 'choice-card'], 'own' => ['report-issue-kinds', 'board-access-choices', 'shop-grid', 'membership-type-grid']],
+        'dialog' => ['bundle' => ['search-dialog', 'confirm-dialog'], 'own' => ['runs-confirm', 'modal']],
+        'livetoggle' => ['bundle' => ['live-toggle', 'live-indicator'], 'own' => ['runs-refresh', 'sprint-board-live']],
+        'choicecard' => ['bundle' => ['choice-cards', 'choice-card'], 'own' => ['report-issue-kinds', 'board-access-choices', 'board-access-choice', 'shop-grid', 'membership-type-grid', 'form-check-box']],
         'alert' => ['bundle' => ['alert']],
-        'badge' => ['bundle' => ['badge']],
+        'badge' => ['bundle' => ['badge'], 'own' => ['aggregation-title-badge']],
         'changesize' => ['bundle' => ['change-size'], 'own' => ['overview-list-size', 'overview-list-column-size']],
         'timer' => ['bundle' => ['timer'], 'own' => ['exam-timer']],
         'status' => ['bundle' => ['status']],
         'statuspill' => ['bundle' => ['status-pill', 'status-pills', 'status-votes']],
         'taglabel' => ['bundle' => ['tag-label']],
         'progress' => ['bundle' => ['progress']],
-        'meter' => ['bundle' => ['meter', 'segment-bar', 'share-meter'], 'own' => ['overview-segments', 'duplicates-score-meter', 'stream-meter']],
-        'emptystate' => ['bundle' => ['empty-state'], 'own' => ['mywork-empty', 'task-card-empty', 'overview-list-empty']],
-        'toast' => ['bundle' => ['toast-stack', 'toast-note'], 'own' => ['copy-tooltip']],
-        'notice' => ['bundle' => ['notice', 'help-hint'], 'own' => ['help-callout', 'certification-status-note', 'report-issue-security']],
-        'steplist' => ['bundle' => ['step-list'], 'own' => ['runs-steps']],
-        'card' => ['bundle' => ['card', 'card-deck', 'card-group-element', 'card-grid']],
-        'detail' => ['bundle' => ['detail', 'detail-body'], 'own' => ['profile-header', 'review-header']],
+        'meter' => ['bundle' => ['meter', 'segment-bar', 'share-meter'], 'own' => ['overview-segments', 'duplicates-score-meter', 'stream-meter', 'system-tile-meter', 'system-versions', 'year-bar']],
+        'emptystate' => ['bundle' => ['empty-state'], 'own' => ['mywork-empty', 'task-card-empty', 'overview-list-empty', 'sprint-board-column-empty', 'stream-empty', 'personal-card-empty']],
+        'toast' => ['bundle' => ['toast-stack', 'toast-note'], 'own' => ['copy-tooltip', 'runs-toasts', 'runs-toast']],
+        'notice' => ['bundle' => ['notice', 'help-hint'], 'own' => ['help-callout', 'certification-status-note', 'report-issue-security', 'runs-notice', 'runs-paused', 'system-why', 'detail-notice', 'restricted-notice']],
+        'steplist' => ['bundle' => ['step-list', 'progress-segments'], 'own' => ['runs-steps', 'runs-segments']],
+        'card' => ['bundle' => ['card', 'card-body', 'card-deck', 'card-group-element', 'card-grid']],
+        'detail' => ['bundle' => ['detail', 'detail-body', 'detail-section-title'], 'own' => ['profile-header', 'review-header']],
         'boardcard' => ['bundle' => ['board-card', 'board-cards'], 'own' => ['sprint-overview-card', 'sprint-overview-cards']],
-        'infocard' => ['bundle' => ['info-card', 'info-cards'], 'own' => ['task-card', 'overview-merged-card', 'person-card', 'system-card', 'suite-card']],
+        'infocard' => ['bundle' => ['info-card', 'info-cards'], 'own' => ['task-card', 'overview-merged-card', 'person-card', 'system-card', 'runs-card', 'suite-card']],
         'linktile' => ['bundle' => ['link-tiles', 'link-tile']],
         'actionbanner' => ['bundle' => ['action-banner'], 'own' => ['overview-invite', 'dashboard-shoppromotion']],
-        'awardtile' => ['bundle' => ['award-tiles', 'award-tile'], 'own' => ['certification', 'dashboard-certification-card', 'dashboard-item-certification', 'cert-item']],
+        'awardtile' => ['bundle' => ['award-tiles', 'award-tile'], 'own' => ['certification', 'dashboard-certification-card', 'dashboard-item-certification', 'cert-item', 'certification-mini']],
         'badgeimage' => ['patterns' => ['/images\/badges\//'], 'own' => ['cert-badge', 'membership-badge']],
-        'promocard' => ['bundle' => ['promo-card'], 'own' => ['dashboard-promotion', 'certification-bundle-widget', 'suite-hero']],
+        'promocard' => ['bundle' => ['promo-card'], 'own' => ['dashboard-promotion', 'certification-bundle-widget', 'suite-hero', 'certification-subscription-teaser']],
         'accountsummary' => ['bundle' => ['account-summary'], 'own' => ['profile-dashboard-account', 'profile-header-item--user']],
-        'stattile' => ['bundle' => ['stat-tiles', 'stat-tile'], 'own' => ['overview-stats', 'overview-stat', 'system-figure', 'person-card-figure']],
-        'pricing' => ['bundle' => ['pricing', 'pricing-grid'], 'own' => ['simple-product-grid', 'suite-price']],
-        'dashboard' => ['bundle' => ['dashboard', 'dashboard-item']],
+        'stattile' => ['bundle' => ['stat-tiles', 'stat-tile'], 'own' => ['overview-stats', 'overview-stat', 'system-figure', 'person-card-figure', 'stream-tiles', 'stream-figure', 'runs-stats', 'runs-stat', 'system-tile']],
+        'pricing' => ['bundle' => ['pricing', 'pricing-grid', 'pricing-items', 'pricing-item', 'pricing-option'], 'own' => ['simple-product-grid', 'suite-price']],
+        'dashboard' => ['bundle' => ['dashboard', 'dashboard-item', 'dashboard-item-title', 'dashboard-item-body', 'dashboard-item-footer', 'dashboard-item-footer-link', 'dashboard-list', 'dashboard-actions']],
         'guide' => ['bundle' => ['guide']],
         'panelcard' => ['bundle' => ['panel-cards', 'panel-card'], 'own' => ['overview-list', 'personal-card']],
-        'widgetgrid' => ['bundle' => ['widget-grid'], 'own' => ['overview-lists', 'system-cards']],
-        'rowlist' => ['bundle' => ['row-list', 'row-list-item'], 'own' => ['overview-list-item', 'overview-list-items']],
-        'timeline' => ['bundle' => ['timeline', 'timeline-list', 'release-timeline-row'], 'own' => ['certification-timeline', 'comments', 'year-timeline-row']],
+        'widgetgrid' => ['bundle' => ['widget-grid'], 'own' => ['overview-lists', 'system-cards', 'stream-statistics', 'stream-dashboard', 'stream-widget']],
+        'rowlist' => ['bundle' => ['row-list', 'row-list-item'], 'own' => ['overview-list-item', 'overview-list-items', 'system-list-item']],
+        'timeline' => ['bundle' => ['timeline', 'timeline-list', 'timeline-entry', 'release-timeline-row'], 'own' => ['certification-timeline', 'comments', 'year-timeline-row']],
         'changelist' => ['bundle' => ['change-list'], 'own' => ['changelog']],
-        'table' => ['bundle' => ['count-table', 'data-table', 'heatmap', 'calendar-heatmap'], 'own' => ['month-table', 'overview-data-table', 'leaderboard-table', 'year-people-table', 'stream-heatmap', 'stream-calendar']],
-        'datatable' => ['bundle' => ['datatable']],
-        'factlist' => ['bundle' => ['fact-list', 'fact-tiles'], 'own' => ['system-facts', 'help-facts', 'detail-facts']],
-        'aggregation' => ['bundle' => ['aggregations', 'aggregation']],
-        'accordion' => ['bundle' => ['accordion']],
-        'showmore' => ['bundle' => ['show-more']],
+        'table' => ['bundle' => ['count-table', 'data-table', 'heatmap', 'calendar-heatmap'], 'own' => ['month-table', 'overview-data-table', 'leaderboard-table', 'year-people-table', 'stream-heatmap', 'stream-calendar', 'runs-table']],
+        'datatable' => ['bundle' => ['datatable', 'datatable-table', 'datatable-action']],
+        'factlist' => ['bundle' => ['fact-list', 'fact-tiles'], 'own' => ['system-facts', 'help-facts', 'detail-facts', 'runs-facts', 'people-accounts']],
+        'aggregation' => ['bundle' => ['aggregations', 'aggregation', 'aggregation-chips']],
+        'accordion' => ['bundle' => ['accordion', 'accordion-item']],
+        'showmore' => ['bundle' => ['show-more', 'show-more-rows']],
         'user' => ['bundle' => ['user', 'user-large']],
-        'kanban' => ['bundle' => ['kanban', 'kanban-page'], 'own' => ['sprint-board', 'sprint-board-page', 'board']],
+        'kanban' => ['bundle' => ['kanban', 'kanban-page'], 'own' => ['sprint-board', 'sprint-board-page', 'sprint-board-card', 'board']],
         'activityfeed' => ['bundle' => ['activity-events', 'activity-rows'], 'own' => ['stream-row', 'stream-rows', 'stream-events']],
-        'identity' => ['bundle' => ['identity', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move']],
-        'trend' => ['bundle' => ['sparkline', 'stat-tile-delta'], 'own' => ['stream-balance']],
-        'barrows' => ['bundle' => ['bar-rows', 'bar-bands'], 'own' => ['stream-bars']],
-        'columnchart' => ['bundle' => ['column-chart', 'column-pairs', 'chart-card', 'line-chart', 'net-chart'], 'own' => ['year-chart', 'stream-bar-stack', 'stream-line-chart', 'stream-net-bars', 'stream-flow-totals']],
-        'issue' => ['bundle' => ['issue', 'issue-card']],
+        'identity' => ['bundle' => ['identity', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move', 'people-who', 'people-match-same', 'people-match-other']],
+        'trend' => ['bundle' => ['sparkline', 'stat-tile-delta'], 'own' => ['stream-balance', 'stream-sparkline', 'stream-figure-delta']],
+        'barrows' => ['bundle' => ['bar-rows', 'bar-bands'], 'own' => ['stream-partner-rows', 'stream-wait-bands']],
+        'columnchart' => ['bundle' => ['column-chart', 'column-pairs', 'chart-card', 'line-chart', 'net-chart'], 'own' => ['year-chart', 'stream-chart', 'stream-bars', 'stream-bar-stack', 'stream-line-chart', 'stream-net-bars', 'stream-flow-totals']],
+        'issue' => ['bundle' => ['issue', 'issue-card', 'issue-meta-item']],
         'review' => ['bundle' => ['review']],
-        'pdf_gmbh' => ['patterns' => ['/\bGmbhLayoutPdf\b/']],
+        'pdf_gmbh' => ['patterns' => ['/\bGmbhLayoutPdf\b/', '/new\s+SimplePdf\(\s*\)/']],
         'pdf_assoc' => ['patterns' => ['/\bAssociationLayoutPdf\b/']],
     ];
 
@@ -159,8 +159,8 @@ final class Usage
     }
 
     /**
-     * Scans the Twig templates (templates/) and the PHP code (src/) of the
-     * applications for the signatures.
+     * Scans the Twig templates (templates/), the PHP code (src/) and the
+     * frontend code (assets/) of the applications for the signatures.
      *
      * @param array<string, string> $applications name => folder
      *
@@ -199,20 +199,30 @@ final class Usage
     }
 
     /**
+     * The Twig templates (templates/), the PHP code (src/) and the frontend
+     * code (assets/) of an application. Applications build parts of their
+     * pages in TypeScript or JavaScript, so these count as well.
+     *
      * @return list<string>
      */
     private static function files(string $folder): array
     {
         $files = [];
-        foreach (['templates' => '.twig', 'src' => '.php'] as $directory => $suffix) {
+        foreach (['templates' => ['.twig'], 'src' => ['.php'], 'assets' => ['.ts', '.tsx', '.js', '.jsx', '.vue']] as $directory => $suffixes) {
             $path = rtrim($folder, '/') . '/' . $directory;
             if (!is_dir($path)) {
                 continue;
             }
             $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($path, \FilesystemIterator::SKIP_DOTS));
             foreach ($iterator as $file) {
-                if ($file->isFile() && str_ends_with($file->getFilename(), $suffix)) {
-                    $files[] = $file->getPathname();
+                if (!$file->isFile() || str_contains($file->getPathname(), '/node_modules/')) {
+                    continue;
+                }
+                foreach ($suffixes as $suffix) {
+                    if (str_ends_with($file->getFilename(), $suffix) && !str_ends_with($file->getFilename(), '.d.ts')) {
+                        $files[] = $file->getPathname();
+                        break;
+                    }
                 }
             }
         }
@@ -222,19 +232,69 @@ final class Usage
     }
 
     /**
-     * The classes in the class attributes of a template, without the parts
-     * Twig puts together.
+     * The classes a template or script sets: in class attributes (also in
+     * the HTML of template literals), in values given to a name with
+     * "class" in it (className, 'class' => ..., rowClass = ...), in
+     * classList calls, html_classes(), classMap() and the selectors of
+     * querySelector() and closest(). The parts Twig or a template literal
+     * puts in count with the strings they hold.
      *
      * @return list<string>
      */
     private static function classes(string $code): array
     {
-        $classes = [];
-        preg_match_all('/class="([^"]*)"|\'class\'\s*=>\s*\'([^\']*)\'/', $code, $matches, \PREG_SET_ORDER);
+        $interpolation = '/{{.*?}}|{%.*?%}|\$\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}/s';
+        $literal = '/\'([^\'\n]*)\'|"([^"\n]*)"|`([^`$]*)`/';
+        $values = [];
+        $add = static function (string $value) use (&$values, $interpolation, $literal): void {
+            preg_match_all($interpolation, $value, $parts);
+            foreach ($parts[0] as $part) {
+                preg_match_all($literal, $part, $strings, \PREG_SET_ORDER);
+                foreach ($strings as $string) {
+                    $values[] = $string[1] . ($string[2] ?? '') . ($string[3] ?? '');
+                }
+            }
+            $values[] = (string)preg_replace($interpolation, ' ', $value);
+        };
+
+        // class="..." / class='...' attributes
+        preg_match_all('/\bclass\s*=\s*(?:"((?:[^"{$]|{{.*?}}|{%.*?%}|\$\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|[{$])*)"|\'([^\']*)\')/s', $code, $matches, \PREG_SET_ORDER);
         foreach ($matches as $match) {
-            $value = preg_replace('/{{.*?}}|{%.*?%}/s', ' ', $match[1] ?: ($match[2] ?? ''));
-            foreach (preg_split('/\s+/', (string)$value, -1, \PREG_SPLIT_NO_EMPTY) as $class) {
-                $classes[$class] = true;
+            $add($match[1] . ($match[2] ?? ''));
+        }
+        // className = '...', 'class' => '...', class: '...', rowClass = '...', {% set classes = '...' %}
+        preg_match_all('/[\w$]*class\w*[\'"]?\s*(?:=>|=|:)\s*(?:\'([^\'\n]*)\'|"([^"\n]*)"|`([^`]*)`|\[([^\]]*)\])/i', $code, $matches, \PREG_SET_ORDER);
+        foreach ($matches as $match) {
+            if ('' !== ($match[4] ?? '')) {
+                preg_match_all($literal, $match[4], $strings, \PREG_SET_ORDER);
+                foreach ($strings as $string) {
+                    $values[] = $string[1] . ($string[2] ?? '') . ($string[3] ?? '');
+                }
+                continue;
+            }
+            $add($match[1] . ($match[2] ?? '') . ($match[3] ?? ''));
+        }
+        // classList.add('a', 'b'), html_classes('a', {'b': c}), classMap({'a': b})
+        preg_match_all('/(?:classList\s*\.\s*(?:add|remove|toggle|replace|contains)|html_classes|classMap)\s*\(((?:[^()]|\([^()]*\))*)\)/', $code, $matches, \PREG_SET_ORDER);
+        foreach ($matches as $match) {
+            preg_match_all($literal, $match[1], $strings, \PREG_SET_ORDER);
+            foreach ($strings as $string) {
+                $values[] = $string[1] . ($string[2] ?? '') . ($string[3] ?? '');
+            }
+        }
+        // querySelector('.a .b'), closest('.a'), matches('.a')
+        preg_match_all('/(?:querySelector(?:All)?|closest|matches)\s*\(\s*(?:\'([^\']*)\'|"([^"]*)"|`([^`]*)`)/', $code, $matches, \PREG_SET_ORDER);
+        foreach ($matches as $match) {
+            preg_match_all('/\.(-?[A-Za-z_][\w-]*)/', $match[1] . ($match[2] ?? '') . ($match[3] ?? ''), $selectors);
+            $values[] = implode(' ', $selectors[1]);
+        }
+
+        $classes = [];
+        foreach ($values as $value) {
+            foreach (preg_split('/\s+/', $value, -1, \PREG_SPLIT_NO_EMPTY) as $class) {
+                if (1 === preg_match('/^-?[A-Za-z_][\w-]*$/', $class)) {
+                    $classes[$class] = true;
+                }
             }
         }
 
