@@ -78,7 +78,8 @@
     }
 }
 // The sorted column of a table stands out a little
-.data-table {
+.data-table,
+.count-table {
     th.is-sorted,
     td.is-sorted {
         background: #f7f8fa;
