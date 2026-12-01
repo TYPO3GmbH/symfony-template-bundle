@@ -8668,7 +8668,8 @@
                     "via": "bundle",
                     "matches": [
                         "form-control",
-                        "form-select"
+                        "form-select",
+                        "rst-section-editor"
                     ]
                 }
             ],
@@ -12063,6 +12064,16 @@
                     "via": "bundle",
                     "matches": [
                         "icon-tool"
+                    ]
+                },
+                {
+                    "file": "templates/utility/rst.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "rst-toolbar",
+                        "rst-tool-group",
+                        "rst-tool",
+                        "rst-tool-code"
                     ]
                 }
             ]
