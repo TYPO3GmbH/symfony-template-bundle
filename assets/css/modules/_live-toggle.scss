@@ -27,8 +27,12 @@ $live-toggle-color: $component-active-bg;
         border-color: tint-color($live-toggle-color, 60%);
         background: tint-color($live-toggle-color, 90%);
     }
+    // Muted by a gray instead of the half opacity of .text-muted, so it
+    // reads on the blue while live
     .text-muted {
+        color: $gray-700 !important;
         font-weight: 400;
+        opacity: 1;
     }
 }
 .live-toggle-dot {

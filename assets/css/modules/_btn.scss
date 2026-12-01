@@ -102,3 +102,27 @@ $btn-default-selector: ".btn";
         height: 1em;
     }
 }
+
+// The orange of the brand with white text reaches only 3.1:1; the filled
+// and the outlined primary button take its darker shade, 4.6:1
+.btn-primary {
+    --#{$prefix}btn-bg: #{$primary-dark};
+    --#{$prefix}btn-border-color: #{$primary-dark};
+    --#{$prefix}btn-hover-bg: #{$primary-dark};
+    --#{$prefix}btn-hover-border-color: #{shade-color($primary, 40%)};
+    --#{$prefix}btn-active-bg: #{shade-color($primary, 30%)};
+    --#{$prefix}btn-active-border-color: #{shade-color($primary, 30%)};
+    --#{$prefix}btn-disabled-bg: #{$primary-dark};
+    --#{$prefix}btn-disabled-border-color: #{$primary-dark};
+}
+.btn-outline-primary {
+    --#{$prefix}btn-color: #{$primary-dark};
+    --#{$prefix}btn-border-color: #{$primary-dark};
+    --#{$prefix}btn-hover-bg: #{$primary-dark};
+    --#{$prefix}btn-hover-border-color: #{$primary-dark};
+    --#{$prefix}btn-active-bg: #{shade-color($primary, 30%)};
+    --#{$prefix}btn-active-border-color: #{shade-color($primary, 30%)};
+    --#{$prefix}btn-disabled-color: #{$primary-dark};
+    --#{$prefix}btn-disabled-border-color: #{$primary-dark};
+}
+

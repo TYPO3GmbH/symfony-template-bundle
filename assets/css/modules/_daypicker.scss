@@ -183,8 +183,9 @@
         color: #ffffff;
         font-weight: 600;
     }
+    // Out of reach, but still readable (3:1)
     &:disabled {
-        color: $gray-200;
+        color: $gray-500;
         cursor: default;
     }
     &:focus-visible {
