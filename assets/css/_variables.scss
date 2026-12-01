@@ -287,6 +287,8 @@ $input-padding-y-lg: $input-btn-padding-y-lg;
 $input-padding-x-lg: $input-btn-padding-x-lg;
 $input-font-size-lg: $input-btn-font-size-lg;
 $input-border-width: $input-btn-border-width;
+// The border of a field is a part of the UI and needs 3:1 on white.
+$input-border-color: $gray-500;
 $input-border-radius: $border-radius;
 $input-border-radius-sm: $btn-border-radius-sm;
 $input-border-radius-lg: $btn-border-radius-lg;
@@ -303,6 +305,7 @@ $form-select-padding-y-lg: $input-padding-y-lg;
 $form-select-padding-x-lg: $input-padding-x-lg;
 $form-select-font-size-lg: $input-font-size-lg;
 
+$form-check-input-border: var(--bs-border-width) solid $input-border-color;
 $form-check-input-border-radius: $border-radius-sm;
 
 //
