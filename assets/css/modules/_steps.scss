@@ -2,7 +2,8 @@
 // Steps
 //
 // The steps of a wizard in a row, joined by lines: numbered circles, the
-// current one filled, the done ones tinted. On a phone they stack.
+// current one filled in the blue of the states, the done ones tinted in
+// the success tone. On a phone they stack.
 //
 .steps {
     display: flex;
@@ -56,9 +57,9 @@
         color: #ffffff;
     }
     .is-done & {
-        border-color: tint-color($component-active-bg, 70%);
-        background: tint-color($component-active-bg, 90%);
-        color: shade-color($component-active-bg, 30%);
+        border-color: tint-color(map-get($tone-colors, "success"), 60%);
+        background: nth(map-get($tones, "success"), 2);
+        color: nth(map-get($tones, "success"), 1);
     }
 }
 
