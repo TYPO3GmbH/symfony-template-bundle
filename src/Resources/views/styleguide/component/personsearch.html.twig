@@ -11,6 +11,14 @@
         title: 'The states',
         description: 'The list with the person under the arrow keys (<code>.is-active</code>) and one picked already (<code>.is-selected</code>), and the message when nobody matches. <code>.is-loading</code> on the field shows the spinner.',
     }) }}
+    {{ styleguide_demo('personsearch/overlay', {
+        title: 'Over the content',
+        description: '<code>.person-search.is-overlay</code> opens the suggestions and the message below the field over what follows, at the z-index of a dropdown, for a search outside a filter, for example one that adds a person beside the title of a page. The suggestions are as wide as the field.',
+    }) }}
+    {{ styleguide_demo('personsearch/embedded', {
+        title: 'In a menu',
+        description: '<code>.person-search.is-embedded</code> drops the frame and the height limit of the suggestions: they are part of the panel around them, for example a <code>.details-menu-panel.is-wide</code> of the <a href="' ~ path('_template_styleguide_component_detailsmenu') ~ '">details menu</a>.',
+    }) }}
     {{ styleguide_demo('personsearch/picked', {
         title: 'The people picked',
         description: '<code>ul.person-picked</code> lists the people picked with a search as chips, <code>li.person-picked-item</code> with a <code>.user</code> and a round <code>button.person-picked-remove</code> that turns red on hover. <code>.person-picked-title</code> labels them, <code>.person-picked-empty</code> says that nobody is picked yet (the list hides while it is empty), <code>.person-picked-hint</code> stands below the search. <code>.person-picker</code> puts it all in a gray panel. The script that adds and removes people stays in the application.',

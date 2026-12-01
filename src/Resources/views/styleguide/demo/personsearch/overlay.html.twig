@@ -1,0 +1,14 @@
+<div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+    <div>
+        <h3 class="h5 mb-1">People you follow</h3>
+        <p class="text-muted mb-0">Type two letters: the suggestions open over the list below.</p>
+    </div>
+    <div style="flex: 0 1 20rem">
+        {% include '@Template/styleguide/demo/personsearch/_field.html.twig' with {id: 'person-search-overlay', label: 'Add a person', peopleJson: peopleJson, class: 'is-overlay mb-0'} only %}
+    </div>
+</div>
+<ul class="list-group">
+    {% for person in people|slice(0, 4) %}
+        <li class="list-group-item">{{ person.name }}</li>
+    {% endfor %}
+</ul>

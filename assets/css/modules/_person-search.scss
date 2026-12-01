@@ -23,6 +23,11 @@
 // check). `.is-loading` on the container shows the spinner. See
 // assets/js/libs/personsearch.js.
 //
+// `.is-overlay` opens the suggestions and the message below the field over
+// what follows, for a search outside a filter, for example one that adds a
+// person. `.is-embedded` drops the frame of the suggestions, for a search
+// in a panel that is a frame of its own, such as a `.details-menu-panel`.
+//
 .person-search {
     margin-bottom: .75rem;
 }
@@ -233,6 +238,36 @@
 }
 .person-picked-hint {
     margin: .5rem 0 0;
+}
+// The suggestions over what follows the field
+.person-search.is-overlay {
+    position: relative;
+    .person-search-results,
+    .person-search-message {
+        position: absolute;
+        z-index: $zindex-dropdown;
+        top: 100%;
+        right: 0;
+        left: 0;
+    }
+    .person-search-message {
+        margin: .375rem 0 0;
+        padding: .5rem .75rem;
+        border: 1px solid $gray-100;
+        border-radius: $border-radius;
+        background: $white;
+        box-shadow: $box-shadow;
+    }
+}
+// Part of the panel around it: no frame of its own, as long as it needs
+.person-search.is-embedded {
+    margin-bottom: .25rem;
+    .person-search-results {
+        max-height: none;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+    }
 }
 @keyframes person-search-spin {
     to {

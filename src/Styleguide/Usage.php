@@ -60,7 +60,7 @@ final class Usage
         'toc' => ['bundle' => ['toc-layout', 'toc', 'toc-title', 'toc-link'], 'own' => ['help-toc', 'help-toc-title']],
         'chipselect' => ['bundle' => ['chip-select', 'chip-select-chips', 'chip-select-chip', 'chip-select-field', 'chip-select-remove', 'chip-select-menu', 'chip-select-option']],
         'daypicker' => ['bundle' => ['daypicker'], 'own' => ['stream-daypicker', 'stream-calendar']],
-        'personsearch' => ['bundle' => ['person-search', 'person-search-results', 'person-picker', 'person-picked', 'person-picked-item', 'person-picked-remove', 'person-picked-title', 'person-picked-empty', 'person-picked-hint'], 'own' => ['board-members', 'board-members-list', 'board-members-item', 'board-members-remove', 'board-members-title', 'board-members-empty', 'board-members-hint', 'board-owners']],
+        'personsearch' => ['bundle' => ['person-search', 'person-search-results', 'person-picker', 'person-picked', 'person-picked-item', 'person-picked-remove', 'person-picked-title', 'person-picked-empty', 'person-picked-hint'], 'own' => ['mywork-following-add', 'board-members', 'board-members-list', 'board-members-item', 'board-members-remove', 'board-members-title', 'board-members-empty', 'board-members-hint', 'board-owners']],
         'searchfield' => ['bundle' => ['search-field']],
         'dialog' => ['bundle' => ['search-dialog', 'confirm-dialog', 'modal'], 'own' => ['runs-confirm']],
         'livetoggle' => ['bundle' => ['live-toggle', 'live-indicator', 'live-region'], 'own' => ['runs-refresh', 'sprint-board-live']],
