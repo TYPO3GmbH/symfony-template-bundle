@@ -1,10 +1,10 @@
 {#
  # The page of a passed exam, after templates/exam/view.html.twig of the exam
- # application: the exam with status and date on a dark frame, the message,
- # the result as one ring with its share and the mark to pass beside it, the
- # categories as bars in one card, the checklist of NDA, rules, address and
- # schedule, and the way back. All data comes from the provider
- # "example/exam-result".
+ # application: the exam with status and date on a dark frame, the message
+ # below the badge of the certification, the result as one ring with its
+ # share and the mark to pass beside it, the categories as bars in one card,
+ # the checklist of NDA, rules, address and schedule, and the way back. All
+ # data comes from the provider "example/exam-result".
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Your Exam - {{ exam.name }}{% endblock %}
@@ -43,6 +43,9 @@
     {% endframe %}
 
     {% frame with { color: 'white', rulerAfter: true, center: true } %}
+        {# The badge of the certification, named by the short form in the name of the exam: "(TCCI)" #}
+        {% set badge = exam.name|split('(')|last|trim(')')|lower %}
+        <img class="mb-3" src="{{ asset('bundles/template/images/badges/certifications/' ~ badge ~ '.svg', 'template') }}" alt="" style="height: 7rem;">
         <h2 class="mb-2">{{ exam.message }}</h2>
     {% endframe %}
 
