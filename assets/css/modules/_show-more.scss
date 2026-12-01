@@ -11,8 +11,12 @@ button.show-more {
     display: inline-flex;
     gap: .35rem;
     align-items: center;
-    padding: .35rem 0;
+    // Room around the text for the hover and the focus ring; the text
+    // stays in line with what stands above it
+    margin: 0 -.5rem;
+    padding: .35rem .5rem;
     border: 0;
+    border-radius: $border-radius-sm;
     background: none;
     color: $gray-800;
     font-family: inherit;
@@ -26,6 +30,9 @@ button.show-more {
     &:hover,
     &:focus-visible {
         color: $body-color;
+    }
+    &:focus-visible {
+        @include focus-ring(0);
     }
 }
 .show-more[open] .icon,
@@ -41,23 +48,29 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
     display: none;
 }
 // In a framed list the toggle is its last row. It takes the lower corners
-// of the frame, so the frame cuts nothing off its focus ring.
+// of the frame and shows the focus ring of its summary itself, as a
+// summary inherits nothing from the frame: the ring then follows the
+// corners instead of being cut off by them.
 .show-more.is-row {
     border-top: 1px solid $gray-50;
-    &:last-child,
-    &:last-child > summary {
+    &:last-child {
         border-bottom-right-radius: inherit;
         border-bottom-left-radius: inherit;
     }
+    &:has(> summary:focus-visible) {
+        @include focus-ring(-2px);
+    }
     > summary {
         display: flex;
+        margin: 0;
         padding: .5rem 1rem;
+        border-radius: 0;
         &:hover,
         &:focus-visible {
             background: $lighter;
         }
         &:focus-visible {
-            @include focus-ring(-2px);
+            outline: 0;
         }
     }
 }

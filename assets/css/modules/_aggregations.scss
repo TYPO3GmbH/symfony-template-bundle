@@ -142,7 +142,8 @@ $aggregation-breakpoint: 'lg';
         border-top: 0;
     }
     > .show-more > summary {
-        padding: .25rem 0 0;
+        padding-top: .25rem;
+        padding-bottom: 0;
         font-size: $font-size-sm;
     }
 }
@@ -168,17 +169,31 @@ $aggregation-breakpoint: 'lg';
 .aggregation-body > .search-field {
     margin-bottom: .5rem;
 }
-// The values of a filter typed in, such as paths: a row each, as wide as
-// the facet, with a button that takes the value away. A long value wraps
-// in its row and breaks anywhere instead of making the filters wider than
-// a phone.
+// The values of a filter typed in, such as paths. `.aggregation-typed`
+// holds them and the field that adds more, in the rhythm of the other
+// parts of an `.aggregation-range`. Each value is a row as wide as the
+// facet in the blue of a picked value, with a button that takes it away
+// on its first line. A long value wraps in its row and breaks anywhere
+// instead of making the filters wider than a phone.
 //
-//   <ul class="aggregation-values">
-//     <li class="aggregation-value">
-//       <span class="aggregation-value-text">typo3/sysext/core</span>
-//       <button type="button" class="aggregation-value-remove" aria-label="Remove typo3/sysext/core">{{ icon('actions-close') }}</button>
-//     </li>
-//   </ul>
+//   <div class="aggregation-body aggregation-range">
+//     <div class="aggregation-typed">
+//       <ul class="aggregation-values">
+//         <li class="aggregation-value">
+//           <span class="aggregation-value-text">typo3/sysext/core</span>
+//           <button type="button" class="aggregation-value-remove" aria-label="Remove typo3/sysext/core">{{ icon('actions-close') }}</button>
+//         </li>
+//       </ul>
+//       <input type="text" class="form-control form-control-sm">
+//     </div>
+//     <fieldset class="aggregation-match">...</fieldset>
+//     <div class="aggregation-range-actions">...</div>
+//   </div>
+.aggregation-typed {
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+}
 .aggregation-values {
     display: flex;
     flex-direction: column;
@@ -187,40 +202,28 @@ $aggregation-breakpoint: 'lg';
     padding: 0;
     list-style: none;
 }
+// The cross is as far from the edge as the text: its button is a line
+// high and wider than the cross by the padding it lacks on the right
 .aggregation-value {
     display: flex;
     gap: .25rem;
     align-items: flex-start;
-    padding: .125rem .125rem .125rem .5rem;
-    border: 1px solid $gray-100;
-    border-radius: $border-radius-sm;
-    background: $lighter;
+    padding: .25rem .25rem .25rem .5rem;
+    border-radius: $border-radius;
+    background: nth($picked-tone, 2);
+    color: nth($picked-tone, 1);
 }
 .aggregation-value-text {
     flex: 1;
     min-width: 0;
-    padding: .1875rem 0;
-    color: $body-color;
-    font-size: $font-size-sm;
-    line-height: 1.125rem;
+    font-size: $font-size-base;
+    line-height: 1.5rem;
     overflow-wrap: anywhere;
 }
 .aggregation-value-remove {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
+    @include picked-remove();
     width: 1.5rem;
     height: 1.5rem;
-    padding: 0;
-    border: 0;
-    border-radius: $border-radius-sm;
-    background: none;
-    color: $gray-700;
-    &:hover {
-        background: $gray-100;
-        color: $body-color;
-    }
     &:focus-visible {
         @include focus-ring(0);
     }
