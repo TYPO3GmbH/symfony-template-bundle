@@ -157,6 +157,7 @@ final class Navigation
             'mytypo3-elts-plans' => ['label' => 'ELTS plans', 'since' => '7.2', 'original' => 'elts_plans'],
             'mytypo3-shop' => ['label' => 'Shop', 'since' => '7.2', 'original' => '/{context}/shop'],
             'mytypo3-addresses' => ['label' => 'Addresses', 'since' => '7.2', 'original' => 'address_list'],
+            'mytypo3-profile' => ['label' => 'Public profile', 'since' => '7.2', 'original' => '/u/{username}'],
         ],
         'Exam' => [
             'exam-dashboard' => ['label' => 'Dashboard', 'since' => '7.2', 'original' => '/home'],
