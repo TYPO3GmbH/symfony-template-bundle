@@ -32,18 +32,16 @@
                                         {{ icon('actions-graduation-cap') }}
                                     </div>
                                     <div class="dashboard-actions-entry-content">
-                                        <a href="#"><strong>{{ exam.title }}{% if exam.mock %} [MOCK]{% endif %}</strong></a>
-                                        <br><small>{{ exam.place }}</small>
-                                        <br>{{ exam.date }}
-                                        <br><small>{{ exam.relative }}</small>
+                                        <h4 class="dashboard-actions-entry-title"><a href="#">{{ exam.title }}{% if exam.mock %} [MOCK]{% endif %}</a></h4>
+                                        <div class="dashboard-actions-entry-subtitle">{{ exam.place }}</div>
+                                        <div class="dashboard-actions-entry-subtitle">{{ exam.date }} · {{ exam.relative }}</div>
                                     </div>
                                     <div class="dashboard-actions-entry-actions">
+                                        {# What the person does next is the main action, the only orange button of the page #}
                                         {% if exam.action %}
-                                            <a class="datatable-action datatable-action-{{ exam.action.tone }}" href="#">
-                                                <span class="datatable-action-label">{{ exam.action.label }}</span>
-                                            </a>
+                                            <a class="btn btn-sm btn-{{ exam.action.tone }}" href="#">{{ exam.action.label }}</a>
                                         {% else %}
-                                            <span class="badge badge-{{ exam.status.tone }}">{{ exam.status.label }}</span>
+                                            <span class="status-pill status-pill-{{ exam.status.tone }}">{{ exam.status.label }}</span>
                                         {% endif %}
                                     </div>
                                 </div>
@@ -66,22 +64,20 @@
                                 {{ icon('actions-graduation-cap') }}
                             </div>
                             <div class="dashboard-actions-entry-content">
-                                <strong>{{ schedule.bundle.title }}</strong><br>
-                                <small class="text-muted">Bundle properties</small>
-                                <ul class="mb-0 pt-1">
+                                <h4 class="dashboard-actions-entry-title">{{ schedule.bundle.title }}</h4>
+                                <div class="dashboard-actions-entry-subtitle">Bundle properties</div>
+                                <ul class="dashboard-actions-entry-facts">
                                     <li>Used online exams: <strong>{{ schedule.bundle.usedOnline }} of {{ schedule.bundle.maxOnline }}</strong></li>
                                     <li>Available certifications: <strong>{{ schedule.bundle.available }}</strong></li>
                                     <li>Passed exam: <strong>{{ schedule.bundle.passed }}</strong></li>
                                 </ul>
-                                <div class="pt-2">
-                                    <span class="badge badge-{{ schedule.bundle.validityTone }}">Valid until: <strong>{{ schedule.bundle.validUntil }}</strong></span>
+                                <div class="dashboard-actions-entry-meta">
+                                    <span class="status-pill status-pill-{{ schedule.bundle.validityTone }}">Valid until: {{ schedule.bundle.validUntil }}</span>
                                 </div>
-                                <small class="d-block pt-2 text-muted">When scheduling, you can choose the certification type in the next step.</small>
+                                <p class="dashboard-actions-entry-note">When scheduling, you can choose the certification type in the next step.</p>
                             </div>
                             <div class="dashboard-actions-entry-actions">
-                                <a class="datatable-action datatable-action-primary" href="#">
-                                    <span class="datatable-action-label">Schedule</span>
-                                </a>
+                                <a class="btn btn-sm btn-default" href="#">Schedule</a>
                             </div>
                         </div>
                         {% for access in schedule.accesses %}
@@ -90,20 +86,20 @@
                                     {{ icon('actions-graduation-cap') }}
                                 </div>
                                 <div class="dashboard-actions-entry-content">
-                                    <strong>{{ access.title }}</strong><br>
-                                    <small>Single certification purchase</small><br>
-                                    <div class="pt-1">
-                                        <span class="badge badge-{{ access.validityTone }}">Valid until: <strong>{{ access.validUntil }}</strong></span>
+                                    <h4 class="dashboard-actions-entry-title">{{ access.title }}</h4>
+                                    <div class="dashboard-actions-entry-subtitle">Single certification purchase</div>
+                                    <div class="dashboard-actions-entry-meta">
+                                        <span class="status-pill status-pill-{{ access.validityTone }}">Valid until: {{ access.validUntil }}</span>
                                     </div>
                                     {% if access.blocked %}
-                                        <small class="d-block pt-2 text-muted">Scheduling is currently unavailable because a certification process for this type is already in progress.</small>
+                                        <p class="dashboard-actions-entry-note">Scheduling is currently unavailable because a certification process for this type is already in progress.</p>
                                     {% endif %}
                                 </div>
                                 <div class="dashboard-actions-entry-actions">
                                     {% if access.blocked %}
-                                        <button class="datatable-action disabled" disabled type="button"><span class="datatable-action-label">Schedule</span></button>
+                                        <button class="btn btn-sm btn-default" disabled type="button">Schedule</button>
                                     {% else %}
-                                        <a class="datatable-action datatable-action-primary" href="#"><span class="datatable-action-label">Schedule</span></a>
+                                        <a class="btn btn-sm btn-default" href="#">Schedule</a>
                                     {% endif %}
                                 </div>
                             </div>
@@ -129,15 +125,15 @@
                                     {{ icon('actions-calendar') }}
                                 </div>
                                 <div class="dashboard-actions-entry-content">
-                                    <a class="link-underline-notice" href="#"><strong>{{ event.title }}</strong></a>
-                                    <span class="d-block mb-1 fw-bold">{{ event.date }}</span>
-                                    <small class="text-muted">{{ event.address|nl2br }}</small><br>
-                                    <span class="badge badge-{{ event.badge.tone }}">{{ event.badge.label }}</span>
+                                    <h4 class="dashboard-actions-entry-title"><a href="#">{{ event.title }}</a></h4>
+                                    <div class="dashboard-actions-entry-subtitle">{{ event.date }}</div>
+                                    <div class="dashboard-actions-entry-subtitle">{{ event.address|split("\n")|join(', ') }}</div>
+                                    <div class="dashboard-actions-entry-meta">
+                                        <span class="status-pill status-pill-{{ event.badge.tone }}">{{ event.badge.label }}</span>
+                                    </div>
                                 </div>
                                 <div class="dashboard-actions-entry-actions">
-                                    <a class="datatable-action datatable-action-tertiary" href="#">
-                                        <span class="datatable-action-label">Show more details</span>
-                                    </a>
+                                    <a class="btn btn-sm btn-default" href="#">Show more details</a>
                                 </div>
                             </div>
                         {% endfor %}
