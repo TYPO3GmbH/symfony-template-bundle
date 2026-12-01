@@ -141,19 +141,20 @@ $heat-shades: (
         }
     }
 }
-.heat-legend {
+// The legend of a heatmap, shared by .heat-legend and .heatmap-legend: the
+// shades as squares between "Fewer" and "More"
+%heat-legend {
     display: flex;
     gap: .25rem;
     align-items: center;
-    justify-content: flex-end;
     margin: .75rem 0 0;
     color: $gray-700;
     font-size: $font-size-sm;
 }
-.heat-legend-step {
+%heat-legend-step {
     display: inline-block;
-    width: 1.5rem;
-    height: .75rem;
+    width: 1rem;
+    height: 1rem;
     border-radius: $border-radius-sm;
     &:first-of-type {
         margin-left: .25rem;
@@ -162,52 +163,10 @@ $heat-shades: (
         margin-right: .25rem;
     }
 }
-
-//
-// Color dot, for example the color of an issue type before its name
-//
-.color-dot {
-    display: inline-block;
-    width: .5rem;
-    height: .5rem;
-    margin-right: .4rem;
-    border-radius: 50%;
-    background: #c4c9d0;
-    vertical-align: .05em;
+.heat-legend {
+    @extend %heat-legend;
+    justify-content: flex-end;
 }
-@each $name, $value in map-merge($theme-colors, $issue-colors) {
-    .color-dot-#{$name} {
-        background: $value;
-    }
-}
-
-//
-// In a card: the table scrolls within itself on a phone, its cells reach
-// into the padding of the card and are tighter. .is-bar is the column of
-// a .meter-bar beside the counts.
-//
-.count-table-scroll {
-    overflow-x: auto;
-    margin: 0 -.5rem;
-    .count-table {
-        font-size: $font-size-base * .9375;
-        th,
-        td {
-            padding: .5rem;
-        }
-        .is-bar {
-            width: 35%;
-            min-width: 6rem;
-            padding-right: .75rem;
-        }
-        // A long text, like the title of an advisory, wraps
-        .is-text {
-            min-width: 16rem;
-            white-space: normal;
-        }
-    }
-    // Many counts beside the bar: the bar takes less room
-    &.has-many-counts .count-table .is-bar {
-        width: 20%;
-    }
+.heat-legend-step {
+    @extend %heat-legend-step;
 }

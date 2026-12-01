@@ -25,21 +25,21 @@ $heatmap-levels: (
     width: 100%;
     min-width: 30rem;
     border-collapse: separate;
-    border-spacing: 2px;
+    border-spacing: 3px;
     table-layout: fixed;
-    font-size: $font-size-base * .75;
+    font-size: $font-size-sm;
     th {
-        color: $gray-600;
+        color: $gray-700;
         font-weight: 600;
         text-align: left;
     }
     thead th {
-        height: 1.25rem;
+        height: 1.5rem;
     }
     // The first row sets the widths of a fixed table: its empty cell is
     // the column of the weekdays
     thead td {
-        width: 2.75rem;
+        width: 3rem;
     }
     td {
         position: relative;
@@ -53,16 +53,8 @@ $heatmap-levels: (
     }
 }
 .heatmap-legend {
-    display: flex;
-    gap: .25rem;
-    align-items: center;
-    margin: .75rem 0 0;
-    color: $gray-600;
-    font-size: $font-size-base * .75;
+    @extend %heat-legend;
 }
 .heatmap-swatch {
-    display: inline-block;
-    width: .875rem;
-    height: .875rem;
-    border-radius: 2px;
+    @extend %heat-legend-step;
 }
