@@ -168,6 +168,9 @@ a.timeline-time {
     font-size: $font-size-base;
     line-height: 1.6;
     overflow-wrap: anywhere;
+    // A link to a comment, such as one to the first open thread, keeps the
+    // line with the name above it in view
+    scroll-margin-top: 5rem;
     & + & {
         margin-top: .375rem;
     }

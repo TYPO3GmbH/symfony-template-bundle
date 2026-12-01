@@ -1,0 +1,82 @@
+{% set avatar = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
+<article class="detail">
+    <div class="notice notice-danger" role="status">
+        <span class="notice-icon" aria-hidden="true">{{ icon('actions-exclamation-circle') }}</span>
+        <div class="notice-body">
+            <p class="notice-title">Merge conflict</p>
+            <p>Gerrit cannot merge this change. It needs a rebase onto {{ change.conflict.branch }}. The conflicts are in {{ change.conflict.file }}.</p>
+        </div>
+    </div>
+    <div class="notice notice-warning" role="status">
+        <span class="notice-icon" aria-hidden="true">{{ icon('actions-exclamation-triangle') }}</span>
+        <div class="notice-body">
+            <p class="notice-title">{{ change.unresolved }} unresolved comment</p>
+            <p>The owner has to answer or resolve it. <a href="#detail-comment-{{ (change.comments|filter(comment => comment.open)|first).id }}">Show the first one</a></p>
+        </div>
+    </div>
+    <header class="detail-header">
+        <div class="detail-header-main">
+            <div class="detail-tags">
+                <span class="detail-kind row-accent-blue">{{ icon('actions-code-pull-request') }}Review</span>
+                <span class="tag-label" title="Branch">{{ change.branch }}</span>
+                <span class="status-pill status-pill-{{ change.status.tone }}">{{ change.status.label }}</span>
+            </div>
+            <h1 class="detail-title"><span class="detail-number">{{ change.id }}</span>{{ change.title }}</h1>
+            <p class="detail-meta"><span>{{ change.owner }}</span><span>updated {{ change.updated }}</span></p>
+        </div>
+        <div class="detail-actions">
+            <a class="btn btn-sm btn-primary" href="#">{{ icon('actions-comment') }} Comments <span class="detail-count">{{ change.comments|length }}</span></a>
+            <a class="btn btn-sm btn-default" href="#">{{ icon('actions-duplicates') }} Related <span class="detail-count">{{ change.chain|length }}</span></a>
+        </div>
+    </header>
+    <div class="detail-body">
+        <div class="detail-main">
+            <section class="detail-section is-flush" aria-labelledby="detail-extras-chain">
+                <h2 class="detail-section-title" id="detail-extras-chain">Relation chain <span class="detail-count">{{ change.chain|length }}</span></h2>
+                <ol class="row-list">
+                    {% for link in change.chain %}
+                        <li>
+                            <a class="row-list-item" href="#">
+                                <span class="row-list-main">
+                                    <span class="row-list-title">{{ link.title }}</span>
+                                    <span class="row-list-meta">
+                                        <span>{{ link.id }}</span>
+                                        <span class="status-pill status-pill-{{ link.status.tone }}">{{ link.status.label }}</span>
+                                    </span>
+                                </span>
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </section>
+            <section class="detail-section timeline" aria-labelledby="detail-extras-log">
+                <header class="timeline-header">
+                    <h2 class="detail-section-title" id="detail-extras-log">Review log</h2>
+                </header>
+                <ol class="timeline-list">
+                    {% for comment in change.comments %}
+                        <li class="timeline-entry">
+                            <span class="timeline-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="32" height="32"></span>
+                            <div class="timeline-body">
+                                <p class="timeline-line">
+                                    <strong class="timeline-name">{{ comment.author }}</strong>
+                                    <span class="timeline-event">commented</span>
+                                    <a class="timeline-time" href="#">{{ comment.time }}</a>
+                                </p>
+                                <div class="timeline-comment{{ comment.open ? ' is-open' }}" id="detail-comment-{{ comment.id }}">
+                                    {% if comment.open %}
+                                        <p class="d-flex flex-wrap align-items-center gap-1 mb-2">
+                                            <code class="text-break">{{ comment.file }}</code>
+                                            <span class="status-pill status-pill-warning">Unresolved</span>
+                                        </p>
+                                    {% endif %}
+                                    <p>{{ comment.text }}</p>
+                                </div>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ol>
+            </section>
+        </div>
+    </div>
+</article>

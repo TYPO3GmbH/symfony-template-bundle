@@ -46,6 +46,24 @@ final class DetailDataProvider implements DemoDataProviderInterface
                 ],
                 'tags' => ['tca', 'list-view'],
             ],
+            'change' => [
+                'id' => 91042,
+                'title' => 'Avoid a reload when one field of several rows is edited',
+                'branch' => '13.4',
+                'status' => ['label' => 'Needs review', 'tone' => 'warning'],
+                'owner' => 'Jörg Velletti',
+                'updated' => '2 hours ago',
+                'conflict' => ['file' => 'RecordListController.php', 'branch' => 'main'],
+                'unresolved' => 1,
+                'chain' => [
+                    ['id' => 91040, 'title' => 'Move the check of the visible fields into a service', 'status' => ['label' => 'Merged', 'tone' => 'success']],
+                    ['id' => 91042, 'title' => 'Avoid a reload when one field of several rows is edited', 'status' => ['label' => 'Needs review', 'tone' => 'warning']],
+                ],
+                'comments' => [
+                    ['id' => 'c1', 'author' => 'Lina Wolf', 'time' => 'yesterday', 'file' => 'RecordListController.php:212', 'text' => "Does this also cover the inline editing of a single row?\nIt took the same path before.", 'open' => true],
+                    ['id' => 'c2', 'author' => 'Jörg Velletti', 'time' => '2 hours ago', 'text' => 'Rebased onto the service, the tests pass again.', 'open' => false],
+                ],
+            ],
         ];
     }
 }

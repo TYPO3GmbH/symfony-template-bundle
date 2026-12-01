@@ -33,7 +33,9 @@
 //   </article>
 //
 // .detail-kind takes its color from a .row-accent-* class, .detail-tags holds the tags in a line and
-// in a fact as well, .detail-fact-note is a gray note after a value.
+// in a fact as well, .detail-fact-note is a gray note after a value. .detail-section.is-flush lets
+// its content reach the edges of the panel, for example a list. Anything else directly in .detail,
+// such as a .notice above the header, stands inset like the content of the sections.
 //
 .detail {
     overflow: hidden;
@@ -42,6 +44,12 @@
     background: $white;
     box-shadow: $box-shadow-card;
     color: $body-color;
+    > :not(.detail-header, .detail-body, .detail-section) {
+        margin: 1rem 1.75rem 0;
+        &:last-child {
+            margin-bottom: 1rem;
+        }
+    }
 }
 .detail-header {
     display: flex;
@@ -101,6 +109,10 @@
     font-variant-numeric: tabular-nums;
     font-weight: 600;
 }
+// In a button the count takes the color of its text
+.btn .detail-count {
+    color: inherit;
+}
 // The line below the title
 .detail-meta {
     display: flex;
@@ -147,6 +159,21 @@
     padding: 1.25rem 1.75rem 1.5rem;
     & + & {
         border-top: 1px solid $gray-100;
+    }
+    // The content from edge to edge, only the title keeps the inset; a
+    // framed content loses its frame at the edges of the panel
+    &.is-flush {
+        padding-inline: 0;
+        padding-bottom: 0;
+        > * {
+            border-inline: 0;
+            border-bottom: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        > .detail-section-title {
+            margin-inline: 1.75rem;
+        }
     }
 }
 .detail-section-title {
