@@ -12671,33 +12671,10 @@
         "personsearch": {
             "Forger": [
                 {
-                    "file": "assets/js/person-search.js",
-                    "via": "bundle",
-                    "matches": [
-                        "person-search-results"
-                    ]
-                },
-                {
-                    "file": "assets/ts/activity/person-search.ts",
-                    "via": "bundle",
-                    "matches": [
-                        "person-search",
-                        "person-search-results"
-                    ]
-                },
-                {
                     "file": "assets/ts/sprint/board-members.ts",
                     "via": "bundle",
                     "matches": [
                         "person-picked-item"
-                    ]
-                },
-                {
-                    "file": "templates/_partials/person_search.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "person-search",
-                        "person-search-results"
                     ]
                 },
                 {
@@ -13123,10 +13100,37 @@
         "searchfield": {
             "Forger": [
                 {
+                    "file": "assets/js/person-search.js",
+                    "via": "own",
+                    "matches": [
+                        "person-search-results",
+                        "person-search-option"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/person-search.ts",
+                    "via": "own",
+                    "matches": [
+                        "person-search",
+                        "person-search-field",
+                        "person-search-results",
+                        "person-search-option"
+                    ]
+                },
+                {
                     "file": "templates/_macros/search.html.twig",
                     "via": "bundle",
                     "matches": [
                         "search-field"
+                    ]
+                },
+                {
+                    "file": "templates/_partials/person_search.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "person-search",
+                        "person-search-field",
+                        "person-search-results"
                     ]
                 }
             ]
