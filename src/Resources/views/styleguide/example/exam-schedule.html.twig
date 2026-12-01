@@ -10,10 +10,10 @@
     {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
     {{ breadcrumb.trail([{label: 'Exams', url: '#'}], {label: 'Schedule', url: '#'}) }}
 {% endblock %}
-{% block page_title %}Schedule Your Certification Exam{% endblock %}
 
 {% block body %}
     {% frame with { color: 'dark' } %}
+        <span class="text-muted mb-3 d-block">Schedule Your Certification Exam</span>
         <h1>How would you like to take your certification?</h1>
         <p class="lead">Choose between flexible online exams or join us at a TYPO3 community event. Your certifications are ready to be scheduled!</p>
     {% endframe %}
