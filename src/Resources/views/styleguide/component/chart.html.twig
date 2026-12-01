@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
-{% block title %}Chart palette{% endblock %}
-{% block page_summary %}The colors of the data of all charts, as custom properties at <code>:root</code>.{% endblock %}
+{% block title %}Chart palette & tooltip{% endblock %}
+{% block page_summary %}What all charts share: the colors of their data, as custom properties at <code>:root</code>, and the tooltip.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('chart/categorical', {
@@ -10,5 +10,9 @@
     {{ styleguide_demo('chart/sequential', {
         title: 'Sequential',
         description: '<code>--chart-seq-1</code> (dark) to <code>--chart-seq-3</code> (light): one hue for an order, for example the current year and the years before it. In SCSS <code>$chart-sequential</code>; the column pairs and the release timeline take them.',
+    }) }}
+    {{ styleguide_demo('chart/tooltip', {
+        title: 'Tooltip',
+        description: 'One <code>div.chart-tooltip</code> with <code>role="tooltip"</code> and <code>hidden</code> at the end of the body. A script fills it with the <code>data-tip</code> of the part under the pointer, sets <code>left</code> and <code>top</code> beside the pointer (on the other side at the edges of the window) and removes <code>hidden</code>; it hides it again when the pointer leaves and on scroll. It is fixed to the window above menus and dialogs, ignores the pointer, and a line break in the text starts a new line. Here it stands still beside the fourth column.',
     }) }}
 {% endblock %}

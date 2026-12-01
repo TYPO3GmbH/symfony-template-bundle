@@ -15,3 +15,31 @@
         --chart-seq-#{$step}: #{$color};
     }
 }
+
+//
+// Chart tooltip
+//
+// The tooltip of the charts: one `div.chart-tooltip[role=tooltip]` for the
+// page that a script fills with the text of the part under the pointer,
+// for example its `data-tip`, places with `left` and `top` at the pointer
+// and hides with `hidden`. Fixed to the window, so no scrolling part of a
+// chart cuts it off, and above menus and dialogs. A line break in the
+// text starts a new line, a long line wraps.
+//
+.chart-tooltip {
+    position: fixed;
+    z-index: $zindex-tooltip;
+    max-width: 20rem;
+    padding: $tooltip-padding-y $tooltip-padding-x;
+    border-radius: $tooltip-border-radius;
+    background: $tooltip-bg;
+    color: $tooltip-color;
+    font-size: $font-size-base * .75;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    white-space: pre-line;
+    pointer-events: none;
+    &[hidden] {
+        display: none;
+    }
+}
