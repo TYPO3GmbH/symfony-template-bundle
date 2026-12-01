@@ -151,6 +151,16 @@ Rules:
   produced them.
 - **PR numbers:** don't add `(#123)` yourself. GitHub appends it when it
   squash-merges.
-- Commit or push only when you are asked to.
+- **Commit when you are done.** A task is finished only once its work is
+  committed. When the checks above pass, commit without waiting to be
+  asked. This standing instruction is the request to commit. Stage only
+  the files you changed for the task, by path (`git add <path>`), never
+  `git add -A` or `git add .`. If the task covers several logical
+  changes, make several commits.
+- **Leave nothing uncommitted.** If the working tree holds earlier work
+  that nobody committed, commit it too, in commits of its own grouped by
+  what it does. Do this also when it shares files with your task.
+- **Push only when you are asked to.** Never force-push, amend or rebase
+  commits you did not make in this task.
 
 Example: ``[TASK] Add styling for `NavigatorType` ``
