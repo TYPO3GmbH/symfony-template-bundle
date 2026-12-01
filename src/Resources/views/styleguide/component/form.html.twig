@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Form{% endblock %}
-{% block page_summary %}Form controls, selection boxes, inline forms, Choices.js selects and input groups.{% endblock %}
+{% block page_summary %}Form controls, selection boxes, inline forms, Choices.js selects, input groups and field frames.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('form/basic', {
@@ -38,5 +38,9 @@
     {{ styleguide_demo('form/quietselect', {
         title: 'Quiet select in a bar',
         description: '<code>.form-select.is-quiet</code> for a select among pills and tools, for example the order of the cards in <code>.page-intro-actions</code>: as high as an <code>.icon-toolbar</code> beside it, with a light border and small, semibold text.',
+    }) }}
+    {{ styleguide_demo('form/frame', {
+        title: 'Field frame',
+        description: '<code>.form-frame</code> gives a field that is no input of its own, for example a code editor a script builds in it, the frame of a <code>.form-control</code>: the same border, corners and background, and the same focus while the field in it has the focus. It cuts off what reaches beyond its corners. Name the field with <code>aria-labelledby</code>, as an editor has no label of its own.',
     }) }}
 {% endblock %}

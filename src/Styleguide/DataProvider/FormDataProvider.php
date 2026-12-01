@@ -82,6 +82,20 @@ final class FormDataProvider implements DemoDataProviderInterface
                 ],
                 'sorts' => ['Last update', 'Priority', 'Number'],
             ],
+            'frames' => [
+                [
+                    'id' => 'description',
+                    'label' => 'Description',
+                    'hint' => 'A short summary of the change and which part of the Core it affects.',
+                    'lines' => ['The method :php:`PageRepository->getMenu()` now returns the pages', 'in the order of the page tree.'],
+                ],
+                [
+                    'id' => 'migration',
+                    'label' => 'Migration',
+                    'hint' => 'How to cope with the change, ideally with code examples before and after.',
+                    'lines' => [],
+                ],
+            ],
         ];
     }
 }

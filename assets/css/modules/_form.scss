@@ -291,3 +291,34 @@ label {
         margin: 0;
     }
 }
+
+//
+// Field frame
+//
+// The frame of a `.form-control` around a field that is no input of its
+// own, for example a code editor a script builds in it: the same border,
+// radius and background, and the focus of a `.form-control` while the
+// field in it has the focus. It cuts off what reaches beyond its round
+// corners. Label it with `aria-labelledby` on the field in it, or on
+// the frame when the script gives the field no name.
+//
+//   <span class="form-label" id="impact-label">Impact</span>
+//   <div class="form-frame" aria-labelledby="impact-label">…</div>
+//
+.form-frame {
+    overflow: hidden;
+    border: $input-border-width solid $input-border-color;
+    border-radius: $input-border-radius;
+    background-color: $input-bg;
+    @include box-shadow($input-box-shadow);
+    @include transition($input-transition);
+    &:focus-within {
+        border-color: $input-focus-border-color;
+        @if $enable-shadows {
+            @include box-shadow($input-box-shadow, $input-focus-box-shadow);
+        }
+        @else {
+            box-shadow: $input-focus-box-shadow;
+        }
+    }
+}

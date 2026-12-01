@@ -1,0 +1,10 @@
+{# A stand-in for the code editor a script builds in the frame #}
+{% for frame in frames %}
+    <div class="form-group{{ loop.last ? ' mb-0' }}">
+        <span class="form-label d-block" id="form-frame-{{ frame.id }}-label">{{ frame.label }}</span>
+        <span class="form-text d-block mt-0 mb-2">{{ frame.hint }}</span>
+        <div class="form-frame">
+            <div class="font-monospace small text-pre-wrap p-3" style="min-height: 6rem" role="textbox" aria-multiline="true" aria-labelledby="form-frame-{{ frame.id }}-label" contenteditable="true">{{ frame.lines|join("\n") }}</div>
+        </div>
+    </div>
+{% endfor %}
