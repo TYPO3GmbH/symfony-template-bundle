@@ -1,0 +1,31 @@
+<p class="step-progress-total">
+    <span class="step-progress-caption">Whole run</span>
+    <span>expected to end around <strong>{{ total.endsAt }}</strong></span>
+    <span class="text-muted">usually takes {{ total.usual }}</span>
+</p>
+<div class="progress-segments" role="progressbar" aria-label="Steps of the run">
+    {% for phase in phases %}
+        <span class="progress-segment is-{{ phase.state }}"><span class="progress-segment-fill" style="width: {{ phase.fill }}%"></span></span>
+    {% endfor %}
+</div>
+<ol class="step-list">
+    {% for phase in phases %}
+        <li class="step-list-item is-{{ phase.state }}"{% if phase.state == 'current' %} aria-current="step"{% endif %}>
+            <span class="step-list-marker" aria-hidden="true">
+                {%- if phase.state == 'done' %}{{ icon('actions-check') }}{% else %}{{ loop.index }}{% endif -%}
+            </span>
+            <div class="step-list-body">
+                <div class="step-list-head">
+                    <span class="step-list-name">{{ phase.name }}</span>
+                    <span class="step-list-meta">{{ phase.meta }}</span>
+                </div>
+                {% if phase.state == 'current' %}
+                    <div class="step-list-eta">
+                        <span>{{ total.perMinute }} per minute</span>
+                        <span>{{ total.left }}</span>
+                    </div>
+                {% endif %}
+            </div>
+        </li>
+    {% endfor %}
+</ol>

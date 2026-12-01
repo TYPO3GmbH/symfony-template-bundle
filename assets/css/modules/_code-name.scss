@@ -1,0 +1,35 @@
+//
+// Code name
+//
+// A name and the code it stands for below it in small, muted text, for
+// example what a job does and its command: `.code-name` around
+// `.code-name-label` and `code.code-name-code`. `.code-name` can be the
+// cell of a table; as a link the name takes the blue of the states on
+// hover.
+//
+.code-name {
+    color: $body-color;
+    overflow-wrap: anywhere;
+}
+.code-name-label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: 600;
+}
+.code-name-code {
+    display: block;
+    color: $gray-700;
+    font-size: $font-size-base * .75;
+    font-weight: 400;
+}
+a.code-name {
+    text-decoration: none;
+    &:hover,
+    &:focus-visible {
+        color: $body-color;
+        // A step darker than the blue of the states, for 4.5:1 on white
+        .code-name-label {
+            color: shade-color($component-active-bg, 15%);
+        }
+    }
+}

@@ -65,6 +65,11 @@ final class TableDataProvider implements DemoDataProviderInterface
                 ['month' => 'July', 'opened' => 39, 'closed' => 52],
                 ['month' => 'August', 'opened' => 56, 'closed' => 47],
             ],
+            'listRuns' => [
+                ['started' => '2026-11-30 10:40:01', 'label' => 'Lift stored documents', 'job' => 'app:import:backfill', 'status' => 'Failed', 'tone' => 'danger', 'exit' => 1, 'duration' => '48 s', 'documents' => '1,250', 'folded' => false, 'detail' => ['The bulk request failed: 400 Bad Request.']],
+                ['started' => '2026-11-30 10:35:02', 'label' => 'Update users', 'job' => 'app:import:users', 'status' => 'Success', 'tone' => 'success', 'duration' => '3 min', 'documents' => '46', 'folded' => true, 'detail' => ['Took 12 users of the issues over.', 'Forge allows 1,200 requests in 10 minutes: waited 40 s.', 'Looked up 9 users without an email in Gerrit.']],
+                ['started' => '2026-11-30 10:30:02', 'label' => 'Update users', 'job' => 'app:import:users', 'status' => 'Interrupted', 'tone' => 'purple', 'reason' => 'paused by mmuster', 'duration' => '1 min', 'documents' => '12', 'folded' => false, 'detail' => []],
+            ],
         ];
     }
 

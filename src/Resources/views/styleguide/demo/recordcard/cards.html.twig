@@ -1,0 +1,15 @@
+<div class="record-cards">
+    {% for card in cards %}
+        <article class="record-card{{ card.state ? ' is-' ~ card.state }}">
+            <header class="record-card-head">
+                <a class="code-name" href="#"><span class="code-name-label">{{ card.label }}</span><code class="code-name-code">{{ card.command }}</code></a>
+                <span class="status-pill status-pill-{{ card.tone }}">{{ card.status }}</span>
+            </header>
+            <dl class="fact-list is-small fact-list-4">
+                {% for fact in card.facts %}
+                    <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
+                {% endfor %}
+            </dl>
+        </article>
+    {% endfor %}
+</div>

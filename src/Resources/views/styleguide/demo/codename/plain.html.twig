@@ -1,0 +1,5 @@
+<div class="d-flex flex-column gap-3">
+    {% for job in jobs %}
+        <span class="code-name"><span class="code-name-label">{{ job.label }}</span><code class="code-name-code">{{ job.command }}</code></span>
+    {% endfor %}
+</div>

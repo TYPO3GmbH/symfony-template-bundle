@@ -307,3 +307,15 @@ _template_styleguide_component_message:
 _template_styleguide_component_switchto:
   path: /styleguide/component/switchto
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSwitchTo
+
+_template_styleguide_component_codename:
+  path: /styleguide/component/codename
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentCodeName
+
+_template_styleguide_component_recordcard:
+  path: /styleguide/component/recordcard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentRecordCard
+
+_template_styleguide_component_logview:
+  path: /styleguide/component/logview
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLogView

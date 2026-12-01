@@ -1,0 +1,108 @@
+//
+// Log view
+//
+// What a process noted, like a log file: a `.log-view` frame around an
+// `ol.log-view-entries`, a `li.log-view-entry.is-<info|notice|warning|error>`
+// per entry in three columns: `time.log-view-time`, `.log-view-level` in
+// the text color of the tone of its level and `.log-view-body` with the
+// `.log-view-message`, an optional `.log-view-ref` (what it is about) and
+// `.log-view-step`. `details.log-view-exception` folds a stack trace into
+// a dark `pre`. `.log-view-truncated` notes what the log left out. More
+// entries go behind a `.show-more.is-row`, see Show more.
+//
+.log-view {
+    margin: .35rem 0;
+    padding: .35rem 0;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
+    background: $lighter;
+    font-size: $font-size-base * .8125;
+}
+.log-view-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.log-view-entry {
+    display: grid;
+    grid-template-columns: 4.5rem 4.75rem minmax(0, 1fr);
+    gap: .75rem;
+    align-items: baseline;
+    padding: .3rem .85rem;
+    & + & {
+        border-top: 1px solid $gray-50;
+    }
+}
+.log-view-time,
+.log-view-level {
+    font-family: $font-family-monospace;
+    font-size: $font-size-base * .75;
+    white-space: nowrap;
+}
+.log-view-time {
+    color: $gray-700;
+}
+// The text colors of the tones, 4.5:1 at least on the light ground
+$log-view-levels: (
+    "info": "info",
+    "notice": "neutral",
+    "warning": "warning",
+    "error": "danger",
+);
+.log-view-level {
+    color: nth(map-get($tones, "neutral"), 1);
+    font-weight: 700;
+    letter-spacing: .02em;
+    @each $level, $tone in $log-view-levels {
+        .is-#{$level} > & {
+            color: nth(map-get($tones, $tone), 1);
+        }
+    }
+}
+.log-view-body {
+    min-width: 0;
+    color: $body-color;
+    overflow-wrap: anywhere;
+}
+.log-view-ref,
+.log-view-step {
+    margin-left: .5rem;
+    font-size: $font-size-base * .75;
+}
+.log-view-step {
+    color: $gray-700;
+    &:before {
+        content: "\00B7  ";
+    }
+}
+.log-view-exception {
+    margin-top: .2rem;
+    summary {
+        color: $gray-700;
+        font-size: $font-size-base * .75;
+        cursor: pointer;
+    }
+    code {
+        color: $gray-800;
+        font-size: inherit;
+    }
+    pre {
+        max-height: 20rem;
+        margin: .35rem 0 0;
+        padding: .6rem .75rem;
+        overflow: auto;
+        border-radius: $border-radius;
+        background: $gray-900;
+        color: $gray-100;
+        font-size: $font-size-base * .75;
+        line-height: 1.5;
+        white-space: pre;
+    }
+}
+.log-view-truncated {
+    margin: 0;
+    padding: .35rem .85rem 0;
+    border-top: 1px solid $gray-50;
+    color: $gray-700;
+    font-size: $font-size-base * .75;
+}

@@ -42,6 +42,18 @@ final class MeterDataProvider implements DemoDataProviderInterface
                 ['label' => 'Open', 'class' => 'warning', 'color' => null, 'count' => 3],
                 ['label' => 'Custom', 'class' => null, 'color' => '#7c3aed', 'count' => 2],
             ],
+            'history' => [
+                ['at' => '2026-11-30 10:00', 'label' => 'Success', 'tone' => 'success', 'skipped' => false],
+                ['at' => '2026-11-30 10:05', 'label' => 'Success', 'tone' => 'success', 'skipped' => false],
+                ['at' => '2026-11-30 10:10', 'label' => 'Success with warnings', 'tone' => 'warning', 'skipped' => false],
+                ['at' => '2026-11-30 10:15', 'label' => 'Success', 'tone' => 'success', 'skipped' => false],
+                ['at' => '2026-11-30 10:20', 'label' => 'Failed', 'tone' => 'danger', 'skipped' => false],
+                ['at' => '2026-11-30 10:25', 'label' => 'Interrupted', 'tone' => 'purple', 'skipped' => false],
+                ['at' => '2026-11-30 10:30', 'label' => 'Skipped, locked', 'tone' => 'neutral', 'skipped' => true],
+                ['at' => '2026-11-30 10:35', 'label' => 'Skipped, locked', 'tone' => 'neutral', 'skipped' => true],
+                ['at' => '2026-11-30 10:40', 'label' => 'Success', 'tone' => 'success', 'skipped' => false],
+                ['at' => '2026-11-30 10:45', 'label' => 'Running', 'tone' => 'info', 'skipped' => false],
+            ],
         ];
     }
 }

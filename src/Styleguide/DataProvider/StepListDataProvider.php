@@ -34,6 +34,12 @@ final class StepListDataProvider implements DemoDataProviderInterface
                 ['name' => 'Match changes to issues', 'state' => 'skipped', 'meta' => 'skipped', 'fill' => 0],
                 ['name' => 'Update Indexed Search', 'state' => 'skipped', 'meta' => 'skipped', 'fill' => 0],
             ],
+            'total' => [
+                'endsAt' => '10:43',
+                'usual' => '3 min',
+                'perMinute' => '743',
+                'left' => 'about 1 min left in this step, done around 10:42',
+            ],
         ];
     }
 }

@@ -4,7 +4,8 @@
 // A rounded pill with a dot before the text, tinted in one of the
 // $tones. .is-solid fills it with the text color, .is-plain drops the
 // dot, .status-pills sets several side by side, .status-pills-wrap lets
-// them wrap.
+// them wrap. .status-note is a small muted note beside a pill, for example
+// an exit code; .is-block puts it below the pill, for example a reason.
 //
 // The pill is an inline block and not a flex box, because only a block
 // can trim its text to the cap height: the font leaves more room above
@@ -98,4 +99,17 @@
 .status-pills-wrap {
     display: flex;
     flex-wrap: wrap;
+}
+// A small note beside a pill, or below it with .is-block
+.status-note {
+    color: $gray-700;
+    font-size: $font-size-base * .75;
+    &.is-block {
+        display: block;
+        margin-top: .2rem;
+        white-space: normal;
+    }
+}
+.status-pill + .status-note {
+    margin-left: .4rem;
 }

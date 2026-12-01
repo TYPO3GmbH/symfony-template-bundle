@@ -23,6 +23,10 @@ final class ButtonDataProvider implements DemoDataProviderInterface
     {
         return [
             'colors' => ThemeConstants::getThemeColors(),
+            'busy' => [
+                'action' => 'Run now',
+                'pending' => 'Stopping within seconds: paused by mmuster',
+            ],
         ];
     }
 }

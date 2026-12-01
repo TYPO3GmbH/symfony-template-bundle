@@ -29,6 +29,19 @@ final class NoticeDataProvider implements DemoDataProviderInterface
             'members' => 3,
             'pausedSince' => '09:41',
             'pausedBy' => 'Mira Svensson',
+            'tinted' => [
+                'error' => [
+                    'type' => 'ClientResponseException',
+                    'title' => 'The run ended with an error.',
+                    'text' => "400 Bad Request: mapper_parsing_exception\n  at vendor/elasticsearch/elasticsearch/src/Response/Elasticsearch.php:65\n  #0 src/Search/Indexer.php(112): Elasticsearch->bulk()",
+                ],
+                'short' => ['title' => 'The run ended with an error.', 'text' => 'Connection refused: the search server did not answer.'],
+                'warnings' => [
+                    'title' => '4 items were skipped because of an error, the run went on',
+                    'items' => ['#105432: Forge answered 500 Internal Server Error', '#105419: Forge answered 500 Internal Server Error'],
+                    'more' => 2,
+                ],
+            ],
         ];
     }
 }

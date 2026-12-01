@@ -1,0 +1,11 @@
+<div class="page-intro has-actions">
+    <p class="page-intro-summary">{{ introActions.text }}</p>
+    <div class="page-intro-actions">
+        <button type="button" class="btn btn-pill">{{ icon('actions-pause') }}<span>{{ introActions.action }}</span></button>
+        <label class="live-toggle">
+            <span class="live-toggle-dot" aria-hidden="true"></span>
+            <span class="live-toggle-text">Live <span class="text-muted">· every {{ introActions.interval }} s</span></span>
+            <input type="checkbox" class="switch" role="switch" checked>
+        </label>
+    </div>
+</div>

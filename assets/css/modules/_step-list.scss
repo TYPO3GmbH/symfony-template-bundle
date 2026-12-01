@@ -6,6 +6,11 @@
 // meta. Both use the states `.is-done`, `.is-current`, `.is-stopped`, `.is-skipped`,
 // `.is-upcoming` (segments also `.is-indeterminate`).
 //
+// `.step-progress` sets a `.step-progress-label` above the segments: the step
+// with an uppercase `.step-progress-caption` ("Step 2 of 4") on the left, its
+// count on the right. `.step-progress-total` is the line above the segments of
+// the whole run, when it ends; `.step-list-eta` the speed below a current step.
+//
 $step-list-accent: $component-active-bg;
 // Done and stopped take the text colors of the success and danger tones,
 // dark enough for a white icon on them
@@ -174,6 +179,49 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
         width: .75rem;
         height: .75rem;
     }
+}
+// The progress in short, the step and its count above the segments
+.step-progress {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+.step-progress-label {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    color: $gray-800;
+    font-size: $font-size-base * .8125;
+    font-weight: 600;
+    .step-progress-caption {
+        margin-right: .25rem;
+    }
+}
+.step-progress-caption {
+    color: $gray-700;
+    font-size: $font-size-base * .6875;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+// When the whole run ends, above its segments
+.step-progress-total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .6rem;
+    align-items: baseline;
+    margin: 0 0 .5rem;
+    color: $gray-800;
+    font-size: $font-size-base * .8125;
+}
+// The speed of a current step and when it is done, below its name
+.step-list-eta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    margin-top: .35rem;
+    color: $gray-700;
+    font-size: $font-size-base * .75;
 }
 @media (prefers-reduced-motion: reduce) {
     .progress-segment.is-indeterminate .progress-segment-fill {

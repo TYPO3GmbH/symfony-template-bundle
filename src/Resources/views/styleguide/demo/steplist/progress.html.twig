@@ -1,0 +1,12 @@
+{% set current = phases|filter(phase => phase.state == 'current')|first %}
+<div class="step-progress">
+    <div class="step-progress-label">
+        <span><span class="step-progress-caption">Step 3 of {{ phases|length }}</span> {{ current.name }}</span>
+        <span class="text-end">{{ current.meta }} · {{ current.fill }} %</span>
+    </div>
+    <div class="progress-segments" role="progressbar" aria-label="Steps of the run" aria-valuetext="Step 3 of {{ phases|length }}, {{ current.name }}">
+        {% for phase in phases %}
+            <span class="progress-segment is-{{ phase.state }}"><span class="progress-segment-fill" style="width: {{ phase.fill }}%"></span></span>
+        {% endfor %}
+    </div>
+</div>

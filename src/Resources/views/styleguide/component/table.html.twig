@@ -32,4 +32,8 @@
         title: 'Data table',
         description: 'A light table of figures with a sticky head, for example the data of a chart. <code>td.is-empty</code> dims a missing value.',
     }) }}
+    {{ styleguide_demo('table/list', {
+        title: 'Data table as a list of records',
+        description: '<code>.data-table.is-list</code> in a <code>.count-table-frame</code>: text on the left, a white head with small labels, <code>.is-numeric</code> and <code>.is-action</code> on the right. A <code>tbody.is-group</code> holds a row and its <code>tr.is-detail</code>: a line below the group, lit as one on hover. A <code>tr.is-folded</code> stays hidden until the <code>details.row-toggle</code> of its group is open (CSS only, with <code>:has()</code>); <code>td.is-toggle</code> is as narrow as the toggle.',
+    }) }}
 {% endblock %}

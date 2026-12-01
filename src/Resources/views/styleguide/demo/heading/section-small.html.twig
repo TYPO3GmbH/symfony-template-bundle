@@ -1,0 +1,15 @@
+{% for part in smallSections %}
+    <section class="page-section">
+        <header class="section-heading is-small{{ part.filters is defined ? ' has-action' }}">
+            <h2 class="section-title">{{ part.title }}</h2>
+            {% if part.filters is defined %}
+                <nav class="chips" aria-label="Filter">
+                    {% for filter in part.filters %}
+                        <a class="chip{{ loop.first ? ' is-active' }}" href="#"{% if loop.first %} aria-current="true"{% endif %}>{{ filter }}</a>
+                    {% endfor %}
+                </nav>
+            {% endif %}
+        </header>
+        <p class="mb-0">{{ part.text }}</p>
+    </section>
+{% endfor %}

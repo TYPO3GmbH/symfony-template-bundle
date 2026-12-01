@@ -3,7 +3,10 @@
 //
 // The title of a page without a colored band, with an optional line about
 // the page below it. .page-intro-bar places it between the breadcrumb and
-// the first section, with the actions on the right.
+// the first section, with the actions on the right. .has-actions is the
+// line about the page alone, for a page whose title the layout shows: the
+// text on the left, the actions on the right, below it where they do not
+// fit beside it.
 //
 .page-intro {
     margin-bottom: 1.5rem;
@@ -49,4 +52,20 @@
     display: flex;
     flex-wrap: wrap;
     gap: .5rem;
+}
+// The text about the page and its actions, without a title
+.page-intro.has-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    color: $gray-700;
+    .page-intro-summary {
+        max-width: 70ch;
+    }
+    .page-intro-actions {
+        gap: .6rem;
+        align-items: center;
+    }
 }

@@ -38,6 +38,18 @@ final class FactlistDataProvider implements DemoDataProviderInterface
                 ['label' => 'Support', 'text' => 'Three years for every LTS version.'],
                 ['label' => 'Security', 'text' => 'Fixes for all supported versions.'],
             ],
+            'smallFacts' => [
+                ['label' => 'Last start', 'value' => '2 min ago'],
+                ['label' => 'Last success', 'value' => '1 h 12 min ago'],
+                ['label' => 'Schedule', 'value' => 'every 5 minutes', 'note' => 'next Mon 10:45'],
+                ['label' => 'Failed', 'value' => '14 of 500'],
+            ],
+            'fitFacts' => [
+                ['label' => 'Started', 'value' => '11 min ago', 'note' => 'at 10:31'],
+                ['label' => 'Heartbeat', 'value' => '9 s ago'],
+                ['label' => 'Documents', 'value' => '7,412'],
+                ['label' => 'Warnings', 'value' => '0'],
+            ],
         ];
     }
 }

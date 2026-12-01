@@ -3,7 +3,8 @@
 //
 // The rest of a list or of a long text on a click, without JavaScript:
 // an empty <details class="show-more"> after what it opens. A button with
-// aria-expanded works as well.
+// aria-expanded works as well. `.show-more-link` is a centered link below a
+// list that loads more of it.
 //
 .show-more > summary,
 button.show-more {
@@ -74,4 +75,10 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
         background: linear-gradient(to bottom, rgba(255, 255, 255, 0), $white);
         content: "";
     }
+}
+// A link below a list to more of it, for example the latest 200 runs
+.show-more-link {
+    margin: 1rem 0 0;
+    font-size: $font-size-sm;
+    text-align: center;
 }

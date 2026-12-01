@@ -1,0 +1,45 @@
+<div class="count-table-frame">
+    <table class="data-table is-list">
+        <thead>
+        <tr>
+            <th scope="col">Started</th>
+            <th scope="col">Job</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="is-numeric">Duration</th>
+            <th scope="col" class="is-numeric">Documents</th>
+            <th scope="col" class="is-toggle" aria-label="Log"></th>
+        </tr>
+        </thead>
+        {% for run in listRuns %}
+            <tbody class="is-group">
+            <tr>
+                <td class="text-nowrap">{{ run.started }}</td>
+                <td class="code-name"><span class="code-name-label">{{ run.label }}</span><code class="code-name-code">{{ run.job }}</code></td>
+                <td class="text-nowrap">
+                    <span class="status-pill status-pill-{{ run.tone }}">{{ run.status }}</span>
+                    {% if run.exit is defined %}<span class="status-note">exit {{ run.exit }}</span>{% endif %}
+                    {% if run.reason is defined %}<span class="status-note is-block">{{ run.reason }}</span>{% endif %}
+                </td>
+                <td class="is-numeric text-nowrap">{{ run.duration }}</td>
+                <td class="is-numeric">{{ run.documents }}</td>
+                <td class="is-toggle">
+                    {% if run.folded %}
+                        <details class="row-toggle">
+                            <summary title="Show the log of the run">{{ run.detail|length }} notes {{ icon('actions-chevron-down') }}</summary>
+                        </details>
+                    {% endif %}
+                </td>
+            </tr>
+            {% if run.detail is not empty %}
+                <tr class="is-detail{{ run.folded ? ' is-folded' }}">
+                    <td colspan="6">
+                        <ul class="mb-0">
+                            {% for line in run.detail %}<li>{{ line }}</li>{% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            {% endif %}
+            </tbody>
+        {% endfor %}
+    </table>
+</div>

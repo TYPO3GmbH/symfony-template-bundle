@@ -6477,6 +6477,17 @@
                 }
             ]
         },
+        "codename": {
+            "Forger": [
+                {
+                    "file": "templates/management/commands/index.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "runs-job"
+                    ]
+                }
+            ]
+        },
         "columnchart": {
             "Forger": [
                 {
@@ -11591,7 +11602,11 @@
                     "file": "templates/management/commands/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "{% block page_title"
+                        "{% block page_title",
+                        "runs-heading",
+                        "runs-intro",
+                        "runs-section",
+                        "runs-list-header"
                     ]
                 },
                 {
@@ -11816,13 +11831,6 @@
                     ]
                 },
                 {
-                    "file": "templates/management/commands/index.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "runs-card"
-                    ]
-                },
-                {
                     "file": "templates/report_issue/index.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -11951,6 +11959,17 @@
                 }
             ]
         },
+        "logview": {
+            "Forger": [
+                {
+                    "file": "templates/management/commands/index.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "runs-log"
+                    ]
+                }
+            ]
+        },
         "message": {
             "Reimbursement": [
                 {
@@ -11993,6 +12012,13 @@
                     "matches": [
                         "meter",
                         "duplicates-score-meter"
+                    ]
+                },
+                {
+                    "file": "templates/management/commands/index.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "runs-history"
                     ]
                 },
                 {
@@ -12093,7 +12119,9 @@
                     "file": "templates/management/commands/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "notice"
+                        "notice",
+                        "runs-error",
+                        "runs-warnings"
                     ]
                 },
                 {
@@ -12419,6 +12447,19 @@
                 }
             ]
         },
+        "recordcard": {
+            "Forger": [
+                {
+                    "file": "templates/management/commands/index.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "runs-card",
+                        "runs-jobs",
+                        "runs-running"
+                    ]
+                }
+            ]
+        },
         "rowlist": {
             "Forger": [
                 {
@@ -12652,7 +12693,8 @@
                     "file": "templates/management/commands/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "show-more-rows"
+                        "show-more-rows",
+                        "runs-more"
                     ]
                 },
                 {
@@ -12798,7 +12840,8 @@
                     "via": "bundle",
                     "matches": [
                         "step-list",
-                        "progress-segments"
+                        "progress-segments",
+                        "runs-progress"
                     ]
                 }
             ]
@@ -12881,7 +12924,9 @@
                     "file": "templates/management/commands/index.html.twig",
                     "via": "own",
                     "matches": [
-                        "runs-table"
+                        "runs-table",
+                        "runs-table-card",
+                        "runs-log-toggle"
                     ]
                 },
                 {

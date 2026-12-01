@@ -1,0 +1,6 @@
+<ol class="row-list">
+    {% for row in rows|slice(0, visibleRows) %}
+        <li><div class="row-list-item"><div class="row-list-main"><span class="row-list-title">{{ row.title }}</span><span class="row-list-meta">{{ row.meta }}</span></div></div></li>
+    {% endfor %}
+</ol>
+<p class="show-more-link"><a href="#">{{ moreLink }}</a></p>

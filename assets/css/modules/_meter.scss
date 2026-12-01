@@ -134,3 +134,42 @@ $meter-bar-colors: (
         content: "";
     }
 }
+
+//
+// History bars
+//
+// The latest runs of something, oldest first: an `ol.history-bars` with
+// a `li.history-bar` per run, in the color of its status,
+// `.history-bar-<tone>` with a tone of `$tones` (the text color of its
+// status pill). `.is-low` keeps a run that did nothing low, for example
+// a skipped one. The state of each bar goes into its title and a
+// visually hidden text.
+//
+.history-bars {
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.history-bar {
+    --history-color: #{nth(map-get($tones, "neutral"), 1)};
+    flex: 0 0 .5rem;
+    height: 100%;
+    border-radius: $border-radius-sm * .5;
+    background: var(--history-color);
+    opacity: .85;
+    &:hover {
+        opacity: 1;
+    }
+    &.is-low {
+        height: 40%;
+    }
+}
+@each $name, $tone in $tones {
+    .history-bar-#{$name} {
+        --history-color: #{nth($tone, 1)};
+    }
+}

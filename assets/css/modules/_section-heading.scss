@@ -2,8 +2,10 @@
 // Section heading
 //
 // The head of a part of a page: a light title, a line below it and an
-// optional link on the right. The hero is the larger head of a landing page,
-// `.hero-layout` puts a figure beside it, like the faces of `.hero-people`.
+// optional link on the right. `.is-small` is the smaller, bold head of a
+// part of an admin page; `.page-section` keeps such parts apart. The hero
+// is the larger head of a landing page, `.hero-layout` puts a figure beside
+// it, like the faces of `.hero-people`.
 //
 .section-heading {
     max-width: 48rem;
@@ -16,6 +18,23 @@
         justify-content: space-between;
         max-width: none;
     }
+}
+// The smaller head, bold, closer to what it heads; with `.has-action` the
+// action, for example `.chips`, stands on its line
+.section-heading.is-small {
+    margin-bottom: 1rem;
+    &.has-action {
+        row-gap: .75rem;
+    }
+    .section-title {
+        font-size: $font-size-base * 1.125;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+}
+// A part of a page with its head, at a distance from the next one
+.page-section {
+    margin-bottom: 2.5rem;
 }
 .section-action {
     display: inline-flex;

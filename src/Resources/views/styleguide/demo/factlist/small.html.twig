@@ -1,0 +1,5 @@
+<dl class="fact-list is-small fact-list-4">
+    {% for fact in smallFacts %}
+        <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}{% if fact.note is defined %}<span class="text-muted d-block">{{ fact.note }}</span>{% endif %}</dd></div>
+    {% endfor %}
+</dl>

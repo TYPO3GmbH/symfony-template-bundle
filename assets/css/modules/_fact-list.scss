@@ -2,7 +2,9 @@
 // Fact list
 //
 // Labels and values in a <dl>, each pair in a <div>: .fact-list stacks
-// them, .fact-tiles sets them as tiles in a grid.
+// them, .fact-tiles sets them as tiles in a grid. In a card .is-small sets
+// small muted labels above the values; .fact-list-4 puts four in a row,
+// two on phones, .fact-list-fit as many as fit, each on one line.
 //
 .fact-list {
     display: grid;
@@ -48,6 +50,33 @@
     @include media-breakpoint-up(md) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem 1.5rem;
+    }
+}
+// Small labels and values, for example in a card
+.fact-list.is-small {
+    gap: .75rem;
+    dt {
+        margin-bottom: 0;
+        font-size: $font-size-base * .75;
+    }
+    dd {
+        margin-top: .1rem;
+        color: $body-color;
+        font-size: $font-size-sm;
+    }
+}
+// Four in a row, two on phones
+.fact-list-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    @include media-breakpoint-down(sm) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+// In one row as long as there is room, each value on one line
+.fact-list-fit {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    dd {
+        white-space: nowrap;
     }
 }
 .fact-tiles {

@@ -3,7 +3,10 @@
 //
 // A message that stays in the page: `.notice.notice-<danger|warning|info|purple>` with
 // `.notice-icon`, `.notice-body` (`.notice-title`, `.notice-list`) and an optional
-// `.notice-action`. `.is-compact` makes it one slim line. `details.help-hint` folds a
+// `.notice-action`. `.is-compact` makes it one slim line. `.is-tinted` is a smaller
+// message tinted in its tone, for example how a run ended in the row of a table:
+// `.notice-title` with an optional `code.notice-code`, `.notice-detail` as a text or
+// as `details` that fold a `pre`, and a plain `ul`. `details.help-hint` folds a
 // longer explanation below a status.
 //
 .notice {
@@ -53,6 +56,56 @@
         --notice-color: #{nth($tone, 1)};
         --notice-background: #{nth($tone, 2)};
         --notice-border: #{tint-color(map-get($tone-colors, $name), 60%)};
+        --notice-strong: #{map-get($tone-colors, $name)};
+    }
+}
+// Tinted in its tone with a border in the tone color, smaller and without
+// a shadow: a message inside a table or a card. The default notice stays white.
+.notice.is-tinted {
+    max-width: 90ch;
+    margin: .25rem 0 .35rem;
+    padding: .6rem .85rem;
+    border-color: var(--notice-strong, var(--notice-border));
+    background: var(--notice-background);
+    box-shadow: none;
+    font-size: $font-size-base * .8125;
+    .notice-title {
+        font-size: inherit;
+        line-height: inherit;
+    }
+    ul {
+        margin: .35rem 0 0;
+        padding-left: 1.1rem;
+    }
+    li + li {
+        margin-top: .15rem;
+    }
+}
+// The type of an error before the title, a step darker than the ground
+.notice-code {
+    margin-right: .35rem;
+    padding: .05rem .35rem;
+    border-radius: $border-radius-sm;
+    background: color-mix(in srgb, var(--notice-border) 40%, var(--notice-background));
+    color: var(--notice-color);
+    font-size: $font-size-base * .75;
+}
+// The text of an error below the title; as `details` its first line, the
+// whole text in a `pre` on a click
+.notice-detail {
+    margin-top: .3rem;
+    color: $gray-800;
+    overflow-wrap: anywhere;
+    summary {
+        cursor: pointer;
+    }
+    pre {
+        margin: .5rem 0 0;
+        padding: .6rem .8rem;
+        border-radius: $border-radius;
+        background: $white;
+        font-size: $font-size-base * .75;
+        white-space: pre-wrap;
     }
 }
 // The icon in a circle of the tone, centered on the first line of the

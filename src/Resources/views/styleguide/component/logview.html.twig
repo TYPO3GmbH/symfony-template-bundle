@@ -1,0 +1,14 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Log view{% endblock %}
+{% block page_summary %}What a process noted, like a log file: time, level and message in three columns.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('logview/log', {
+        title: 'Log',
+        description: '<code>.log-view</code> around <code>ol.log-view-entries</code>; each <code>li.log-view-entry.is-&lt;info|notice|warning|error&gt;</code> holds <code>time.log-view-time</code>, <code>.log-view-level</code> in the text color of the tone of its level and <code>.log-view-body</code> with <code>.log-view-message</code>, <code>.log-view-ref</code> and <code>.log-view-step</code>. <code>details.log-view-exception</code> folds a stack trace into a dark <code>pre</code>; <code>.log-view-truncated</code> notes what the log left out.',
+    }) }}
+    {{ styleguide_demo('logview/more', {
+        title: 'More entries behind a click',
+        description: 'The rest in a second <code>ol.log-view-entries.show-more-rows</code> and a <code>details.show-more.is-row</code> after it, see Show more.',
+    }) }}
+{% endblock %}

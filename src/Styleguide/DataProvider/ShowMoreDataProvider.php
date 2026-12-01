@@ -36,6 +36,7 @@ final class ShowMoreDataProvider implements DemoDataProviderInterface
                 'The release schedule is public. A sprint release is made every few weeks, long term support versions get three years of bug fixes and security updates.',
                 'If you are unsure where to start, ask in the Slack channel #typo3-cms-coredev. The community is glad about every new contributor.',
             ],
+            'moreLink' => 'Show the latest 200 runs',
         ];
     }
 }

@@ -23,6 +23,7 @@ final class LiveToggleDataProvider implements DemoDataProviderInterface
         return [
             'interval' => 30,
             'updatedAt' => '14:32:08',
+            'region' => 'The latest runs, dimmed while the page loads them again.',
         ];
     }
 }

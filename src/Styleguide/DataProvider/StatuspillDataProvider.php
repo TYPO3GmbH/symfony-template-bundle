@@ -74,6 +74,10 @@ final class StatuspillDataProvider implements DemoDataProviderInterface
                 ['label' => 'Failed', 'tone' => 'danger'],
                 ['label' => 'Cancelled', 'tone' => 'neutral'],
             ],
+            'notedRuns' => [
+                ['label' => 'Failed', 'tone' => 'danger', 'note' => 'exit 1', 'block' => false],
+                ['label' => 'Interrupted', 'tone' => 'purple', 'note' => 'paused by mmuster', 'block' => true],
+            ],
         ];
     }
 }

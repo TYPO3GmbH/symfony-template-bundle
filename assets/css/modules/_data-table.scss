@@ -4,6 +4,13 @@
 // A light table of figures, for example the data of a chart: lines only
 // between the rows, numbers on the right, the head sticky.
 //
+// `.is-list` is a list of records instead, in a `.count-table-frame`: the
+// text on the left, the head white with small labels, roomier cells,
+// `.is-numeric` and `.is-action` on the right. A `tbody.is-group` holds a
+// row and its `tr.is-detail` below it, for example the log of a run: a
+// line below the group, the group lit as one on hover. A `tr.is-folded`
+// stays hidden until the `details.row-toggle` of its group is open.
+//
 .data-table {
     width: 100%;
     border-collapse: separate;
@@ -47,5 +54,94 @@
     }
     tbody tr:hover > * {
         background: #f7f8fa;
+    }
+}
+.data-table.is-list {
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+    font-variant-numeric: normal;
+    th,
+    td {
+        padding: .65rem 1rem;
+        border-bottom: 0;
+    }
+    thead th {
+        padding: .7rem 1rem;
+        border-bottom: 1px solid $gray-100;
+        background: $white;
+        color: $gray-700;
+        font-size: $font-size-base * .75;
+        text-align: left;
+    }
+    td {
+        text-align: left;
+        vertical-align: middle;
+        white-space: normal;
+    }
+    tbody tr:hover > * {
+        background: none;
+    }
+    .is-numeric {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+    }
+    .is-action {
+        text-align: right;
+        white-space: nowrap;
+    }
+    // The cell of a .row-toggle, as narrow as the toggle
+    .is-toggle {
+        width: 1%;
+        text-align: right;
+        white-space: nowrap;
+    }
+    tbody.is-group {
+        border-bottom: 1px solid $gray-100;
+        &:last-child {
+            border-bottom: 0;
+        }
+        &:hover > tr > * {
+            background: #f7f8fa;
+        }
+        &:not(:has(.row-toggle[open])) > tr.is-folded {
+            display: none;
+        }
+    }
+    tr.is-detail > td {
+        padding-top: 0;
+    }
+}
+// The toggle of the folded detail of a row: a small pill with a chevron
+.row-toggle > summary {
+    display: inline-flex;
+    gap: .25rem;
+    align-items: center;
+    padding: .2rem .5rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-pill;
+    background: $white;
+    color: $gray-800;
+    font-size: $font-size-base * .75;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+        display: none;
+    }
+    &:hover,
+    &:focus-visible {
+        border-color: $gray-200;
+        background: #f7f8fa;
+    }
+    .icon {
+        transition: transform .15s ease;
+    }
+}
+.row-toggle[open] > summary .icon {
+    transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .row-toggle > summary .icon {
+        transition: none;
     }
 }

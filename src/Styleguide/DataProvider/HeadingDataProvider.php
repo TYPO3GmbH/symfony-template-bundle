@@ -39,6 +39,15 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'lead' => 'Find an issue to work on, review a change or join a sprint.',
                 'people' => ['Jane Doe', 'Lukas Berger', 'Mira Svensson', 'Tomas Novak', 'Aiko Tanaka', 'Noor Haddad', 'Priya Nair', 'Felix Wagner', 'Camille Laurent'],
             ],
+            'introActions' => [
+                'text' => 'The runs of the jobs of the schedule, of the last 14 days and at most 500 per job. A job is overdue when a planned run did not start, or three planned runs in a row did not succeed.',
+                'action' => 'Pause all',
+                'interval' => 15,
+            ],
+            'smallSections' => [
+                ['title' => 'Next runs', 'text' => 'What starts next, below what runs now.'],
+                ['title' => 'Latest runs', 'text' => 'The runs of all jobs, the latest first.', 'filters' => ['All runs', 'Problems only']],
+            ],
         ];
     }
 }

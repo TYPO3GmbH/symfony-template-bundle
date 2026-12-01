@@ -1,0 +1,27 @@
+<div class="log-view">
+    <ol class="log-view-entries">
+        {% for entry in entries|slice(0, 2) %}
+            <li class="log-view-entry is-{{ entry.level }}">
+                <time class="log-view-time">{{ entry.at }}</time>
+                <span class="log-view-level">{{ entry.level|upper }}</span>
+                <div class="log-view-body"><span class="log-view-message">{{ entry.message }}</span></div>
+            </li>
+        {% endfor %}
+    </ol>
+    <ol class="log-view-entries show-more-rows">
+        {% for entry in entries|slice(2) %}
+            <li class="log-view-entry is-{{ entry.level }}">
+                <time class="log-view-time">{{ entry.at }}</time>
+                <span class="log-view-level">{{ entry.level|upper }}</span>
+                <div class="log-view-body"><span class="log-view-message">{{ entry.message }}</span></div>
+            </li>
+        {% endfor %}
+    </ol>
+    <details class="show-more is-row">
+        <summary>
+            <span class="show-more-closed">Show {{ entries|length - 2 }} more entries</span>
+            <span class="show-more-open">Show less</span>
+            {{ icon('actions-chevron-down') }}
+        </summary>
+    </details>
+</div>

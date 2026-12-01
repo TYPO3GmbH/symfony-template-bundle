@@ -1,0 +1,24 @@
+<div class="notice notice-danger is-tinted">
+    <div class="notice-body">
+        <p class="notice-title"><code class="notice-code">{{ tinted.error.type }}</code> {{ tinted.error.title }}</p>
+        <details class="notice-detail">
+            <summary>{{ tinted.error.text|split("\n")|first }}</summary>
+            <pre>{{ tinted.error.text }}</pre>
+        </details>
+    </div>
+</div>
+<div class="notice notice-danger is-tinted">
+    <div class="notice-body">
+        <p class="notice-title">{{ tinted.short.title }}</p>
+        <p class="notice-detail">{{ tinted.short.text }}</p>
+    </div>
+</div>
+<div class="notice notice-warning is-tinted">
+    <div class="notice-body">
+        <p class="notice-title">{{ tinted.warnings.title }}</p>
+        <ul>
+            {% for warning in tinted.warnings.items %}<li>{{ warning }}</li>{% endfor %}
+        </ul>
+        <p class="text-muted">and {{ tinted.warnings.more }} more</p>
+    </div>
+</div>

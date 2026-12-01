@@ -153,3 +153,20 @@ $btn-default-selector: ".btn";
         height: 1em;
     }
 }
+
+// A button whose action is on its way: aria-busy="true" until it answered.
+// `.pending-note` says so where the button was, with a spinner icon.
+.btn[aria-busy="true"] {
+    cursor: progress;
+    opacity: .55;
+}
+.pending-note {
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+    color: $gray-700;
+    .icon {
+        width: .875rem;
+        height: .875rem;
+    }
+}

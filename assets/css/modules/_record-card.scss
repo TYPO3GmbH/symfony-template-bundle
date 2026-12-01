@@ -1,0 +1,72 @@
+//
+// Record card
+//
+// A card about one thing with a state, for example a job of a schedule or
+// a run of it: `.record-card-head` with its name on the left and its
+// status pills on the right (`.record-card-badges` for several), then its
+// parts one below the other, `.record-card-foot` with its actions at the
+// end. The border shows its state: `.is-danger` needs attention (in the
+// tone danger), `.is-running` runs now and `.is-selected` is the one the
+// page shows (both in the blue of the states).
+//
+// `.record-cards` puts two in a row and stacks them on phones;
+// `.record-cards-fill` lets a card alone take the whole row.
+//
+.record-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    @include media-breakpoint-down(md) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.record-cards-fill > .record-card:only-child {
+    grid-column: 1 / -1;
+}
+.record-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-lg;
+    background: $white;
+    box-shadow: $box-shadow-card;
+    // The status pill and the head say the state, the border repeats it
+    &.is-danger {
+        border-color: tint-color(map-get($tone-colors, "danger"), 60%);
+    }
+    &.is-running {
+        border-color: tint-color($component-active-bg, 70%);
+    }
+    // Only the border says which card is selected: the blue itself, 4.4:1
+    &.is-selected {
+        border-color: $component-active-bg;
+    }
+}
+.record-card-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    > .status-pill {
+        flex-shrink: 0;
+    }
+}
+.record-card-badges {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: .4rem;
+    align-items: center;
+}
+.record-card-foot {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: auto;
+    padding-top: .75rem;
+    border-top: 1px solid $gray-100;
+    font-size: $font-size-base * .8125;
+}
