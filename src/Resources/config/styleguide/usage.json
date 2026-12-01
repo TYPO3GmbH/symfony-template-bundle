@@ -6428,7 +6428,8 @@
                     "via": "bundle",
                     "matches": [
                         "chips",
-                        "chip"
+                        "chip",
+                        "mywork-interests"
                     ]
                 },
                 {
@@ -8580,7 +8581,8 @@
                         "form-control",
                         "form-check",
                         "form-check-input",
-                        "form-check-label"
+                        "form-check-label",
+                        "mywork-interest-categories"
                     ]
                 },
                 {
@@ -12592,10 +12594,25 @@
                     ]
                 },
                 {
+                    "file": "templates/my/following.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "mywork-overview"
+                    ]
+                },
+                {
+                    "file": "templates/my/interests.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "mywork-overview"
+                    ]
+                },
+                {
                     "file": "templates/my/overview.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "panel-cards"
+                        "panel-cards",
+                        "mywork-overview"
                     ]
                 },
                 {
@@ -12961,7 +12978,15 @@
                     "file": "templates/change/show.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "row-list"
+                        "row-list",
+                        "detail-files",
+                        "detail-file-folder",
+                        "detail-file-name",
+                        "detail-file-facts",
+                        "detail-file-gerrit",
+                        "detail-file-comments",
+                        "detail-file-status",
+                        "detail-chain"
                     ]
                 },
                 {
@@ -12996,14 +13021,19 @@
                     "file": "templates/issue/duplicate_pairs.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "row-list"
+                        "row-list",
+                        "duplicates-row",
+                        "duplicates-side",
+                        "duplicates-pair-issues"
                     ]
                 },
                 {
                     "file": "templates/issue/duplicates.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "row-list"
+                        "row-list",
+                        "duplicates-row",
+                        "duplicates-side"
                     ]
                 },
                 {
@@ -13075,7 +13105,9 @@
                     "via": "bundle",
                     "matches": [
                         "row-list",
-                        "row-list-item"
+                        "row-list-item",
+                        "backport",
+                        "backport-versions"
                     ]
                 }
             ]
