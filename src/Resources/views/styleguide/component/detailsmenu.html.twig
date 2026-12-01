@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Details menu{% endblock %}
+{% block page_summary %}A menu on a native details element: a gray pill as the button, a panel of links or checkable choices.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('detailsmenu/links', {
+        title: 'Links with a hint',
+        description: '<code>details.details-menu</code> with <code>summary.details-menu-button</code> and a <code>.details-menu-panel</code>. <code>.is-active</code> on the button marks a choice other than the default, on an item the current one. <code>.details-menu-text small</code> explains a choice.',
+    }) }}
+    {{ styleguide_demo('detailsmenu/checkable', {
+        title: 'Checkable choices',
+        description: '<code>.details-menu-check</code> shows a tick on <code>.is-active</code> items; <code>.details-menu-count</code> sits on the right, <code>.details-menu-label</code> heads a group, <code>.details-menu-divider</code> separates.',
+    }) }}
+    {{ styleguide_demo('detailsmenu/end', {
+        title: 'Aligned to the right edge',
+        description: '<code>.details-menu-end</code> opens the panel towards the left; <code>.details-menu-icon</code> puts an icon before a choice.',
+    }) }}
+    {{ styleguide_demo('detailsmenu/context', {
+        title: 'In context: a filter bar',
+        description: 'Two menus beside filter chips. On a phone the panel becomes a sheet at the bottom of the screen.',
+    }) }}
+{% endblock %}

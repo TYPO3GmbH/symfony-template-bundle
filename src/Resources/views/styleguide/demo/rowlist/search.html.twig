@@ -1,0 +1,16 @@
+<div class="list-toolbar">
+    <form class="list-search" role="search">
+        <div class="input-group">
+            <input type="search" class="form-control" name="q" placeholder="Search issues" aria-label="Search issues">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </div>
+    </form>
+    <form class="list-sort">
+        <label class="list-sort-label" for="demo-search-sort">Sort by</label>
+        <select class="form-select form-select-sm list-sort-select" id="demo-search-sort">
+            {% for sort in sorts %}
+                <option{{ loop.first ? ' selected' }}>{{ sort }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>

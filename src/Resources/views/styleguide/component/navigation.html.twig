@@ -1,9 +1,8 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Navigation{% endblock %}
+{% block page_summary %}The main navigation moves items that don't fit into a More dropdown.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
+{% block content %}
         <h2>Main navigation</h2>
         <p>
             The main navigation at the top of this page shows the menus
@@ -20,24 +19,9 @@
             Applications don't need to configure anything. The check runs on page
             load, when the window is resized and when the webfont has loaded.
         </p>
-    {% endframe %}
-
-    {% frame %}
-        <h2>Try it</h2>
-        <p>
-            Add filler items to the main navigation, then resize the window between
-            992 and 1400&nbsp;pixels. The <code>navbar-items</code> parameter only
-            works in the bundle's dev app. Two filler items have a submenu: the second
-            last one has a page of its own, the fourth last has none.
-        </p>
-        <div class="d-flex flex-wrap gap-2">
-            {% for count in [0, 4, 8, 12, 30] %}
-                {% set current = app.request.query.getInt('navbar-items') == count %}
-                <a class="btn {{ current ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ path('_template_styleguide_component_navigation', count ? {'navbar-items': count} : {}) }}"{% if current %} aria-current="page"{% endif %}>
-                    {{ count ? count ~ ' filler items' : 'No filler items' }}
-                </a>
-            {% endfor %}
-        </div>
-    {% endframe %}
-
+    {{ styleguide_demo('navigation/filler', {
+        title: 'Try it',
+        description: 'Add filler items to the main navigation, then resize the window between 992 and 1400&nbsp;pixels. The <code>navbar-items</code> parameter only works in the bundle\'s dev app. Two filler items have a submenu: the second last one has a page of its own, the fourth last has none.',
+        code: false,
+    }) }}
 {% endblock %}

@@ -1,0 +1,16 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Link tile{% endblock %}
+{% block page_summary %}Tiles that lead to pages, each with an icon, a title and a line.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('linktile/default', {
+        title: 'Tiles',
+        description: '<code>.link-tiles</code> is a grid of <code>a.link-tile</code>. The tile lifts on hover.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('linktile/static', {
+        title: 'Tile without a link',
+        description: '<code>div.link-tile</code> does not move on hover.',
+        plain: true,
+    }) }}
+{% endblock %}

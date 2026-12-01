@@ -1,56 +1,14 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Optionswitch{% endblock %}
+{% block page_summary %}A segmented radio switch to choose one option, for example a membership term.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Default</h2>
-        {% example with { language: 'html' } %}
-<div class="optionswitch-container">
-    <div class="optionswitch">
-        <input type="radio" class="optionswitch-check" name="optionexample" id="optionexample-1" value="1" autocomplete="off" checked>
-        <label class="optionswitch-button" for="optionexample-1">
-            <span class="optionswitch-button-title">1 Year</span>
-            <span class="optionswitch-button-subline"></span>
-        </label>
-        <input type="radio" class="optionswitch-check" name="optionexample" id="optionexample-2" value="2" data-elts-multiplier="0.9" autocomplete="off">
-        <label class="optionswitch-button" for="optionexample-2">
-            <span class="optionswitch-button-title">2 Years</span>
-            <span class="optionswitch-button-subline">save 10%</span>
-        </label>
-        <input type="radio" class="optionswitch-check" name="optionexample" id="optionexample-3" value="3" data-elts-multiplier="0.85" autocomplete="off">
-        <label class="optionswitch-button" for="optionexample-3">
-            <span class="optionswitch-button-title">3 Years</span>
-            <span class="optionswitch-button-subline">save 15%</span>
-        </label>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Disabled</h2>
-        {% example with { language: 'html' } %}
-<div class="optionswitch-container">
-    <div class="optionswitch">
-        <input type="radio" class="optionswitch-check" name="optionexampledisabled" id="optionexampledisabled-1" value="1" autocomplete="off" checked>
-        <label class="optionswitch-button" for="optionexampledisabled-1">
-            <span class="optionswitch-button-title">1 Year</span>
-            <span class="optionswitch-button-subline"></span>
-        </label>
-        <input type="radio" class="optionswitch-check" name="optionexampledisabled" id="optionexampledisabled-2" value="2" data-elts-multiplier="0.9" autocomplete="off">
-        <label class="optionswitch-button" for="optionexampledisabled-2">
-            <span class="optionswitch-button-title">2 Years</span>
-            <span class="optionswitch-button-subline">save 10%</span>
-        </label>
-        <input type="radio" class="optionswitch-check" name="optionexampledisabled" id="optionexampledisabled-3" value="3" data-elts-multiplier="0.85" autocomplete="off" disabled>
-        <label class="optionswitch-button" for="optionexampledisabled-3">
-            <span class="optionswitch-button-title">3 Years</span>
-            <span class="optionswitch-button-subline">save 15%</span>
-        </label>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('optionswitch/default', {
+        title: 'Default',
+        description: 'Radio buttons with <code>.optionswitch-check</code> followed by a <code>.optionswitch-button</code> label with a title and a subline.',
+    }) }}
+    {{ styleguide_demo('optionswitch/disabled', {
+        title: 'Disabled',
+        description: 'A <code>disabled</code> input dims its button.',
+    }) }}
 {% endblock %}

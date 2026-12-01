@@ -1,0 +1,9 @@
+<ol class="step-cards">
+    {% for card in cards %}
+        <li class="info-card">
+            <span class="info-card-tile" aria-hidden="true">{{ icon(card.icon) }}</span>
+            <h3 class="info-card-title">{{ card.title }}</h3>
+            <p class="info-card-text">{{ card.text }}</p>
+        </li>
+    {% endfor %}
+</ol>

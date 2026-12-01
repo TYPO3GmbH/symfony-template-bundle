@@ -1,0 +1,17 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Toggle{% endblock %}
+{% block page_summary %}A segmented switch, for example chart or table, or the view of a list.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('toggle/buttons', {
+        title: 'Buttons',
+        description: 'Buttons in <code>.toggle-group</code>; the active one has <code>aria-pressed="true"</code>.',
+    }) }}
+    {{ styleguide_demo('toggle/links', {
+        title: 'Links',
+        description: 'Links in a <code>&lt;nav&gt;</code>; the active one has <code>.is-active</code> and <code>aria-current</code>.',
+    }) }}
+    {{ styleguide_demo('toggle/version', {
+        title: 'In context',
+    }) }}
+{% endblock %}

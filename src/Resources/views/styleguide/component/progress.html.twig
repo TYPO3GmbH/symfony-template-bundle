@@ -1,26 +1,14 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Progress{% endblock %}
+{% block page_summary %}Bootstrap progress bars with themed colors for issue and review progress.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Progress</h2>
-        <div class="card">
-            {% for color in colors %}
-            <div class="card-body">
-                <div class="progress">
-                    <div class="progress-bar progress-type-{{ color }}"
-                        role="progressbar"
-                        aria-valuenow="75"
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                        style="width: 75%;">
-                        75% {{ color }}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('progress/types', {
+        title: 'Types',
+        description: '<code>.progress-type-&lt;type&gt;</code> on <code>.progress-bar</code>: default, blocked, open, wip and done.',
+    }) }}
+    {{ styleguide_demo('progress/text', {
+        title: 'Centered text',
+        description: '<code>.progress-text</code> overlays a label centered on the whole bar.',
+    }) }}
 {% endblock %}

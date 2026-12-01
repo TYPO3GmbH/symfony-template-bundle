@@ -1,0 +1,17 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Chip{% endblock %}
+{% block page_summary %}Filter chips: a click sets a filter or removes it.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('chip/filter', {
+        title: 'Filter with counts',
+        description: '<code>.is-active</code> marks a set filter, <code>.is-closed</code> a closed state, <code>.chip-count</code> the number of items.',
+    }) }}
+    {{ styleguide_demo('chip/plain', {
+        title: 'Without counts',
+    }) }}
+    {{ styleguide_demo('chip/checkable', {
+        title: 'Checkable chips',
+        description: '<code>label.chip</code> around a visually hidden <code>input</code>: checkboxes to pick several values, or radio buttons for one. <code>:has(input:checked)</code> sets the look, so no class is needed; the input stays for the keyboard and the form.',
+    }) }}
+{% endblock %}

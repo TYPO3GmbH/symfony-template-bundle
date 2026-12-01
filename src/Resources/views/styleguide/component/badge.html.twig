@@ -1,26 +1,18 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Badge{% endblock %}
+{% block page_summary %}Small colored labels for categories and states.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Badge</h2>
-        <div class="card">
-            <div class="card-body">
-                {% for color in colors %}
-                    <span class="badge badge-{{ color }}">{{ color }}</span>
-                {% endfor %}
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-body">
-                {% for color in colors %}
-                    <span class="badge badge-{{ color }} rounded-pill">{{ color }}</span>
-                {% endfor %}
-            </div>
-        </div>
-
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('badge/default', {
+        title: 'Badge',
+        description: '<code>.badge.badge-&lt;color&gt;</code>',
+    }) }}
+    {{ styleguide_demo('badge/pill', {
+        title: 'Pill',
+        description: 'Add <code>.rounded-pill</code> for fully rounded ends.',
+    }) }}
+    {{ styleguide_demo('badge/context', {
+        title: 'In context',
+        description: 'Badges follow the font size of their surroundings.',
+    }) }}
 {% endblock %}

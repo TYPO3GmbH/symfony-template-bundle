@@ -1,0 +1,31 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Stat tile{% endblock %}
+{% block page_summary %}Key figures in a grid of tiles.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('stattile/tiles', {
+        title: 'Tiles',
+        description: '<code>.stat-tiles</code> with <code>.stat-tile</code>: label, value and note. An <code>&lt;a&gt;</code> makes the tile a link.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('stattile/accents', {
+        title: 'Accents',
+        description: '<code>.stat-tile-accent-&lt;color&gt;</code> underlines the tile in a theme color.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('stattile/three', {
+        title: 'Three columns',
+        description: '<code>.stat-tiles-3</code> for tiles with more in them.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('stattile/wide', {
+        title: 'Wide tile with segment bar',
+        description: '<code>.stat-tile-wide</code> spans two columns, here with a <code>.segment-bar</code> and its <code>.legend</code>.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('stattile/head', {
+        title: 'Head, figure and meter',
+        description: '<code>.stat-tile-head</code> has a title and a status pill, <code>.stat-figure</code> a smaller figure with its label, below it a <code>.meter</code>.',
+        plain: true,
+    }) }}
+{% endblock %}

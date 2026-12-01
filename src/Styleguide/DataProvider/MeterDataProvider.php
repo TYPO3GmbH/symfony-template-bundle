@@ -1,0 +1,43 @@
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
+
+use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
+
+final class MeterDataProvider implements DemoDataProviderInterface
+{
+    public static function getKey(): string
+    {
+        return 'meter';
+    }
+
+    public function getData(): array
+    {
+        return [
+            'meters' => [
+                ['percent' => 80, 'tint' => null, 'small' => false],
+                ['percent' => 45, 'tint' => 'success', 'small' => false],
+                ['percent' => 62, 'tint' => 'warning', 'small' => false],
+                ['percent' => 20, 'tint' => 'danger', 'small' => true],
+            ],
+            'categories' => [
+                ['name' => 'Backend', 'count' => 128, 'percent' => 100, 'color' => '#eb6834'],
+                ['name' => 'Frontend', 'count' => 74, 'percent' => 58, 'color' => '#2a78d6'],
+                ['name' => 'Indexed Search', 'count' => 31, 'percent' => 24, 'color' => '#0f8a7e'],
+                ['name' => 'DataHandler', 'count' => 12, 'percent' => 9, 'color' => '#7c3aed'],
+            ],
+            'segments' => [
+                ['label' => 'Done', 'class' => 'success', 'color' => null, 'count' => 5],
+                ['label' => 'Open', 'class' => 'warning', 'color' => null, 'count' => 3],
+                ['label' => 'Custom', 'class' => null, 'color' => '#7c3aed', 'count' => 2],
+            ],
+        ];
+    }
+}

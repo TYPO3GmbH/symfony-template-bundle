@@ -1,0 +1,17 @@
+<form class="form-inline">
+    <div class="form-group">
+        <label for="form-inline-search" class="form-label sr-only">Search</label>
+        <input type="text" class="form-control" id="form-inline-search" placeholder="Issue ID or search words">
+    </div>
+    <div class="form-group">
+        <label for="form-inline-category" class="form-label sr-only">Category</label>
+        <select id="form-inline-category" class="form-select">
+            {% for category in categories %}
+                <option{{ loop.first ? ' selected' }}>{{ category }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>

@@ -1,22 +1,22 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Button{% endblock %}
+{% block page_summary %}Buttons in all theme colors, as solid and as outline variant.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Button</h2>
-        <div class="card">
-            <div class="card-body">
-                {% for color in colors %}
-                    <button type="button" class="btn btn-{{ color }}">{{ color }}</button>
-                {% endfor %}
-            </div>
-            <div class="card-body">
-                {% for color in colors %}
-                    <button type="button" class="btn btn-outline-{{ color }}">{{ color }}</button>
-                {% endfor %}
-            </div>
-        </div>
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('button/solid', {
+        title: 'Solid',
+        description: '<code>.btn.btn-&lt;color&gt;</code>',
+    }) }}
+    {{ styleguide_demo('button/outline', {
+        title: 'Outline',
+        description: '<code>.btn.btn-outline-&lt;color&gt;</code>',
+    }) }}
+    {{ styleguide_demo('button/sizes', {
+        title: 'Sizes and disabled',
+        description: '<code>.btn-lg</code>, <code>.btn-sm</code> and the <code>disabled</code> attribute.',
+    }) }}
+    {{ styleguide_demo('button/context', {
+        title: 'In context',
+        description: 'Buttons and icon buttons as links, next to each other.',
+    }) }}
 {% endblock %}

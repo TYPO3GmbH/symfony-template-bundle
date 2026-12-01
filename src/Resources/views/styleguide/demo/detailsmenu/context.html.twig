@@ -1,0 +1,36 @@
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div class="chips">
+        <a class="chip is-active" href="#">All</a>
+        <a class="chip" href="#">Backend</a>
+        <a class="chip" href="#">Frontend</a>
+    </div>
+    <div class="d-flex gap-2">
+        <details class="details-menu">
+            <summary class="details-menu-button">
+                <span>Last 30 days</span>
+                {{ icon('actions-chevron-down') }}
+            </summary>
+            <div class="details-menu-panel" role="group" aria-label="Time window">
+                {% for option in window.options %}
+                    <a class="details-menu-item{{ option.active ? ' is-active' }}" href="#">{{ option.label }}</a>
+                {% endfor %}
+            </div>
+        </details>
+        <details class="details-menu details-menu-end">
+            <summary class="details-menu-button is-active">
+                {{ icon('actions-filter') }}
+                <span>3 kinds</span>
+                {{ icon('actions-chevron-down') }}
+            </summary>
+            <div class="details-menu-panel" role="group" aria-label="Kinds">
+                {% for kind in filter.kinds %}
+                    <a class="details-menu-item{{ kind.active ? ' is-active' }}" href="#">
+                        <span class="details-menu-check" aria-hidden="true"></span>
+                        {{ kind.label }}
+                        <span class="details-menu-count">{{ kind.count }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+        </details>
+    </div>
+</div>

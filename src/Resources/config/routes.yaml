@@ -82,6 +82,142 @@ _template_styleguide_component_text:
   path: /styleguide/component/text
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentText
 
+_template_styleguide_component_chip:
+  path: /styleguide/component/chip
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChip
+
+_template_styleguide_component_dialog:
+  path: /styleguide/component/dialog
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentDialog
+
+_template_styleguide_component_heading:
+  path: /styleguide/component/heading
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentHeading
+
+_template_styleguide_component_taglabel:
+  path: /styleguide/component/taglabel
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTagLabel
+
+_template_styleguide_component_toggle:
+  path: /styleguide/component/toggle
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentToggle
+
+_template_styleguide_component_user:
+  path: /styleguide/component/user
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentUser
+
+_template_styleguide_component_infocard:
+  path: /styleguide/component/infocard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentInfoCard
+
+_template_styleguide_component_linktile:
+  path: /styleguide/component/linktile
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLinkTile
+
+_template_styleguide_component_showmore:
+  path: /styleguide/component/showmore
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentShowMore
+
+_template_styleguide_component_rowlist:
+  path: /styleguide/component/rowlist
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentRowList
+
+_template_styleguide_component_breadcrumb:
+  path: /styleguide/component/breadcrumb
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentBreadcrumb
+
+_template_styleguide_component_table:
+  path: /styleguide/component/table
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTable
+
+_template_styleguide_component_viewtabs:
+  path: /styleguide/component/viewtabs
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentViewTabs
+
+_template_styleguide_component_statuspill:
+  path: /styleguide/component/statuspill
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentStatusPill
+
+_template_styleguide_component_stattile:
+  path: /styleguide/component/stattile
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentStatTile
+
+_template_styleguide_component_meter:
+  path: /styleguide/component/meter
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentMeter
+
+_template_styleguide_component_factlist:
+  path: /styleguide/component/factlist
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFactList
+
+_template_styleguide_component_emptystate:
+  path: /styleguide/component/emptystate
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentEmptyState
+
+_template_styleguide_component_steps:
+  path: /styleguide/component/steps
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSteps
+
+_template_styleguide_component_livetoggle:
+  path: /styleguide/component/livetoggle
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentLivetoggle
+
+_template_styleguide_component_choicecard:
+  path: /styleguide/component/choicecard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChoicecard
+
+_template_styleguide_component_toast:
+  path: /styleguide/component/toast
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentToast
+
+_template_styleguide_component_notice:
+  path: /styleguide/component/notice
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentNotice
+
+_template_styleguide_component_steplist:
+  path: /styleguide/component/steplist
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSteplist
+
+_template_styleguide_component_detailsmenu:
+  path: /styleguide/component/detailsmenu
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentDetailsmenu
+
+_template_styleguide_component_panelcard:
+  path: /styleguide/component/panelcard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPanelcard
+
+_template_styleguide_component_widgetgrid:
+  path: /styleguide/component/widgetgrid
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentWidgetgrid
+
+_template_styleguide_component_kanban:
+  path: /styleguide/component/kanban
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentKanban
+
+_template_styleguide_component_activityfeed:
+  path: /styleguide/component/activityfeed
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentActivityfeed
+
+_template_styleguide_component_identity:
+  path: /styleguide/component/identity
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentIdentity
+
+_template_styleguide_component_trend:
+  path: /styleguide/component/trend
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentTrend
+
+_template_styleguide_component_barrows:
+  path: /styleguide/component/barrows
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentBarrows
+
+_template_styleguide_component_columnchart:
+  path: /styleguide/component/columnchart
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentColumnchart
+
+_template_styleguide_status:
+  path: /styleguide/status
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::status
+
 _template_styleguide_component_pdf_gmbh:
   path: /styleguide/component/pdf/gmbh
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPdfGmbH

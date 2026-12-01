@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Meter{% endblock %}
+{% block page_summary %}Thin bars that show a share or the parts of a whole.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('meter/meter', {
+        title: 'Meter',
+        description: 'The fill takes its width inline and the text color, so <code>.text-&lt;color&gt;</code> tints it; <code>.meter-sm</code> makes it thinner.',
+    }) }}
+    {{ styleguide_demo('meter/bar', {
+        title: 'Meter bar in a table',
+        description: '<code>.meter-bar</code> is a bar without a track: width inline, color with <code>--segment-color</code>.',
+    }) }}
+    {{ styleguide_demo('meter/segments', {
+        title: 'Segment bar',
+        description: 'Parts as large as their inline <code>flex-grow</code>, colored with <code>.segment-&lt;color&gt;</code> or <code>--segment-color</code>; <code>.legend</code> explains them.',
+    }) }}
+{% endblock %}

@@ -1,38 +1,83 @@
 {% extends '@Template/layout.html.twig' %}
 
-{% block sidebar %}
-    <div class="position-sticky mb-5" style="top: 1rem;">
-        {% frame %}
-        {% set styleguideNavigation = {
-            '_template_styleguide_component_accordion': 'Accordion',
-            '_template_styleguide_component_aggregation': 'Aggregation',
-            '_template_styleguide_component_alert': 'Alert',
-            '_template_styleguide_component_badge': 'Badge',
-            '_template_styleguide_component_button': 'Button',
-            '_template_styleguide_component_card': 'Card',
-            '_template_styleguide_component_dashboard': 'Dashboard',
-            '_template_styleguide_component_datatable': 'DataTable',
-            '_template_styleguide_component_dropdown': 'Dropdown',
-            '_template_styleguide_component_form': 'Form',
-            '_template_styleguide_component_frame': 'Frame',
-            '_template_styleguide_component_guide': 'Guide',
-            '_template_styleguide_component_issue': 'Issue',
-            '_template_styleguide_component_navigation': 'Navigation',
-            '_template_styleguide_component_optionswitch': 'Optionswitch',
-            '_template_styleguide_component_pricing': 'Pricing',
-            '_template_styleguide_component_progress': 'Progress',
-            '_template_styleguide_component_review': 'Review',
-            '_template_styleguide_component_status': 'Status',
-            '_template_styleguide_component_text': 'Text',
-            '_template_styleguide_component_pdf_gmbh': 'PDF GmbH',
-            '_template_styleguide_component_pdf_assoc': 'PDF Assoc'
-        } %}
-        {% set currentRoute = app.request.attributes.get('_route') %}
-        <div class="list-group">
-            {% for route, label in styleguideNavigation %}
-                <a href="{{ path(route) }}" class="list-group-item list-group-item-action{% if currentRoute == route %} active{% endif %}"{% if currentRoute == route %} aria-current="page"{% endif %}>{{ label }}</a>
-            {% endfor %}
+{#
+ # The pages of the styleguide: the navigation on the left, see
+ # T3G\Bundle\TemplateBundle\Styleguide\Navigation, the trail and the title
+ # of the page above. A page sets the blocks "title" and "page_summary" and
+ # shows its demos with styleguide_demo() in the block "body".
+ #}
+{% set styleguideGroups = styleguide_navigation() %}
+{% set styleguideRoute = app.request.attributes.get('_route') %}
+{% set styleguideName = app.request.attributes.get('name') %}
+{% set styleguideCurrent = null %}
+{% set styleguideCurrentGroup = null %}
+{% for group, entries in styleguideGroups %}
+    {% for entry in entries %}
+        {% if entry.route == styleguideRoute and (entry.parameters.name ?? null) == styleguideName %}
+            {% set styleguideCurrent = entry %}
+            {% set styleguideCurrentGroup = group %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
+
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {% set items = [{label: 'Styleguide', url: path('_template_styleguide')}] %}
+    {% if styleguideCurrentGroup %}
+        {% set items = items|merge([{label: styleguideCurrentGroup}]) %}
+    {% endif %}
+    {% if styleguideRoute != '_template_styleguide' %}
+        {% set items = items|merge([{label: block('title')}]) %}
+    {% endif %}
+    {{ breadcrumb.trail(items, false) }}
+{% endblock %}
+
+{#
+ # The title of the page, its line and its version above the content, in the
+ # column beside the navigation. Pages fill the block "content".
+ #}
+{% block body %}
+    <header class="styleguide-header">
+        <div>
+            <h1 class="styleguide-title">{{ block('title') }}</h1>
+            {% if block('page_summary') is defined %}
+                <p class="styleguide-summary">{{ block('page_summary') }}</p>
+            {% endif %}
         </div>
-        {% endframe %}
-    </div>
+        {% if styleguideCurrent and styleguideCurrent.since %}
+            <span class="status-pill {{ styleguideCurrent.isNew ? 'status-pill-success' : 'status-pill-neutral' }}">
+                {{- styleguideCurrent.isNew ? 'New in ' : 'Since ' }}{{ styleguideCurrent.since -}}
+            </span>
+        {% endif %}
+    </header>
+    {% block content %}{% endblock %}
+{% endblock %}
+
+{% block sidebar %}
+    <nav class="styleguide-nav" aria-label="Styleguide">
+        {% for group, entries in styleguideGroups %}
+            {% if entries is not empty %}
+                <div class="styleguide-nav-group">
+                    <h2 class="styleguide-nav-heading">{{ group }}</h2>
+                    <ul class="styleguide-nav-list">
+                        {% for entry in entries %}
+                            {% set active = styleguideCurrent and entry.route == styleguideCurrent.route and entry.key == styleguideCurrent.key %}
+                            <li>
+                                <a class="styleguide-nav-link{{ active ? ' is-active' }}" href="{{ path(entry.route, entry.parameters) }}"{% if active %} aria-current="page"{% endif %}>
+                                    <span>{{ entry.label }}</span>
+                                    {% if entry.isNew %}<span class="styleguide-nav-new" title="New in {{ entry.since }}">New</span>{% endif %}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endfor %}
+        <div class="styleguide-nav-group">
+            <h2 class="styleguide-nav-heading">Styleguide</h2>
+            <ul class="styleguide-nav-list">
+                <li><a class="styleguide-nav-link{{ styleguideRoute == '_template_styleguide_status' ? ' is-active' }}" href="{{ path('_template_styleguide_status') }}">Status</a></li>
+            </ul>
+        </div>
+    </nav>
 {% endblock %}

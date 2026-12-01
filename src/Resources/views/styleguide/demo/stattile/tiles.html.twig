@@ -1,0 +1,9 @@
+<div class="stat-tiles">
+    {% for tile in tiles %}
+        <a class="stat-tile" href="#">
+            <span class="stat-tile-label">{{ tile.label }}</span>
+            <span class="stat-tile-value">{{ tile.value }}</span>
+            <span class="stat-tile-note">{{ tile.note }}</span>
+        </a>
+    {% endfor %}
+</div>

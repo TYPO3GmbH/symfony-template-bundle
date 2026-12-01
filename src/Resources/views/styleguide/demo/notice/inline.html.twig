@@ -1,0 +1,16 @@
+<div class="notice notice-danger is-inline" role="alert">
+    <div class="notice-body">
+        <p class="notice-title">The issue could not be imported</p>
+        <ul class="notice-list">
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+<div class="notice notice-warning is-inline" role="status">
+    <div class="notice-body">
+        <p class="notice-title">Imported with warnings</p>
+        <p>The category was set to Backend.</p>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+{% for color in colors %}
+    {% frame with { color: color } %}
+        <h2>Frame {{ color }}</h2>
+    {% endframe %}
+{% endfor %}

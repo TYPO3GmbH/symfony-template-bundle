@@ -1,0 +1,8 @@
+<div class="show-more-text">
+    {% for paragraph in paragraphs %}
+        <p>{{ paragraph }}</p>
+    {% endfor %}
+</div>
+<details class="show-more">
+    <summary><span class="show-more-closed">Show more</span><span class="show-more-open">Show less</span> {{ icon('actions-chevron-down') }}</summary>
+</details>

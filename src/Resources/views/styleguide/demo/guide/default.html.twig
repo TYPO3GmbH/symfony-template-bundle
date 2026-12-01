@@ -1,0 +1,15 @@
+<div class="guide">
+    {% for step in steps %}
+        <div class="guide-item" data-number="{{ step.number }}">
+            <div class="guide-item-inner">
+                <div class="guide-item-content">
+                    <h2>{{ step.title }}</h2>
+                    <p>{{ step.texts[0] }}</p>
+                </div>
+                <div class="guide-item-content">
+                    <p>{{ step.texts[1] }}</p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

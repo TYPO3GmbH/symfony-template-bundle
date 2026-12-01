@@ -65,10 +65,24 @@ npm run stylelint                 # lint SCSS
   `entrypoints.json`. Never edit built files by hand. CI rebuilds them and
   fails on any diff.
 - **New styleguide component:** add a route in `src/Resources/config/routes.yaml`
-  (`_template_styleguide_component_<name>`), an action in
-  `StyleguideController`, a template in
-  `src/Resources/views/styleguide/component/`, and an entry in the navigation map
-  in `src/Resources/views/styleguide/layout.html.twig`.
+  (`_template_styleguide_component_<key>`), an action in
+  `StyleguideController`, and an entry in its group in
+  `src/Styleguide/Navigation.php` with `since` set to the version it comes
+  with (the styleguide marks entries of `Navigation::CURRENT_VERSION` as new;
+  raise it after a release). The page
+  `src/Resources/views/styleguide/component/<key>.html.twig` shows its demos
+  with `styleguide_demo('<key>/<variant>')`: each demo is a template in
+  `styleguide/demo/<key>/`, its data comes from a
+  `DemoDataProviderInterface` in `src/Styleguide/DataProvider/` with the key
+  `<key>`. See the chip page as reference. Example pages work the same under
+  `styleguide/example/` with the key `example/<name>`.
+- **Styleguide status:** `/styleguide/status` shows which pages still lack
+  demos or a data provider; keep `Styleguide\Status::OPEN` up to date.
+- **Styleguide pages** fill `{% block content %}`, never `body`. Their title
+  comes from the `title` and `page_summary` blocks.
+- **UI styling:** new colours, radii and shadows use the `$ui-*` tokens in
+  `assets/css/_variables.scss`. Don't put coloured accent borders on the
+  left of UI elements.
 - **Twig extensions** go in `src/Twig/Extension/`. Register each one in
   `src/Resources/config/services.yaml` and document it in `README.md`.
 - **New configuration options** go in `Configuration.php` with a sensible

@@ -1,0 +1,31 @@
+<ul class="kanban-cards" style="max-width: 18rem">
+    {% for card in cards %}
+        <li class="kanban-card">
+            <div class="kanban-card-head">
+                <span class="kanban-card-id">#{{ card.id }}</span>
+                <span class="kanban-card-category">{{ card.category }}</span>
+            </div>
+            <p class="kanban-card-title"><a href="#">{{ card.title }}</a></p>
+            <div class="kanban-card-meta">
+                <span class="status-pill status-pill-{{ card.tone }} is-plain">{{ card.status }}</span>
+                <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
+            </div>
+            {% if card.change %}
+                <a class="kanban-card-strip" href="#">
+                    <span class="kanban-card-strip-state">
+                        <span class="legend-swatch segment-{{ card.change.tone }}"></span>{{ card.change.state }}
+                    </span>
+                    <span class="kanban-card-strip-id">Change {{ card.change.id }}</span>
+                </a>
+            {% else %}
+                <div class="kanban-card-foot">
+                    <span class="user">
+                        <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span>
+                        <span class="user-name">{{ card.assignee }}</span>
+                    </span>
+                    <span>{{ card.updated }}</span>
+                </div>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

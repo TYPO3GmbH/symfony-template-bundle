@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Fact list{% endblock %}
+{% block page_summary %}Labels and values in a definition list.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('factlist/list', {
+        title: 'Fact list',
+        description: '<code>.fact-list</code> stacks the pairs; a <code>&lt;dd&gt;</code> can hold a link or a status pill.',
+    }) }}
+    {{ styleguide_demo('factlist/columns', {
+        title: 'Two columns',
+        description: '<code>.fact-list-columns</code> sets two columns from md up.',
+    }) }}
+    {{ styleguide_demo('factlist/tags', {
+        title: 'Tags and links',
+        description: 'Tag labels and links in a <code>&lt;dd&gt;</code>.',
+    }) }}
+    {{ styleguide_demo('factlist/tiles', {
+        title: 'Fact tiles',
+        description: '<code>.fact-tiles</code> sets the pairs as tiles in a grid.',
+    }) }}
+{% endblock %}

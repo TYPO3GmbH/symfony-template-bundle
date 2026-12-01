@@ -1,0 +1,20 @@
+<ul class="chart-legend">
+    {% for series in stacked.series %}
+        <li><span class="chart-legend-swatch" style="--swatch: {{ series.color }}"></span>{{ series.label }}</li>
+    {% endfor %}
+</ul>
+<div class="column-chart-frame">
+    <span class="column-chart-max" aria-hidden="true">{{ stacked.top }}</span>
+    <div class="column-chart">
+        {% for bar in stacked.bars %}
+            <a class="column-chart-bar" href="#" tabindex="-1" title="{{ bar.title }}">
+                <span class="column-chart-stack" style="height: {{ bar.height }}%">
+                    {% for part in bar.parts %}
+                        <span style="flex-grow: {{ part.count }}; --segment-color: {{ part.color }}"></span>
+                    {% endfor %}
+                </span>
+                {% if bar.tick %}<span class="column-chart-tick">{{ bar.tick }}</span>{% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</div>

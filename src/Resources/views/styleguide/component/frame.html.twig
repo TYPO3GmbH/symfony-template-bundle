@@ -1,31 +1,41 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Frame{% endblock %}
+{% block page_summary %}The building block of every content page: a colored, full-width section with a configurable container.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Basic Frames</h2>
-        {% for color in colors %}
-            {{ _self.basicFrame(color) }}
-        {% endfor %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Linked Frames</h2>
-        {% for color in colors %}
-            {{ _self.linkedFrame(color) }}
-        {% endfor %}
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('frame/basic', {
+        title: 'Basic frames',
+        plain: true,
+        description: '<code>color</code> sets the background. The frame colors are <code>primary</code>, <code>secondary</code>, <code>tertiary</code>, <code>quaternary</code>, <code>white</code>, <code>lighter</code>, <code>light</code>, <code>dark</code> and <code>darker</code>.',
+    }) }}
+    {{ styleguide_demo('frame/linked', {
+        title: 'Linked frames',
+        plain: true,
+        description: 'With <code>id</code> and <code>title</code> the frame renders a heading with a permalink.',
+    }) }}
+    {{ styleguide_demo('frame/size', {
+        title: 'Size',
+        plain: true,
+        description: '<code>size</code> is <code>default</code> or <code>small</code> and sets the inner spacing.',
+    }) }}
+    {{ styleguide_demo('frame/height', {
+        title: 'Height',
+        plain: true,
+        description: '<code>height</code> is <code>auto</code>, <code>small</code>, <code>medium</code> or <code>max</code> and sets the minimum height.',
+    }) }}
+    {{ styleguide_demo('frame/inner-width', {
+        title: 'Inner width',
+        plain: true,
+        description: '<code>innerWidth</code> limits the container: <code>default</code>, <code>full</code>, <code>large</code>, <code>medium</code> or <code>small</code>.',
+    }) }}
+    {{ styleguide_demo('frame/layout', {
+        title: 'Layout',
+        plain: true,
+        description: '<code>layout</code> is <code>default</code> or <code>embedded</code>.',
+    }) }}
+    {{ styleguide_demo('frame/options', {
+        title: 'More options',
+        plain: true,
+        description: '<code>center</code>, <code>rulerBefore</code>, <code>rulerAfter</code>, <code>indent</code> (<code>left</code>, <code>right</code> or true) and <code>titleSize</code> (1 to 6).',
+    }) }}
 {% endblock %}
-
-{% macro basicFrame(color) %}
-{% frame with { 'color': color } %}
-    <h2>Frame</h2>
-{% endframe %}
-{% endmacro %}
-
-{% macro linkedFrame(color) %}
-{% frame with { 'color': color, 'id': 'frame-' ~ color, 'title': color } %}
-{% endframe %}
-{% endmacro %}

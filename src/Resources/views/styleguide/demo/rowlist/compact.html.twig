@@ -1,0 +1,22 @@
+<ul class="row-list" style="max-width: 24rem;">
+    {% for item in compact %}
+        <li>
+            <a class="row-list-item is-compact row-accent-{{ item.kind == 'change' ? 'blue' : 'orange' }}" href="#">
+                <span class="row-list-main">
+                    <span class="row-list-title">
+                        <span class="row-list-id">{{ icon(item.kind == 'change' ? 'actions-code-pull-request' : 'actions-list') }}{{ item.id }}</span>
+                        {{ item.subject }}
+                    </span>
+                    <span class="row-list-meta">
+                        <span class="user">
+                            <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span>
+                            <span class="user-name">{{ item.owner }}</span>
+                        </span>
+                        <span>{{ item.meta }}</span>
+                        <span class="status-pill status-pill-{{ item.pill.tone }}">{{ item.pill.label }}</span>
+                    </span>
+                </span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

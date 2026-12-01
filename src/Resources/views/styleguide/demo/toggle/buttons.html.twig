@@ -1,0 +1,5 @@
+<div class="toggle-group" role="group" aria-label="View">
+    {% for view in views %}
+        <button type="button" class="toggle-item" aria-pressed="{{ view.active ? 'true' : 'false' }}">{{ view.label }}</button>
+    {% endfor %}
+</div>

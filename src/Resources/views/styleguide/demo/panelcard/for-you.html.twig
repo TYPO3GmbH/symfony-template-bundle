@@ -1,0 +1,36 @@
+<div class="panel-cards">
+    {% for card in forYou %}
+        <section class="panel-card panel-card-{{ card.tone }}" aria-labelledby="panelcard-{{ card.id }}">
+            <header class="panel-card-head">
+                <h3 class="panel-card-title" id="panelcard-{{ card.id }}">{{ card.title }}{% if card.rows %} <span class="panel-card-count">{{ card.count }}</span>{% endif %}</h3>
+                {% if card.rows %}<a class="panel-card-action" href="{{ card.url }}">Show all</a>{% endif %}
+            </header>
+            {% if card.rows %}
+                <div class="panel-card-body">
+<ul class="row-list">
+                        {% for row in card.rows %}
+                            <li>
+                                <a class="row-list-item" href="#">
+                                    <span class="row-list-main">
+                                        <span class="row-list-title">{{ row.title }}</span>
+                                        <span class="row-list-meta">
+                                            <span class="row-list-id row-accent-{{ row.kind == 'change' ? 'blue' : 'orange' }}">{{ icon(row.kind == 'change' ? 'actions-code-pull-request' : 'actions-bug') }}#{{ row.id }}</span>
+                                            <span class="status-pill status-pill-{{ row.status.tone }}">{{ row.status.label }}</span>
+                                            <span class="user"><span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span><span class="user-name">{{ row.user }}</span></span>
+                                        </span>
+                                    </span>
+                                    <span class="row-list-aside">{{ row.time }}</span>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% else %}
+                <div class="panel-card-body panel-card-empty">
+                    <p>{{ icon('actions-check') }} {{ card.empty }}</p>
+                </div>
+            {% endif %}
+            <footer class="panel-card-foot">{{ card.facts ? card.facts|join(' · ') : '&nbsp;'|raw }}</footer>
+        </section>
+    {% endfor %}
+</div>

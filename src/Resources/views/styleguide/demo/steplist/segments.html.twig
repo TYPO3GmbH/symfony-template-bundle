@@ -1,0 +1,17 @@
+<div class="d-flex flex-column gap-3">
+    <div class="progress-segments" role="progressbar" aria-label="Import progress">
+        {% for phase in phases %}
+            <span class="progress-segment is-{{ phase.state }}"><span class="progress-segment-fill" style="width: {{ phase.fill }}%"></span></span>
+        {% endfor %}
+    </div>
+    <div class="progress-segments" role="progressbar" aria-label="Without a total">
+        <span class="progress-segment is-done"><span class="progress-segment-fill" style="width: 100%"></span></span>
+        <span class="progress-segment is-current is-indeterminate"><span class="progress-segment-fill"></span></span>
+        <span class="progress-segment is-upcoming"><span class="progress-segment-fill"></span></span>
+    </div>
+    <div class="progress-segments" role="progressbar" aria-label="Stopped">
+        {% for phase in stopped %}
+            <span class="progress-segment is-{{ phase.state }}"><span class="progress-segment-fill" style="width: {{ phase.fill }}%"></span></span>
+        {% endfor %}
+    </div>
+</div>

@@ -1,168 +1,18 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Pricing{% endblock %}
+{% block page_summary %}Pricing cards present a product with its fees and a call to action.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Single</h2>
-        {% example with { language: 'html' } %}
-<div class="pricing-grid">
-    <div class="pricing-grid-item">
-        <!-- START -->
-        <div class="pricing">
-            <img class="pricing-image" src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" />
-            <div class="pricing-header">
-                <div class="pricing-header-title">Product Name</div>
-                <div class="pricing-header-subtitle">Subtitle</div>
-            </div>
-            <div class="pricing-content">
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Aenean mollis orci ac ante porta, non gravida lectus dapibus.
-                    Integer blandit non est in mollis. Donec blandit, ligula id
-                    consectetur placerat, felis odio sodales ante, a egestas
-                    augue ligula quis dolor.
-                </p>
-            </div>
-            <div class="pricing-items">
-                <div class="pricing-item pricing-item-secondary">
-                    <span class="pricing-item-price" data-currency="€">100</span>
-                    <span class="pricing-item-addition">setup fee</span>
-                </div>
-                <div class="pricing-item pricing-item-main">
-                    <span class="pricing-item-price" data-currency="€">125</span>
-                    <span class="pricing-item-addition">per year</span>
-                </div>
-            </div>
-            <div class="pricing-select">
-                <a class="pricing-select-button" href="#">Get Started</a>
-            </div>
-        </div>
-        <!-- END -->
-    </div>
-    <div class="pricing-grid-item pricing-grid-item-active">
-        <div class="pricing">
-            <img class="pricing-image" src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" />
-            <div class="pricing-header">
-                <div class="pricing-header-title">Active Product</div>
-                <div class="pricing-header-subtitle">Current</div>
-            </div>
-            <div class="pricing-content">
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Aenean mollis orci ac ante porta, non gravida lectus dapibus.
-                    Integer blandit non est in mollis. Donec blandit, ligula id
-                    consectetur placerat, felis odio sodales ante, a egestas
-                    augue ligula quis dolor.
-                </p>
-            </div>
-            <div class="pricing-items">
-                <div class="pricing-item pricing-item-secondary">
-                    <span class="pricing-item-price" data-currency="€">100</span>
-                    <span class="pricing-item-addition">setup fee</span>
-                </div>
-                <div class="pricing-item pricing-item-main">
-                    <span class="pricing-item-price" data-currency="€">125</span>
-                    <span class="pricing-item-addition">per year</span>
-                </div>
-            </div>
-            <div class="pricing-select">
-                <span class="pricing-select-current">Current</span>
-            </div>
-        </div>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Grid</h2>
-        {% example with { language: 'html' } %}
-<div class="pricing-grid">
-    <div class="pricing-grid-item">
-        <div class="pricing">
-            <div class="pricing-header">
-                <div class="pricing-header-title">Product Name</div>
-                <div class="pricing-header-subtitle">Subtitle</div>
-            </div>
-                <div class="pricing-content">
-                <p>
-                    Integer blandit non est in mollis. Donec blandit, ligula id
-                    consectetur placerat, felis odio sodales ante, a egestas
-                    augue ligula quis dolor.
-                </p>
-            </div>
-            <div class="pricing-items">
-                <div class="pricing-item pricing-item-secondary">
-                    <span class="pricing-item-price" data-currency="€">100</span>
-                    <span class="pricing-item-addition">setup fee</span>
-                </div>
-                <div class="pricing-item pricing-item-main">
-                    <span class="pricing-item-price" data-currency="€">125</span>
-                    <span class="pricing-item-addition">per year</span>
-                </div>
-            </div>
-            <div class="pricing-select">
-                <a class="pricing-select-button" href="#">Get Started</a>
-            </div>
-        </div>
-    </div>
-    <div class="pricing-grid-item">
-        <div class="pricing">
-            <div class="pricing-header">
-                <div class="pricing-header-title">Product Name</div>
-                <div class="pricing-header-subtitle">Subtitle</div>
-            </div>
-                <div class="pricing-content">
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Aenean mollis orci ac ante porta, non gravida lectus dapibus.
-                    Integer blandit non est in mollis.
-                </p>
-            </div>
-            <div class="pricing-items">
-                <div class="pricing-item pricing-item-main">
-                    <span class="pricing-item-price" data-currency="€">125</span>
-                    <span class="pricing-item-addition">per year</span>
-                </div>
-            </div>
-            <div class="pricing-select">
-                <span class="pricing-select-current">Current</span>
-            </div>
-        </div>
-    </div>
-    <div class="pricing-grid-item">
-        <div class="pricing">
-            <div class="pricing-header">
-                <div class="pricing-header-title">Product Name</div>
-                <div class="pricing-header-subtitle">Subtitle</div>
-            </div>
-                <div class="pricing-content">
-                <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                    Aenean mollis orci ac ante porta, non gravida lectus dapibus.
-                    Integer blandit non est in mollis. Donec blandit, ligula id
-                    consectetur placerat, felis odio sodales ante, a egestas
-                    augue ligula quis dolor.
-                </p>
-            </div>
-            <div class="pricing-items">
-                <div class="pricing-item pricing-item-secondary">
-                    <span class="pricing-item-price" data-currency="€">100</span>
-                    <span class="pricing-item-addition">setup fee</span>
-                </div>
-                <div class="pricing-item pricing-item-main">
-                    <span class="pricing-item-price" data-currency="€">125</span>
-                    <span class="pricing-item-addition">per year</span>
-                </div>
-            </div>
-            <div class="pricing-select">
-                <a class="pricing-select-button" href="#">Get Started</a>
-            </div>
-        </div>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('pricing/single', {
+        title: 'Single products',
+        description: '<code>.pricing</code> with an image; <code>.pricing-grid-item-active</code> highlights the current product and <code>.pricing-select-current</code> replaces the button.',
+    }) }}
+    {{ styleguide_demo('pricing/grid', {
+        title: 'Grid',
+        description: '<code>.pricing-grid</code> lines up several <code>.pricing-grid-item</code> cards; <code>.pricing-item-secondary</code> is for one-off fees, <code>.pricing-item-main</code> for the recurring price.',
+    }) }}
+    {{ styleguide_demo('pricing/options', {
+        title: 'Options',
+        description: '<code>.pricing-option</code> is a selectable plan row; <code>.pricing-option-muted</code> dims unavailable options.',
+    }) }}
 {% endblock %}

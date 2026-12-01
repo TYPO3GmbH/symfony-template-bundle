@@ -1,26 +1,18 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Alert{% endblock %}
+{% block page_summary %}Short messages in the colors of the theme, optionally dismissible or grouped.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Alert</h2>
-        {% for color in colors %}
-            <div class="alert alert-{{ color }}" role="alert">
-                A simple {{ color }} alert with <a href="#" class="alert-link">an example link</a>. Give it a click if you like.
-            </div>
-        {% endfor %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Alert Dismissible</h2>
-        {% for color in colors %}
-            <div class="alert alert-{{ color }} alert-dismissible fade show" role="alert">
-                <strong>Holy guacamole!</strong> You should check in on some of those fields below.
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        {% endfor %}
-    {% endframe %}
-</div>
-
+{% block content %}
+    {{ styleguide_demo('alert/default', {
+        title: 'Alert',
+        description: '<code>.alert.alert-&lt;color&gt;</code> with <code>.alert-link</code> for links inside the message.',
+    }) }}
+    {{ styleguide_demo('alert/dismissible', {
+        title: 'Dismissible',
+        description: '<code>.alert-dismissible</code> plus a <code>.btn-close</code> with <code>data-bs-dismiss="alert"</code>.',
+    }) }}
+    {{ styleguide_demo('alert/group', {
+        title: 'Group',
+        description: '<code>.alert-group</code> stacks several alerts without gaps.',
+    }) }}
 {% endblock %}

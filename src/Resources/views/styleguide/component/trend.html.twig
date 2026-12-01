@@ -1,0 +1,24 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Trend & sparkline{% endblock %}
+{% block page_summary %}A change to the time before and a small line chart, to extend a stat tile.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('trend/delta', {
+        title: 'Delta',
+        description: '<code>.stat-tile-delta</code> in a tone: <code>.is-better</code> (green), <code>.is-worse</code> (red) or <code>.is-neutral</code>. The tone says whether the change is good, not its direction: fewer open issues is better.',
+    }) }}
+    {{ styleguide_demo('trend/sparkline', {
+        title: 'Sparkline',
+        description: '<code>svg.sparkline</code> with a polygon (area) and a polyline, in the color of <code>--sparkline-color</code>. <code>.is-so-far</code> draws the last bit dashed, as the time of the last value is not over yet.',
+    }) }}
+    {{ styleguide_demo('trend/tile', {
+        title: 'Stat tile with sparkline',
+        description: '<code>.stat-tile.has-sparkline</code> gives label, <code>.stat-tile-line</code> (value and delta) and sparkline a row each, so the sparklines of a row of tiles line up.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('trend/context', {
+        title: 'In context: key figures with a note',
+        description: 'Tiles with an accent.',
+        plain: true,
+    }) }}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Identity & rank{% endblock %}
+{% block page_summary %}A person with a name and a key, the place in a ranking and how it moved, and the sign of two matching names.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('identity/identity', {
+        title: 'Identity',
+        description: '<code>.identity</code> with an avatar and <code>.identity-text</code>: the <code>.identity-name</code> and the <code>.identity-key</code> (a username or an address) below it.',
+    }) }}
+    {{ styleguide_demo('identity/rank', {
+        title: 'Place and move',
+        description: '<code>.rank-place</code> is the number, <code>.rank-move</code> says how it changed: <code>.is-up</code>, <code>.is-down</code>, <code>.is-new</code> or neither (the same place).',
+    }) }}
+    {{ styleguide_demo('identity/match', {
+        title: 'Match badge',
+        description: '<code>.match-badge</code> with <code>.is-same</code> or <code>.is-other</code>: two accounts that carry the same name or another one.',
+    }) }}
+    {{ styleguide_demo('identity/leaderboard', {
+        title: 'In context: a leaderboard',
+        description: 'Place, move and identity in the first column of a <code>.data-table</code>. <code>.is-sorted</code> on the head and the cells marks the sorted column.',
+    }) }}
+{% endblock %}

@@ -1,0 +1,26 @@
+<div class="dashboard-item">
+    <h3 class="dashboard-item-title">
+        {{ icon('actions-brand-typo3') }}
+        Get started
+    </h3>
+    <div class="dashboard-item-body">
+        <div class="dashboard-actions">
+            {% for action in actions %}
+                <div class="dashboard-actions-entry">
+                    <div class="dashboard-actions-entry-icon">
+                        {{ icon(action.icon, 'large') }}
+                    </div>
+                    <div class="dashboard-actions-entry-content">
+                        <div class="dashboard-actions-entry-content-section dashboard-actions-entry-content-section--header">
+                            <h4 class="dashboard-actions-entry-title">{{ action.title }}</h4>
+                            <div class="dashboard-actions-entry-subtitle">{{ action.subtitle }}</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-actions-entry-actions">
+                        <a class="btn btn-primary btn-sm" href="#">{{ action.action }}</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Table{% endblock %}
+{% block page_summary %}Tables of counts and figures: count table, heatmap and data table.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('table/count', {
+        title: 'Count table',
+        description: 'Counts per row and column; a count can link to its items. <code>.is-count</code> centers a cell, <code>.is-total</code> sets the totals apart, <code>.is-muted</code> quiets a row, <code>.count-table-none</code> marks an empty count.',
+    }) }}
+    {{ styleguide_demo('table/dots', {
+        title: 'Color dots',
+        description: '<code>.color-dot-&lt;color&gt;</code> marks a type before its name; <code>.color-dot</code> alone is gray.',
+    }) }}
+    {{ styleguide_demo('table/heatmap', {
+        title: 'Heatmap',
+        description: '<code>.heat-1</code> to <code>.heat-5</code> shade a cell, <code>.heat-legend</code> explains the shades.',
+    }) }}
+    {{ styleguide_demo('table/data', {
+        title: 'Data table',
+        description: 'A light table of figures with a sticky head, for example the data of a chart. <code>td.is-empty</code> dims a missing value.',
+    }) }}
+{% endblock %}

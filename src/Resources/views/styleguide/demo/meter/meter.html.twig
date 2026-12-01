@@ -1,0 +1,5 @@
+<div class="d-flex flex-column gap-3" style="max-width: 24rem;">
+    {% for meter in meters %}
+        <span class="meter{{ meter.small ? ' meter-sm' }}{{ meter.tint ? ' text-' ~ meter.tint }}" role="img" aria-label="{{ meter.percent }} percent"><span style="width: {{ meter.percent }}%"></span></span>
+    {% endfor %}
+</div>

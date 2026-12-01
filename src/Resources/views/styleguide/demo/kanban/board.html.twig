@@ -1,0 +1,33 @@
+<div class="kanban">
+    {% for column in columns %}
+        <section class="kanban-column" aria-label="{{ column.title }}">
+            <h3 class="kanban-column-title">
+                {{ column.title }}
+                <span class="kanban-column-count">{{ column.cards|length }}</span>
+            </h3>
+            {% if column.cards is empty %}
+                <p class="kanban-column-empty">Nothing here yet</p>
+            {% else %}
+                <ul class="kanban-cards">
+                    {% for card in column.cards %}
+                        <li class="kanban-card">
+                            <div class="kanban-card-head">
+                                <span class="kanban-card-id">#{{ card.id }}</span>
+                                <span class="kanban-card-category">{{ card.category }}</span>
+                            </div>
+                            <p class="kanban-card-title"><a href="#">{{ card.title }}</a></p>
+                            <div class="kanban-card-meta">
+                                <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
+                                {% if card.version %}<span class="tag-label">{{ card.version }}</span>{% endif %}
+                                <span class="user" title="{{ card.assignee }}">
+                                    <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span>
+                                    <span class="user-name">{{ card.assignee }}</span>
+                                </span>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endfor %}
+</div>

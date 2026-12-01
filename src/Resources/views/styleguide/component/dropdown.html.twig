@@ -1,22 +1,14 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Dropdown{% endblock %}
+{% block page_summary %}A menu that opens from a button.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Dropdown</h2>
-        {% example with { language: 'html' } %}
-        <div class="dropdown">
-            <button class="btn btn-primary dropdown-toggle" type="button" id="styleguideDropdownButton" data-bs-toggle="dropdown" aria-expanded="false">
-                Dropdown button
-            </button>
-            <ul class="dropdown-menu" aria-labelledby="styleguideDropdownButton">
-                <li><a class="dropdown-item" href="#">Action</a></li>
-                <li><a class="dropdown-item" href="#">Another action</a></li>
-                <li><a class="dropdown-item" href="#">Something else here</a></li>
-            </ul>
-        </div>
-        {% endexample %}
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('dropdown/menu', {
+        title: 'Dropdown',
+        description: 'A Bootstrap dropdown with a toggle button and a menu of items.',
+    }) }}
+    {{ styleguide_demo('dropdown/headers', {
+        title: 'Group headings',
+        description: '<code>.dropdown-header</code> as a direct child of <code>.dropdown-menu</code> titles a group; a line separates it from the group above. The menu is shown open here.',
+    }) }}
 {% endblock %}

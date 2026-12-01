@@ -1,0 +1,21 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Tag label{% endblock %}
+{% block page_summary %}Small framed tags, for example trackers, categories or the branches of a change.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('taglabel/types', {
+        title: 'Types',
+        description: '<code>.tag-label</code> alone is neutral. <code>-bug</code>, <code>-bugfix</code>, <code>-feature</code>, <code>-task</code>, <code>-story</code> and <code>-epic</code> follow the issue types.',
+    }) }}
+    {{ styleguide_demo('taglabel/backport', {
+        title: 'Backport',
+        description: '<code>.is-backport</code> fills the tag to tell it apart from the default, for example a backport branch.',
+    }) }}
+    {{ styleguide_demo('taglabel/link', {
+        title: 'As link',
+        description: 'As <code>&lt;a&gt;</code> the frame darkens on hover and focus.',
+    }) }}
+    {{ styleguide_demo('taglabel/context', {
+        title: 'In context',
+    }) }}
+{% endblock %}

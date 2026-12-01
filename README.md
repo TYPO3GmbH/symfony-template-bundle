@@ -550,6 +550,29 @@ item and on the home page.
 {{ breadcrumb.trail(template_breadcrumb(['main-default'])) }}
 ```
 
+## StyleguideExtension
+
+Functions for the styleguide of the bundle (`/styleguide/`).
+
+### `styleguide_demo`
+
+Renders the demo template `@Template/styleguide/demo/<name>.html.twig` with
+the data of its provider and shows it with its Twig source, the rendered
+HTML and the data. The provider is the `DemoDataProviderInterface` whose
+`getKey()` is the name without its last part.
+
+```twig
+{{ styleguide_demo('chip/filter', {title: 'Filter with counts', description: 'Uses <code>.is-active</code>.'}) }}
+```
+
+Options: `title`, `description`, `plain` (on the background of the page),
+`variables` (data for this demo only), `code` (false hides the code).
+
+### `styleguide_data`, `styleguide_navigation`, `styleguide_current_version`
+
+The data of a provider, the pages of the styleguide in groups and the
+version the styleguide marks as new, see `Styleguide\Navigation`.
+
 ## IconExtension
 
 ### `icon`

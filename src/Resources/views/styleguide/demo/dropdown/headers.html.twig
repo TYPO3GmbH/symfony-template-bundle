@@ -1,0 +1,13 @@
+<div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" id="demoDropdownGroups" data-bs-toggle="dropdown" aria-expanded="false">
+        Filter
+    </button>
+    <ul class="dropdown-menu show position-static d-block mt-2" aria-labelledby="demoDropdownGroups">
+        {% for group in groups %}
+            <li class="dropdown-header">{{ group.label }}</li>
+            {% for item in group.items %}
+                <li><a class="dropdown-item{{ loop.first ? ' active' }}" href="#">{{ item }}</a></li>
+            {% endfor %}
+        {% endfor %}
+    </ul>
+</div>

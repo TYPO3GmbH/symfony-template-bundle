@@ -1,0 +1,14 @@
+{# What the layout renders from the blocks of a page #}
+<div class="frame-container frame-container-default">
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail(page.trail) }}
+</div>
+<div class="page-intro-bar">
+    <div class="frame-container frame-container-default">
+        <header class="page-intro">
+            <h1 class="page-intro-title">{{ page.title }}</h1>
+            <div class="page-intro-actions"><a class="btn btn-default" href="#">Edit</a></div>
+            <p class="page-intro-summary">{{ page.summary }}</p>
+        </header>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Panel card{% endblock %}
+{% block page_summary %}A card with a head, a frameless row list and a "show all" foot, as used on dashboards and in My Work.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('panelcard/single', {
+        title: 'Card with rows',
+        description: '<code>.panel-card</code> with <code>.panel-card-head</code> (<code>.panel-card-title</code>, <code>.panel-card-action</code>), <code>.panel-card-body</code> holding a <code>.row-list</code> and <code>.panel-card-foot</code>.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('panelcard/tones', {
+        title: 'Tones and counts',
+        description: '<code>.panel-card-blue|orange|purple|teal|red</code> tint <code>.panel-card-count</code> via <code>--panel-tone</code> and <code>--panel-tone-soft</code>. Without a modifier the count is neutral. Put cards into <code>.panel-cards</code>: 1, 2 or 3 columns, heads, bodies and foots line up.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('panelcard/empty', {
+        title: 'Empty cards',
+        description: '<code>.panel-card-empty</code> centers a message with a check icon in the success color, optionally a button.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('panelcard/avatar-stack', {
+        title: 'Card with avatar stack',
+        description: '<code>.avatar-stack</code> overlaps avatars, <code>.avatar-stack-more</code> is the "+N" bubble.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('panelcard/for-you', {
+        title: 'For you: three cards in a row',
+        description: 'The dashboard section: the rows are two lines high, a card without rows shows the empty message.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('panelcard/my-work', {
+        title: 'My Work list card',
+        description: 'A card around detailed rows (<code>.row-list-item-detailed</code>).',
+        plain: true,
+    }) }}
+{% endblock %}

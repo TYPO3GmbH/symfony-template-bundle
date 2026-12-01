@@ -1,0 +1,21 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Info card{% endblock %}
+{% block page_summary %}A card with a tile, a title, a text and a link at its end.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('infocard/default', {
+        title: 'Tile with icon or number',
+        description: '<code>.info-card-tile</code> holds an icon, with <code>.is-number</code> a number. <code>.info-card-link</code> sits at the end.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('infocard/link', {
+        title: 'Card as link',
+        description: 'As <code>&lt;a class="info-card"&gt;</code> the whole card is a link and lifts a little on hover.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('infocard/minimal', {
+        title: 'Title and text only',
+        description: 'Tile and link are optional.',
+        plain: true,
+    }) }}
+{% endblock %}

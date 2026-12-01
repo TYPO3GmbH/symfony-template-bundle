@@ -1,0 +1,34 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Status pill{% endblock %}
+{% block page_summary %}A rounded pill that names the state of an item in a tone.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('statuspill/tones', {
+        title: 'Tones',
+        description: '<code>.status-pill-&lt;tone&gt;</code> with a dot before the text: neutral, info, teal, success, warning, orange, danger, purple, dark.',
+    }) }}
+    {{ styleguide_demo('statuspill/plain', {
+        title: 'Plain',
+        description: '<code>.is-plain</code> drops the dot.',
+    }) }}
+    {{ styleguide_demo('statuspill/solid', {
+        title: 'Solid',
+        description: '<code>.is-solid</code> fills the pill with the tone.',
+    }) }}
+    {{ styleguide_demo('statuspill/fixed', {
+        title: 'Fixed width',
+        description: '<code>.is-fixed</code> gives every pill the same minimum width, for example votes in a list.',
+    }) }}
+    {{ styleguide_demo('statuspill/icon', {
+        title: 'With an icon',
+        description: 'An icon instead of the dot.',
+    }) }}
+    {{ styleguide_demo('statuspill/group', {
+        title: 'Group',
+        description: '<code>.status-pills</code> sets several pills side by side.',
+    }) }}
+    {{ styleguide_demo('statuspill/mapping', {
+        title: 'Typical states',
+        description: 'The tone of the states of Forge issues, Gerrit changes, votes, sizes, activity and runs.',
+    }) }}
+{% endblock %}

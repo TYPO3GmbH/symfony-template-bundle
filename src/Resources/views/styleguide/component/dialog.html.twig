@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Dialog{% endblock %}
+{% block page_summary %}Native dialog elements: a search like a command palette and a confirmation.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('dialog/confirm-static', {
+        title: 'Confirm dialog, static preview',
+        description: '<code>.confirm-dialog</code> asks before something is deleted. The preview is open and placed in the flow with an inline <code>style</code>; do not copy the <code>open</code> attribute and the style.',
+    }) }}
+    {{ styleguide_demo('dialog/confirm', {
+        title: 'Confirm dialog, modal',
+        description: 'Open it with <code>showModal()</code>. The buttons of the <code>method="dialog"</code> form close it, their <code>value</code> is the <code>returnValue</code>.',
+    }) }}
+    {{ styleguide_demo('dialog/search-static', {
+        title: 'Search dialog, static preview',
+        description: '<code>.search-dialog</code> is centered near the top like a command palette. <code>Esc</code> closes it.',
+    }) }}
+    {{ styleguide_demo('dialog/search', {
+        title: 'Search dialog, modal',
+        description: 'Opened with <code>showModal()</code>, the form submits with <code>method="dialog"</code>.',
+    }) }}
+{% endblock %}

@@ -1,0 +1,20 @@
+<div class="legend mb-3">
+    {% for kind in kinds %}
+        <span class="legend-item"><span class="legend-swatch" style="--segment-color: {{ kind.color }}"></span>{{ kind.label }}</span>
+    {% endfor %}
+</div>
+<div class="bar-bands">
+    {% for band in segmentedBands %}
+        <div class="bar-band">
+            <span class="bar-band-label">{{ band.label }}</span>
+            <span class="bar-band-track">
+                <span class="bar-band-bar" style="width: {{ band.share }}%">
+                    {% for part in band.parts %}
+                        <span style="flex-grow: {{ part.count }}; --segment-color: {{ part.color }}" title="{{ part.label }}: {{ part.count }}"></span>
+                    {% endfor %}
+                </span>
+            </span>
+            <span class="bar-band-count">{{ band.count }}</span>
+        </div>
+    {% endfor %}
+</div>

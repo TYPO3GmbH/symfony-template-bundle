@@ -1,0 +1,30 @@
+<div class="row g-4">
+    <div class="col-md-6">
+        <section class="info-card">
+            <h3 class="info-card-title">Who reviews the most</h3>
+            <ol class="bar-rows mt-3">
+                {% for person in people|slice(0, 4) %}
+                    <li class="bar-row">
+                        <span class="bar-row-name"><span>{{ person.name }}</span></span>
+                        <span class="bar-row-track" aria-hidden="true"><span style="width: {{ person.share }}%"></span></span>
+                        <span class="bar-row-count">{{ person.count }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+        </section>
+    </div>
+    <div class="col-md-6">
+        <section class="info-card">
+            <h3 class="info-card-title">How long a change waits</h3>
+            <div class="bar-bands mt-3">
+                {% for band in bands %}
+                    <div class="bar-band">
+                        <span class="bar-band-label">{{ band.label }}</span>
+                        <span class="bar-band-track">{% if band.count > 0 %}<span class="bar-band-bar" style="width: {{ band.share }}%"><span style="flex-grow: 1"></span></span>{% endif %}</span>
+                        <span class="bar-band-count">{{ band.count }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>

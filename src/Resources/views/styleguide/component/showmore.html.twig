@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Show more{% endblock %}
+{% block page_summary %}The rest of a list or of a long text on a click, without JavaScript.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('showmore/rows', {
+        title: 'Rows of a list',
+        description: 'An empty <code>&lt;details class="show-more is-row"&gt;</code> after <code>.show-more-rows</code> is the last row of a framed list.',
+    }) }}
+    {{ styleguide_demo('showmore/text', {
+        title: 'Long text',
+        description: 'A <code>.show-more-text</code> is cut to about eight lines and fades out until the <code>&lt;details class="show-more"&gt;</code> after it is open.',
+    }) }}
+    {{ styleguide_demo('showmore/button', {
+        title: 'Button',
+        description: 'A <code>button.show-more</code> with <code>aria-expanded</code> works as well; it needs your own JavaScript to toggle the state and what it shows.',
+    }) }}
+{% endblock %}

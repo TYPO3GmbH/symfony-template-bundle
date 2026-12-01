@@ -1,0 +1,21 @@
+<div style="min-height: 18rem">
+    <details class="details-menu" open>
+        <summary class="details-menu-button{{ filter.active ? ' is-active' }}">
+            {{ icon('actions-filter') }}
+            <span>{{ filter.label }}</span>
+            {{ icon('actions-chevron-down') }}
+        </summary>
+        <div class="details-menu-panel" role="group" aria-label="Kinds">
+            <span class="details-menu-label">Show</span>
+            {% for kind in filter.kinds %}
+                <a class="details-menu-item{{ kind.active ? ' is-active' }}" href="#" role="menuitemcheckbox" aria-checked="{{ kind.active ? 'true' : 'false' }}">
+                    <span class="details-menu-check" aria-hidden="true"></span>
+                    <span class="details-menu-text">{{ kind.label }}</span>
+                    <span class="details-menu-count">{{ kind.count }}</span>
+                </a>
+            {% endfor %}
+            <hr class="details-menu-divider">
+            <a class="details-menu-item" href="#">Reset to all kinds</a>
+        </div>
+    </details>
+</div>

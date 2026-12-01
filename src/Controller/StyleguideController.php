@@ -14,7 +14,8 @@ use Symfony\Component\HttpFoundation\Response;
 use T3G\Bundle\TemplateBundle\Pdf\AssociationLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\GmbhLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\SimplePdf;
-use T3G\Bundle\TemplateBundle\ThemeConstants;
+use T3G\Bundle\TemplateBundle\Styleguide\Status;
+use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
 
 class StyleguideController extends AbstractController
 {
@@ -27,32 +28,22 @@ class StyleguideController extends AbstractController
     }
 
     /**
+     * What is done and what is still open in the styleguide.
+     */
+    public function status(Status $status, StyleguideExtension $styleguide): Response
+    {
+        return $this->render('@Template/styleguide/status.html.twig', [
+            'pages' => $status->getPages($styleguide->hasData(...)),
+            'open' => Status::OPEN,
+        ]);
+    }
+
+    /**
      * @return Response
      */
     public function componentAccordion(): Response
     {
-        $data = [
-            [
-                'title' => 'Accordion Item',
-                'content' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sem dui, molestie a est sed, mattis faucibus sem. Curabitur id tristique dolor. Cras non orci sed lectus mollis ultrices. Sed sit amet sem tincidunt, ultrices tellus quis, tempor risus. Morbi hendrerit a enim non vestibulum. Phasellus pellentesque lorem lorem, sit amet faucibus dui venenatis id. Duis dignissim libero non nisl molestie pulvinar. Sed hendrerit magna quis diam placerat posuere. Nam imperdiet ex non auctor tempus. Suspendisse aliquet nulla et magna tempus porttitor. Duis nec maximus enim, sed auctor risus. Integer augue mi, pellentesque in felis ut, tempor placerat lorem. Mauris porttitor urna vitae nisi sollicitudin sodales. Mauris eu sem nulla.'
-            ],
-            [
-                'title' => 'Accordion Item',
-                'content' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sem dui, molestie a est sed, mattis faucibus sem. Curabitur id tristique dolor. Cras non orci sed lectus mollis ultrices. Sed sit amet sem tincidunt, ultrices tellus quis, tempor risus. Morbi hendrerit a enim non vestibulum. Phasellus pellentesque lorem lorem, sit amet faucibus dui venenatis id. Duis dignissim libero non nisl molestie pulvinar. Sed hendrerit magna quis diam placerat posuere. Nam imperdiet ex non auctor tempus. Suspendisse aliquet nulla et magna tempus porttitor. Duis nec maximus enim, sed auctor risus. Integer augue mi, pellentesque in felis ut, tempor placerat lorem. Mauris porttitor urna vitae nisi sollicitudin sodales. Mauris eu sem nulla.'
-            ],
-            [
-                'title' => 'Accordion Item',
-                'content' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sem dui, molestie a est sed, mattis faucibus sem. Curabitur id tristique dolor. Cras non orci sed lectus mollis ultrices. Sed sit amet sem tincidunt, ultrices tellus quis, tempor risus. Morbi hendrerit a enim non vestibulum. Phasellus pellentesque lorem lorem, sit amet faucibus dui venenatis id. Duis dignissim libero non nisl molestie pulvinar. Sed hendrerit magna quis diam placerat posuere. Nam imperdiet ex non auctor tempus. Suspendisse aliquet nulla et magna tempus porttitor. Duis nec maximus enim, sed auctor risus. Integer augue mi, pellentesque in felis ut, tempor placerat lorem. Mauris porttitor urna vitae nisi sollicitudin sodales. Mauris eu sem nulla.'
-            ],
-            [
-                'title' => 'Accordion Item',
-                'content' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean sem dui, molestie a est sed, mattis faucibus sem. Curabitur id tristique dolor. Cras non orci sed lectus mollis ultrices. Sed sit amet sem tincidunt, ultrices tellus quis, tempor risus. Morbi hendrerit a enim non vestibulum. Phasellus pellentesque lorem lorem, sit amet faucibus dui venenatis id. Duis dignissim libero non nisl molestie pulvinar. Sed hendrerit magna quis diam placerat posuere. Nam imperdiet ex non auctor tempus. Suspendisse aliquet nulla et magna tempus porttitor. Duis nec maximus enim, sed auctor risus. Integer augue mi, pellentesque in felis ut, tempor placerat lorem. Mauris porttitor urna vitae nisi sollicitudin sodales. Mauris eu sem nulla.'
-            ]
-        ];
-
-        return $this->render('@Template/styleguide/component/accordion.html.twig', [
-            'data' => $data,
-        ]);
+        return $this->render('@Template/styleguide/component/accordion.html.twig');
     }
 
     /**
@@ -60,9 +51,7 @@ class StyleguideController extends AbstractController
      */
     public function componentAggregation(): Response
     {
-        return $this->render('@Template/styleguide/component/aggregation.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/aggregation.html.twig');
     }
 
     /**
@@ -70,9 +59,7 @@ class StyleguideController extends AbstractController
      */
     public function componentAlert(): Response
     {
-        return $this->render('@Template/styleguide/component/alert.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/alert.html.twig');
     }
 
     /**
@@ -80,9 +67,7 @@ class StyleguideController extends AbstractController
      */
     public function componentBadge(): Response
     {
-        return $this->render('@Template/styleguide/component/badge.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/badge.html.twig');
     }
 
     /**
@@ -90,9 +75,7 @@ class StyleguideController extends AbstractController
      */
     public function componentButton(): Response
     {
-        return $this->render('@Template/styleguide/component/button.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/button.html.twig');
     }
 
     /**
@@ -100,9 +83,7 @@ class StyleguideController extends AbstractController
      */
     public function componentCard(): Response
     {
-        return $this->render('@Template/styleguide/component/card.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/card.html.twig');
     }
 
     /**
@@ -142,9 +123,7 @@ class StyleguideController extends AbstractController
      */
     public function componentFrame(): Response
     {
-        return $this->render('@Template/styleguide/component/frame.html.twig', [
-            'colors' => ThemeConstants::getFrameColors()
-        ]);
+        return $this->render('@Template/styleguide/component/frame.html.twig');
     }
 
     /**
@@ -152,9 +131,7 @@ class StyleguideController extends AbstractController
      */
     public function componentReview(): Response
     {
-        return $this->render('@Template/styleguide/component/review.html.twig', [
-            'colors' => ThemeConstants::getReviewColors()
-        ]);
+        return $this->render('@Template/styleguide/component/review.html.twig');
     }
 
     /**
@@ -162,9 +139,7 @@ class StyleguideController extends AbstractController
      */
     public function componentIssue(): Response
     {
-        return $this->render('@Template/styleguide/component/issue.html.twig', [
-            'colors' => ThemeConstants::getIssueColors()
-        ]);
+        return $this->render('@Template/styleguide/component/issue.html.twig');
     }
 
     /**
@@ -172,9 +147,7 @@ class StyleguideController extends AbstractController
      */
     public function componentStatus(): Response
     {
-        return $this->render('@Template/styleguide/component/status.html.twig', [
-            'colors' => ThemeConstants::getStatusColors()
-        ]);
+        return $this->render('@Template/styleguide/component/status.html.twig');
     }
 
     /**
@@ -198,9 +171,7 @@ class StyleguideController extends AbstractController
      */
     public function componentProgress(): Response
     {
-        return $this->render('@Template/styleguide/component/progress.html.twig', [
-            'colors' => ThemeConstants::getProgressColors()
-        ]);
+        return $this->render('@Template/styleguide/component/progress.html.twig');
     }
 
     /**
@@ -208,9 +179,7 @@ class StyleguideController extends AbstractController
      */
     public function componentDataTable(): Response
     {
-        return $this->render('@Template/styleguide/component/datatable.html.twig', [
-            'colors' => ThemeConstants::getThemeColors()
-        ]);
+        return $this->render('@Template/styleguide/component/datatable.html.twig');
     }
 
     /**
@@ -227,6 +196,270 @@ class StyleguideController extends AbstractController
     public function componentText(): Response
     {
         return $this->render('@Template/styleguide/component/text.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentChip(): Response
+    {
+        return $this->render('@Template/styleguide/component/chip.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentDialog(): Response
+    {
+        return $this->render('@Template/styleguide/component/dialog.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentHeading(): Response
+    {
+        return $this->render('@Template/styleguide/component/heading.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTagLabel(): Response
+    {
+        return $this->render('@Template/styleguide/component/taglabel.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentToggle(): Response
+    {
+        return $this->render('@Template/styleguide/component/toggle.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentUser(): Response
+    {
+        return $this->render('@Template/styleguide/component/user.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentInfoCard(): Response
+    {
+        return $this->render('@Template/styleguide/component/infocard.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentLinkTile(): Response
+    {
+        return $this->render('@Template/styleguide/component/linktile.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentShowMore(): Response
+    {
+        return $this->render('@Template/styleguide/component/showmore.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentRowList(): Response
+    {
+        return $this->render('@Template/styleguide/component/rowlist.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentBreadcrumb(): Response
+    {
+        return $this->render('@Template/styleguide/component/breadcrumb.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTable(): Response
+    {
+        return $this->render('@Template/styleguide/component/table.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentViewTabs(): Response
+    {
+        return $this->render('@Template/styleguide/component/viewtabs.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentStatusPill(): Response
+    {
+        return $this->render('@Template/styleguide/component/statuspill.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentStatTile(): Response
+    {
+        return $this->render('@Template/styleguide/component/stattile.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentMeter(): Response
+    {
+        return $this->render('@Template/styleguide/component/meter.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentFactList(): Response
+    {
+        return $this->render('@Template/styleguide/component/factlist.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentEmptyState(): Response
+    {
+        return $this->render('@Template/styleguide/component/emptystate.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSteps(): Response
+    {
+        return $this->render('@Template/styleguide/component/steps.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentLivetoggle(): Response
+    {
+        return $this->render('@Template/styleguide/component/livetoggle.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentChoicecard(): Response
+    {
+        return $this->render('@Template/styleguide/component/choicecard.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentToast(): Response
+    {
+        return $this->render('@Template/styleguide/component/toast.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentNotice(): Response
+    {
+        return $this->render('@Template/styleguide/component/notice.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSteplist(): Response
+    {
+        return $this->render('@Template/styleguide/component/steplist.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentDetailsmenu(): Response
+    {
+        return $this->render('@Template/styleguide/component/detailsmenu.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentPanelcard(): Response
+    {
+        return $this->render('@Template/styleguide/component/panelcard.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentWidgetgrid(): Response
+    {
+        return $this->render('@Template/styleguide/component/widgetgrid.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentKanban(): Response
+    {
+        return $this->render('@Template/styleguide/component/kanban.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentActivityfeed(): Response
+    {
+        return $this->render('@Template/styleguide/component/activityfeed.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentIdentity(): Response
+    {
+        return $this->render('@Template/styleguide/component/identity.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentTrend(): Response
+    {
+        return $this->render('@Template/styleguide/component/trend.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentBarrows(): Response
+    {
+        return $this->render('@Template/styleguide/component/barrows.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentColumnchart(): Response
+    {
+        return $this->render('@Template/styleguide/component/columnchart.html.twig');
     }
 
     /**

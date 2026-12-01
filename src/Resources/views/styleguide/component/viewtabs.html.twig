@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}View tabs{% endblock %}
+{% block page_summary %}Large tabs between the views of a page.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('viewtabs/plain', {
+        title: 'Default accent',
+        description: '<code>.view-tab</code> in a <code>.view-tabs</code> nav; <code>.is-active</code> or <code>aria-current</code> marks the current tab. Blue is the default accent.',
+    }) }}
+    {{ styleguide_demo('viewtabs/accents', {
+        title: 'Accents, icons and counts',
+        description: '<code>.view-tab-&lt;blue|orange|purple|teal|red&gt;</code> sets the accent, <code>.view-tab-count</code> shows a count. On a phone <code>.view-tab-short</code> replaces <code>.view-tab-long</code> and the icons and counts are hidden.',
+    }) }}
+    {{ styleguide_demo('viewtabs/active', {
+        title: 'Every tab active',
+        description: 'Each accent as the active tab: the underline and the count take its color.',
+    }) }}
+{% endblock %}

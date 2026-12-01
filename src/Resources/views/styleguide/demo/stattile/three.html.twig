@@ -1,0 +1,9 @@
+<div class="stat-tiles stat-tiles-3">
+    {% for tile in tiles|slice(0, 3) %}
+        <div class="stat-tile stat-tile-accent-{{ tile.accent }}">
+            <span class="stat-tile-label">{{ tile.label }}</span>
+            <span class="stat-tile-value">{{ tile.value }}</span>
+            <span class="stat-tile-note">{{ tile.note }}</span>
+        </div>
+    {% endfor %}
+</div>

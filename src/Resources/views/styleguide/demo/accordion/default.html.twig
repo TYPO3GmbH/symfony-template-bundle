@@ -1,0 +1,14 @@
+<div class="accordion" id="accordionBasic">
+    {% for item in items %}
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="accordionBasic-heading-{{ loop.index }}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordionBasic-collapse-{{ loop.index }}" aria-expanded="false" aria-controls="accordionBasic-collapse-{{ loop.index }}">
+                    {{ item.title }}
+                </button>
+            </h2>
+            <div id="accordionBasic-collapse-{{ loop.index }}" class="accordion-collapse collapse" aria-labelledby="accordionBasic-heading-{{ loop.index }}" data-bs-parent="#accordionBasic">
+                <div class="accordion-body">{{ item.content }}</div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,85 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Status{% endblock %}
+{% block page_summary %}What is done in the styleguide and what is still open. The checks come from the pages themselves, the open work is kept in <code>T3G\Bundle\TemplateBundle\Styleguide\Status::OPEN</code>.{% endblock %}
+
+{% block content %}
+    {% set all = pages|reduce((carry, list) => carry|merge(list), []) %}
+    {% set done = all|filter(page => page.demos and page.provider) %}
+    <div class="stat-tiles mb-5">
+        <div class="stat-tile">
+            <span class="stat-tile-label">Pages</span>
+            <span class="stat-tile-value">{{ all|length }}</span>
+            <span class="stat-tile-note">{{ all|filter(page => page.entry.isNew)|length }} new in {{ styleguide_current_version() }}</span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">With demos and data</span>
+            <span class="stat-tile-value stat-tile-accent-success">{{ done|length }}</span>
+            <span class="meter text-success" role="img" aria-label="{{ (done|length / max(all|length, 1) * 100)|round }} percent"><span style="width: {{ (done|length / max(all|length, 1) * 100)|round }}%"></span></span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Still in the old form</span>
+            <span class="stat-tile-value stat-tile-accent-warning">{{ all|length - done|length }}</span>
+            <span class="stat-tile-note">Without styleguide_demo() or data provider</span>
+        </div>
+        <div class="stat-tile">
+            <span class="stat-tile-label">Open work</span>
+            <span class="stat-tile-value stat-tile-accent-danger">{{ open|length }}</span>
+            <span class="stat-tile-note">See below</span>
+        </div>
+    </div>
+
+    <h2 class="section-title mb-3">Open work</h2>
+    <ul class="row-list mb-5">
+        {% for item in open %}
+            <li>
+                <div class="row-list-item">
+                    <span class="row-list-main">
+                        <span class="row-list-title" style="white-space: normal">{{ item.title }}</span>
+                        {% if item.note is defined %}<span class="row-list-meta">{{ item.note }}</span>{% endif %}
+                    </span>
+                    <span class="row-list-aside"><span class="tag-label">{{ item.area }}</span></span>
+                </div>
+            </li>
+        {% else %}
+            <li><div class="empty-state empty-state-plain"><p>{{ icon('actions-check') }} Nothing open</p></div></li>
+        {% endfor %}
+    </ul>
+
+    <h2 class="section-title mb-3">Pages</h2>
+    {% for group, list in pages %}
+        <div class="count-table-frame mb-4">
+            <table class="count-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ group }}</th>
+                        <th scope="col" class="is-count">Since</th>
+                        <th scope="col" class="is-count">Demos</th>
+                        <th scope="col" class="is-count">Data provider</th>
+                        <th scope="col" class="is-count">State</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for page in list %}
+                        <tr>
+                            <th scope="row"><a href="{{ path(page.entry.route, page.entry.parameters) }}">{{ page.entry.label }}</a></th>
+                            <td class="is-count">{% if page.entry.since %}<span class="status-pill is-plain {{ page.entry.isNew ? 'status-pill-success' : 'status-pill-neutral' }}">{{ page.entry.since }}</span>{% else %}<span class="count-table-none">–</span>{% endif %}</td>
+                            <td class="is-count"><span class="styleguide-check {{ page.demos ? 'is-yes' : 'is-no' }}" title="{{ page.demos ? 'Uses styleguide_demo()' : 'Old form' }}">{{ page.demos ? '✓' : '–' }}</span></td>
+                            <td class="is-count"><span class="styleguide-check {{ page.provider ? 'is-yes' : 'is-no' }}" title="{{ page.provider ? 'Has a data provider' : 'No data provider' }}">{{ page.provider ? '✓' : '–' }}</span></td>
+                            <td class="is-count">
+                                {% if not page.template %}
+                                    <span class="status-pill status-pill-danger">Missing</span>
+                                {% elseif page.demos and page.provider %}
+                                    <span class="status-pill status-pill-success">Done</span>
+                                {% elseif page.demos or page.provider %}
+                                    <span class="status-pill status-pill-warning">In progress</span>
+                                {% else %}
+                                    <span class="status-pill status-pill-neutral">Open</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endfor %}
+{% endblock %}

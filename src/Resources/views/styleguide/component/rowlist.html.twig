@@ -1,0 +1,43 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Row list{% endblock %}
+{% block page_summary %}A framed list of rows with a toolbar above and the pages below it.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('rowlist/basic', {
+        title: 'Rows',
+        description: 'A <code>.row-list</code> of <code>.row-list-item</code>: <code>.row-list-main</code> with <code>.row-list-title</code> and <code>.row-list-meta</code>, <code>.row-list-aside</code> on the right. An <code>&lt;a&gt;</code> makes the row a link.',
+    }) }}
+    {{ styleguide_demo('rowlist/toolbar', {
+        title: 'Toolbar with count and sort',
+        description: '<code>.list-toolbar</code> holds the count (<code>.pagination-count</code>) and <code>.list-sort</code> with its label and select.',
+    }) }}
+    {{ styleguide_demo('rowlist/search', {
+        title: 'Toolbar with search',
+        description: '<code>.list-search</code> is a small search field in the toolbar, as high as the sort field.',
+    }) }}
+    {{ styleguide_demo('rowlist/pagination', {
+        title: 'Pagination section',
+        description: '<code>.pagination-section</code> with the count and the pages. <code>.page-gap</code> and <code>.page-edge</code> are hidden on a phone.',
+    }) }}
+    {{ styleguide_demo('rowlist/panel', {
+        title: 'Panel',
+        description: '<code>.row-list-panel</code> sets the list on its own on a page, with round corners and a shadow.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('rowlist/issues', {
+        title: 'Detailed rows: issues',
+        description: '<code>.row-list-item-detailed</code> gives the subject the whole width and puts a fixed <code>.row-list-column</code> on the right. <code>.row-list-teaser</code> shows two lines of the description, <code>.row-list-note</code> says why the row is in the list, <code>.row-list-id</code> shows the icon and number in the accent of <code>.row-accent-orange</code>.',
+    }) }}
+    {{ styleguide_demo('rowlist/changes', {
+        title: 'Detailed rows: reviews',
+        description: 'The same with <code>.row-accent-blue</code>: the right column holds the size and the votes, <code>.is-fixed</code> keeps the votes equally wide.',
+    }) }}
+    {{ styleguide_demo('rowlist/compact', {
+        title: 'Compact rows',
+        description: '<code>.is-compact</code> for narrow cards: the meta line never wraps, its parts are cut.',
+    }) }}
+    {{ styleguide_demo('rowlist/kind', {
+        title: 'Kind and accent',
+        description: '<code>.row-list-kind</code> names the kind of a row in the color of <code>.row-accent-&lt;blue|orange|purple|teal|red&gt;</code>.',
+    }) }}
+{% endblock %}

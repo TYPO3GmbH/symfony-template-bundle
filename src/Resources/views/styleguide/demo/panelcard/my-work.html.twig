@@ -1,0 +1,27 @@
+<section class="panel-card panel-card-orange" aria-labelledby="panelcard-mywork">
+    <header class="panel-card-head">
+        <h3 class="panel-card-title" id="panelcard-mywork">My issues <span class="panel-card-count">{{ issues|length }}</span></h3>
+        <a class="panel-card-action" href="#">Open in Forge</a>
+    </header>
+    <div class="panel-card-body">
+        <ul class="row-list">
+            {% for issue in issues %}
+                <li>
+                    <a class="row-list-item row-list-item-detailed" href="#">
+                        <span class="row-list-main">
+                            <span class="row-list-title">{{ issue.title }}</span>
+                            <span class="row-list-meta">
+                                <span class="row-list-id row-accent-orange">{{ icon('actions-bug') }}#{{ issue.id }}</span>
+                                <span class="status-pill status-pill-{{ issue.status.tone }}">{{ issue.status.label }}</span>
+                            </span>
+                        </span>
+                        <span class="row-list-column">
+                            <span class="user"><span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span><span class="user-name">{{ issue.user }}</span></span>
+                            <span>{{ issue.time }}</span>
+                        </span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

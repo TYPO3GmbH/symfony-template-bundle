@@ -1,0 +1,7 @@
+<div class="chips">
+    {% for state in states %}
+        <a class="chip{{ state.active ? ' is-active' }}{{ state.closed ? ' is-closed' }}" href="#"{% if state.active %} aria-pressed="true"{% endif %}>
+            {{ state.label }} <span class="chip-count">{{ state.count }}</span>
+        </a>
+    {% endfor %}
+</div>

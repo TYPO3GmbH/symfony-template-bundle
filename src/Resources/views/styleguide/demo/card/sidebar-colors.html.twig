@@ -1,0 +1,11 @@
+{% for color in ['primary', 'success', 'warning', 'danger'] %}
+    <div class="card card-hassidebar">
+        <div class="card-sidebar card-sidebar-{{ color }}">
+            <span>{{ color }}</span>
+        </div>
+        <div class="card-body">
+            <h3 class="card-title">{{ cards[0].title }}</h3>
+            <p>{{ cards[0].text }}</p>
+        </div>
+    </div>
+{% endfor %}

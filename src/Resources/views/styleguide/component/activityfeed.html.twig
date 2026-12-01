@@ -1,0 +1,20 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Activity feed{% endblock %}
+{% block page_summary %}A stream of events grouped by day: one line per event with who did what, the title and the time.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('activityfeed/events', {
+        title: 'Events by day',
+        description: '<code>.activity-days</code> holds an <code>.activity-day</code> per day with an <code>.activity-day-title</code> and a card of <code>.activity-events</code>. An <code>.activity-event</code> has an <code>-icon</code>, <code>-what</code> (with <code>-who</code>), <code>-title</code> (with a <code>.tag-label</code>), <code>-meta</code> and <code>-time</code>. The icon takes the color of the channel with <code>.is-issue</code> or <code>.is-change</code>. On a phone an event takes two lines.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('activityfeed/states', {
+        title: 'States',
+        description: '<code>.is-new</code> tints an event the list just got, <code>.is-unseen</code> marks one since the last visit with a blue edge, <code>.is-bot</code> mutes an event of an automation.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('activityfeed/rows', {
+        title: 'Rows in a card',
+        description: '<code>.activity-row</code> is a roomier line for a short list in a card: <code>.activity-row-avatar</code>, <code>.activity-row-main</code> with <code>-head</code> and <code>-title</code>, and <code>.activity-row-side</code> with a time and an <code>.activity-row-note</code>.',
+    }) }}
+{% endblock %}

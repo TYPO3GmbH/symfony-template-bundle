@@ -1,0 +1,15 @@
+<div class="column-chart-frame">
+    <span class="column-chart-max" aria-hidden="true">{{ median.top }}</span>
+    <span class="column-chart-median-key">Median {{ median.value }} per day</span>
+    <div class="column-chart">
+        <span class="column-chart-median" style="--median: {{ median.share }}"></span>
+        {% for bar in median.bars %}
+            <a class="column-chart-bar{{ bar.soFar ? ' is-so-far' }}" href="#" tabindex="-1" title="{{ bar.title }}">
+                <span class="column-chart-stack" style="height: {{ bar.height }}%">
+                    <span></span>
+                </span>
+                {% if bar.tick %}<span class="column-chart-tick">{{ bar.tick }}</span>{% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</div>

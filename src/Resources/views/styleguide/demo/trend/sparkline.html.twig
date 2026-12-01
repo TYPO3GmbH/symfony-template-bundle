@@ -1,0 +1,9 @@
+<div style="max-width: 20rem">
+    {% for series in sparklines %}
+        <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" style="--sparkline-color: {{ series.color }}">
+            <polygon points="{{ series.area }}"></polygon>
+            <polyline points="{{ series.line }}"></polyline>
+            {% if series.soFar %}<polyline class="is-so-far" points="{{ series.soFar }}"></polyline>{% endif %}
+        </svg>
+    {% endfor %}
+</div>

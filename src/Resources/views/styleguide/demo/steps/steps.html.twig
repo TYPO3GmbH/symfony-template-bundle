@@ -1,0 +1,7 @@
+<ol class="steps">
+    {% for step in steps %}
+        <li class="step{{ step.state ? ' is-' ~ step.state }}"{% if step.state == 'current' %} aria-current="step"{% endif %}>
+            <span class="step-number">{% if step.state == 'done' %}{{ icon('actions-check') }}{% else %}{{ loop.index }}{% endif %}</span>{{ step.label }}
+        </li>
+    {% endfor %}
+</ol>

@@ -1,0 +1,5 @@
+{% for color in colors %}
+    {% frame with { color: color, id: 'frame-' ~ color, title: color|capitalize } %}
+        <p>The title is a permalink, because the frame has an <code>id</code>.</p>
+    {% endframe %}
+{% endfor %}

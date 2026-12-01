@@ -1,0 +1,15 @@
+<div class="dashboard-item">
+    <div class="dashboard-item-row dashboard-item-row-bordered">
+        {% for column in columns %}
+            <div class="dashboard-item-col dashboard-item-col-w12 {{ column.width }}">
+                <h3 class="dashboard-item-title">
+                    {{ icon(column.icon) }}
+                    {{ column.title }}
+                </h3>
+                <div class="dashboard-item-body">
+                    <p>{{ column.text }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

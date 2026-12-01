@@ -1,0 +1,14 @@
+<div class="card-grid" data-grid-columns="3">
+    {% for step in steps %}
+        <div class="info-card">
+            {% if step.number is defined %}
+                <span class="info-card-tile is-number" aria-hidden="true">{{ step.number }}</span>
+            {% else %}
+                <span class="info-card-tile" aria-hidden="true">{{ icon(step.icon) }}</span>
+            {% endif %}
+            <h3 class="info-card-title">{{ step.title }}</h3>
+            <p class="info-card-text">{{ step.text }}</p>
+            <a class="info-card-link" href="#">{{ step.link }} {{ icon('actions-arrow-right') }}</a>
+        </div>
+    {% endfor %}
+</div>

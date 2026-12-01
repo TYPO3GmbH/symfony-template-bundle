@@ -1,0 +1,13 @@
+<dialog class="confirm-dialog" open style="position: relative; inset: auto; margin: 0;" aria-labelledby="confirm-dialog-static-title">
+    <form method="dialog" class="confirm-dialog-form">
+        <span class="confirm-dialog-tile" aria-hidden="true">{{ icon('actions-delete') }}</span>
+        <div>
+            <h2 class="confirm-dialog-title" id="confirm-dialog-static-title">{{ confirm.title }}</h2>
+            <p class="confirm-dialog-text">{{ confirm.text }}</p>
+        </div>
+        <div class="confirm-dialog-buttons">
+            <button type="submit" value="cancel" class="btn btn-default">Cancel</button>
+            <button type="submit" value="confirm" class="btn btn-danger">Delete</button>
+        </div>
+    </form>
+</dialog>

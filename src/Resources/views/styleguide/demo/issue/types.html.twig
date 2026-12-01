@@ -1,0 +1,38 @@
+{% for color in colors %}
+    <div class="issue issue-card">
+        <div class="issue-type issue-type-{{ color }}">
+            <span class="issue-type-title">{{ color|upper }}</span>
+        </div>
+        <div class="issue-content">
+            <div class="issue-status">
+                <span class="badge bg-danger">NEW</span>
+                <span class="badge bg-light text-dark">Form Framework</span>
+            </div>
+            <h4 class="issue-headline">
+                <a href="#">
+                    <span class="issue-id">#105432</span>
+                    <span class="issue-title">Form Framework: Finisher options are lost when duplicating a form</span>
+                </a>
+            </h4>
+        </div>
+        <div class="issue-data">
+            <div class="issue-data-item">
+                <span class="issue-data-item-label">Assigned to</span>
+                <span class="issue-data-item-value">Lukas Berger</span>
+            </div>
+        </div>
+        <div class="issue-meta">
+            <div class="issue-meta-group">
+                <div class="issue-meta-item issue-meta-author">
+                    <span class="issue-meta-item-avatar">
+                        <img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" height="36" width="36" alt="">
+                    </span>
+                    <span class="issue-meta-item-body">
+                        <span class="issue-meta-item-label">Author</span>
+                        <span class="issue-meta-item-value">Jane Doe</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endfor %}

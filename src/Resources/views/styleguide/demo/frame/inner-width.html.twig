@@ -1,0 +1,5 @@
+{% for width in innerWidths %}
+    {% frame with { color: 'lighter', innerWidth: width, title: 'Inner width ' ~ width } %}
+        <p>Content of the community news in a {{ width }} container.</p>
+    {% endframe %}
+{% endfor %}

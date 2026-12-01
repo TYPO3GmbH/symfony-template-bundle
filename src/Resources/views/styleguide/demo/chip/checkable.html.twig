@@ -1,0 +1,24 @@
+<form class="d-flex flex-column gap-3">
+    <fieldset>
+        <legend class="fs-6 fw-bold">Versions</legend>
+        <div class="chips">
+            {% for version in versions %}
+                <label class="chip">
+                    <input type="checkbox" name="versions[]" value="{{ version.value }}"{{ version.checked ? ' checked' }}>
+                    {{ version.value }}
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend class="fs-6 fw-bold">Category</legend>
+        <div class="chips">
+            {% for category in categories %}
+                <label class="chip">
+                    <input type="radio" name="category" value="{{ category.value }}"{{ category.checked ? ' checked' }}>
+                    {{ category.label }}
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+</form>

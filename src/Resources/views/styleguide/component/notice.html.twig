@@ -1,0 +1,33 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Notice{% endblock %}
+{% block page_summary %}Messages that stay in the page, in the tones danger, warning, info and purple, with a help hint.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('notice/tones', {
+        title: 'Tones',
+        description: '<code>.notice</code> with <code>.notice-danger</code>, <code>-warning</code>, <code>-info</code> or <code>-purple</code>, an <code>.notice-icon</code> and a <code>.notice-body</code>.',
+    }) }}
+    {{ styleguide_demo('notice/list', {
+        title: 'With a list',
+        description: '<code>.notice-list</code>: the thing on the left, its details beside it.',
+    }) }}
+    {{ styleguide_demo('notice/action', {
+        title: 'With an action',
+        description: '<code>.notice-action</code> sits at the end.',
+    }) }}
+    {{ styleguide_demo('notice/inline', {
+        title: 'Inline',
+        description: '<code>.is-inline</code>: a tinted box for messages inside a row or card, with a plain list.',
+    }) }}
+    {{ styleguide_demo('notice/compact', {
+        title: 'Compact',
+        description: '<code>.is-compact</code> is one slim line, for example in a card.',
+    }) }}
+    {{ styleguide_demo('notice/hint', {
+        title: 'Help hint',
+        description: '<code>details.help-hint</code> folds a longer explanation below a status.',
+    }) }}
+    {{ styleguide_demo('notice/context', {
+        title: 'In context',
+        description: 'A notice with a list and a help hint.',
+    }) }}{% endblock %}

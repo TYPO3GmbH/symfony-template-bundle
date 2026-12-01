@@ -1,0 +1,39 @@
+<ul class="row-list">
+    {% for issue in issues %}
+        <li>
+            <a class="row-list-item row-list-item-detailed row-accent-orange" href="#">
+                <span class="row-list-main">
+                    <span class="row-list-title">
+                        <span class="row-list-id">{{ icon('actions-list') }}#{{ issue.id }}</span>
+                        {{ issue.subject }}
+                    </span>
+                    <span class="row-list-teaser">{{ issue.teaser }}</span>
+                    <span class="row-list-meta">
+                        <span class="tag-label tag-label-{{ issue.tracker.tone }}">{{ issue.tracker.label }}</span>
+                        <span class="status-pill status-pill-{{ issue.status.tone }}">{{ issue.status.label }}</span>
+                        <span class="user">
+                            <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span>
+                            <span class="user-name">{{ issue.author }}</span>
+                        </span>
+                        <span>{{ issue.category }}</span>
+                        <span>v{{ issue.version }}</span>
+                        <span>&rarr; {{ issue.target }}</span>
+                        <span class="status-pill status-pill-{{ issue.activity.tone }} is-plain">{{ issue.activity.label }}</span>
+                    </span>
+                    <span class="row-list-note">{{ issue.note }}</span>
+                </span>
+                <span class="row-list-column">
+                    <time>{{ issue.updated }}</time>
+                    {% if issue.assignee %}
+                        <span class="user">
+                            <span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span>
+                            <span class="user-name">{{ issue.assignee }}</span>
+                        </span>
+                    {% else %}
+                        <span>Unassigned</span>
+                    {% endif %}
+                </span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

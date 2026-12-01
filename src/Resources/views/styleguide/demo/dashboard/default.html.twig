@@ -1,0 +1,13 @@
+<div class="dashboard">
+    {% for card in cards %}
+        <div class="dashboard-item dashboard-span-base-12 {{ loop.index <= 3 ? 'dashboard-span-sm-4' : 'dashboard-span-sm-6' }}">
+            <h3 class="dashboard-item-title">
+                {{ icon(card.icon) }}
+                {{ card.title }}
+            </h3>
+            <div class="dashboard-item-body">
+                <p>{{ card.text }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>

@@ -1,193 +1,26 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}DataTable{% endblock %}
+{% block page_summary %}Responsive tables with sortable headers, row actions and severity highlighting.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>DataTable</h2>
-        {% example with { language: 'html' } %}
-<div class="card">
-    <div class="datatable">
-        <table class="datatable-table">
-            <thead>
-                <tr>
-                    <th colspan="3">
-                        Title
-                        <a class="datatable-sorting sortable" href="#" title="sort by Title in ascending order">
-                            <span class="datatable-sorting-icon"></span>
-                            <span class="datatable-sorting-label datatable-visually-hidden">sort by Title in ascending order</span>
-                        </a>
-                    </th>
-                    <th>
-                        Column
-                        <a class="datatable-sorting asc" href="#" title="sort by Title in descending order">
-                            <span class="datatable-sorting-icon"></span>
-                            <span class="datatable-sorting-label datatable-visually-hidden">sort by Title in descending  order</span>
-                        </a>
-                    </th>
-                    <th></th>
-                    <th>
-                        Actions
-                        <a class="datatable-sorting desc" href="#" title="sort by Actions in ascending order">
-                            <span class="datatable-sorting-icon"></span>
-                            <span class="datatable-sorting-label datatable-visually-hidden">sort by Title in ascending order</span>
-                        </a>
-                    </th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th data-type="icon">
-                        <a href="#" class="datatable-link-highlight">{{ icon('actions-brand-typo3') }}</a>
-                    </th>
-                    <th data-type="title">
-                        <a title="View" href="#">Lorem ipsum sit amet.</a>
-                    </th>
-                    <th data-type="badge">
-                        <span class="badge badge-success">Badge</span>
-                    </th>
-                    <td>Proin massa risus commodo.</td>
-                    <td data-type="fill"></td>
-                    <td data-type="actions" data-label="Actions">
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-label">View</span>
-                        </a>
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
-                            <span class="datatable-action-label">View</span>
-                        </a>
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
-                            <span class="datatable-action-label datatable-visually-hidden">View</span>
-                        </a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Severity</h2>
-        {% example with { language: 'html' } %}
-<div class="card">
-    <div class="datatable">
-        <table class="datatable-table">
-            <thead>
-                <tr>
-                    <th colspan="3">Title</th>
-                    <th>Column</th>
-                    <th></th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for color in colors %}
-                <tr class="datatable-severity-{{ color }}">
-                    <th data-type="icon">
-                        <a href="#" class="datatable-link-highlight">{{ icon('actions-brand-typo3') }}</a>
-                    </th>
-                    <th data-type="title">
-                        <a title="View" href="#">Lorem ipsum</a>
-                    </th>
-                    <th data-type="badge">
-                        <span class="badge badge-success">Badge</span>
-                    </th>
-                    <td>.datatable-severity-{{ color }}</td>
-                    <td data-type="fill"></td>
-                    <td data-type="actions" data-label="Actions">
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-label">View</span>
-                        </a>
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
-                            <span class="datatable-action-label">View</span>
-                        </a>
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
-                            <span class="datatable-action-label datatable-visually-hidden">View</span>
-                        </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Wide DataTable</h2>
-        <p>Only the table scrolls horizontally, the page does not.</p>
-        {% example with { language: 'html' } %}
-<div class="card">
-    <div class="datatable">
-        <table class="datatable-table">
-            <thead>
-                <tr>
-                    {% for column in 1..12 %}
-                    <th>Column {{ column }}</th>
-                    {% endfor %}
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for row in 1..3 %}
-                <tr>
-                    {% for column in 1..12 %}
-                    <td>Lorem ipsum dolor</td>
-                    {% endfor %}
-                    <td data-type="actions" data-label="Actions">
-                        <a class="datatable-action" title="View" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-eye') }}</span>
-                            <span class="datatable-action-label datatable-visually-hidden">View</span>
-                        </a>
-                        <a class="datatable-action" title="Delete" href="#">
-                            <span class="datatable-action-icon">{{ icon('actions-delete') }}</span>
-                            <span class="datatable-action-label datatable-visually-hidden">Delete</span>
-                        </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
-    {% frame %}
-        <h2>Dropdown in a DataTable</h2>
-        <p>The menu opens fully outside the table. Fixed positioning keeps the scrolling table from clipping it.</p>
-        {% example with { language: 'html' } %}
-<div class="card">
-    <div class="datatable">
-        <table class="datatable-table">
-            <tbody>
-                <tr>
-                    <th data-type="title">Lorem ipsum sit amet.</th>
-                    <td data-type="fill"></td>
-                    <td data-type="actions" data-label="Actions">
-                        <div class="dropdown">
-                            <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false">
-                                Visibility
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Public</a></li>
-                                <li><a class="dropdown-item" href="#">Logged-in users</a></li>
-                                <li><a class="dropdown-item" href="#">Private</a></li>
-                            </ul>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</div>
-        {% endexample %}
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('datatable/default', {
+        title: 'DataTable',
+        description: '<code>.datatable</code> wraps <code>.datatable-table</code>. Column types are set with <code>data-type</code> (<code>icon</code>, <code>title</code>, <code>badge</code>, <code>fill</code>, <code>number</code>, <code>actions</code>); sorting links use <code>.datatable-sorting</code> with <code>.sortable</code>, <code>.asc</code> or <code>.desc</code>.',
+    }) }}
+    {{ styleguide_demo('datatable/severity', {
+        title: 'Severity',
+        description: '<code>.datatable-severity-&lt;color&gt;</code> on a row highlights it.',
+    }) }}
+    {{ styleguide_demo('datatable/compact', {
+        title: 'Compact with caption',
+        description: '<code>.datatable-table-compact</code> reduces the font size, <code>.datatable-caption</code> styles the table caption and <code>.datatable-text</code> sets inline text in a cell.',
+    }) }}
+    {{ styleguide_demo('datatable/wide', {
+        title: 'Wide DataTable',
+        description: 'Only the table scrolls horizontally, the page does not.',
+    }) }}
+    {{ styleguide_demo('datatable/dropdown', {
+        title: 'Dropdown in a DataTable',
+        description: 'The menu opens fully outside the table. Fixed positioning (<code>data-bs-popper-config</code>) keeps the scrolling table from clipping it.',
+    }) }}
 {% endblock %}

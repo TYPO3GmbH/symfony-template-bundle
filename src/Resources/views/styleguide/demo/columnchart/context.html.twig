@@ -1,0 +1,47 @@
+<section class="info-card">
+    <header class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+        <h3 class="info-card-title">Activity over time</h3>
+        <div class="d-flex gap-2">
+            <span class="toggle-group">
+                <button type="button" class="toggle-item is-active">Day</button>
+                <button type="button" class="toggle-item">Week</button>
+            </span>
+            <details class="details-menu details-menu-end">
+                <summary class="details-menu-button">
+                    <span>Last 30 days</span>
+                    {{ icon('actions-chevron-down') }}
+                </summary>
+                <div class="details-menu-panel" role="group" aria-label="Time window">
+                    <a class="details-menu-item is-active" href="#">Last 30 days</a>
+                    <a class="details-menu-item" href="#">Last 12 weeks</a>
+                </div>
+            </details>
+        </div>
+    </header>
+    <ul class="chart-legend mt-2">
+        {% for series in stacked.series %}
+            <li>
+                <button type="button" class="chart-legend-toggle{{ series.off ? ' is-off' }}" style="--swatch: {{ series.color }}">
+                    <span class="chart-legend-swatch"></span>{{ series.label }}
+                </button>
+            </li>
+        {% endfor %}
+    </ul>
+    <div class="column-chart-frame">
+        <span class="column-chart-max" aria-hidden="true">{{ stacked.top }}</span>
+        <span class="column-chart-median-key">Median {{ stacked.median }} per day</span>
+        <div class="column-chart">
+            <span class="column-chart-median" style="--median: {{ stacked.medianShare }}"></span>
+            {% for bar in stacked.bars %}
+                <a class="column-chart-bar{{ bar.soFar ? ' is-so-far' }}" href="#" tabindex="-1" title="{{ bar.title }}">
+                    <span class="column-chart-stack" style="height: {{ bar.height }}%">
+                        {% for part in bar.parts %}
+                            <span style="flex-grow: {{ part.count }}; --segment-color: {{ part.color }}"></span>
+                        {% endfor %}
+                    </span>
+                    {% if bar.tick %}<span class="column-chart-tick">{{ bar.tick }}</span>{% endif %}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

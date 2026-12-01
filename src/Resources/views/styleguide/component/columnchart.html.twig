@@ -1,0 +1,27 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Column chart{% endblock %}
+{% block page_summary %}Columns over time, one per day, hour or week, with stacked series, a median line and a legend.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('columnchart/single', {
+        title: 'One series',
+        description: '<code>.column-chart-frame</code> holds <code>.column-chart-max</code> (the highest value) and the <code>.column-chart</code>. Each <code>.column-chart-bar</code> has a <code>.column-chart-stack</code> whose height is its share of the highest column and, on some bars, a <code>.column-chart-tick</code>. The title attribute names the value.',
+    }) }}
+    {{ styleguide_demo('columnchart/stacked', {
+        title: 'Stacked series with a legend',
+        description: 'The children of <code>.column-chart-stack</code> grow by their value and take their color from <code>--segment-color</code>. <code>.chart-legend</code> with <code>.chart-legend-swatch</code> (<code>--swatch</code>) names the series.',
+    }) }}
+    {{ styleguide_demo('columnchart/median', {
+        title: 'Median and a column not over yet',
+        description: '<code>.column-chart-median</code> draws a dashed line at the height set in <code>--median</code> (0 to 1), <code>.column-chart-median-key</code> names it. <code>.is-so-far</code> fades the last column of a window that ends now.',
+    }) }}
+    {{ styleguide_demo('columnchart/legend', {
+        title: 'Legend that switches series',
+        description: '<code>button.chart-legend-toggle</code> in the legend; <code>.is-off</code> makes the swatch hollow. The switching itself needs JavaScript of the application.',
+    }) }}
+    {{ styleguide_demo('columnchart/context', {
+        title: 'In context: a chart card',
+        description: 'An info card with a toggle for the interval, a details menu for the time window, the legend and the chart.',
+        plain: true,
+    }) }}
+{% endblock %}

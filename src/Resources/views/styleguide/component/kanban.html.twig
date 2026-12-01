@@ -1,0 +1,21 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Kanban board{% endblock %}
+{% block page_summary %}Columns of cards side by side, for example the issues of a sprint by status.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('kanban/board', {
+        title: 'Board',
+        description: '<code>.kanban</code> holds a <code>.kanban-column</code> per state: its <code>.kanban-column-title</code> with a <code>.kanban-column-count</code> and a <code>ul.kanban-cards</code> of <code>.kanban-card</code>. A card has a <code>.kanban-card-head</code>, a <code>.kanban-card-title</code> and a <code>.kanban-card-meta</code> line. Below a laptop the board scrolls sideways.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('kanban/card', {
+        title: 'Card parts',
+        description: 'The <code>.kanban-card-foot</code> carries the assignee and a time; <code>.kanban-card-strip</code> replaces it with the state of a linked change, with <code>.kanban-card-strip-state</code> and <code>.kanban-card-strip-id</code>.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('kanban/empty', {
+        title: 'Empty column',
+        description: '<code>.kanban-column-empty</code> stands in for the cards. <code>.is-stuck</code> on the title marks that it sticks to the top while the cards scroll by; the application sets it.',
+        plain: true,
+    }) }}
+{% endblock %}

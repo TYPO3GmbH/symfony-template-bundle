@@ -1,0 +1,36 @@
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
+
+use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
+use T3G\Bundle\TemplateBundle\ThemeConstants;
+
+final class DatatableDataProvider implements DemoDataProviderInterface
+{
+    public static function getKey(): string
+    {
+        return 'datatable';
+    }
+
+    public function getData(): array
+    {
+        return [
+            'rows' => [
+                ['id' => 105432, 'title' => 'Page tree does not refresh after moving a page', 'category' => 'Backend', 'status' => 'New', 'tone' => 'danger', 'author' => 'Jane Doe'],
+                ['id' => 105218, 'title' => 'Result list ignores language restriction', 'category' => 'Indexed Search', 'status' => 'Accepted', 'tone' => 'success', 'author' => 'Lukas Berger'],
+                ['id' => 104977, 'title' => 'Copying a record loses its workspace state', 'category' => 'DataHandler', 'status' => 'Under Review', 'tone' => 'warning', 'author' => 'Mira Svensson'],
+            ],
+            'severities' => ThemeConstants::getThemeColors(),
+            'wideColumns' => ['ID', 'Title', 'Category', 'Status', 'Author', 'Created', 'Updated', 'Version', 'Assignee', 'Votes', 'Comments', 'Patch sets'],
+            'wideRow' => ['105432', 'Page tree does not refresh', 'Backend', 'New', 'Jane Doe', '2026-10-02', '2026-11-18', '13.4', 'Lukas Berger', '5', '12', '3'],
+            'visibilities' => ['Public', 'Logged-in users', 'Private'],
+        ];
+    }
+}

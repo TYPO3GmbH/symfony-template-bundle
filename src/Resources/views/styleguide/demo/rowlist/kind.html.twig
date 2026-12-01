@@ -1,0 +1,15 @@
+<ul class="row-list">
+    {% for accent in accents %}
+        <li>
+            <a class="row-list-item row-accent-{{ accent.name }}" href="#">
+                <span class="row-list-main">
+                    <span class="row-list-kind">{{ icon(accent.icon) }}{{ accent.kind }}</span>
+                    <span class="row-list-title">
+                        <span class="row-list-id">{{ icon(accent.icon) }}{{ 105430 + loop.index }}</span>
+                        Accent <code>row-accent-{{ accent.name }}</code>
+                    </span>
+                </span>
+            </a>
+        </li>
+    {% endfor %}
+</ul>

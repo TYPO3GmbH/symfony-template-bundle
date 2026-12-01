@@ -1,0 +1,17 @@
+<div class="stat-tiles stat-tiles-3">
+    {% for tile in tiles|slice(0, 3) %}
+        <div class="stat-tile has-sparkline stat-tile-accent-{{ tile.accent }}">
+            <span class="stat-tile-label">{{ tile.label }}</span>
+            <span class="stat-tile-line">
+                <span class="stat-tile-value">{{ tile.value }}</span>
+                <span class="stat-tile-delta is-{{ tile.tone }}">{{ icon(tile.icon) }}{{ tile.delta }}</span>
+            </span>
+            <svg class="sparkline" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true" style="--sparkline-color: {{ tile.sparkline.color }}">
+                <polygon points="{{ tile.sparkline.area }}"></polygon>
+                <polyline points="{{ tile.sparkline.line }}"></polyline>
+                {% if tile.sparkline.soFar %}<polyline class="is-so-far" points="{{ tile.sparkline.soFar }}"></polyline>{% endif %}
+            </svg>
+            
+        </div>
+    {% endfor %}
+</div>

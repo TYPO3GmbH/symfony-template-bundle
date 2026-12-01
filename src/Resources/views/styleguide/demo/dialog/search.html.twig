@@ -1,0 +1,9 @@
+<button type="button" class="btn btn-default" onclick="this.nextElementSibling.showModal()">Open search dialog</button>
+<dialog class="search-dialog" aria-label="Search">
+    <form method="dialog" class="search-dialog-form" role="search">
+        <span class="search-dialog-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" name="query" class="search-dialog-input" placeholder="{{ search.label }}" aria-label="{{ search.label }}" aria-describedby="search-dialog-help" autocomplete="off">
+        <kbd class="search-dialog-hint" title="Closes the search">Esc</kbd>
+    </form>
+    <p class="search-dialog-help" id="search-dialog-help">{{ search.help }}</p>
+</dialog>

@@ -1,0 +1,30 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Heading{% endblock %}
+{% block page_summary %}The heads of a page and of its parts: the page intro, the section heading and the hero.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('heading/intro', {
+        title: 'Page intro',
+        description: '<code>.page-intro</code> with <code>.page-intro-title</code> and a line below it in <code>.page-intro-summary</code>. <code>&lt;strong&gt;</code> in the line is emphasized.',
+    }) }}
+    {{ styleguide_demo('heading/intro-title', {
+        title: 'Page intro without a summary',
+        description: 'The summary is optional.',
+    }) }}
+    {{ styleguide_demo('heading/intro-bar', {
+        title: 'Page intro bar with actions',
+        description: '<code>.page-intro-bar</code> places the intro between the breadcrumb and the first section; <code>.page-intro-actions</code> sit on the right. The layout builds it from the blocks <code>page_title</code>, <code>page_actions</code> and <code>page_summary</code>.',
+    }) }}
+    {{ styleguide_demo('heading/section', {
+        title: 'Section heading',
+        description: '<code>.section-heading</code> with <code>.section-title</code> and <code>.section-lead</code>. <code>.has-action</code> puts a <code>.section-action</code> link on the right.',
+    }) }}
+    {{ styleguide_demo('heading/section-title', {
+        title: 'Section heading, title only',
+        description: 'The lead is optional.',
+    }) }}
+    {{ styleguide_demo('heading/hero', {
+        title: 'Hero',
+        description: 'The larger head of a landing page: <code>.hero-title</code>, <code>.hero-lead</code> and <code>.hero-actions</code> for the buttons.',
+    }) }}
+{% endblock %}

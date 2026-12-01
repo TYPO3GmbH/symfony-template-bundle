@@ -1,0 +1,13 @@
+<div class="dashboard">
+    {% for severity in severities %}
+        <div class="dashboard-item dashboard-item-severity-{{ severity }} dashboard-span-base-6 dashboard-span-md-4">
+            <h3 class="dashboard-item-title">
+                {{ icon('actions-brand-typo3') }}
+                {{ severity|capitalize }}
+            </h3>
+            <div class="dashboard-item-body">
+                <p><code>.dashboard-item-severity-{{ severity }}</code> tints the title icon.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>

@@ -1,0 +1,13 @@
+<div class="card">
+    <div class="card-alerts">
+        {% for color in colors %}
+            <div class="alert alert-{{ color }}" role="alert">
+                The {{ color }} alert shows a message, for example that <a href="#" class="alert-link">issue #105432</a> was updated.
+            </div>
+        {% endfor %}
+    </div>
+    <div class="card-body">
+        <h3 class="card-title">{{ cards[0].title }}</h3>
+        <p>{{ cards[0].text }}</p>
+    </div>
+</div>

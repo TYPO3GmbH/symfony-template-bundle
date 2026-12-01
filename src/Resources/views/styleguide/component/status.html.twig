@@ -1,17 +1,10 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Status{% endblock %}
+{% block page_summary %}Colored badges for the workflow status of a Forge issue.{% endblock %}
 
-{% block body %}
-
-    {% frame %}
-        <h2>Status</h2>
-        <div class="card">
-            <div class="card-body">
-                {% for color in colors %}
-                    <span class="status status-{{ color }}">{{ color|upper }}</span>
-                {% endfor %}
-            </div>
-        </div>
-    {% endframe %}
-
+{% block content %}
+    {{ styleguide_demo('status/badges', {
+        title: 'Status badges',
+        description: '<code>.status.status-&lt;status&gt;</code> extends <code>.badge</code>.',
+    }) }}
 {% endblock %}

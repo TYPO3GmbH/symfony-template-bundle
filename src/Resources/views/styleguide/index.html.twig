@@ -1,9 +1,46 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Styleguide{% endblock %}
+{% block page_summary %}The components of the template bundle, each with demos, their Twig source, the HTML and the data, and whole example pages built from them.{% endblock %}
 
-{% block body %}
+{% block content %}
+    {% set groups = styleguide_navigation() %}
+    {% set new = groups|reduce((carry, entries) => carry|merge(entries), [])|filter(entry => entry.isNew) %}
+    {% if new is not empty %}
+        <section class="mb-5">
+            <header class="section-heading has-action">
+                <div>
+                    <h2 class="section-title">New in {{ styleguide_current_version() }}</h2>
+                    <p class="section-lead">{{ new|length }} pages come with the upcoming release.</p>
+                </div>
+                <a class="section-action" href="{{ path('_template_styleguide_status') }}">Status {{ icon('actions-arrow-right') }}</a>
+            </header>
+            <div class="chips">
+                {% for entry in new %}
+                    <a class="chip" href="{{ path(entry.route, entry.parameters) }}">{{ entry.label }}</a>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
 
-    {% frame %}
-    {% endframe %}
-
+    {% for group, entries in groups %}
+        {% if entries is not empty %}
+            <section class="mb-5">
+                <h2 class="section-title mb-3">{{ group }}</h2>
+                <div class="link-tiles">
+                    {% for entry in entries %}
+                        <a class="link-tile" href="{{ path(entry.route, entry.parameters) }}">
+                            <span class="link-tile-body">
+                                <span class="link-tile-title">{{ entry.label }}</span>
+                                <span class="link-tile-text">
+                                    {%- if entry.isNew %}<span class="status-pill status-pill-success is-plain">New in {{ entry.since }}</span>
+                                    {%- elseif entry.since %}Since {{ entry.since }}
+                                    {%- else %}{{ entry.isExample ? 'Example page' : 'Component' }}{% endif -%}
+                                </span>
+                            </span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endfor %}
 {% endblock %}

@@ -1,0 +1,32 @@
+<div class="count-table-frame">
+    <table class="count-table">
+        <thead>
+            <tr>
+                <th scope="col">Category</th>
+                {% for tracker in trackers %}<th scope="col" class="is-count">{{ tracker }}</th>{% endfor %}
+                <th scope="col" class="is-count is-total">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr{{ category.muted ? ' class="is-muted"' }}>
+                    <th scope="row"><a href="#">{{ category.name }}</a></th>
+                    {% for count in category.counts %}
+                        <td class="is-count">{% if count %}<a href="#">{{ count }}</a>{% else %}<span class="count-table-none">&ndash;</span>{% endif %}</td>
+                    {% endfor %}
+                    <td class="is-count is-total">{{ category.counts|reduce((sum, count) => sum + count, 0) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <th scope="row">Total</th>
+                {% for tracker in trackers %}
+                    {% set column = loop.index0 %}
+                    <td class="is-count">{{ categories|reduce((sum, category) => sum + category.counts[column], 0) }}</td>
+                {% endfor %}
+                <td class="is-count is-total">{{ categories|reduce((sum, category) => sum + category.counts|reduce((s, c) => s + c, 0), 0) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
