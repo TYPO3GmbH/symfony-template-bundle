@@ -272,21 +272,23 @@ $btn-hover-shadow:
     0 2px 3px rgba(0, 0, 0, .1);
 
 // Fields take the size of the body text, 16px, and stay as high as the
-// buttons beside them: the padding takes the difference of the line.
+// buttons beside them: the padding takes the difference of the line and
+// of the border, which is 1px where a button has 2px.
 $input-font-size: $font-size-base;
-$input-padding-y: $input-btn-padding-y + ($input-btn-font-size - $input-font-size) * $input-btn-line-height * .5;
+$input-border-width: .0625rem;
+$input-border-gain: $input-btn-border-width - $input-border-width;
+$input-padding-y: $input-btn-padding-y + $input-border-gain + ($input-btn-font-size - $input-font-size) * $input-btn-line-height * .5;
 $input-padding-x: $input-btn-padding-x;
 // The height of a normal button, for fields and buttons alike, in rem: the
 // default of Bootstrap counts in the em of the element.
 $input-height: add($btn-font-size * $btn-line-height, add($btn-padding-y * 2, $input-btn-border-width * 2, false));
 $input-line-height: $input-btn-line-height;
-$input-padding-y-sm: $input-btn-padding-y-sm;
+$input-padding-y-sm: $input-btn-padding-y-sm + $input-border-gain;
 $input-padding-x-sm: $input-btn-padding-x-sm;
 $input-font-size-sm: $input-btn-font-size-sm;
-$input-padding-y-lg: $input-btn-padding-y-lg;
+$input-padding-y-lg: $input-btn-padding-y-lg + $input-border-gain;
 $input-padding-x-lg: $input-btn-padding-x-lg;
 $input-font-size-lg: $input-btn-font-size-lg;
-$input-border-width: $input-btn-border-width;
 // The border of a field is a part of the UI and needs 3:1 on white.
 $input-border-color: $gray-500;
 // In focus the border takes the blue of the states, darker than the border

@@ -6,6 +6,7 @@
     --tags-border-color: #{$input-border-color};
     --tags-focus-border-color: #{$input-focus-border-color};
     border-width: $input-border-width;
+    min-height: $input-height;
     &--focus {
         --tags-border-color: #{$input-focus-border-color};
         box-shadow: $input-focus-box-shadow;
