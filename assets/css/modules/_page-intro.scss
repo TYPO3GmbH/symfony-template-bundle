@@ -44,6 +44,16 @@
         flex-basis: 100%;
         margin-top: -.375rem;
     }
+    // On a phone the line about the page follows the title, the actions
+    // come below it
+    @include media-breakpoint-down(md) {
+        .page-intro-summary {
+            order: 1;
+        }
+        .page-intro-actions {
+            order: 2;
+        }
+    }
     ~ .page-main-content > :is(.content-section, .frame):first-child {
         padding-top: 1.5rem;
     }
