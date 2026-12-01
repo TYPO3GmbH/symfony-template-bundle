@@ -1,18 +1,22 @@
-<div class="aggregations" style="max-width: 300px">
+<div class="aggregations" style="max-width: 220px">
     <form action="#" method="get" class="aggregation">
         <div class="aggregation-title">
             <span class="aggregation-title-text">File</span>
         </div>
-        <div class="aggregation-body d-flex flex-column gap-2">
-            <ul class="aggregation-values">
-                {% for path in paths %}
-                    <li class="aggregation-value">
-                        {# A path breaks after its slashes first #}
-                        <span class="aggregation-value-text">{{ path|e|replace({'/': '/<wbr>'})|raw }}</span>
-                        <button type="button" class="aggregation-value-remove" aria-label="Remove {{ path }}" title="Remove {{ path }}">{{ icon('actions-close') }}</button>
-                    </li>
-                {% endfor %}
-            </ul>
+        <div class="aggregation-body aggregation-range">
+            <div class="aggregation-typed">
+                <ul class="aggregation-values">
+                    {% for path in paths %}
+                        <li class="aggregation-value">
+                            {# A path breaks after its slashes first #}
+                            <span class="aggregation-value-text">{{ path|e|replace({'/': '/<wbr>'})|raw }}</span>
+                            <button type="button" class="aggregation-value-remove" aria-label="Remove {{ path }}" title="Remove {{ path }}">{{ icon('actions-close') }}</button>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <label class="visually-hidden" for="aggregation-values-add">Add a path</label>
+                <input type="text" id="aggregation-values-add" class="form-control form-control-sm" placeholder="typo3/sysext/core" autocomplete="off">
+            </div>
             <fieldset class="aggregation-match">
                 <legend class="aggregation-match-legend">A change touches</legend>
                 <div class="form-check form-check-inline">
@@ -24,6 +28,10 @@
                     <label class="form-check-label" for="aggregation-match-any">any path</label>
                 </div>
             </fieldset>
+            <div class="aggregation-range-actions">
+                <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+                <button type="reset" class="btn btn-link btn-sm">Clear</button>
+            </div>
         </div>
     </form>
 </div>
