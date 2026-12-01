@@ -228,14 +228,13 @@ label {
 //
 // A select in a bar of pills and tools, for example the order of the
 // cards in `.page-intro-actions`: as high as an `.icon-toolbar` beside it,
-// with a light border and small, semibold text.
+// with small, semibold text.
 //
 .form-select.is-quiet {
     width: auto;
     height: 2.375rem;
     min-height: 0;
     padding: 0 2rem 0 .75rem;
-    border-color: $gray-100;
     border-radius: $border-radius;
     color: $gray-800;
     font-size: $font-size-sm;

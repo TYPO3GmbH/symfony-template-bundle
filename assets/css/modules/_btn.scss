@@ -129,7 +129,7 @@ $btn-default-selector: ".btn";
 }
 
 // A pill-shaped button for a toolbar, in the shape and height of a .live-toggle or
-// .toggle-group beside it: white, a light border, normal weight
+// .toggle-group beside it: white, the border of a field, normal weight
 .btn-pill {
     --#{$prefix}btn-padding-y: .45rem;
     --#{$prefix}btn-padding-x: .85rem;
@@ -140,13 +140,13 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-border-radius: #{$border-radius-pill};
     --#{$prefix}btn-color: #{$body-color};
     --#{$prefix}btn-bg: #{$white};
-    --#{$prefix}btn-border-color: #{$gray-100};
+    --#{$prefix}btn-border-color: #{$input-border-color};
     --#{$prefix}btn-hover-color: #{$body-color};
     --#{$prefix}btn-hover-bg: #{$gray-50};
-    --#{$prefix}btn-hover-border-color: #{$gray-200};
+    --#{$prefix}btn-hover-border-color: #{$gray-600};
     --#{$prefix}btn-active-color: #{$body-color};
     --#{$prefix}btn-active-bg: #{$gray-100};
-    --#{$prefix}btn-active-border-color: #{$gray-200};
+    --#{$prefix}btn-active-border-color: #{$gray-600};
     gap: .35em;
     box-shadow: $box-shadow-card;
     .icon {

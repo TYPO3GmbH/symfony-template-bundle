@@ -144,7 +144,7 @@
     gap: .25rem;
     align-items: center;
     padding: .2rem .5rem;
-    border: 1px solid $gray-100;
+    border: 1px solid $input-border-color;
     border-radius: $border-radius-pill;
     background: $white;
     color: $gray-800;
@@ -157,7 +157,7 @@
     }
     &:hover,
     &:focus-visible {
-        border-color: $gray-200;
+        border-color: $gray-600;
         background: #f7f8fa;
     }
     .icon {

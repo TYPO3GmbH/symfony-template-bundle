@@ -41,13 +41,13 @@
     align-items: center;
     margin: 0;
     padding: .875rem 1rem;
-    border: 1px solid $gray-100;
+    border: 1px solid $input-border-color;
     border-radius: $border-radius-lg;
     background: $white;
     cursor: pointer;
     transition: border-color .15s, background-color .15s;
     &:hover {
-        border-color: $gray-200;
+        border-color: $gray-600;
     }
     // The radio stays for the keyboard and the form, out of sight
     input {
@@ -69,7 +69,7 @@
         color: $gray-600;
         cursor: not-allowed;
         &:hover {
-            border-color: $gray-100;
+            border-color: $input-border-color;
         }
         .choice-card-tile {
             opacity: .5;

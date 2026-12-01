@@ -16,7 +16,7 @@ $live-toggle-color: $component-active-bg;
     align-items: center;
     margin: 0;
     padding: .3rem .4rem .3rem .75rem;
-    border: 1px solid $gray-100;
+    border: 1px solid $input-border-color;
     border-radius: $border-radius-pill;
     background: $white;
     box-shadow: $box-shadow-card;
@@ -27,7 +27,7 @@ $live-toggle-color: $component-active-bg;
     user-select: none;
     transition: border-color .15s ease, background-color .15s ease;
     &:has(.switch:checked) {
-        border-color: tint-color($live-toggle-color, 60%);
+        border-color: $live-toggle-color;
         background: tint-color($live-toggle-color, 90%);
     }
     .text-muted {

@@ -50,7 +50,11 @@
     letter-spacing: .04em;
     text-transform: uppercase;
 }
+// A pixel between the links: the current one and the one under the pointer
+// do not touch
 .toc-list {
+    display: grid;
+    gap: 1px;
     margin: 0;
     padding: 0;
     list-style: none;

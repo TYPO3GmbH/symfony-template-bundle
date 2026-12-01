@@ -35,7 +35,7 @@
 }
 .daypicker-end {
     position: relative;
-    border: 1px solid $gray-200;
+    border: 1px solid $input-border-color;
     border-radius: $border-radius;
     background: $white;
     &:hover {
@@ -255,7 +255,7 @@
     }
 }
 .daypicker-quick {
-    border-color: $gray-200;
+    border-color: $input-border-color;
     background: $white;
     color: $gray-900;
     &:hover:not(:disabled) {

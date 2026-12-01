@@ -232,7 +232,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     --datatable-action-line-height: calc(#{$btn-font-size-sm} * #{$btn-line-height-sm});
     --#{$prefix}btn-color: #{$body-color};
     --#{$prefix}btn-bg: #{$white};
-    --#{$prefix}btn-border-color: #{$gray-400};
+    --#{$prefix}btn-border-color: #{$input-border-color};
     --#{$prefix}btn-hover-color: #{$body-color};
     --#{$prefix}btn-hover-bg: #{$white};
     --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-border-color);
