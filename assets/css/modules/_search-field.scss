@@ -44,8 +44,12 @@
         font-size: $font-size-sm;
     }
 }
+// The checkbox sits in the line of the text, on the middle of its small
+// letters: centred with flexbox each on its own, the text moved up and down
+// with the rounding of the font on other systems.
 .search-field-closed {
-    gap: .5rem;
+    display: block;
+    align-content: center;
     margin: 0;
     border-right: 0;
     border-left: 0;
@@ -55,7 +59,8 @@
     white-space: nowrap;
     cursor: pointer;
     .form-check-input {
-        margin: 0;
+        margin: 0 .5rem 0 0;
+        vertical-align: middle;
         cursor: pointer;
     }
     &:hover {
