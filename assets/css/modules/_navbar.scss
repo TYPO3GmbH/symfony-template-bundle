@@ -131,6 +131,23 @@
         @include make-navbar-breakpoint-up();
     }
 }
+// Set by navbar-fit.js when the items don't fit next to each other even with
+// the "More" dropdown. Bootstrap's default navbar is the collapsed one.
+.navbar-breakpoint-collapsed {
+    @include make-navbar-breakpoint-down();
+}
+
+// "More" dropdown, filled by navbar-fit.js with the items that don't fit
+.navbar-more {
+    .dropdown-item-parent {
+        font-weight: 700;
+    }
+    .dropdown-divider:first-child,
+    .dropdown-divider:last-child,
+    .dropdown-divider + .dropdown-divider {
+        display: none;
+    }
+}
 .nav-link {
     width: 100%;
     white-space: nowrap;
@@ -146,19 +163,39 @@
 //
 // Mainnavigation
 //
+@mixin make-mainnavigation-collapse-panel() {
+    .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: $zindex-dropdown;
+        width: 100%;
+        padding: calc(#{$spacer-responsive} * 2);
+        background: $white;
+        border-top: 1px solid $gray-400;
+        box-shadow:
+            43px 82px 37px rgba(0, 0, 0, .01),
+            24px 46px 31px rgba(0, 0, 0, .05),
+            11px 20px 23px rgba(0, 0, 0, .09),
+            3px 5px 13px rgba(0, 0, 0, .1);
+    }
+}
 .navbar-mainnavigation {
     box-shadow: none;
     > .container {
         min-height: 41px;
     }
-    .navbar-collapse,
-    .navbar-nav,
-    .nav-item,
-    .nav-link,
-    .nav-item > .btn,
-    .nav-item-image {
-        @include media-breakpoint-up(lg) {
-            align-items: center;
+    &:not(.navbar-breakpoint-collapsed) {
+        .navbar-collapse,
+        .navbar-nav,
+        .nav-item,
+        .nav-link,
+        .nav-item > .btn,
+        .nav-item-image {
+            @include media-breakpoint-up(lg) {
+                align-items: center;
+            }
         }
     }
     .nav-item > .nav-link {
@@ -192,27 +229,15 @@
             padding-left: calc(#{$spacer-responsive} * 2);
             padding-right: calc(#{$spacer-responsive} * 2);
         }
-        .navbar-collapse {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            z-index: $zindex-dropdown;
-            width: 100%;
-            padding: calc(#{$spacer-responsive} * 2);
-            background: $white;
-            border-top: 1px solid $gray-400;
-            box-shadow:
-                43px 82px 37px rgba(0, 0, 0, .01),
-                24px 46px 31px rgba(0, 0, 0, .05),
-                11px 20px 23px rgba(0, 0, 0, .09),
-                3px 5px 13px rgba(0, 0, 0, .1);
-        }
+        @include make-mainnavigation-collapse-panel();
         .navbar-nav {
             @include media-breakpoint-up(lg) {
                 gap: calc(#{$spacer-responsive} * 2);
             }
         }
+    }
+    &.navbar-breakpoint-collapsed {
+        @include make-mainnavigation-collapse-panel();
     }
 }
 

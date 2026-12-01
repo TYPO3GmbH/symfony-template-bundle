@@ -10,6 +10,7 @@
 namespace T3G\Bundle\TemplateBundle\Dev\Menu;
 
 use Knp\Menu\ItemInterface;
+use Symfony\Component\HttpFoundation\Request;
 use T3G\Bundle\TemplateBundle\Menu\MenuBuilder as TemplateMenuBuilder;
 
 /**
@@ -53,6 +54,31 @@ final class MenuBuilder extends TemplateMenuBuilder
             'uri' => 'https://github.com/TYPO3GmbH/symfony-template-bundle',
             'linkAttributes' => ['target' => '_blank', 'rel' => 'noopener'],
         ]);
+
+        // `?navbar-items=8` adds filler entries to check how the navbar handles
+        // more items than fit next to each other. Items move into "More" from
+        // the end, so the submenus sit there: the second last item has a page
+        // of its own, the fourth last has none.
+        $fillerCount = min(Request::createFromGlobals()->query->getInt('navbar-items'), 30);
+        for ($i = 1; $i <= $fillerCount; ++$i) {
+            $hasPage = $fillerCount >= 2 && $i === $fillerCount - 1;
+            $hasSubmenu = $hasPage || ($fillerCount >= 4 && $i === $fillerCount - 3);
+            $filler = $menu->addChild('filler_' . $i, $hasPage
+                ? [
+                    'label' => 'Menu item ' . $i,
+                    'route' => '_template_styleguide_component_navigation',
+                    'routeParameters' => ['navbar-items' => $fillerCount],
+                ]
+                : ['label' => 'Menu item ' . $i, 'uri' => '#']);
+            if ($hasSubmenu) {
+                foreach (['a', 'b', 'c'] as $suffix) {
+                    $filler->addChild('filler_' . $i . '_' . $suffix, [
+                        'label' => 'Sub item ' . $i . $suffix,
+                        'uri' => '#',
+                    ]);
+                }
+            }
+        }
 
         return $menu;
     }

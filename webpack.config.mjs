@@ -34,6 +34,7 @@ Encore
         }]);
     })
     .addEntry('app', './assets/js/app.js')
+    .addEntry('navbar', './assets/js/navbar-fit.js')
     .addStyleEntry('webfont', './assets/css/webfont.scss')
     .copyFiles({
         from: './assets/images',
