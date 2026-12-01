@@ -48,13 +48,15 @@ $activity-change: #2a78d6;
     & + & {
         border-top: 1px solid $gray-50;
     }
-    // An event the list got just now
+    // An event the list got just now, and one since the last visit: a
+    // tint and a bar on the left, which takes no room from the line
     &.is-new {
         background: $activity-new;
+        box-shadow: inset 3px 0 0 $warning;
     }
-    // An event since the last visit
     &.is-unseen {
         background: tint-color($component-active-bg, 90%);
+        box-shadow: inset 3px 0 0 $component-active-bg;
     }
     &.is-bot {
         color: $gray-600;
