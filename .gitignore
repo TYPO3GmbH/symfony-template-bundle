@@ -7,3 +7,4 @@ vendor
 *.lock
 *Zone.Identifier
 /.phplint-cache
+/.playwright-mcp
