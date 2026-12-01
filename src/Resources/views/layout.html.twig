@@ -36,16 +36,17 @@
                     <div class="collapse navbar-collapse" id="mainnavigation">
                         {{ knp_menu_render('main-default', {'depth': 2, 'allow_safe_labels': true}) }}
                         {{ knp_menu_render('main-profile', {'depth': 2, 'allow_safe_labels': true}) }}
-                        <template class="navbar-more-template">
-                            <li class="nav-item dropdown navbar-more">
-                                <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                    <span aria-hidden="true">{{ icon('actions-menu-alternative-horizontal') }}</span>
-                                    <span class="nav-item-label">More</span>
-                                </button>
-                                <div class="dropdown-menu"></div>
-                            </li>
-                        </template>
                     </div>
+                    {# Outside .navbar-collapse, so it does not break the :first-child and :last-child rules for its menus #}
+                    <template class="navbar-more-template">
+                        <li class="nav-item dropdown navbar-more">
+                            <button type="button" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span aria-hidden="true">{{ icon('actions-menu-alternative-horizontal') }}</span>
+                                <span class="nav-item-label">More</span>
+                            </button>
+                            <div class="dropdown-menu"></div>
+                        </li>
+                    </template>
                 </div>
             </nav>
             <script src="{{ asset('bundles/template/navbar.js', 'template') }}"></script>
