@@ -300,6 +300,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentBoardCard(): Response
+    {
+        return $this->render('@Template/styleguide/component/boardcard.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentInfoCard(): Response
     {
         return $this->render('@Template/styleguide/component/infocard.html.twig');

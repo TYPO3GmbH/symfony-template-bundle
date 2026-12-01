@@ -1,0 +1,27 @@
+{% set states = {blocked: 'Blocked', open: 'Open', review: 'Review', closed: 'Done'} %}
+{% set colors = {blocked: 'danger', open: 'info', review: 'warning', closed: 'success'} %}
+<div class="board-cards">
+    {% for board in issueBoards %}
+        {% set count = board.count %}
+        <a class="board-card" href="#">
+            <span class="board-card-head">
+                <span class="board-card-name">{{ board.name }}</span>
+                <span class="board-card-percent">{{ (count.closed * 100 / count.total)|round }}%</span>
+            </span>
+            <span class="board-card-note">{{ count.closed }} of {{ count.total }} issues done</span>
+            <span class="segment-bar" aria-hidden="true">
+                {% for state in states|keys|filter(state => count[state] > 0) %}
+                    <span class="segment segment-{{ colors[state] }}" style="flex-grow: {{ count[state] }}"></span>
+                {% endfor %}
+            </span>
+            <span class="board-card-legend">
+                {% for state, label in states %}
+                    <span class="board-card-state{{ count[state] == 0 ? ' is-empty' }}">
+                        <strong><span class="legend-swatch segment-{{ colors[state] }}"></span>{{ count[state] }}</strong>
+                        {{ label }}
+                    </span>
+                {% endfor %}
+            </span>
+        </a>
+    {% endfor %}
+</div>

@@ -1118,6 +1118,24 @@
                 }
             ]
         },
+        "boardcard": {
+            "Forger": [
+                {
+                    "file": "templates/sprint/_overview_board.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-overview-card"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/overview.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "sprint-overview-cards"
+                    ]
+                }
+            ]
+        },
         "breadcrumb": {
             "Forger": [
                 {

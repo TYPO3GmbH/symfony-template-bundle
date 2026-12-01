@@ -72,6 +72,7 @@ final class Usage
         'steplist' => ['bundle' => ['step-list'], 'own' => ['runs-steps']],
         'card' => ['bundle' => ['card', 'card-deck', 'card-group-element', 'card-grid']],
         'detail' => ['bundle' => ['detail', 'detail-body'], 'own' => ['profile-header', 'review-header']],
+        'boardcard' => ['bundle' => ['board-card', 'board-cards'], 'own' => ['sprint-overview-card', 'sprint-overview-cards']],
         'infocard' => ['bundle' => ['info-card', 'info-cards'], 'own' => ['task-card', 'overview-merged-card', 'person-card', 'system-card', 'suite-card']],
         'linktile' => ['bundle' => ['link-tiles', 'link-tile']],
         'actionbanner' => ['bundle' => ['action-banner'], 'own' => ['overview-invite', 'dashboard-shoppromotion']],

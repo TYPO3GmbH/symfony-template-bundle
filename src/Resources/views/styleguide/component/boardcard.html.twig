@@ -1,0 +1,21 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Board card{% endblock %}
+{% block page_summary %}A board as a card that leads to it: how far it has got, as a bar and as figures.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('boardcard/issues', {
+        title: 'Board of issues',
+        description: '<code>.board-card-head</code> holds <code>.board-card-name</code> and <code>.board-card-percent</code>, <code>.board-card-note</code> follows. The <code>.segment-bar</code> and the <code>.board-card-legend</code> show the states in the same order and colors; <code>.board-card-state</code> puts the figure with its <code>.legend-swatch</code> above the name, <code>.is-empty</code> dims a state without any. <code>.board-cards</code> puts three in a row, two on tablets, one on phones.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('boardcard/reviews', {
+        title: 'Board of reviews',
+        description: 'Counts open changes by what they still need, six states in rows of four. The icon in the name says the figures are changes, not issues; a state without a theme color takes <code>--segment-color</code>.',
+        plain: true,
+    }) }}
+    {{ styleguide_demo('boardcard/states', {
+        title: 'Without figures and restricted',
+        description: 'Without matching issues or with a query that cannot be read, only the note is left. A <code>.notice.is-compact</code> at the end tells that the board is restricted.',
+        plain: true,
+    }) }}
+{% endblock %}

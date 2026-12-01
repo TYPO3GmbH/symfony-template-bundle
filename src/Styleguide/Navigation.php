@@ -71,6 +71,7 @@ final class Navigation
             'card' => ['label' => 'Card'],
             'detail' => ['label' => 'Detail page', 'since' => '7.2'],
             'infocard' => ['label' => 'Info card', 'since' => '7.2'],
+            'boardcard' => ['label' => 'Board card', 'since' => '7.2'],
             'linktile' => ['label' => 'Link tile', 'since' => '7.2'],
             'actionbanner' => ['label' => 'Action banner', 'since' => '7.2'],
             'awardtile' => ['label' => 'Award tile', 'since' => '7.2'],
@@ -148,6 +149,7 @@ final class Navigation
             'system' => ['label' => 'System', 'since' => '7.2', 'original' => '/management/system'],
             'getinvolved' => ['label' => 'Get involved', 'since' => '7.2', 'original' => '/get-involved'],
             'reportissue' => ['label' => 'Report an issue', 'since' => '7.2', 'original' => '/report'],
+            'boards' => ['label' => 'Boards', 'since' => '7.2', 'original' => '/boards'],
             'sprintboard' => ['label' => 'Sprint board', 'since' => '7.2', 'original' => '/boards/{category}/{board}'],
         ],
         'my.typo3.org' => [

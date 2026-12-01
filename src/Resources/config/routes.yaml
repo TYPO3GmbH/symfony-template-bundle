@@ -106,6 +106,10 @@ _template_styleguide_component_user:
   path: /styleguide/component/user
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentUser
 
+_template_styleguide_component_boardcard:
+  path: /styleguide/component/boardcard
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentBoardCard
+
 _template_styleguide_component_infocard:
   path: /styleguide/component/infocard
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentInfoCard

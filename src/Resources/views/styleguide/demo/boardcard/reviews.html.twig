@@ -1,0 +1,32 @@
+{% set groups = {
+    missesBoth: {label: 'Unchecked', style: '--segment-color: var(--bs-gray-400)'},
+    missesCodeReview: {label: 'Code review', class: 'info'},
+    missesTesting: {label: 'Testing', style: '--segment-color: var(--bs-purple)'},
+    hasPlusOne: {label: 'Has votes', class: 'success'},
+    mergeConflict: {label: 'Conflict', class: 'primary'},
+    blocked: {label: 'Blocked', class: 'danger'},
+} %}
+<div class="board-cards">
+    {% for board in reviewBoards %}
+        {% set total = board.changes|reduce((sum, count) => sum + count, 0) %}
+        <a class="board-card" href="#">
+            <span class="board-card-head">
+                <span class="board-card-name">{{ icon('actions-code-pull-request') }} {{ board.name }}</span>
+            </span>
+            <span class="board-card-note">{{ total }} open {{ total == 1 ? 'change' : 'changes' }}</span>
+            <span class="segment-bar" aria-hidden="true">
+                {% for key, group in groups|filter((group, key) => (board.changes[key] ?? 0) > 0) %}
+                    <span class="segment{{ group.class is defined ? ' segment-' ~ group.class }}" style="flex-grow: {{ board.changes[key] }}{{ group.style is defined ? '; ' ~ group.style }}"></span>
+                {% endfor %}
+            </span>
+            <span class="board-card-legend">
+                {% for key, group in groups %}
+                    <span class="board-card-state{{ (board.changes[key] ?? 0) == 0 ? ' is-empty' }}">
+                        <strong><span class="legend-swatch{{ group.class is defined ? ' segment-' ~ group.class }}"{% if group.style is defined %} style="{{ group.style }}"{% endif %}></span>{{ board.changes[key] ?? 0 }}</strong>
+                        {{ group.label }}
+                    </span>
+                {% endfor %}
+            </span>
+        </a>
+    {% endfor %}
+</div>
