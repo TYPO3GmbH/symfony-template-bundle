@@ -108,6 +108,13 @@ template:
         menu:
             # Example: App\Menu\MenuBuilder
             class: T3G\Bundle\TemplateBundle\Menu\MenuBuilder
+        breadcrumb:
+            # Show the trail of the current menu item on pages without a block "breadcrumb"
+            enabled: false
+            # The menus to look for the current item in, in this order
+            menus: ['main-default', 'main-profile']
+            # The label of the first item, which links to "routes.home"
+            home_label: Home
         assets:
             # Example: app
             encore_entrypoint: ~
@@ -248,6 +255,37 @@ This block will **only** be rendered obove the body block if defined in the temp
     </main>
     <!-- FOOTER -->
 </div>
+```
+
+### `breadcrumb`
+
+The trail of the page, rendered in a band of its own with a line below it,
+above the headline. Use the macro of `@Template/breadcrumb/breadcrumb.html.twig`:
+the first item links to `routes.home`, every item but the last one links to
+its `url`. Pass a `{label, url}` as second argument for another first item,
+or `false` for none.
+
+```twig
+{% block breadcrumb %}
+    {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+    {{ breadcrumb.trail([{label: 'Issues', url: path('app_issues')}, {label: '#91089'}]) }}
+{% endblock %}
+```
+
+With `template.application.breadcrumb.enabled: true`, pages without this block
+show the trail of their current menu item, see `template_breadcrumb`. The home
+page has none.
+
+### `page_title`, `page_actions`, `page_summary`
+
+The title of the page on the background of the page, below the breadcrumb.
+`page_actions` puts buttons on its right, `page_summary` a line below it. All
+three are **only** rendered if `page_title` is defined.
+
+```twig
+{% block page_title %}Issues{% endblock %}
+{% block page_actions %}<a class="btn btn-primary" href="#">New issue</a>{% endblock %}
+{% block page_summary %}The open issues of the project.{% endblock %}
 ```
 
 ### `body`
@@ -494,6 +532,22 @@ Twig function to display avatars.
 ```
 ```html
 <img src="https://...avatar.png" class="avatar" height="32" width="32">
+```
+
+## BreadcrumbExtension
+
+### `template_breadcrumb`
+
+Twig function that returns the trail of the current item of a KnpMenu, from
+the menus in `template.application.breadcrumb.menus` or the ones passed in.
+Every item has a `label`, all but the current one and items without a page
+of their own, like a dropdown, also a `url`. It is empty without a current
+item and on the home page.
+
+```twig
+{% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+{{ breadcrumb.trail(template_breadcrumb()) }}
+{{ breadcrumb.trail(template_breadcrumb(['main-default'])) }}
 ```
 
 ## IconExtension

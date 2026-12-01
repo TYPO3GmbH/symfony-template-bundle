@@ -7,3 +7,5 @@ template:
       feedback: 'https://support.typo3.com'
     menu:
       class: T3G\Bundle\TemplateBundle\Dev\Menu\MenuBuilder
+    breadcrumb:
+      enabled: true

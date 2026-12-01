@@ -23,6 +23,13 @@ services:
     tags:
       - name: twig.extension
 
+  T3G\Bundle\TemplateBundle\Twig\Extension\BreadcrumbExtension:
+    arguments:
+      $helper: '@knp_menu.helper'
+      $config: "%t3g.template.config%"
+    tags:
+      - name: twig.extension
+
   T3G\Bundle\TemplateBundle\Twig\Extension\AutolinkExtension:
     tags:
       - name: twig.extension

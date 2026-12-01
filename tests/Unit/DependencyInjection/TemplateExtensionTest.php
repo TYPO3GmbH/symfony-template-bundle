@@ -42,6 +42,9 @@ class TemplateExtensionTest extends TestCase
         $this->assertEquals('https://typo3.com/legal-notice', $config['routes']['legal']);
         $this->assertEquals('https://support.typo3.com', $config['routes']['feedback']);
         $this->assertEquals('T3G\Bundle\TemplateBundle\Menu\MenuBuilder', $config['menu']['class']);
+        $this->assertEquals(false, $config['breadcrumb']['enabled']);
+        $this->assertEquals(['main-default', 'main-profile'], $config['breadcrumb']['menus']);
+        $this->assertEquals('Home', $config['breadcrumb']['home_label']);
         $this->assertEquals([], $config['security']['headers']);
         $this->assertEquals(['report_only' => true, 'rules' => []], $config['security']['content_security_policy']);
         $this->assertEquals(false, $config['assets']['encore_entrypoint']);
@@ -87,6 +90,9 @@ class TemplateExtensionTest extends TestCase
         $this->assertEquals('app_legal', $config['routes']['legal']);
         $this->assertEquals('app_feedback', $config['routes']['feedback']);
         $this->assertEquals('12345', $config['address']['zip']);
+        $this->assertEquals(true, $config['breadcrumb']['enabled']);
+        $this->assertEquals(['main-default'], $config['breadcrumb']['menus']);
+        $this->assertEquals('Dashboard', $config['breadcrumb']['home_label']);
     }
 
     public function testExceptionOnInvalidConfigurationSet()
@@ -125,6 +131,11 @@ class TemplateExtensionTest extends TestCase
                         ],
                         'address' => [
                             'zip' => '12345',
+                        ],
+                        'breadcrumb' => [
+                            'enabled' => true,
+                            'menus' => ['main-default'],
+                            'home_label' => 'Dashboard',
                         ],
                     ],
                 ],

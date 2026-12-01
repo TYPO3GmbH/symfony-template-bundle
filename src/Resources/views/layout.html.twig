@@ -55,6 +55,42 @@
         </header>
 
         <div class="page-main">
+            {#
+             # The trail of the page in a band of its own with a line below: the
+             # block "breadcrumb" of a page, else, with "breadcrumb.enabled", the
+             # one of its item in the menu.
+             #}
+            {% set breadcrumbTrail = block('breadcrumb') is defined or not template.application.breadcrumb.enabled ? [] : template_breadcrumb() %}
+            {% if block('breadcrumb') is defined or breadcrumbTrail is not empty %}
+                {% frame with { color: template.application.theme.background ?: 'lighter', size: 'small', rulerAfter: true } %}
+                    {% if block('breadcrumb') is defined %}
+                        {{ block('breadcrumb') }}
+                    {% else %}
+                        {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
+                        {{ breadcrumb.trail(breadcrumbTrail) }}
+                    {% endif %}
+                {% endframe %}
+            {% endif %}
+            {#
+             # The title of the page on the background of the page, the buttons
+             # of the block "page_actions" on its right and the line of the block
+             # "page_summary" below it.
+             #}
+            {% if block('page_title') is defined %}
+                <div class="page-intro-bar">
+                    <div class="frame-container frame-container-default">
+                        <header class="page-intro">
+                            <h1 class="page-intro-title">{{ block('page_title') }}</h1>
+                            {% if block('page_actions') is defined %}
+                                <div class="page-intro-actions">{{ block('page_actions') }}</div>
+                            {% endif %}
+                            {% if block('page_summary') is defined %}
+                                <p class="page-intro-summary">{{ block('page_summary') }}</p>
+                            {% endif %}
+                        </header>
+                    </div>
+                </div>
+            {% endif %}
             {% if block('headline') is defined %}
                 {% frame with { color: headlineBlockBackground ?? 'primary', size: 'small'} %}
                     <h1 class="h4">{{ block('headline')|raw }}</h1>
