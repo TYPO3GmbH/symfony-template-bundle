@@ -73,7 +73,7 @@ a.choice-card {
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: .625rem;
+    border-radius: $border-radius;
     background: #f3f4f6;
     color: $gray-800;
     font-size: $font-size-base * 1.125;

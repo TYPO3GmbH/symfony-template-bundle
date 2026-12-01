@@ -20,7 +20,7 @@
     overflow: hidden;
     font-size: $font-size-base-responsive;
     background-color: $white;
-    border-radius: $border-radius-lg * 2;
+    border-radius: $border-radius-lg;
     box-shadow: $box-shadow-lg;
     h1,
     h2,
@@ -348,7 +348,7 @@
     height: .5rem;
     overflow: visible;
     background: $gray-100;
-    border-radius: $border-radius;
+    border-radius: $border-radius-sm;
 }
 .certification-timeline-bar {
     position: absolute;
@@ -356,7 +356,7 @@
     height: 100%;
     min-width: 0;
     cursor: default;
-    border-radius: $border-radius;
+    border-radius: $border-radius-sm;
 }
 .certification-timeline-bar-certified {
     z-index: 1;
@@ -403,7 +403,7 @@
         flex: 0 0 auto;
         width: .875rem;
         height: .5rem;
-        border-radius: $border-radius;
+        border-radius: $border-radius-sm;
     }
 }
 .certification-timeline-legend-item--current:before {
@@ -456,7 +456,7 @@
         height: 2.5rem;
         padding: .625rem;
         background: $gray-50;
-        border-radius: $border-radius-lg - .125rem;
+        border-radius: $border-radius;
         transition: background-color .18s ease, color .18s ease, transform .18s ease;
     }
     &:hover,

@@ -7,7 +7,7 @@
     --listbox-header-color: var(--#{$prefix}card-color);
     --listbox-header-bg: color-mix(in srgb, var(--listbox-bg), black 2.5);
     --listbox-padding: 1rem;
-    border-radius: $border-radius;
+    border-radius: $border-radius-sm;
     color: var(--listbox-color);
     background: var(--listbox-bg);
     overflow: hidden;

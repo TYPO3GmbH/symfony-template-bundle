@@ -59,7 +59,7 @@
 .search-dialog-hint {
     padding: .1rem .45rem;
     border: 1px solid #d1d5db;
-    border-radius: .3rem;
+    border-radius: $border-radius-sm;
     background-color: #f3f4f6;
     color: $gray-800;
     font-family: inherit;
@@ -97,7 +97,7 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: .625rem;
+    border-radius: $border-radius;
     background: #fef2f2;
     color: #b42318;
     font-size: 1.25rem;

@@ -16,7 +16,7 @@
     margin-bottom: 1rem;
     padding: .875rem 1rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: $white;
     box-shadow: $box-shadow-card;
     font-size: $font-size-base;
@@ -30,7 +30,7 @@
         gap: .5rem;
         margin-bottom: 0;
         padding: .375rem .625rem;
-        border-radius: $border-radius-sm;
+        border-radius: $border-radius;
         background: var(--notice-background);
         box-shadow: none;
         font-size: $font-size-base;
@@ -50,7 +50,7 @@
         margin: .25rem 0 .35rem;
         padding: .6rem .85rem;
         border-color: var(--notice-color);
-        border-radius: .4rem;
+        border-radius: $border-radius;
         background: var(--notice-background);
         box-shadow: none;
         font-size: $font-size-base;
@@ -167,7 +167,7 @@
 .help-hint-text {
     margin: .5rem 0 0;
     padding: .65rem .85rem;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: #f6f8fb;
     color: $gray-800;
     font-size: $font-size-base;

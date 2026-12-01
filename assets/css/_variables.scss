@@ -195,9 +195,17 @@ $navbar-nav-link-padding-x: 0;
 //
 // Border Radius
 //
-$border-radius:             .25rem;
-$border-radius-sm:          .5rem;
+// Three steps, by the size of the element:
+// - sm: small inline elements such as badges, tags, chart bars, checkboxes
+// - base: controls and tiles such as buttons, inputs, menu items, rows
+// - lg: containers such as cards, panels, dialogs, alerts
+// Round elements use 50%, pills $border-radius-pill. An element inside a
+// rounded container with padding takes the next smaller step.
+$border-radius-sm:          .25rem;
+$border-radius:             .5rem;
 $border-radius-lg:          1rem;
+$border-radius-xl:          $border-radius-lg;
+$border-radius-xxl:         $border-radius-lg;
 
 //
 // Forms and Buttons
@@ -255,7 +263,7 @@ $input-padding-y-lg: $input-btn-padding-y-lg;
 $input-padding-x-lg: $input-btn-padding-x-lg;
 $input-font-size-lg: $input-btn-font-size-lg;
 $input-border-width: $input-btn-border-width;
-$input-border-radius: $border-radius-sm;
+$input-border-radius: $border-radius;
 $input-border-radius-sm: $btn-border-radius-sm;
 $input-border-radius-lg: $btn-border-radius-lg;
 
@@ -271,7 +279,7 @@ $form-select-padding-y-lg: $input-padding-y-lg;
 $form-select-padding-x-lg: $input-padding-x-lg;
 $form-select-font-size-lg: $input-font-size-lg;
 
-$form-check-input-border-radius: $border-radius;
+$form-check-input-border-radius: $border-radius-sm;
 
 //
 // Pagination
@@ -352,7 +360,7 @@ $choices-bg-color: #ffffff;
 $choices-text-color: #494949;
 $choices-keyline-color: #cecece;
 $choices-primary-color: $primary;
-$choices-border-radius: $border-radius-sm;
+$choices-border-radius: $border-radius;
 
 //
 // Dropdown
@@ -364,7 +372,7 @@ $dropdown-min-width:                11rem;
 $dropdown-padding-x:                .25rem;
 $dropdown-padding-y:                .25rem;
 $dropdown-spacer:                   .25rem;
-$dropdown-border-radius:            $border-radius-sm;
+$dropdown-border-radius:            $border-radius;
 $dropdown-box-shadow:               $box-shadow-card;
 $dropdown-divider-margin-y:         .25rem;
 $dropdown-link-hover-bg:            $gray-50;
@@ -372,7 +380,7 @@ $dropdown-link-active-color:        var(--bs-primary-text-emphasis);
 $dropdown-link-active-bg:           var(--bs-primary-bg-subtle);
 $dropdown-item-padding-x:           .625rem;
 $dropdown-item-padding-y:           .5rem;
-$dropdown-item-border-radius:       $border-radius;
+$dropdown-item-border-radius:       $border-radius-sm;
 $dropdown-header-padding-x:         $dropdown-item-padding-x;
 $dropdown-header-padding-y:         .375rem;
 

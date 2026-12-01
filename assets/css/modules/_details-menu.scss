@@ -67,7 +67,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     padding: .4rem;
     overflow-y: auto;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: $white;
     box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
     .details-menu-end > & {
@@ -87,7 +87,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     align-items: center;
     padding: .4rem .5rem;
     border: 0;
-    border-radius: .375rem;
+    border-radius: $border-radius-sm;
     background: transparent;
     color: $gray-800;
     font-size: $font-size-base;
@@ -133,7 +133,7 @@ $details-menu-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
     width: 1rem;
     height: 1rem;
     border: 1px solid $gray-200;
-    border-radius: .25rem;
+    border-radius: $border-radius-sm;
     .is-active > & {
         border-color: $gray-900;
         background: $gray-900 $details-menu-check center / 100% no-repeat;

@@ -88,7 +88,7 @@
     min-width: 2px;
     height: 100%;
     overflow: hidden;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 $border-radius-sm $border-radius-sm 0;
     // A single bar, or segments with their own color
     > span {
         background: var(--segment-color, var(--bar-color));

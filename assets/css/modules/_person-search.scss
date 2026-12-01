@@ -65,7 +65,7 @@
     padding-right: 2rem;
     padding-left: 2rem;
     border-color: $gray-100;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     font-size: $font-size-base;
     transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
     &:focus {
@@ -83,7 +83,7 @@
     padding: .25rem;
     overflow-y: auto;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: $white;
     box-shadow: $box-shadow;
     list-style: none;
@@ -93,7 +93,7 @@
     gap: .5rem;
     align-items: center;
     padding: .375rem .5rem;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     cursor: pointer;
     transition: background-color .15s ease-in-out;
     &.is-active {

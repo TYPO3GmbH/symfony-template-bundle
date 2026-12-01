@@ -38,7 +38,7 @@
     align-items: center;
     justify-content: space-between;
     padding: .3rem .75rem;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     color: $gray-800;
     line-height: 1.4;
     text-decoration: none;
@@ -239,7 +239,7 @@
     margin-bottom: -1px;
     padding: .375rem .75rem;
     border: 1px solid transparent;
-    border-radius: $border-radius-sm $border-radius-sm 0 0;
+    border-radius: $border-radius $border-radius 0 0;
     background: none;
     color: $gray-700;
     font-size: $font-size-sm;
@@ -265,7 +265,7 @@
     align-items: center;
     padding: .2rem .55rem;
     border: 1px solid rgba(255, 255, 255, .2);
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: rgba(255, 255, 255, .08);
     color: #ffffff;
     font-size: $font-size-sm;
@@ -399,7 +399,7 @@
     padding: 0;
     overflow: hidden;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: $border-radius-sm;
     list-style: none;
 }
 .styleguide-usage-item + .styleguide-usage-item {

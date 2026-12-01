@@ -57,7 +57,7 @@
     margin: 0;
     > div {
         padding: .9rem 1rem;
-        border-radius: .6rem;
+        border-radius: $border-radius;
         background: #f7f8fa;
     }
     dt {

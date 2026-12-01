@@ -125,7 +125,7 @@ $heat-shades: (
     display: inline-block;
     width: 1.5rem;
     height: .75rem;
-    border-radius: .2rem;
+    border-radius: $border-radius-sm;
     &:first-of-type {
         margin-left: .25rem;
     }

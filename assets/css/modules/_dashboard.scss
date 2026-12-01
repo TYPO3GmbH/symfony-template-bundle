@@ -220,7 +220,7 @@ $dashboard-grid-rowstart-fallbacks: (
         width: 100%;
         max-width: 17rem;
         margin: 0 auto;
-        border-radius: $border-radius-sm;
+        border-radius: $border-radius;
     }
     &.membership-unpaid img {
         opacity: .33;
@@ -253,7 +253,7 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
     min-width: 5rem;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border-radius: $border-radius;
+    border-radius: $border-radius-sm;
 }
 .simple-product-widget-image {
     width: 100%;
@@ -345,7 +345,7 @@ $dashboard-list-icon-forward: '<svg viewBox="0 0 16 16"><g fill="#{$dashboard-co
     width: 4rem;
     height: 4rem;
     overflow: hidden;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: $gray-50;
     img {
         display: block;

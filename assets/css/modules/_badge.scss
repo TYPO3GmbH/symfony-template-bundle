@@ -28,7 +28,7 @@ $badge-light-luminance: .42;
 .badge {
     --bs-badge-padding-y: .35em;
     --bs-badge-padding-x: .6em;
-    --bs-badge-border-radius: .35rem;
+    --bs-badge-border-radius: #{$border-radius-sm};
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
     // Trim the text to the cap height, so it sits in the middle

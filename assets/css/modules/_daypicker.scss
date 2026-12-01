@@ -36,7 +36,7 @@
 .daypicker-end {
     position: relative;
     border: 1px solid $gray-200;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     background: $white;
     &:hover {
         border-color: $gray-600;
@@ -209,7 +209,7 @@
     }
     button {
         border: 0;
-        border-radius: $border-radius-sm;
+        border-radius: $border-radius;
         background: transparent;
         color: $gray-900;
         font-size: $font-size-sm;
@@ -247,7 +247,7 @@
 .daypicker-submit {
     padding: .45rem .6rem;
     border: 1px solid $gray-900;
-    border-radius: $border-radius-sm;
+    border-radius: $border-radius;
     font-size: $font-size-sm;
     font-weight: 600;
     white-space: nowrap;
