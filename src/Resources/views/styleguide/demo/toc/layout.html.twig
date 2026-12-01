@@ -1,0 +1,18 @@
+<div class="toc-layout">
+    <nav class="toc" aria-labelledby="toc-demo-title">
+        <h2 class="toc-title" id="toc-demo-title">On this page</h2>
+        <ul class="toc-list">
+            {% for section in sections %}
+                <li><a class="toc-link" href="#{{ section.id }}"{{ section.id == current ? ' aria-current="true"' }}>{{ icon(section.icon) }} {{ section.label }}</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    <div class="toc-layout-main">
+        {% for section in sections %}
+            <section class="info-card" id="{{ section.id }}" aria-labelledby="{{ section.id }}-title">
+                <h3 class="info-card-title" id="{{ section.id }}-title">{{ section.label }}</h3>
+                <p class="info-card-text">{{ section.text }}</p>
+            </section>
+        {% endfor %}
+    </div>
+</div>

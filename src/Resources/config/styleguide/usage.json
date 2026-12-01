@@ -8305,13 +8305,6 @@
                     ]
                 },
                 {
-                    "file": "templates/get_involved/_task.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "task-card-empty"
-                    ]
-                },
-                {
                     "file": "templates/my/changes.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -9722,6 +9715,13 @@
         },
         "formlayout": {
             "Forger": [
+                {
+                    "file": "templates/management/system/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "group-title"
+                    ]
+                },
                 {
                     "file": "templates/sprint/_board_form_access.html.twig",
                     "via": "bundle",
@@ -11981,6 +11981,13 @@
                     "matches": [
                         "info-card"
                     ]
+                },
+                {
+                    "file": "templates/static_page/help.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "info-card"
+                    ]
                 }
             ],
             "my.typo3.org": [
@@ -12292,9 +12299,9 @@
                 },
                 {
                     "file": "templates/static_page/help.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "help-callout"
+                        "notice"
                     ]
                 }
             ],
@@ -12748,10 +12755,9 @@
                 },
                 {
                     "file": "templates/get_involved/_task.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "task-card-items",
-                        "task-card-empty"
+                        "row-list"
                     ]
                 },
                 {
@@ -13346,6 +13352,18 @@
                     "via": "own",
                     "matches": [
                         "copy-tooltip"
+                    ]
+                }
+            ]
+        },
+        "toc": {
+            "Forger": [
+                {
+                    "file": "templates/static_page/help.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "help-toc",
+                        "help-toc-title"
                     ]
                 }
             ]

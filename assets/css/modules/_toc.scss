@@ -1,0 +1,88 @@
+//
+// Contents
+//
+// A long page with sections and its contents beside it: a `.toc-layout`
+// with a `nav.toc` and a `.toc-layout-main`. Below lg they stack, the
+// contents first; from lg on the contents are a column of 15rem that stays
+// in view while the page scrolls. The `.toc` is a card with a small
+// `.toc-title` and a `.toc-list` of `a.toc-link`, each with an optional
+// icon before its label. A script may mark the link of the section in view
+// with `aria-current="true"`. The sections with an id keep room above
+// their title when a link scrolls to them.
+//
+.toc-layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 15rem minmax(0, 1fr);
+    }
+}
+.toc-layout-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    [id] {
+        scroll-margin-top: 1.5rem;
+    }
+}
+.toc {
+    padding: .75rem;
+    border: 1px solid $gray-100;
+    border-radius: $card-border-radius;
+    background: $white;
+    box-shadow: $box-shadow-card;
+    @include media-breakpoint-up(lg) {
+        position: sticky;
+        top: 1.5rem;
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+    }
+}
+// A small label in capitals, so it does not read as one of the links
+.toc-title {
+    margin: 0;
+    padding: .25rem .6rem .5rem;
+    color: $gray-600;
+    font-size: $font-size-base * .75;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.toc-link {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    padding: .45rem .6rem;
+    border-radius: $border-radius;
+    color: $gray-800;
+    font-size: $font-size-base;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+    .icon {
+        flex: none;
+        color: $gray-600;
+    }
+    &:hover {
+        background: $lighter;
+        color: $body-color;
+    }
+    &:focus-visible {
+        @include focus-ring(-2px);
+    }
+    &[aria-current]:not([aria-current="false"]) {
+        background: tint-color($component-active-bg, 90%);
+        color: $body-color;
+        font-weight: 600;
+        .icon {
+            color: $component-active-bg;
+        }
+    }
+}

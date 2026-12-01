@@ -35,6 +35,7 @@ final class Navigation
         'Navigation' => [
             'navigation' => ['label' => 'Navigation'],
             'breadcrumb' => ['label' => 'Breadcrumb', 'since' => '7.2'],
+            'toc' => ['label' => 'Contents', 'since' => '7.2'],
             'viewtabs' => ['label' => 'View tabs', 'since' => '7.2'],
             'steps' => ['label' => 'Steps', 'since' => '7.2'],
             'dropdown' => ['label' => 'Dropdown'],

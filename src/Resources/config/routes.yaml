@@ -86,6 +86,10 @@ _template_styleguide_component_dialog:
   path: /styleguide/component/dialog
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentDialog
 
+_template_styleguide_component_toc:
+  path: /styleguide/component/toc
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentToc
+
 _template_styleguide_component_heading:
   path: /styleguide/component/heading
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentHeading

@@ -1,0 +1,10 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Contents{% endblock %}
+{% block page_summary %}A long page with sections and its contents beside it, in view while the page scrolls.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('toc/layout', {
+        title: 'Page with contents',
+        description: '<code>.toc-layout</code> holds a <code>nav.toc</code> and the sections in <code>.toc-layout-main</code>. From lg on the contents are a column of 15rem that sticks 1.5rem below the top; below lg they stack, the contents first. <code>.toc-title</code> is the small label, <code>.toc-list</code> the list of <code>a.toc-link</code>, each with an optional icon. <code>aria-current="true"</code> marks the link of the section in view, set by a script of the application. Sections with an id keep 1.5rem above them when a link scrolls to them.',
+    }) }}
+{% endblock %}
