@@ -30,6 +30,9 @@
     display: inline-flex;
     flex-shrink: 0;
     flex-wrap: wrap;
+    // Never wider than its place, also as a flex item that does not shrink:
+    // the tools then wrap
+    max-width: 100%;
     align-items: center;
     padding: .125rem;
     border: 1px solid $gray-100;

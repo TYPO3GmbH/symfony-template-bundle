@@ -31,3 +31,30 @@
 .page-link:focus-visible {
     box-shadow: none;
 }
+
+//
+// Attention
+//
+// `.is-attention` flashes a blue ring around a field or any other element
+// for a moment, for example the field a message points to. A script adds
+// the class and takes it away on `animationend`. The ring starts in the
+// full blue of the states (3:1 on white) and fades out.
+//
+.is-attention {
+    animation: is-attention 1.2s ease-out;
+}
+@keyframes is-attention {
+    0%,
+    40% {
+        box-shadow: 0 0 0 .1875rem $component-active-bg;
+    }
+    100% {
+        box-shadow: 0 0 0 .1875rem rgba($component-active-bg, 0);
+    }
+}
+// Without motion the ring stays for the same time and then goes at once
+@media (prefers-reduced-motion: reduce) {
+    .is-attention {
+        animation-timing-function: step-end;
+    }
+}
