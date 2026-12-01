@@ -7,6 +7,9 @@ ul.list-bubble {
         position: relative;
         padding-left: 2.25em;
         counter-increment: listStyle;
+        // A long word, such as a setting or a path, breaks instead of
+        // leaving the list
+        overflow-wrap: anywhere;
     }
     > li + li {
         margin-top: 1em;
