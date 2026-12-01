@@ -76,7 +76,7 @@
     {% import _self as report %}
     {% set compared = 'in ' ~ before %}
     {% frame with { color: 'lighter', size: 'small' } %}
-        <nav class="toggle-group toggle-group-page mb-4" aria-label="Year">
+        <nav class="toggle-group toggle-group-page toggle-group-sm mb-4" aria-label="Year">
             {% for item in years.shown %}
                 <a class="toggle-item{{ item == year ? ' is-active' }}" href="#"{% if item == year %} aria-current="true"{% endif %}>{{ item }}</a>
             {% endfor %}

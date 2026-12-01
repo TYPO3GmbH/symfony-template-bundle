@@ -61,7 +61,7 @@
     {% import _self as statistics %}
     {% frame with { color: 'lighter', size: 'small' } %}
         <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
-            <nav class="toggle-group toggle-group-page" aria-label="Time window">
+            <nav class="toggle-group toggle-group-page toggle-group-sm" aria-label="Time window">
                 {% for range in window.ranges %}
                     <a class="toggle-item{{ range.active ? ' is-active' }}" href="#" title="{{ range.title }}"{% if range.active %} aria-current="true"{% endif %}>{{ range.label }}</a>
                 {% endfor %}

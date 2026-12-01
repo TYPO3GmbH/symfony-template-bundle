@@ -14,6 +14,9 @@
     background: $gray-50;
 }
 .toggle-item {
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
     padding: .2rem .7rem;
     border: 0;
     border-radius: $border-radius-pill;
@@ -22,6 +25,7 @@
     font-size: $font-size-base;
     font-weight: 600;
     line-height: 1.4;
+    white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
     transition: background-color .15s, color .15s;
@@ -40,30 +44,35 @@
         box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
         color: $body-color;
     }
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+}
+
+// Sizes, like .form-control-sm and .form-control-lg: the choices smaller
+// and a bit wider, or larger
+.toggle-group-sm .toggle-item {
+    padding: .3rem .8rem;
+    font-size: $font-size-sm;
+}
+.toggle-group-lg .toggle-item {
+    padding: .3rem 1rem;
+    font-size: $font-size-lg;
 }
 
 // On the gray of a page, for example the years above a report: the pill a
-// step darker and rounder, the choices a bit smaller and wider
+// step darker, and it wraps when the choices do not fit in a row
 .toggle-group-page {
     flex-wrap: wrap;
     border-radius: 1.25rem;
     background: $gray-100;
     .toggle-item {
-        display: inline-flex;
-        gap: .35rem;
-        align-items: center;
-        padding: .3rem .8rem;
         color: $gray-600;
-        font-size: $font-size-base * .8125;
-        white-space: nowrap;
         &:hover,
         &.is-active,
         &[aria-current] {
             color: $body-color;
-        }
-        .icon {
-            width: .875rem;
-            height: .875rem;
         }
     }
 }
