@@ -14,10 +14,12 @@ $trend-worse: #c5221f;
     gap: .5rem;
     align-content: start;
 }
-// The value and its change on one line
+// The value and its change on one line; on a narrow tile the change wraps
+// below the value instead of running out of the tile
 .stat-tile-line {
     display: flex;
-    gap: .5rem;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
     align-items: center;
     justify-content: space-between;
     min-width: 0;
