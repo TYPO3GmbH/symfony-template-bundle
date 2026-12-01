@@ -40,6 +40,16 @@ $panel-card-tones: (
         }
     }
 }
+// Each card as high as its own rows, for a short list beside a long one:
+// the cards start at the top of their row and no longer line up their
+// heads and foots. A subgrid always stretches, so the cards leave it.
+.panel-cards.is-top-aligned {
+    align-items: start;
+    > .panel-card {
+        grid-row: auto;
+        grid-template-rows: auto 1fr auto;
+    }
+}
 .panel-card {
     --panel-tone: #{$gray-800};
     --panel-tone-soft: #{$gray-50};

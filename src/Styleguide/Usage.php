@@ -94,7 +94,7 @@ final class Usage
         'pricing' => ['bundle' => ['pricing', 'pricing-grid', 'pricing-items', 'pricing-item', 'pricing-option'], 'own' => ['simple-product-grid', 'suite-price']],
         'dashboard' => ['bundle' => ['dashboard', 'dashboard-item', 'dashboard-item-title', 'dashboard-item-body', 'dashboard-item-footer', 'dashboard-item-footer-link', 'dashboard-list', 'dashboard-actions']],
         'guide' => ['bundle' => ['guide']],
-        'panelcard' => ['bundle' => ['panel-cards', 'panel-card'], 'own' => ['overview-list', 'personal-card']],
+        'panelcard' => ['bundle' => ['panel-cards', 'panel-card'], 'own' => ['overview-list', 'personal-card', 'mywork-overview']],
         'widgetgrid' => ['bundle' => ['widget-grid'], 'own' => ['overview-lists', 'system-cards', 'stream-statistics', 'stream-dashboard', 'stream-widget']],
         'rowlist' => ['bundle' => ['row-list', 'row-list-item', 'link-list'], 'own' => ['task-card-items', 'task-card-empty', 'overview-list-item', 'overview-list-items', 'system-list-item', 'board-preview-issues', 'board-preview-issue-id', 'board-preview-issue-meta', 'board-preview-more']],
         'timeline' => ['bundle' => ['timeline', 'timeline-list', 'timeline-entry', 'release-timeline-row'], 'own' => ['certification-timeline', 'comments', 'year-timeline-row']],
