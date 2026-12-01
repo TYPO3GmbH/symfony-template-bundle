@@ -125,6 +125,13 @@
         "aggregation": {
             "Forger": [
                 {
+                    "file": "assets/ts/filter/path-filter.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "aggregation-values"
+                    ]
+                },
+                {
                     "file": "templates/_partials/aggregations.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -1892,15 +1899,6 @@
                     "matches": [
                         "btn",
                         "btn-default"
-                    ]
-                },
-                {
-                    "file": "templates/_macros/copy.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "btn",
-                        "btn-default",
-                        "btn-xs"
                     ]
                 },
                 {
@@ -6377,13 +6375,6 @@
                     ]
                 },
                 {
-                    "file": "assets/ts/filter/path-filter.ts",
-                    "via": "bundle",
-                    "matches": [
-                        "chip"
-                    ]
-                },
-                {
                     "file": "templates/_partials/short_list.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -6578,7 +6569,8 @@
                     "file": "templates/_macros/copy.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "code-box"
+                        "code-box",
+                        "code-copy"
                     ]
                 },
                 {
@@ -12226,17 +12218,6 @@
                     "via": "own",
                     "matches": [
                         "suite-card"
-                    ]
-                }
-            ]
-        },
-        "issue": {
-            "Forger": [
-                {
-                    "file": "templates/_macros/user.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "issue-meta-item"
                     ]
                 }
             ]

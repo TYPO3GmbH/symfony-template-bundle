@@ -120,7 +120,6 @@ final class Navigation
             'columnchart' => ['label' => 'Column chart', 'since' => '7.2'],
         ],
         'TYPO3' => [
-            'issue' => ['label' => 'Issue'],
         ],
         'PDF' => [
             'pdf_gmbh' => ['label' => 'PDF GmbH'],
