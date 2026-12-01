@@ -1,9 +1,10 @@
 {#
- # The page of a passed exam, as templates/exam/view.html.twig of the exam
- # application shows it: the exam with status and date on a dark frame, the
- # message, the result as a doughnut chart with three figures and a chart per
- # category, the checklist of NDA, rules, address and schedule, and the way
- # back. All data comes from the provider "example/exam-result".
+ # The page of a passed exam, after templates/exam/view.html.twig of the exam
+ # application: the exam with status and date on a dark frame, the message,
+ # the result as a doughnut chart with its share in the middle and three key
+ # figures, a chart per category, the checklist of NDA, rules, address and
+ # schedule, and the way back. All data comes from the provider
+ # "example/exam-result".
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
 {% block title %}Your Exam - {{ exam.name }}{% endblock %}
@@ -56,21 +57,25 @@
                 hoverOffset: 0,
             }],
         } %}
-        <div style="margin-left: auto; max-width: 300px; height: 300px; margin-right: auto;">
-            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}"></canvas>
+        {# The share of correct answers in the middle of the ring #}
+        <div class="position-relative mx-auto mt-3" style="width: 220px; max-width: 100%; height: 220px;">
+            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}" role="img" aria-label="{{ result.correct }} of {{ result.total }} questions correct"></canvas>
+            <span class="position-absolute top-50 start-50 translate-middle fs-2 fw-bold">{{ (result.correct / result.total * 100)|number_format(0) }}%</span>
         </div>
-        <div class="row justify-content-center mt-4 mb-5">
-            <div class="col-auto text-center">
-                Total Questions<br>
-                <span class="fs-2"><strong>{{ result.total }}</strong></span>
+        <div class="stat-tiles stat-tiles-3 mt-4 mb-5">
+            <div class="stat-tile">
+                <span class="stat-tile-label">Total questions</span>
+                <span class="stat-tile-value">{{ result.total }}</span>
             </div>
-            <div class="col-auto text-center">
-                Required Correct Questions<br>
-                <span class="fs-2"><strong>{{ result.required }}</strong> ({{ (result.required / result.total * 100)|number_format(0) }}%)</span>
+            <div class="stat-tile">
+                <span class="stat-tile-label">Required correct questions</span>
+                <span class="stat-tile-value">{{ result.required }}</span>
+                <span class="stat-tile-note">{{ (result.required / result.total * 100)|number_format(0) }}%</span>
             </div>
-            <div class="col-auto text-center">
-                Correct Questions<br>
-                <span class="fs-2"><strong>{{ result.correct }}</strong> ({{ (result.correct / result.total * 100)|number_format(0) }}%)</span>
+            <div class="stat-tile">
+                <span class="stat-tile-label">Correct questions</span>
+                <span class="stat-tile-value">{{ result.correct }}</span>
+                <span class="stat-tile-note">{{ (result.correct / result.total * 100)|number_format(0) }}%</span>
             </div>
         </div>
 
@@ -86,15 +91,19 @@
                         hoverOffset: 0,
                     }],
                 } %}
-                <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-3">
+                {% set percent = (category.correct / category.total * 100)|number_format(0) %}
+                <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-sm-6 dashboard-span-lg-4">
                     <div class="dashboard-item-body">
-                        <div style="margin-left: auto; max-width: 200px; height: 200px; margin-right: auto;">
-                            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}"></canvas>
+                        <div class="position-relative mx-auto" style="width: 140px; max-width: 100%; height: 140px;">
+                            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}" role="img" aria-label="{{ percent }} percent correct"></canvas>
+                            <span class="position-absolute top-50 start-50 translate-middle fw-bold">{{ percent }}%</span>
                         </div>
                     </div>
-                    <div class="dashboard-item-footer text-center">
-                        <strong>{{ category.name }}</strong><br>
-                        {{ category.correct }} out of {{ category.total }} ({{ (category.correct / category.total * 100)|number_format(0) }}%)
+                    <div class="dashboard-item-footer justify-content-center text-center">
+                        <div>
+                            <strong>{{ category.name }}</strong><br>
+                            {{ category.correct }} out of {{ category.total }} correct
+                        </div>
                     </div>
                 </div>
             {% endfor %}
@@ -104,7 +113,7 @@
     {% frame %}
         <div class="dashboard">
             {% for check in checks %}
-                <div class="dashboard-item dashboard-item-severity-{{ check.ok ? 'success' : 'danger' }} dashboard-span-base-12 dashboard-span-md-4">
+                <div class="dashboard-item dashboard-item-severity-{{ check.ok ? 'success' : 'danger' }} dashboard-span-base-12 dashboard-span-sm-6 dashboard-span-xl-3">
                     <h3 class="dashboard-item-title">
                         {{ icon(check.ok ? 'actions-check-circle-alt' : 'actions-exclamation-circle-alt') }}
                         {{ check.title }}
@@ -116,7 +125,7 @@
                 </div>
             {% endfor %}
             {# The fourth card of the application: where and when the exam took place #}
-            <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-4">
+            <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-sm-6 dashboard-span-xl-3">
                 <h3 class="dashboard-item-title">
                     {{ icon('actions-check-circle-alt') }}
                     Schedule
