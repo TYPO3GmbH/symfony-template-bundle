@@ -49,7 +49,7 @@ final class Usage
         'dropdown' => ['bundle' => ['dropdown-menu', 'dropdown-toggle']],
         'toggle' => ['bundle' => ['toggle-group', 'toggle-item'], 'own' => ['stream-segmented', 'overview-view-toggle', 'runs-filters', 'rst-segmented', 'rst-switch', 'review-board-types']],
         'detailsmenu' => ['bundle' => ['details-menu'], 'own' => ['stream-menu']],
-        'button' => ['bundle' => ['btn', 'btn-default', 'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-light']],
+        'button' => ['bundle' => ['btn', 'btn-default', 'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-light', 'btn-xs', 'btn-pill']],
         'form' => ['bundle' => ['form-control', 'form-select', 'form-check', 'form-check-input', 'form-check-label'], 'patterns' => ['/form_start\(|form_row\(|{{\s*form\(/']],
         'optionswitch' => ['bundle' => ['optionswitch']],
         'chip' => ['bundle' => ['chips', 'chip'], 'own' => ['effort-chip', 'rst-chips', 'task-card-chips', 'board-form-chips', 'chip-select-chip']],
