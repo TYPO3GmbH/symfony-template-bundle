@@ -2,7 +2,8 @@
 // Change size
 //
 // The size of a change as lines added and removed, in figures of one width
-// so the columns of a list line up.
+// so the columns of a list line up. It only colours the figures and takes
+// the font size of the text around it.
 //
 //   <span class="change-size" title="Lines changed">
 //       <span class="is-added">+26327</span>
@@ -12,7 +13,6 @@
 .change-size {
     display: inline-flex;
     gap: .4em;
-    font-size: $font-size-sm;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     .is-added {
