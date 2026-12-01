@@ -33,9 +33,11 @@ h6 {
 .text-underline {
     text-decoration: underline;
 }
+// Muted by opacity, so it works on light and dark grounds alike: .65
+// keeps the text of the page at 4.9:1 at least on the light grounds
 .text-muted {
     color: inherit !important;
-    opacity: .5;
+    opacity: .65;
 }
 // Links that are a component of their own, like a button or a tile, keep
 // their look: the underlined text links skip them.
