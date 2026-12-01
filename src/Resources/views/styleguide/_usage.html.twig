@@ -10,26 +10,27 @@
         {% if usage is empty %}
             <p class="text-muted mb-0">Not used in Forger, my.typo3.org, the exam platform or get.typo3.org.</p>
         {% else %}
-            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+            <ul class="styleguide-usage">
                 {% for application, files in usage %}
                     {% set bundle = files|filter(file => file.via == 'bundle') %}
                     {% set own = files|filter(file => file.via == 'own') %}
-                    <li>
-                        <details>
-                            <summary>
-                                <strong>{{ application }}</strong>
-                                {% if bundle is not empty %}<span class="status-pill status-pill-success is-plain" title="Files with the classes of the bundle">{{ bundle|length }} with the bundle</span>{% endif %}
-                                {% if own is not empty %}<span class="status-pill status-pill-warning is-plain" title="Files that build the same with classes of their own">{{ own|length }} with own classes</span>{% endif %}
-                            </summary>
-                            <ul class="list-unstyled mt-2 mb-0 ms-3">
+                    <li class="styleguide-usage-item">
+                        <button type="button" class="styleguide-usage-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#styleguide-usage-{{ loop.index }}" aria-expanded="false" aria-controls="styleguide-usage-{{ loop.index }}">
+                            <span class="styleguide-usage-application">{{ application }}</span>
+                            {% if bundle is not empty %}<span class="status-pill status-pill-success is-plain" title="Files with the classes of the bundle">{{ bundle|length }} with the bundle</span>{% endif %}
+                            {% if own is not empty %}<span class="status-pill status-pill-warning is-plain" title="Files that build the same with classes of their own">{{ own|length }} with own classes</span>{% endif %}
+                            {{ icon('actions-chevron-down') }}
+                        </button>
+                        <div class="collapse" id="styleguide-usage-{{ loop.index }}">
+                            <ul class="styleguide-usage-files">
                                 {% for file in files %}
                                     <li>
                                         <code>{{ file.file }}</code>
-                                        <span class="text-muted">{{ file.via == 'own' ? 'own: ' }}{{ file.matches|join(', ') }}</span>
+                                        <span class="styleguide-usage-matches">{{ file.via == 'own' ? 'own: ' }}{{ file.matches|join(', ') }}</span>
                                     </li>
                                 {% endfor %}
                             </ul>
-                        </details>
+                        </div>
                     </li>
                 {% endfor %}
             </ul>

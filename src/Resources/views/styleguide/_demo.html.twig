@@ -16,12 +16,12 @@
             </div>
         {% endif %}
         {% if code %}
-            <details class="styleguide-demo-code"{% if not preview %} open{% endif %}>
-                <summary class="styleguide-demo-code-toggle">
-                    {{ icon('actions-code') }}<span class="show-more-closed">Show code</span><span class="show-more-open">Hide code</span>
+            <div class="styleguide-demo-code">
+                <button type="button" class="styleguide-demo-code-toggle{{ preview ? ' collapsed' }}" data-bs-toggle="collapse" data-bs-target="#{{ id }}-code" aria-expanded="{{ preview ? 'false' : 'true' }}" aria-controls="{{ id }}-code">
+                    {{ icon('actions-code') }}<span class="styleguide-collapse-closed">Show code</span><span class="styleguide-collapse-open">Hide code</span>
                     <span class="styleguide-demo-name">{{ name }}</span>
-                </summary>
-                <div class="styleguide-demo-code-body">
+                </button>
+                <div class="styleguide-demo-code-body collapse{{ preview ? '' : ' show' }}" id="{{ id }}-code">
                     <div class="styleguide-demo-tabs" role="tablist" aria-label="Code of {{ name }}">
                         <button type="button" class="styleguide-demo-tab active" id="{{ id }}-twig-tab" data-bs-toggle="tab" data-bs-target="#{{ id }}-twig" role="tab" aria-controls="{{ id }}-twig" aria-selected="true">Twig</button>
                         {% if htmlCode %}
@@ -50,7 +50,7 @@
                         {% endif %}
                     </div>
                 </div>
-            </details>
+            </div>
         {% endif %}
     </div>
 </section>

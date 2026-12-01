@@ -45,6 +45,10 @@ final class Status
         ['type' => 'check', 'area' => 'Components', 'page' => 'daypicker', 'title' => 'Try the day picker in the browser', 'note' => 'daypicker.js is only checked for its syntax: a day, a range, month and year view, keyboard, Show.'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'changesize', 'title' => 'Look at the change size in the browser'],
         ['type' => 'check', 'area' => 'Components', 'page' => 'timer', 'title' => 'Check the floating timer', 'note' => 'Scroll the timer out of sight: it should float at the top and turn red in the last five minutes.'],
+        ['type' => 'task', 'area' => 'Components', 'page' => 'showmore', 'title' => 'Replace <details> with the Bootstrap collapse on rollout', 'note' => 'Change it together with Forger, which uses the same markup, and its examples.'],
+        ['type' => 'task', 'area' => 'Components', 'page' => 'notice', 'title' => 'Replace <details class="help-hint"> with the Bootstrap collapse on rollout', 'note' => 'Change it together with Forger, which uses the same markup, and its examples.'],
+        ['type' => 'task', 'area' => 'Components', 'page' => 'detailsmenu', 'title' => 'Replace <details class="details-menu"> with a Bootstrap dropdown on rollout', 'note' => 'Change it together with Forger, which uses the same markup, and its examples.'],
+        ['type' => 'task', 'area' => 'Components', 'page' => 'timeline', 'title' => 'Replace <details class="timeline-earlier"> with the Bootstrap collapse on rollout', 'note' => 'Change it together with Forger, which uses the same markup, and its examples.'],
         // Examples: Forger
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/dashboard', 'title' => 'New contributors: parts of a row in another order', 'note' => 'Forger shows the status and the time elsewhere and the title before the tag.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/getinvolved', 'title' => 'Task rows: the id is in the meta line', 'note' => 'Forger puts the id before the subject.'],

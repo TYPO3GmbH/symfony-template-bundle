@@ -189,24 +189,19 @@
     overflow: hidden;
     border-top: 1px solid $gray-100;
     background: $lighter;
-    &[open] .show-more-closed,
-    &:not([open]) .show-more-open {
-        display: none;
-    }
 }
 .styleguide-demo-code-toggle {
     display: flex;
+    width: 100%;
     gap: .4rem;
     align-items: center;
     padding: .5rem 1rem;
+    border: 0;
+    background: none;
     color: $gray-800;
     font-size: $font-size-sm;
     font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-    &:-webkit-details-marker {
-        display: none;
-    }
+    text-align: left;
     &:hover,
     &:focus-visible {
         color: $body-color;
@@ -365,4 +360,88 @@
 .styleguide-example-pager-end {
     display: inline-flex;
     color: $gray-200;
+}
+// A button that opens a Bootstrap collapse, with a chevron that turns
+// when it is open. "Show"/"Hide" labels swap with the state.
+.styleguide-collapse-toggle {
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    padding: .25rem 0;
+    border: 0;
+    background: none;
+    color: $gray-800;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    text-align: left;
+    &:hover,
+    &:focus-visible {
+        color: $body-color;
+    }
+}
+.styleguide-collapse-toggle,
+.styleguide-usage-toggle {
+    .icon {
+        transition: transform .15s;
+    }
+    &:not(.collapsed) .icon {
+        transform: rotate(180deg);
+    }
+}
+[data-bs-toggle="collapse"].collapsed .styleguide-collapse-open,
+[data-bs-toggle="collapse"]:not(.collapsed) .styleguide-collapse-closed {
+    display: none;
+}
+// Where a component is used: one framed row per application, its files
+// below it
+.styleguide-usage {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius;
+    list-style: none;
+}
+.styleguide-usage-item + .styleguide-usage-item {
+    border-top: 1px solid $gray-100;
+}
+.styleguide-usage-toggle {
+    display: flex;
+    width: 100%;
+    gap: .5rem;
+    align-items: center;
+    padding: .625rem 1rem;
+    border: 0;
+    background: none;
+    color: $body-color;
+    text-align: left;
+    transition: background-color .15s;
+    &:hover,
+    &:focus-visible {
+        background: $lighter;
+    }
+    .icon {
+        margin-left: auto;
+        color: $gray-600;
+    }
+}
+.styleguide-usage-application {
+    font-weight: 600;
+}
+.styleguide-usage-files {
+    margin: 0;
+    padding: .625rem 1rem;
+    border-top: 1px solid $gray-100;
+    background: $lighter;
+    font-size: $font-size-sm;
+    list-style: none;
+    li + li {
+        margin-top: .25rem;
+    }
+    code {
+        color: $body-color;
+    }
+}
+.styleguide-usage-matches {
+    color: $gray-600;
 }
