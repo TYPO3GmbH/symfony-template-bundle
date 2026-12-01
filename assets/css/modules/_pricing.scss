@@ -9,17 +9,15 @@ $pricing-spacer: $card-spacer-y;
     flex-wrap: wrap;
     justify-content: center;
 }
+// Wide enough for a product name of two words on one line
 .pricing-grid-item {
     position: relative;
-    width: 230px;
+    width: 16rem;
 }
+// The current product: only the border changes, so the image stays in place
 .pricing-grid-item-active {
     .pricing {
         border-color: $primary;
-    }
-    .pricing-image {
-        margin: calc(#{$pricing-spacer} * -1);
-        margin-bottom: 0;
     }
 }
 .pricing {
@@ -28,7 +26,7 @@ $pricing-spacer: $card-spacer-y;
     height: 100%;
     flex-direction: column;
     position: relative;
-    border: $card-border-width solid $card-border-color;
+    border: $card-border-width solid $gray-100;
     border-radius: $card-border-radius;
     background-color: $card-bg;
     box-shadow: $card-box-shadow;
@@ -39,12 +37,14 @@ $pricing-spacer: $card-spacer-y;
         box-shadow: $box-shadow;
     }
 }
+// The image fills the top of the card inside its border, so the border of
+// the current product runs around it
 .pricing-image {
     overflow: hidden;
-    margin: calc((#{$pricing-spacer} * -1) - #{$card-border-width});
+    margin: calc(#{$pricing-spacer} * -1);
     margin-bottom: 0;
-    border-top-left-radius: $card-border-radius;
-    border-top-right-radius: $card-border-radius;
+    border-top-left-radius: calc(#{$card-border-radius} - #{$card-border-width});
+    border-top-right-radius: calc(#{$card-border-radius} - #{$card-border-width});
 }
 .pricing-header {
     text-align: center;
@@ -110,24 +110,35 @@ $pricing-spacer: $card-spacer-y;
 .pricing-footer {
     text-align: center;
 }
+// The call to action spans the card; the current product shows a tinted
+// box of the same size in its place, so all cards end on the same line
 .pricing-select {
     display: flex;
-    min-height: 38px;
     flex-direction: column;
     gap: $spacer * .5;
     text-align: center;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
+    > .btn {
+        width: 100%;
+    }
 }
 .pricing-select-button {
     @extend .btn;
     @extend .btn-primary;
-    font-size: .875rem;
+    width: 100%;
 }
 .pricing-select-current {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: $input-height;
+    padding: $btn-padding-y $btn-padding-x;
+    border-radius: $btn-border-radius;
+    background: nth(map-get($tones, "success"), 2);
+    color: nth(map-get($tones, "success"), 1);
+    font-weight: $font-weight-bold;
     line-height: 1.25;
-    display: inline-block;
-    color: $success;
 }
 .pricing-option {
     display: flex;
