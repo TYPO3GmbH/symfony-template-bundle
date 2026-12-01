@@ -78,6 +78,11 @@ a.stat-tile {
         box-shadow: inset 0 -3px 0 $color;
     }
 }
+// Or in the color of a segment: `.stat-tile-value-segment` with a class
+// that sets `--segment-color`, like `.meter-bar-blue`
+.stat-tile-value-segment {
+    box-shadow: inset 0 -3px 0 var(--segment-color, #{$gray-600});
+}
 // A title on the left and for example a status pill on the right
 .stat-tile-head {
     display: flex;

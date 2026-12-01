@@ -80,10 +80,16 @@
 }
 
 // The colors of a channel, for bars that stand for the changes in Gerrit
-// (blue) or the issues on Forge (orange)
+// (blue) or the issues on Forge (orange); the open changes split into the
+// mergeable ones (blue), those with a merge conflict (red) and the work in
+// progress (yellow). `.meter-bar-<color>` sets `--segment-color`, so it
+// colors a `.segment`, a `.legend-swatch` or a `.stat-tile-value-segment`
+// as well.
 $meter-bar-colors: (
     "blue": #2a78d6,
     "orange": #eb6834,
+    "red": #d03b3b,
+    "yellow": #fab219,
 );
 @each $name, $color in $meter-bar-colors {
     .meter-bar-#{$name} {

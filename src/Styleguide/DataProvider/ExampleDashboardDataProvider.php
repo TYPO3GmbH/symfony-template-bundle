@@ -33,9 +33,9 @@ final class ExampleDashboardDataProvider implements DemoDataProviderInterface
                 'resolvedIssues' => 354,
                 'changesTotal' => 844,
                 'changes' => [
-                    ['state' => 'info', 'label' => 'Mergeable', 'count' => 322],
-                    ['state' => 'danger', 'label' => 'Merge conflict', 'count' => 138],
-                    ['state' => 'warning', 'label' => 'Work in progress', 'count' => 384],
+                    ['state' => 'ready', 'label' => 'Mergeable', 'count' => 322],
+                    ['state' => 'conflict', 'label' => 'Merge conflict', 'count' => 138],
+                    ['state' => 'wip', 'label' => 'Work in progress', 'count' => 384],
                 ],
                 'waiting' => 66,
             ],

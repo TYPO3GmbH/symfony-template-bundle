@@ -8,7 +8,7 @@
     {% endfor %}
     <div class="stat-tile stat-tile-wide">
         <span class="stat-tile-label">Reviews by state</span>
-        <span class="stat-tile-value">{{ total }}</span>
+        <span class="stat-tile-value stat-tile-value-segment meter-bar-blue">{{ total }}</span>
         <span class="segment-bar" aria-hidden="true">
             {% for segment in segments %}
                 <span class="segment segment-{{ segment.color }}" style="flex-grow: {{ segment.count }}"></span>
