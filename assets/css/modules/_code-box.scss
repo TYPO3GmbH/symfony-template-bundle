@@ -49,3 +49,75 @@
         background: none;
     }
 }
+
+//
+// Light Prism scheme
+//
+// The bundle loads the dark Prism theme Okaidia: its light text vanishes
+// on a light ground. Code highlighted by Prism in a .code-box, in a
+// .detail-text or in any element with .code-light takes a light scheme
+// instead, each color readable on $lighter (4.5:1 at least); everywhere
+// else Okaidia stays. The colors are those of the bundle, darkened as far
+// as the contrast needs.
+//
+//   <pre class="code-box"><code class="language-php">...</code></pre>
+//   <div class="code-light"><pre><code class="language-php">...</code></pre></div>
+//
+$code-light-tokens: (
+    (comment, prolog, doctype, cdata): $gray-600,
+    (punctuation, operator, entity, url, namespace): $gray-800,
+    (keyword, important, atrule): tone-text-color($red, $lighter),
+    (string, char, regex, attr-value): tone-text-color(shade-color($blue, 40%), $lighter),
+    (function, class-name): tone-text-color($purple, $lighter),
+    (variable): tone-text-color($orange, $lighter),
+    (number, boolean, constant, symbol, attr-name, builtin): tone-text-color($blue, $lighter),
+    (tag, property, selector, inserted): tone-text-color($green, $lighter),
+    (deleted): shade-color($red, 30%),
+);
+// The box: Okaidia sets the colors, the font and the white space of each
+// highlighted <pre>, the box takes them back
+.code-box[class*="language-"],
+.code-light pre[class*="language-"],
+.detail-text pre[class*="language-"] {
+    @include code-box;
+    text-shadow: none;
+}
+.code-box[class*="language-"] {
+    margin: 0;
+}
+.code-light pre[class*="language-"],
+.detail-text pre[class*="language-"] {
+    margin: 0 0 1rem;
+}
+.code-light,
+.code-box,
+.detail-text {
+    // The code in the box takes its font and white space
+    code[class*="language-"] {
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-shadow: none;
+        white-space: inherit;
+        word-break: inherit;
+        overflow-wrap: inherit;
+    }
+    // Code in a line of text
+    :not(pre) > code[class*="language-"] {
+        padding: .1em .3em;
+        border-radius: $border-radius-sm;
+        background: $lighter;
+        color: $body-color;
+        font-family: $font-family-monospace;
+        font-size: $font-size-sm;
+    }
+    @each $tokens, $color in $code-light-tokens {
+        @each $token in $tokens {
+            .token.#{$token} {
+                color: $color;
+                opacity: 1;
+            }
+        }
+    }
+}

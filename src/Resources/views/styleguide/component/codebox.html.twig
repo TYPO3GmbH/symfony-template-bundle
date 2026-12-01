@@ -15,4 +15,12 @@
         title: 'Commit message',
         description: '<code>.code-box.is-plain</code> keeps the text without the box, for example a commit message in a section. Links in a code box are underlined like those of a text.',
     }) }}
+    {{ styleguide_demo('codebox/highlight', {
+        title: 'Highlighted code',
+        description: 'Code that Prism highlights (<code>code.language-&lt;name&gt;</code>) takes a light scheme in a <code>.code-box</code> and in a <code>.detail-text</code>, each color readable on the light ground. Everywhere else the dark theme Okaidia stays.',
+    }) }}
+    {{ styleguide_demo('codebox/light', {
+        title: 'Light scheme anywhere',
+        description: '<code>.code-light</code> on any element gives the highlighted code in it the light scheme: a <code>pre</code> becomes a code box, code in a line of text gets a light ground.',
+    }) }}
 {% endblock %}

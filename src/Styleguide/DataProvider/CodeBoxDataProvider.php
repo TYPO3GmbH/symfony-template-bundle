@@ -35,6 +35,8 @@ final class CodeBoxDataProvider implements DemoDataProviderInterface
                     ['label' => 'Releases', 'text' => 'main, 13.4'],
                 ],
             ],
+            'php' => "<?php\n\n// Counts the open issues of a category\nfinal class IssueCounter\n{\n    public function count(string \$category, bool \$open = true): int\n    {\n        return \\count(\$this->issues->findBy(['category' => \$category, 'open' => \$open]));\n    }\n}",
+            'twig' => "{% for issue in issues|slice(0, 20) %}\n    <a class=\"row-list-item\" href=\"{{ path('issue_show', {id: issue.id}) }}\">#{{ issue.id }}</a>\n{% endfor %}",
             'output' => "composer require t3g/symfony-template-bundle\n./composer.json has been updated\nRunning composer update t3g/symfony-template-bundle\nLoading composer repositories with package information\nUpdating dependencies\nLock file operations: 1 install, 0 updates, 0 removals\n  - Locking t3g/symfony-template-bundle (7.2.0)",
         ];
     }

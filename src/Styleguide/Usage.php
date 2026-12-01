@@ -103,7 +103,7 @@ final class Usage
         'datatable' => ['bundle' => ['datatable', 'datatable-table', 'datatable-action']],
         'factlist' => ['bundle' => ['fact-list', 'fact-tiles'], 'own' => ['system-facts', 'help-facts', 'detail-facts', 'runs-facts', 'people-accounts']],
         'codename' => ['bundle' => ['code-name'], 'own' => ['runs-job']],
-        'codebox' => ['bundle' => ['code-box'], 'own' => ['detail-command-text', 'detail-message']],
+        'codebox' => ['bundle' => ['code-box', 'code-light'], 'own' => ['detail-command-text', 'detail-message']],
         'logview' => ['bundle' => ['log-view'], 'own' => ['runs-log']],
         'aggregation' => ['bundle' => ['aggregations', 'aggregation', 'aggregation-chips']],
         'accordion' => ['bundle' => ['accordion', 'accordion-item']],
