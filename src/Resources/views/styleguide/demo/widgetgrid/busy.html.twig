@@ -1,0 +1,13 @@
+<div class="widget-grid-container live-region" aria-busy="true">
+    <div class="widget-grid">
+        {% for tile in tiles %}
+            <div class="widget is-s">
+                <div class="stat-tile">
+                    <span class="stat-tile-label">{{ tile.label }}</span>
+                    <span class="stat-tile-value">{{ tile.value }}</span>
+                    <span class="stat-tile-note">{{ tile.note }}</span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
