@@ -83,6 +83,7 @@ final class Status
         // Examples without the original at hand
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the my.typo3.org examples with the application', 'note' => 'Every page needs a login; not in the visual comparison.'],
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the Reimbursement examples with the application', 'note' => 'Every page but the start page needs a login; not in the visual comparison.'],
+        ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/exam-result', 'title' => 'The foot of a category card puts name and count apart', 'note' => 'The markup is the one of templates/exam/view.html.twig: a bold name, a line break and the count in a .dashboard-item-footer.text-center. The footer is a flex row with space between, so the two stand left and right instead of centered below each other. Decide whether the footer or the page of the exam application changes.'],
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the exam examples with the application', 'note' => 'site-exam does not run locally; not in the visual comparison.'],
         // Documentation, Forger, release
         ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the cards and tiles', 'note' => 'Info card (head, foot, grid), action banner, certification tile, promo card, account summary, panel cards.'],

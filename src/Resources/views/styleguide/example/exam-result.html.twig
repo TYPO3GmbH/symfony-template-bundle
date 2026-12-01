@@ -1,24 +1,29 @@
 {#
- # The page of a passed exam: status and date, the message, the result as
- # three key figures and a tile per category, and the checklist of NDA, rules
- # and address. All data comes from the provider "example/exam-result".
+ # The page of a passed exam, as templates/exam/view.html.twig of the exam
+ # application shows it: the exam with status and date on a dark frame, the
+ # message, the result as a doughnut chart with three figures and a chart per
+ # category, the checklist of NDA, rules, address and schedule, and the way
+ # back. All data comes from the provider "example/exam-result".
  #}
 {% extends '@Template/styleguide/example/layout.html.twig' %}
-{% block title %}Your Exam{% endblock %}
+{% block title %}Your Exam - {{ exam.name }}{% endblock %}
 
 {% block breadcrumb %}
     {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
     {{ breadcrumb.trail([{label: 'My Exams', url: '#'}], {label: 'Exam', url: '#'}) }}
 {% endblock %}
-{% block page_title %}{{ exam.name }}{% endblock %}
-{% block page_actions %}<a class="btn btn-default" href="#">{{ icon('actions-arrow-left-alt') }} Back to my exams</a>{% endblock %}
-{% block page_summary %}{{ exam.place }}{% endblock %}
 
 {% block body %}
-    {% frame %}
-        <div class="row justify-content-between align-items-end">
+    {# The colors and options of the charts of the exam application #}
+    {% set chartColors = ['#5cb85c', '#d9534f'] %}
+    {% set chartOptions = {plugins: {legend: {display: false}}} %}
+
+    {% frame with { color: 'dark' } %}
+        <div class="row justify-content-between">
             <div class="col-auto">
-                <h2 class="mb-0">{{ exam.message }}</h2>
+                <span class="text-muted">My Exams / Exam</span>
+                <h1 class="mb-0">{{ exam.name }}</h1>
+                {{ exam.place }}
             </div>
             <div class="col-auto">
                 <div class="row">
@@ -36,42 +41,60 @@
         </div>
     {% endframe %}
 
+    {% frame with { color: 'white', rulerAfter: true, center: true } %}
+        <h2 class="mb-2">{{ exam.message }}</h2>
+    {% endframe %}
+
     {% frame with { rulerAfter: true } %}
         <h3 class="text-center">Results</h3>
-        <div class="stat-tiles mt-3 mb-5">
-            <div class="stat-tile">
-                <span class="stat-tile-label">Total questions</span>
-                <span class="stat-tile-value">{{ result.total }}</span>
+        {% set dataset = {
+            labels: ['Correct', 'Incorrect'],
+            datasets: [{
+                data: [result.correct, result.total - result.correct],
+                backgroundColor: chartColors,
+                hoverBackgroundColor: chartColors,
+                hoverOffset: 0,
+            }],
+        } %}
+        <div style="margin-left: auto; max-width: 300px; height: 300px; margin-right: auto;">
+            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}"></canvas>
+        </div>
+        <div class="row justify-content-center mt-4 mb-5">
+            <div class="col-auto text-center">
+                Total Questions<br>
+                <span class="fs-2"><strong>{{ result.total }}</strong></span>
             </div>
-            <div class="stat-tile">
-                <span class="stat-tile-label">Required correct questions</span>
-                <span class="stat-tile-value">{{ result.required }}</span>
-                <span class="stat-tile-note">{{ (result.required / result.total * 100)|round }}%</span>
+            <div class="col-auto text-center">
+                Required Correct Questions<br>
+                <span class="fs-2"><strong>{{ result.required }}</strong> ({{ (result.required / result.total * 100)|number_format(0) }}%)</span>
             </div>
-            <div class="stat-tile">
-                <span class="stat-tile-label">Correct questions</span>
-                <span class="stat-tile-value">{{ result.correct }}</span>
-                <span class="stat-tile-note">{{ (result.correct / result.total * 100)|round }}%</span>
+            <div class="col-auto text-center">
+                Correct Questions<br>
+                <span class="fs-2"><strong>{{ result.correct }}</strong> ({{ (result.correct / result.total * 100)|number_format(0) }}%)</span>
             </div>
         </div>
 
         <h4 class="text-center mb-3">Categories</h4>
         <div class="dashboard justify-content-center">
             {% for category in result.categories %}
-                {% set percent = (category.correct / category.total * 100)|round %}
-                <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-4">
+                {% set dataset = {
+                    labels: ['Correct', 'Incorrect'],
+                    datasets: [{
+                        data: [category.correct, category.total - category.correct],
+                        backgroundColor: chartColors,
+                        hoverBackgroundColor: chartColors,
+                        hoverOffset: 0,
+                    }],
+                } %}
+                <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-3">
                     <div class="dashboard-item-body">
-                        <ol class="bar-rows">
-                            <li class="bar-row">
-                                <span class="bar-row-name"><span>{{ category.name }}</span></span>
-                                <span class="bar-row-track" aria-hidden="true"><span style="width: {{ percent }}%"></span></span>
-                                <span class="bar-row-count">{{ percent }}%</span>
-                            </li>
-                        </ol>
-                        <span class="meter{{ percent < 75 ? ' text-warning' }} mt-2" role="img" aria-label="{{ percent }} percent"><span style="width: {{ percent }}%"></span></span>
+                        <div style="margin-left: auto; max-width: 200px; height: 200px; margin-right: auto;">
+                            <canvas class="js-chart" data-chart-type="doughnut" data-options="{{ chartOptions|json_encode }}" data-dataset="{{ dataset|json_encode }}"></canvas>
+                        </div>
                     </div>
                     <div class="dashboard-item-footer text-center">
-                        {{ category.correct }} out of {{ category.total }} correct
+                        <strong>{{ category.name }}</strong><br>
+                        {{ category.correct }} out of {{ category.total }} ({{ (category.correct / category.total * 100)|number_format(0) }}%)
                     </div>
                 </div>
             {% endfor %}
@@ -92,6 +115,34 @@
                     </div>
                 </div>
             {% endfor %}
+            {# The fourth card of the application: where and when the exam took place #}
+            <div class="dashboard-item dashboard-item-severity-success dashboard-span-base-12 dashboard-span-md-4">
+                <h3 class="dashboard-item-title">
+                    {{ icon('actions-check-circle-alt') }}
+                    Schedule
+                </h3>
+                <div class="dashboard-item-body">
+                    <div class="d-flex">
+                        <div class="me-2">{{ icon('actions-calendar') }}</div>
+                        <div>
+                            <strong>{{ exam.place }}</strong>
+                            <br>{{ exam.date }}
+                            <br>{{ exam.relative }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <div class="row justify-content-between">
+            <div class="col-auto">
+                <a href="#" class="btn btn-outline-secondary">
+                    {{ icon('actions-arrow-left-alt') }}
+                    Back to my exams
+                </a>
+            </div>
         </div>
     {% endframe %}
 {% endblock %}
