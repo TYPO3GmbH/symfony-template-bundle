@@ -11,6 +11,19 @@
         title: 'Grid',
         description: '<code>.pricing-grid</code> lines up several <code>.pricing-grid-item</code> cards; <code>.pricing-item-secondary</code> is for one-off fees, <code>.pricing-item-main</code> for the recurring price.',
     }) }}
+    {{ styleguide_demo('pricing/membership', {
+        title: 'Manage a membership',
+        description: 'The membership cards of my.typo3.org: the badge as <code>.pricing-image</code>, the prices as <code>.pricing-option</code>. The current membership is <code>.pricing-grid-item-active</code>, its prices are <code>.pricing-option-muted</code> with <code>.pricing-option-current</code> below them; the other cards offer a change.',
+        variables: { hasMembership: true },
+        plain: true,
+    }) }}
+    {{ styleguide_demo('pricing/membership-join', {
+        title: 'Join',
+        template: '@Template/styleguide/demo/pricing/membership.html.twig',
+        description: 'The same cards without a membership: each offers to subscribe.',
+        variables: { hasMembership: false },
+        plain: true,
+    }) }}
     {{ styleguide_demo('pricing/options', {
         title: 'Options',
         description: '<code>.pricing-option</code> is a selectable plan row; <code>.pricing-option-muted</code> dims unavailable options.',
