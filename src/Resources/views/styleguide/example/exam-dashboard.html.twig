@@ -151,17 +151,17 @@
             <div class="dashboard-item dashboard-span-base-12">
                 <h3 class="dashboard-item-title">{{ icon('actions-certificate') }} Certifications</h3>
                 <div class="dashboard-item-body">
-                    <ul class="award-tiles">
+                    <ul class="certification-tiles">
                         {% for certification in certifications %}
                             <li>
-                                <div class="award-tile{{ certification.state == 'active' ? ' is-active' }}">
-                                    <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certification.type ~ '.svg', 'template') }}" alt="">
-                                    <span class="award-tile-title">{{ certification.title }}</span>
+                                <div class="certification-tile{{ certification.state == 'active' ? ' is-active' }}">
+                                    <img class="certification-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certification.type ~ '.svg', 'template') }}" alt="">
+                                    <span class="certification-tile-title">{{ certification.title }}</span>
                                     {% if certification.state == 'active' %}
-                                        <span class="award-tile-meta">Valid until {{ certification.date }}</span>
+                                        <span class="certification-tile-meta">Valid until {{ certification.date }}</span>
                                         <span class="status-pill status-pill-success is-plain">Active</span>
                                     {% elseif certification.state == 'expired' %}
-                                        <span class="award-tile-meta">Expired on {{ certification.date }}</span>
+                                        <span class="certification-tile-meta">Expired on {{ certification.date }}</span>
                                         <span class="status-pill status-pill-neutral is-plain">Expired</span>
                                     {% else %}
                                         <span class="status-pill status-pill-neutral is-plain">Not certified yet</span>

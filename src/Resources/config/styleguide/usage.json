@@ -995,70 +995,6 @@
                 }
             ]
         },
-        "awardtile": {
-            "my.typo3.org": [
-                {
-                    "file": "templates/admin/organization/view.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/certifications/_organization_certification_listing.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/certifications/_user_certifications.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification"
-                    ]
-                },
-                {
-                    "file": "templates/organization/member/buy_certificates.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "cert-item",
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/organization/member/list.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/public_profile/user.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification"
-                    ]
-                },
-                {
-                    "file": "templates/widget/dashboard/user-certification.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification",
-                        "dashboard-certification-card"
-                    ]
-                }
-            ],
-            "Exam": [
-                {
-                    "file": "templates/home/__dashboard__certification.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "dashboard-item-certification"
-                    ]
-                }
-            ]
-        },
         "badge": {
             "Forger": [
                 {
@@ -6229,6 +6165,70 @@
                     "matches": [
                         "card",
                         "card-body"
+                    ]
+                }
+            ]
+        },
+        "certificationtile": {
+            "my.typo3.org": [
+                {
+                    "file": "templates/admin/organization/view.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification-mini"
+                    ]
+                },
+                {
+                    "file": "templates/certifications/_organization_certification_listing.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification-mini"
+                    ]
+                },
+                {
+                    "file": "templates/certifications/_user_certifications.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification"
+                    ]
+                },
+                {
+                    "file": "templates/organization/member/buy_certificates.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "cert-item",
+                        "certification-mini"
+                    ]
+                },
+                {
+                    "file": "templates/organization/member/list.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification-mini"
+                    ]
+                },
+                {
+                    "file": "templates/public_profile/user.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification"
+                    ]
+                },
+                {
+                    "file": "templates/widget/dashboard/user-certification.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification",
+                        "dashboard-certification-card"
+                    ]
+                }
+            ],
+            "Exam": [
+                {
+                    "file": "templates/home/__dashboard__certification.html.twig",
+                    "via": "own",
+                    "matches": [
+                        "dashboard-item-certification"
                     ]
                 }
             ]

@@ -73,7 +73,7 @@ final class Status
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the my.typo3.org examples with the application', 'note' => 'Every page needs a login; not in the visual comparison.'],
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the exam examples with the application', 'note' => 'site-exam does not run locally; not in the visual comparison.'],
         // Documentation, Forger, release
-        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the cards and tiles', 'note' => 'Info card (head, foot, grid), action banner, award tile, promo card, account summary, panel cards.'],
+        ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the cards and tiles', 'note' => 'Info card (head, foot, grid), action banner, certification tile, promo card, account summary, panel cards.'],
         ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document lists and data', 'note' => 'Row list, change list, timeline, detail page, kanban, data and count tables.'],
         ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document status and forms', 'note' => 'Status pill (votes), change size, timer, search field, person search, day picker, facets.'],
         ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the UI tokens', 'note' => '$ui-* colors, radii and shadows and the font sizes $ui-font-size, -sm and -lg.'],

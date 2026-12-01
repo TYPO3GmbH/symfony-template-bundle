@@ -404,9 +404,9 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
-    public function componentAwardTile(): Response
+    public function componentCertificationTile(): Response
     {
-        return $this->render('@Template/styleguide/component/awardtile.html.twig');
+        return $this->render('@Template/styleguide/component/certificationtile.html.twig');
     }
 
     /**

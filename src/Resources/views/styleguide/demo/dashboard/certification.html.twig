@@ -13,10 +13,10 @@
             <ul class="dashboard-certification-grid">
                 {% for certificate in certificates %}
                     <li>
-                        <div class="award-tile{{ certificate.active ? ' is-active' }}">
-                            <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
-                            <span class="award-tile-title">{{ certificate.title }}</span>
-                            {% if certificate.meta %}<span class="award-tile-meta">{{ certificate.meta }}</span>{% endif %}
+                        <div class="certification-tile{{ certificate.active ? ' is-active' }}">
+                            <img class="certification-tile-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ certificate.badge ~ '.svg', 'template') }}" alt="">
+                            <span class="certification-tile-title">{{ certificate.title }}</span>
+                            {% if certificate.meta %}<span class="certification-tile-meta">{{ certificate.meta }}</span>{% endif %}
                         </div>
                     </li>
                 {% endfor %}

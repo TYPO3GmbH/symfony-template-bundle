@@ -2,7 +2,7 @@
 // Dashboard certification
 //
 // A dashboard item with an intro (title, text, footer) and a grid of
-// `.award-tile`s, one per certification. Below xl the tiles go under the
+// `.certification-tile`s, one per certification. Below xl the tiles go under the
 // intro two in a row, from xl on they sit beside it four in a row.
 // `.dashboard-certification-widget` on the `.dashboard-item` gives it a
 // light gray background, so the white tiles stand out. The tiles keep
@@ -34,19 +34,19 @@
     margin: 0;
     padding: 0 var(--dashboard-padding) var(--dashboard-padding);
     list-style: none;
-    .award-tile {
+    .certification-tile {
         padding: .75rem;
         border: 0;
         box-shadow: $box-shadow-card;
     }
-    .award-tile-image {
+    .certification-tile-image {
         width: 3rem;
         height: 3rem;
     }
-    .award-tile-title {
+    .certification-tile-title {
         font-size: $font-size-sm;
     }
-    .award-tile-meta {
+    .certification-tile-meta {
         font-size: .75rem;
     }
 }

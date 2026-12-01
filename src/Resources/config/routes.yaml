@@ -118,9 +118,9 @@ _template_styleguide_component_actionbanner:
   path: /styleguide/component/actionbanner
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentActionBanner
 
-_template_styleguide_component_awardtile:
-  path: /styleguide/component/awardtile
-  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentAwardTile
+_template_styleguide_component_certificationtile:
+  path: /styleguide/component/certificationtile
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentCertificationTile
 
 _template_styleguide_component_badgeimage:
   path: /styleguide/component/badgeimage

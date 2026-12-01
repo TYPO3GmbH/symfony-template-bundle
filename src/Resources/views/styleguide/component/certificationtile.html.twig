@@ -1,0 +1,11 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Certification tile{% endblock %}
+{% block page_summary %}A certification someone earned or can take, with its badge, validity and status.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('certificationtile/default', {
+        title: 'Certifications',
+        description: '<code>.certification-tile</code> with <code>.certification-tile-image</code>, <code>.certification-tile-title</code>, <code>.certification-tile-meta</code> and a status pill at its foot. The image is grey until the tile has <code>.is-active</code>. <code>.certification-tiles</code> puts as many in a row as fit, each at least 9rem wide.',
+        plain: true,
+    }) }}
+{% endblock %}

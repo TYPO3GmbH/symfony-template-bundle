@@ -76,7 +76,7 @@ final class Navigation
             'boardcard' => ['label' => 'Board card', 'since' => '7.2'],
             'linktile' => ['label' => 'Link tile', 'since' => '7.2'],
             'actionbanner' => ['label' => 'Action banner', 'since' => '7.2'],
-            'awardtile' => ['label' => 'Award tile', 'since' => '7.2'],
+            'certificationtile' => ['label' => 'Certification tile', 'since' => '7.2'],
             'badgeimage' => ['label' => 'Certification & membership badges', 'since' => '7.2'],
             'promocard' => ['label' => 'Promo card', 'since' => '7.2'],
             'accountsummary' => ['label' => 'Account summary', 'since' => '7.2'],

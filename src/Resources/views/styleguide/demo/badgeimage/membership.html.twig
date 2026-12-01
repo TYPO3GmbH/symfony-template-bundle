@@ -1,10 +1,10 @@
-<ul class="award-tiles">
+<ul class="certification-tiles">
     {% for item in membership %}
         <li>
-            <a class="award-tile{{ item.active ? ' is-active' }}" href="#">
-                <img class="award-tile-image" src="{{ asset('bundles/template/images/badges/memberships/' ~ item.type ~ '/' ~ item.level ~ '.svg', 'template') }}" alt="">
-                <span class="award-tile-title">{{ item.title }}</span>
-                {% if item.meta %}<span class="award-tile-meta">{{ item.meta }}</span>{% endif %}
+            <a class="certification-tile{{ item.active ? ' is-active' }}" href="#">
+                <img class="certification-tile-image" src="{{ asset('bundles/template/images/badges/memberships/' ~ item.type ~ '/' ~ item.level ~ '.svg', 'template') }}" alt="">
+                <span class="certification-tile-title">{{ item.title }}</span>
+                {% if item.meta %}<span class="certification-tile-meta">{{ item.meta }}</span>{% endif %}
                 <span class="status-pill status-pill-{{ item.status.tone }} is-plain">{{ item.status.label }}</span>
             </a>
         </li>

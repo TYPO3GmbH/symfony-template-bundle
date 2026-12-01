@@ -1,12 +1,12 @@
 //
-// Award tile
+// Certification tile
 //
-// A badge someone earned or can earn, for example a certification: the
-// image, a title, a line about its validity and a status. Grey until it
-// is earned; `.is-active` shows it in color. Put them into `.award-tiles`:
-// as many in a row as fit, each at least 9rem wide.
+// A certification someone earned or can take: its badge, a title, a line
+// about its validity and a status. Grey until it is earned; `.is-active`
+// shows it in color. Put them into `.certification-tiles`: as many in a
+// row as fit, each at least 9rem wide.
 //
-.award-tiles {
+.certification-tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     gap: 1rem;
@@ -14,7 +14,7 @@
     padding: 0;
     list-style: none;
 }
-.award-tile {
+.certification-tile {
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -28,7 +28,7 @@
     text-align: center;
     text-decoration: none;
 }
-a.award-tile {
+a.certification-tile {
     transition: box-shadow .15s, border-color .15s;
     &:hover,
     &:focus-visible {
@@ -36,12 +36,12 @@ a.award-tile {
         box-shadow: $box-shadow;
         color: inherit;
         text-decoration: none;
-        .award-tile-title {
+        .certification-tile-title {
             text-decoration: underline;
         }
     }
 }
-.award-tile-image {
+.certification-tile-image {
     width: 4rem;
     height: 4rem;
     object-fit: contain;
@@ -52,19 +52,19 @@ a.award-tile {
         filter: none;
     }
 }
-.award-tile-title {
+.certification-tile-title {
     color: $body-color;
     font-size: $font-size-base;
     font-weight: 700;
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
-.award-tile-meta {
+.certification-tile-meta {
     color: $gray-600;
     font-size: $font-size-sm;
     line-height: 1.3;
 }
 // The status sits at the foot, the tiles of a row line up
-.award-tile > .status-pill {
+.certification-tile > .status-pill {
     margin-top: auto;
 }

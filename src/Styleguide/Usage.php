@@ -79,7 +79,7 @@ final class Usage
         'infocard' => ['bundle' => ['info-card', 'info-cards'], 'own' => ['task-card', 'overview-merged-card', 'person-card', 'system-card', 'runs-card', 'suite-card']],
         'linktile' => ['bundle' => ['link-tiles', 'link-tile']],
         'actionbanner' => ['bundle' => ['action-banner'], 'own' => ['overview-invite', 'dashboard-shoppromotion']],
-        'awardtile' => ['bundle' => ['award-tiles', 'award-tile'], 'own' => ['certification', 'dashboard-certification-card', 'dashboard-item-certification', 'cert-item', 'certification-mini']],
+        'certificationtile' => ['bundle' => ['certification-tiles', 'certification-tile'], 'own' => ['certification', 'dashboard-certification-card', 'dashboard-item-certification', 'cert-item', 'certification-mini']],
         'badgeimage' => ['patterns' => ['/images\/badges\//'], 'own' => ['cert-badge', 'membership-badge']],
         'promocard' => ['bundle' => ['promo-card'], 'own' => ['dashboard-promotion', 'certification-bundle-widget', 'suite-hero', 'certification-subscription-teaser']],
         'accountsummary' => ['bundle' => ['account-summary'], 'own' => ['profile-dashboard-account', 'profile-header-item--user']],
