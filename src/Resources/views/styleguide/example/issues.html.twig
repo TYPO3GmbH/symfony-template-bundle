@@ -9,6 +9,7 @@
 
 
 {% block body %}
+    {% import _self as facetMacros %}
     {% set avatar = asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') %}
     {% frame with { size: 'small' } %}
         <form class="search-field" action="#" method="get" role="search">
@@ -70,24 +71,22 @@
                                             {% if facet.type == 'people' %}
                                                 {% include '@Template/styleguide/demo/personsearch/_field.html.twig' with {id: facetId ~ '-search', label: facet.placeholder, peopleJson: facet.entries|map(e => {name: e.label, count: e.count})|json_encode} only %}
                                             {% endif %}
-                                            {% for entry in facet.entries %}
-                                                <div class="form-check">
-                                                    <input type="checkbox" class="form-check-input" id="{{ facetId }}-{{ loop.index }}" name="filters[{{ facetId }}][{{ loop.index }}]" value="true">
-                                                    <label class="form-check-label form-check-label-hascount" for="{{ facetId }}-{{ loop.index }}">
-                                                        <span class="form-check-label-title">
-                                                            {%- if facet.type == 'people' -%}
-                                                                <span class="user" title="{{ entry.label }}">
-                                                                    <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
-                                                                    <span class="user-name">{{ entry.label }}</span>
-                                                                </span>
-                                                            {%- else -%}
-                                                                {{ entry.label }}
-                                                            {%- endif -%}
-                                                        </span>
-                                                        <span class="form-check-label-count">{{ entry.count }}</span>
-                                                    </label>
-                                                </div>
+                                            {# The first values, the rest behind "Show all"; open when one of them is selected #}
+                                            {% set facetLimit = 10 %}
+                                            {% for entry in facet.entries|slice(0, facetLimit) %}
+                                                {{ facetMacros.bucket(facet, facetId, loop.index, entry, avatar) }}
                                             {% endfor %}
+                                            {% if facet.entries|length > facetLimit %}
+                                                {% set restSelected = facet.entries|slice(facetLimit)|filter(e => e.selected ?? false) is not empty %}
+                                                <div class="show-more-rows">
+                                                    {% for entry in facet.entries|slice(facetLimit) %}
+                                                        {{ facetMacros.bucket(facet, facetId, facetLimit + loop.index, entry, avatar) }}
+                                                    {% endfor %}
+                                                </div>
+                                                <details class="show-more"{{ restSelected ? ' open' }}>
+                                                    <summary><span class="show-more-closed">Show all {{ facet.entries|length }}</span><span class="show-more-open">Show fewer</span> {{ icon('actions-chevron-down') }}</summary>
+                                                </details>
+                                            {% endif %}
                                         </div>
                                     {% endif %}
                                 </div>
@@ -168,3 +167,23 @@
 
     {% endframe %}
 {% endblock %}
+
+{# A value of a facet: the checkbox, the label and the count #}
+{% macro bucket(facet, facetId, index, entry, avatar) %}
+    <div class="form-check">
+        <input type="checkbox" class="form-check-input" id="{{ facetId }}-{{ index }}" name="filters[{{ facetId }}][{{ index }}]" value="true">
+        <label class="form-check-label form-check-label-hascount" for="{{ facetId }}-{{ index }}">
+            <span class="form-check-label-title">
+                {%- if facet.type == 'people' -%}
+                    <span class="user" title="{{ entry.label }}">
+                        <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
+                        <span class="user-name">{{ entry.label }}</span>
+                    </span>
+                {%- else -%}
+                    {{ entry.label }}
+                {%- endif -%}
+            </span>
+            <span class="form-check-label-count">{{ entry.count }}</span>
+        </label>
+    </div>
+{% endmacro %}

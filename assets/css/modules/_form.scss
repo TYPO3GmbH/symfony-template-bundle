@@ -151,9 +151,15 @@ input.form-control:not(.input-group .form-control) {
     white-space: nowrap;
     text-overflow: ellipsis;
 }
+// A quiet column of figures: gray, in digits of the same width, right
+// aligned
 .form-check-label-count {
     flex-shrink: 0;
-    margin-left: 1rem;
+    min-width: 2em;
+    margin-left: .5rem;
+    color: $gray-600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
 }
 
 // Forms in Cards

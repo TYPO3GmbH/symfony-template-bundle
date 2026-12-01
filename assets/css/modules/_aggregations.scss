@@ -120,6 +120,18 @@ $aggregation-breakpoint: 'lg';
     margin-top: .5rem;
 }
 
+// A long facet shows its first values: `.show-more-rows` holds the rest
+// and the empty `<details class="show-more">` after it opens them
+.aggregation-body {
+    > .show-more-rows {
+        border-top: 0;
+    }
+    > .show-more > summary {
+        padding: .25rem 0 0;
+        font-size: $font-size-sm;
+    }
+}
+
 // A range instead of values to tick, like "Created": the calendar, then the
 // button to clear it. A day is a seventh of the column, at most as wide as
 // the daypicker is by itself.
