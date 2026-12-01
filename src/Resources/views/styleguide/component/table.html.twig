@@ -5,7 +5,11 @@
 {% block content %}
     {{ styleguide_demo('table/count', {
         title: 'Count table',
-        description: 'Counts per row and column; a count can link to its items. <code>.is-count</code> centers a cell, <code>.is-total</code> sets the totals apart, <code>.is-muted</code> quiets a row, <code>.count-table-none</code> marks an empty count, <code>.is-sorted</code> on the head and the cells the sorted column.',
+        description: 'Counts per row and column; a count can link to its items. <code>.is-count</code> centers a cell, <code>.is-total</code> sets the totals apart, <code>.is-muted</code> quiets a row, <code>.count-table-none</code> marks an empty count.',
+    }) }}
+    {{ styleguide_demo('table/sorted', {
+        title: 'Sorted column',
+        description: '<code>.is-sorted</code> on the head and the cells marks the column a count table is sorted by, as in a <code>.data-table</code>; <code>aria-sort</code> on the head says the direction.',
     }) }}
     {{ styleguide_demo('table/dots', {
         title: 'Color dots',

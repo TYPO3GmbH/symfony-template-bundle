@@ -1,0 +1,23 @@
+{% set totals = categories|map(category => category.counts|reduce((sum, count) => sum + count, 0)) %}
+<div class="count-table-frame">
+    <table class="count-table">
+        <thead>
+            <tr>
+                <th scope="col">Category</th>
+                {% for tracker in trackers %}<th scope="col" class="is-count"><a href="#">{{ tracker }}</a></th>{% endfor %}
+                <th scope="col" class="is-count is-total is-sorted" aria-sort="descending"><a href="#">Total</a></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr>
+                    <th scope="row">{{ category.name }}</th>
+                    {% for count in category.counts %}
+                        <td class="is-count">{{ count ?: '–' }}</td>
+                    {% endfor %}
+                    <td class="is-count is-total is-sorted">{{ totals[loop.index0] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,20 @@
+<ul class="activity-events">
+    {% for event in details %}
+        <li class="activity-event">
+            <span class="activity-event-icon is-{{ event.channel }}" title="{{ event.channel|capitalize }}">{{ icon(event.icon) }}</span>
+            <span class="activity-event-what">
+                <span class="activity-event-who">{{ event.who }}</span>
+                {{ event.what }}
+            </span>
+            <a class="activity-event-title" href="#">
+                {% if event.tag %}<span class="tag-label tag-label-{{ event.tag|lower }}">{{ event.tag }}</span>{% endif %}
+                <span class="activity-event-subject">{{ event.title }}</span>
+            </a>
+            <span class="activity-event-meta" title="{{ event.details|join(' · ') }}">
+                <span class="tag-label{{ event.branch != 'main' ? ' is-backport' }}" title="Branch">{{ event.branch }}</span>
+                <span class="activity-event-details">{{ event.details|join(' · ') }}</span>
+            </span>
+            <time class="activity-event-time" datetime="{{ event.datetime }}">{{ event.time }}</time>
+        </li>
+    {% endfor %}
+</ul>

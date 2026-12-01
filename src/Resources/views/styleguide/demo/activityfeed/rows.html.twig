@@ -1,6 +1,6 @@
-<div class="activity-rows">
+<ul class="activity-rows">
     {% for event in rows %}
-        <div class="activity-row{{ event.new ? ' is-new' }}">
+        <li class="activity-row{{ event.new ? ' is-new' }}">
             <img class="activity-row-avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="32" height="32" alt="">
             <span class="activity-event-icon is-{{ event.channel }}">{{ icon(event.icon) }}</span>
             <div class="activity-row-main">
@@ -14,6 +14,6 @@
                 <time datetime="{{ event.datetime }}">{{ event.time }}</time>
                 <span class="activity-row-note">{{ event.note }}</span>
             </span>
-        </div>
+        </li>
     {% endfor %}
-</div>
+</ul>
