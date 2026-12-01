@@ -34,7 +34,9 @@
     padding-top: 0;
     padding-bottom: 0;
 }
-// A small search field in the toolbar, as high as the sort field
+// The older name of `.search-field.search-field-small`, kept for the
+// applications that still use it: a small search field in the toolbar, as
+// high as the sort field
 .list-search {
     flex: 1 1 18rem;
     max-width: 32rem;
@@ -45,6 +47,7 @@
     .form-control,
     .btn {
         height: 2.25rem;
+        min-height: 0;
         padding-top: 0;
         padding-bottom: 0;
     }

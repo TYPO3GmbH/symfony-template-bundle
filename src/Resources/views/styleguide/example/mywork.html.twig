@@ -34,12 +34,13 @@
         <section aria-labelledby="issues-title">
             <h2 class="visually-hidden" id="issues-title">Issues</h2>
             <div class="list-toolbar">
-                <form class="list-search" action="#" method="get" role="search">
+                <form class="search-field search-field-small" action="#" method="get" role="search">
                     <label class="visually-hidden" for="mywork-search">{{ search.label }}</label>
                     <div class="input-group input-group-sm">
                         <input type="search" id="mywork-search" name="query" class="form-control" placeholder="{{ search.placeholder }}">
-                        <label class="input-group-text" title="Also resolved, closed and rejected issues">
-                            <input class="form-check-input me-2" type="checkbox" name="state" value="all"> Include closed
+                        <label class="input-group-text search-field-closed" title="Also resolved, closed and rejected issues">
+                            <input class="form-check-input" type="checkbox" name="state" value="all">
+                            Include closed
                         </label>
                         <button type="submit" class="btn btn-default btn-sm" title="Search">{{ icon('actions-search') }}</button>
                     </div>
