@@ -681,6 +681,13 @@
         "avatar": {
             "Forger": [
                 {
+                    "file": "assets/js/person-search.js",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/activity.ts",
                     "via": "bundle",
                     "matches": [
@@ -698,6 +705,13 @@
                 },
                 {
                     "file": "assets/ts/activity/filter.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/person-search.ts",
                     "via": "bundle",
                     "matches": [
                         "avatar"
@@ -12671,6 +12685,20 @@
         "personsearch": {
             "Forger": [
                 {
+                    "file": "assets/js/person-search.js",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar-initials"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/person-search.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "avatar-initials"
+                    ]
+                },
+                {
                     "file": "assets/ts/sprint/board-members.ts",
                     "via": "bundle",
                     "matches": [
@@ -13101,20 +13129,20 @@
             "Forger": [
                 {
                     "file": "assets/js/person-search.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "person-search-results",
-                        "person-search-option"
+                        "search-field-results",
+                        "search-field-option"
                     ]
                 },
                 {
                     "file": "assets/ts/activity/person-search.ts",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "person-search",
-                        "person-search-field",
-                        "person-search-results",
-                        "person-search-option"
+                        "search-field",
+                        "search-field-box",
+                        "search-field-results",
+                        "search-field-option"
                     ]
                 },
                 {
@@ -13126,11 +13154,11 @@
                 },
                 {
                     "file": "templates/_partials/person_search.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "person-search",
-                        "person-search-field",
-                        "person-search-results"
+                        "search-field",
+                        "search-field-box",
+                        "search-field-results"
                     ]
                 }
             ]
