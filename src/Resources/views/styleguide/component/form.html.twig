@@ -86,6 +86,29 @@
     {% endframe %}
 
     {% frame %}
+        <h2>Choices</h2>
+        {% example with { language: 'html' } %}
+<div class="form-group">
+    <label for="exampleChoicesSingle" class="form-label">Country</label>
+    <select id="exampleChoicesSingle" class="form-select" data-choicesjs="{&quot;maxItemCount&quot;:1}">
+        <option value="">Please select a country</option>
+        <option value="AT">Austria</option>
+        <option value="DE">Germany</option>
+        <option value="CH">Switzerland</option>
+    </select>
+</div>
+<div class="form-group">
+    <label for="exampleChoicesMultiple" class="form-label">Countries</label>
+    <select id="exampleChoicesMultiple" class="form-select" multiple data-choicesjs="{&quot;maxItemCount&quot;:2,&quot;removeItemButton&quot;:true}">
+        <option value="AT">Austria</option>
+        <option value="DE">Germany</option>
+        <option value="CH">Switzerland</option>
+    </select>
+</div>
+        {% endexample %}
+    {% endframe %}
+
+    {% frame %}
         <h2>Input Group</h2>
         {% example with { language: 'html' } %}
 <form>
