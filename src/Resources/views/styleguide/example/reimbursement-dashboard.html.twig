@@ -1,0 +1,195 @@
+{#
+ # The dashboard of the Reimbursement Tool for a budget owner: cards with
+ # datatables for the reimbursements to review, the contribution rewards to
+ # redeem and the own reimbursements with a filter and a state badge. All
+ # data comes from the provider "example/reimbursement-dashboard".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}My Reimbursements{% endblock %}
+{% block headline %}My Reimbursements{% endblock %}
+{% block body %}
+
+    {% if reimbursementsToApprove|length > 0 %}
+        {% frame %}
+            <div class="card" id="reimbursements-awaiting-review">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Reimbursements awaiting your review</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="datatable">
+                    <table class="datatable-table">
+                        <thead>
+                        <tr>
+                            <th>Reimbursement</th>
+                            <th>Amount</th>
+                            <th>Submitted by</th>
+                            <th>Submitted at</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for reimbursement in reimbursementsToApprove %}
+                            <tr data-id="{{ reimbursement.id }}">
+                                <th data-type="title">
+                                    <a title="View: {{ reimbursement.description }}" href="#">
+                                        <strong>#{{ reimbursement.id }}</strong> {{ reimbursement.description }}
+                                    </a>
+                                </th>
+                                <td>EUR {{ reimbursement.amount|number_format(2) }}</td>
+                                <td>{{ reimbursement.submittedBy }}</td>
+                                <td>{{ localdatetime(date(reimbursement.submittedAt)) }}</td>
+                                <td data-type="actions" data-label="Actions">
+                                    <a class="datatable-action" title="View" href="#">
+                                        <span class="datatable-action-icon"><i class="fa fa-eye"></i></span>
+                                        <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                    </a>
+                                    <a class="datatable-action" title="View PDF" href="#">
+                                        <span class="datatable-action-icon"><i class="fa fa-file-pdf"></i></span>
+                                        <span class="datatable-action-label datatable-visually-hidden">View PDF</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endframe %}
+    {% endif %}
+
+    {% if rewards|length > 0 %}
+        {% frame %}
+            <div class="card" id="reimbursements-rewards">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>You have contribution rewards that you can redeem</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="datatable">
+                    <table class="datatable-table">
+                        <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount</th>
+                            <th>Budget / Purpose</th>
+                            <th>Valid until</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for reward in rewards %}
+                            <tr>
+                                <th data-type="title">
+                                    <a title="View: {{ reward.name }}" href="#">{{ reward.name }}</a>
+                                </th>
+                                <td>EUR {{ reward.amount|number_format(2) }}</td>
+                                <td>{{ reward.budget }} > {{ reward.purpose }}</td>
+                                <td>{{ localdatetime(date(reward.validUntil)) }}</td>
+                                <td data-type="actions" data-label="Actions">
+                                    <a class="datatable-action" title="Redeem" href="#">
+                                        <span class="datatable-action-icon"><i class="fa fa-money-bill"></i></span>
+                                        <span class="datatable-action-label datatable-visually-hidden">Redeem</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endframe %}
+    {% endif %}
+
+    {% frame %}
+        <div class="card" id="reimbursements">
+            <div class="card-header">
+                <div class="card-header-bar">
+                    <div class="card-header-title">
+                        <form name="reimbursement_filter" method="post" action="#">
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="reimbursement_filter_includePaid" name="reimbursement_filter[includePaid]" value="1" />
+                                        <label class="checkbox-custom form-check-label" for="reimbursement_filter_includePaid">Show paid</label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="reimbursement_filter_includeDeclined" name="reimbursement_filter[includeDeclined]" value="1" />
+                                        <label class="checkbox-custom form-check-label" for="reimbursement_filter_includeDeclined">Show declined</label>
+                                    </div>
+                                </div>
+                                <button type="submit" id="reimbursement_filter_submit" name="reimbursement_filter[submit]" class="btn-secondary btn">Apply</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-header-actions">
+                        <a href="#" class="btn btn-sm btn-secondary">
+                            <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                            <span class="btn-text">Request Reimbursement</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% if reimbursements|length == 0 %}
+                <div class="card-body">
+                    <p class="text-center">You currently have no reimbursement requests.</p>
+                </div>
+            {% else %}
+                <div class="datatable">
+                    <table class="datatable-table">
+                        <thead>
+                        <tr>
+                            <th>Reimbursement</th>
+                            <th>State</th>
+                            <th>Amount</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for reimbursement in reimbursements %}
+                            <tr data-id="{{ reimbursement.id }}">
+                                <th data-type="title">
+                                    <a title="View: {{ reimbursement.description }}" href="#">{{ reimbursement.description }}</a>
+                                </th>
+                                <th>
+                                    {% if reimbursement.status == 0 %}
+                                        <span class="badge badge-warning">Draft</span>
+                                    {% elseif reimbursement.status == 1 %}
+                                        <span class="badge badge-primary">Submitted</span>
+                                    {% elseif reimbursement.status == 2 %}
+                                        <span class="badge badge-success">Approved</span>
+                                    {% elseif reimbursement.status == 3 %}
+                                        <span class="badge badge-success">Paid</span>
+                                    {% elseif reimbursement.status == 4 %}
+                                        <span class="badge badge-danger">Declined</span>
+                                    {% endif %}
+                                </th>
+                                <td>EUR {{ reimbursement.amount|number_format(2) }}</td>
+                                <td data-type="actions" data-label="Actions">
+                                    <a class="datatable-action" title="View" href="#">
+                                        <span class="datatable-action-icon"><i class="fa fa-eye"></i></span>
+                                        <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                    </a>
+                                    {% if reimbursement.status != 0 %}
+                                        <a class="datatable-action" title="View PDF" href="#" target="_blank">
+                                            <span class="datatable-action-icon"><i class="fa fa-file-pdf"></i></span>
+                                            <span class="datatable-action-label datatable-visually-hidden">View PDF</span>
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    {% endframe %}
+
+{% endblock %}

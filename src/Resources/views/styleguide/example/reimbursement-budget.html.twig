@@ -1,0 +1,561 @@
+{#
+ # One budget in the Reimbursement Tool as an admin sees it: a band with the
+ # number, the name and the settings, helpful links, the report, the funds,
+ # the number of reimbursements per state and cards with datatables for
+ # purposes, owners, board members, reports and documents. All data comes
+ # from the provider "example/reimbursement-budget".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Budget: #{{ budget.number }} {{ budget.name }} ({{ budget.year }}){% endblock %}
+{% block body %}
+
+    {% frame with { color: 'primary' } %}
+        <div class="row">
+            <div class="col">
+                <h1 class="mb-0 pt-1">#{{ budget.number }}
+                    <span class="font-weight-normal">{{ budget.name }}</span>
+                </h1>
+            </div>
+            <div class="col-auto text-right">
+                <a class="btn btn-lg btn-outline btn-outline-light" title="Update" href="#">
+                    <span class="btn-icon">
+                        <i class="fa fa-cog"></i>
+                    </span>
+                </a>
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        {% if budget.owners|length == 0 %}
+            <div class="alert alert-warning mt--3">
+                This budget does not have any budget owners yet, please
+                <a href="#">add one</a>.
+            </div>
+        {% endif %}
+        {% if budget.purposes|length == 0 %}
+            <div class="alert alert-warning">
+                This budget does not have any purposes yet.<br>
+                People will <strong>not</strong>  be able to create any reimbursement for this budget until there is at least one purpose.<br>
+                Please <a href="#">create at least one purpose</a>.
+            </div>
+        {% endif %}
+        {% if not budget.active %}
+            <div class="alert alert-warning">
+                This budget has not been activated yet by a board member.
+            </div>
+            {% if not budget.hasAgreement %}
+                <div class="alert alert-warning">
+                    The budget agreement for this budget still needs to be signed and uploaded by the budget owner.<br>
+                    You can download the budget agreement <a href="#" target="_blank">here</a>, and upload the signed version <a href="#">here</a>.
+                </div>
+            {% endif %}
+        {% endif %}
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-bar">
+                    <div class="card-header-title">
+                        <h3>Helpful Links</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="datatable">
+                <table class="datatable-table">
+                    <tbody>
+                        <tr>
+                            <td>
+                                <a href="#" target="_blank" rel="noopener noreferrer">Managing a budget (budget owner)</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <a href="#" target="_blank" rel="noopener noreferrer">Creating, managing and supervising a budget</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                For all budget-related issues and questions, please write to <a href="mailto:budget@typo3.org">budget@typo3.org</a>, not to the individual responsible persons.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-deck card-deck-dashboard">
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Report</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="budget-graph" budget="{{ budget.id }}" style="height: 100%; min-height: 300px; max-height: 350px;"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Budget and transaction details</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a class="datatable-action" title="Show Transactions" href="#">
+                                <span class="datatable-action-icon">
+                                    <i class="fa fa-eye"></i>
+                                </span>
+                                <span class="datatable-action-label datatable-visually-hidden">Show Transactions</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="datatable">
+                    <table class="datatable-table">
+                        <tr>
+                            <th height="54">Budget agreement</th>
+                            <td data-type="number">
+                                {% if not budget.hasAgreement %}
+                                    Not yet available
+                                {% else %}
+                                    <a href="#" target="_blank">View</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th height="54">Total budget</th>
+                            <td data-type="number">€{{ budget.budget|number_format(2) }}</td>
+                        </tr>
+                        <tr>
+                            <th height="54">Allocated funds</th>
+                            <td data-type="number">€{{ budget.allocated|number_format(2) }}</td>
+                        </tr>
+                        <tr>
+                            <th height="54">Spent funds</th>
+                            <td data-type="number">€{{ budget.spent > 0 ? budget.spent|number_format(2) : 0|number_format(2) }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Reimbursements</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a class="datatable-action" title="Show Reimbursements" href="#">
+                                <span class="datatable-action-icon">
+                                    <i class="fa fa-eye"></i>
+                                </span>
+                                <span class="datatable-action-label datatable-visually-hidden">Show Reimbursements</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="datatable">
+                    <table class="datatable-table">
+                        <tr>
+                            <th>
+                                <span class="badge badge-primary">Open</span>
+                            </th>
+                            <td>{{ budget.reimbursements.open }}</td>
+                            <td data-type="actions" data-label="Actions">
+                                <a class="datatable-action" title="Show open Reimbursements" href="#">
+                                    <span class="datatable-action-icon">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="datatable-action-label datatable-visually-hidden">Show open Reimbursements</span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <span class="badge badge-success">Approved</span>
+                            </th>
+                            <td>{{ budget.reimbursements.approved }}</td>
+                            <td data-type="actions" data-label="Actions">
+                                <a class="datatable-action" title="Show approved Reimbursements" href="#">
+                                    <span class="datatable-action-icon">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="datatable-action-label datatable-visually-hidden">Show approved Reimbursements</span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <span class="badge badge-success">Reimbursed</span>
+                            </th>
+                            <td>{{ budget.reimbursements.reimbursed }}</td>
+                            <td data-type="actions" data-label="Actions">
+                                <a class="datatable-action" title="Show reimbursed Reimbursements" href="#">
+                                    <span class="datatable-action-icon">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="datatable-action-label datatable-visually-hidden">Show reimbursed Reimbursements</span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <span class="badge badge-danger">Declined</span>
+                            </th>
+                            <td>{{ budget.reimbursements.declined }}</td>
+                            <td data-type="actions" data-label="Actions">
+                                <a class="datatable-action" title="Show declined Reimbursements" href="#">
+                                    <span class="datatable-action-icon">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="datatable-action-label datatable-visually-hidden">Show declined Reimbursements</span>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <span class="badge badge-primary">Contribution rewards</span>
+                            </th>
+                            <td>{{ budget.contributionRewards }}</td>
+                            <td data-type="actions" data-label="Actions">
+                                <a class="datatable-action" title="Show declined Reimbursements" href="#">
+                                    <span class="datatable-action-icon">
+                                        <i class="fa fa-eye"></i>
+                                    </span>
+                                    <span class="datatable-action-label datatable-visually-hidden">Show contribution rewards</span>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Purposes</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a href="#" class="btn btn-sm btn-secondary">
+                                <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                                <span class="btn-text">Create purpose</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if budget.purposes|length == 0 %}
+                    <div class="card-body">
+                        <p class="text-center">This budget does not have any purposes yet.</p>
+                    </div>
+                {% else %}
+                    <div class="datatable">
+                        <table class="datatable-table">
+                            <thead>
+                                <tr>
+                                    <th>Purpose</th>
+                                    <th>Expiration Date</th>
+                                    <th>Estimated Cost</th>
+                                    <th>Actual Cost</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for purpose in budget.purposes %}
+                                    <tr data-id="{{ purpose.id }}">
+                                        <th data-type="title">{{ purpose.name }}</th>
+                                        <td>{{ localdate(date(purpose.date)) }}</td>
+                                        <td data-type="number">€
+                                            {{ purpose.estimatedCost|number_format(2) }}</td>
+                                        <td data-type="number">€
+                                            {{ purpose.actualCost|number_format(2) }}</td>
+                                        <td data-type="actions" data-label="Actions">
+                                                <a class="datatable-action" title="View" href="#">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-eye"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                                </a>
+                                                <a class="datatable-action" title="Update" href="#">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-edit"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">Update</span>
+                                                </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Budget Owners</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a href="#" class="btn btn-sm btn-secondary">
+                                <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                                <span class="btn-text">Add a budget owner</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if budget.owners|length == 0 %}
+                    <div class="card-body">
+                        <p class="text-center">This budget does not have any owners yet.</p>
+                    </div>
+                {% else %}
+                    <div class="datatable">
+                        <table class="datatable-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for username, realname in budget.owners %}
+                                    <tr>
+                                        <th data-type="title">{{ realname }}</th>
+                                        <th data-type="title">{{ username }}</th>
+                                        <td data-type="actions" data-label="Actions">
+                                                {% if not budget.active and not budget.hasAgreement %}
+                                                    <a class="datatable-action" title="Send budget agreement" href="#">
+                                                        <span class="datatable-action-icon">
+                                                            <i class="fa fa-envelope-open-text"></i>
+                                                        </span>
+                                                        <span class="datatable-action-label datatable-visually-hidden">Send budget agreement</span>
+                                                    </a>
+                                                {% endif %}
+                                                <a class="datatable-action" title="Remove" href="#">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-trash"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">Remove</span>
+                                                </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Responsible Board Members</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a href="#" class="btn btn-sm btn-secondary">
+                                <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                                <span class="btn-text">Add a board member</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if budget.responsibleBoardMembers|length == 0 %}
+                    <div class="card-body">
+                        <p class="text-center">This budget does not have any responsible board members yet.</p>
+                    </div>
+                {% else %}
+                    <div class="datatable">
+                        <table class="datatable-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for username, realname in budget.responsibleBoardMembers %}
+                                    <tr>
+                                        <th data-type="title">{{ realname }}</th>
+                                        <th data-type="title">{{ username }}</th>
+                                        <td data-type="actions" data-label="Actions">
+                                                <a class="datatable-action" title="Remove" href="#">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-trash"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">Remove</span>
+                                                </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Reports and deadlines</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a href="#" class="btn btn-sm btn-secondary">
+                                <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                                <span class="btn-text">Create reporting deadline</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if budget.reports|length == 0 %}
+                    <div class="card-body">
+                        <p class="text-center">This budget does not have any reports yet.</p>
+                    </div>
+                {% else %}
+                    <div class="datatable">
+                        <table class="datatable-table">
+                            <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Deadline</th>
+                                <th>Uploaded by</th>
+                                <th>Uploaded at</th>
+                                <th>Approved</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for report in budget.reports %}
+                                <tr data-id="{{ report.id }}">
+                                    <th data-type="title">{{ localdate(date(report.periodStart)) }} / {{ localdate(date(report.periodEnd)) }}</th>
+                                    <td data-type="title">{{ localdate(date(report.handInDate)) }}</td>
+                                    <td>{{ report.uploadedBy }}</td>
+                                    <td>{{ report.uploadedAt ? localdatetime(date(report.uploadedAt)) }}</td>
+                                    <td>
+                                        {% if report.approved %}
+                                            <span class="badge badge-success">Yes</span>
+                                        {% else %}
+                                            <span class="badge badge-danger">No</span>
+                                        {% endif %}
+                                    </td>
+                                    <td data-type="actions" data-label="Actions">
+                                        {% if report.publicReportUrl %}
+                                        <a class="datatable-action" title="View" href="#" target="_blank">
+                                            <span class="datatable-action-icon">
+                                                <i class="fa fa-link"></i>
+                                            </span>
+                                            <span class="datatable-action-label datatable-visually-hidden">View Public Report</span>
+                                        </a>
+                                        {% endif %}
+                                        {% if report.hasFile %}
+                                        <a class="datatable-action" title="View" href="#" target="_blank">
+                                            <span class="datatable-action-icon">
+                                                <i class="fa fa-file-pdf"></i>
+                                            </span>
+                                            <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                        </a>
+                                        {% endif %}
+                                        {% if not report.approved and (report.hasFile or report.publicReportUrl) %}
+                                        <a class="datatable-action" title="Approve" href="#">
+                                            <span class="datatable-action-icon">
+                                                <i class="fa fa-check"></i>
+                                            </span>
+                                            <span class="datatable-action-label datatable-visually-hidden">Approve</span>
+                                        </a>
+                                        {% endif %}
+                                        {% if not report.approved %}
+                                        <a class="datatable-action" title="Upload" href="#">
+                                            <span class="datatable-action-icon">
+                                                <i class="fa fa-upload"></i>
+                                            </span>
+                                            <span class="datatable-action-label datatable-visually-hidden">Upload</span>
+                                        </a>
+                                        <a class="datatable-action" title="Delete" href="#">
+                                            <span class="datatable-action-icon">
+                                                <i class="fa fa-trash"></i>
+                                            </span>
+                                            <span class="datatable-action-label datatable-visually-hidden">Delete</span>
+                                        </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card" style="min-width: calc(100% - 40px);">
+                <div class="card-header">
+                    <div class="card-header-bar">
+                        <div class="card-header-title">
+                            <h3>Documents</h3>
+                        </div>
+                        <div class="card-header-actions">
+                            <a href="#" class="btn btn-sm btn-secondary">
+                                <span class="btn-icon"><i class="fa fa-plus"></i></span>
+                                <span class="btn-text">Create document</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% if budget.documents|length == 0 %}
+                    <div class="card-body">
+                        <p class="text-center">This budget does not have any documents yet.</p>
+                    </div>
+                {% else %}
+                    <div class="datatable">
+                        <table class="datatable-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Uploaded by</th>
+                                    <th>Uploaded at</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for document in budget.documents %}
+                                    <tr data-id="{{ document.id }}">
+                                        <th data-type="title">{{ document.name }}</th>
+                                        <td>{{ document.uploadedBy }}</td>
+                                        <td>{{ localdatetime(date(document.uploadedAt)) }}</td>
+                                        <td data-type="actions" data-label="Actions">
+                                                <a class="datatable-action" title="View" href="#" target="_blank">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-file-pdf"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">View</span>
+                                                </a>
+                                                <a class="datatable-action" title="Delete" href="#">
+                                                    <span class="datatable-action-icon">
+                                                        <i class="fa fa-trash"></i>
+                                                    </span>
+                                                    <span class="datatable-action-label datatable-visually-hidden">Delete</span>
+                                                </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% endframe %}
+
+    {% frame %}
+        <div class="row justify-content-between">
+            <div class="col-auto">
+                <a href="#" class="btn btn-outline-secondary">
+                    <span class="btn-icon">
+                        <i class="fas fa-arrow-left"></i>
+                    </span>
+                    <span class="btn-text">Back to Overview</span>
+                </a>
+            </div>
+        </div>
+    {% endframe %}
+
+{% endblock %}

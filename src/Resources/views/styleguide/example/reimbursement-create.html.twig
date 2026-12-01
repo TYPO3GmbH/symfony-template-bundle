@@ -1,0 +1,69 @@
+{#
+ # The start of a new reimbursement in the Reimbursement Tool: a card of
+ # helpful links and a card per type of reimbursement with a description
+ # and a create button. All data comes from the provider
+ # "example/reimbursement-create".
+ #}
+{% extends '@Template/styleguide/example/layout.html.twig' %}
+{% block title %}Request reimbursement{% endblock %}
+{% block headline %}Request reimbursement{% endblock %}
+{% block body %}
+
+    {% frame %}
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-bar">
+                    <div class="card-header-title">
+                        <h3>Helpful Links</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="datatable">
+                <table class="datatable-table">
+                    <tbody>
+                    <tr>
+                        <td>
+                            <a href="#" target="_blank" rel="noopener noreferrer">
+                                Create a reimbursement (contributor)
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <a href="#">
+                                Contact Budget Owner
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row">
+            {% for type, option in options %}
+                <div class="col">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-bar">
+                                <div class="card-header-title">
+                                    <h3>{{ option.label }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>{{ option.description }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn btn-primary float-end" href="#">
+                                Create
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% endframe %}
+
+{% endblock %}

@@ -69,8 +69,13 @@ final class Status
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/get-releasenotes', 'title' => 'The types of the changes are tag labels', 'note' => 'get.typo3.org writes them as text: "[TASK] ...".'],
         ['type' => 'check', 'area' => 'Examples', 'page' => 'example/get-sitepackage-success', 'title' => 'Compare with get.typo3.org', 'note' => 'The page needs a form post; not in the visual comparison.'],
         ['type' => 'bug', 'area' => 'Examples', 'page' => 'example/mytypo3-elts-plans', 'title' => 'Past runtimes are no longer struck through', 'note' => 'Lost when the header moved to .card-header-info.'],
+        // Examples: Reimbursement
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/reimbursement-budgets', 'title' => 'The report of the year is empty', 'note' => 'The Reimbursement Tool draws the chart into the canvas with its own JavaScript from an API. The same on the budget and the purpose.'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/reimbursement-budget', 'title' => 'The report of the budget is empty', 'note' => 'The Reimbursement Tool draws the chart into the canvas with its own JavaScript from an API.'],
+        ['type' => 'task', 'area' => 'Examples', 'page' => 'example/reimbursement-purpose', 'title' => 'The report of the purpose is empty', 'note' => 'The Reimbursement Tool draws the chart into the canvas with its own JavaScript from an API.'],
         // Examples without the original at hand
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the my.typo3.org examples with the application', 'note' => 'Every page needs a login; not in the visual comparison.'],
+        ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the Reimbursement examples with the application', 'note' => 'Every page but the start page needs a login; not in the visual comparison.'],
         ['type' => 'check', 'area' => 'Examples', 'title' => 'Compare the exam examples with the application', 'note' => 'site-exam does not run locally; not in the visual comparison.'],
         // Documentation, Forger, release
         ['type' => 'task', 'area' => 'Documentation', 'title' => 'README: document the cards and tiles', 'note' => 'Info card (head, foot, grid), action banner, certification tile, promo card, account summary, panel cards.'],

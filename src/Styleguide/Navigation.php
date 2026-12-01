@@ -182,6 +182,15 @@ final class Navigation
             'get-sitepackage' => ['label' => 'Site package form', 'since' => '7.2', 'original' => '/sitepackage/new/'],
             'get-sitepackage-success' => ['label' => 'Site package result', 'since' => '7.2', 'original' => 'sitepackage_success'],
         ],
+        'Reimbursement' => [
+            'reimbursement-dashboard' => ['label' => 'My reimbursements', 'since' => '7.2', 'original' => '/dashboard'],
+            'reimbursement-create' => ['label' => 'Request reimbursement', 'since' => '7.2', 'original' => '/reimbursement/create'],
+            'reimbursement-view' => ['label' => 'Reimbursement detail', 'since' => '7.2', 'original' => '/reimbursement/{id}'],
+            'reimbursement-payment-methods' => ['label' => 'Payment methods', 'since' => '7.2', 'original' => '/payment-method'],
+            'reimbursement-budgets' => ['label' => 'Budget list', 'since' => '7.2', 'original' => '/budget/list/{year}'],
+            'reimbursement-budget' => ['label' => 'Budget detail', 'since' => '7.2', 'original' => '/budget/{id}'],
+            'reimbursement-purpose' => ['label' => 'Purpose', 'since' => '7.2', 'original' => '/budget/{id}/purpose/{purposeId}'],
+        ],
     ];
 
     /**
