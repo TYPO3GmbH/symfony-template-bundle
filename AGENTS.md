@@ -64,6 +64,11 @@ npm run stylelint                 # lint SCSS
   base rule, a shared placeholder or component), never with a selector
   that patches one component inside another or a one-off exception for
   one page or app.
+- **Contrast:** measure it in the browser with a script on the computed
+  colours. Text needs at least 4.5:1, UI parts at least 3:1, including
+  disabled states the user can see.
+- **Demos:** every new class or modifier gets a demo in the styleguide,
+  not just a mention in a description.
 - **Frontend changes:** edit `assets/` and then run `npm run build`. Commit the
   regenerated `src/Resources/public/` files, including `manifest.json` and
   `entrypoints.json`. Never edit built files by hand. CI rebuilds them and
