@@ -11,7 +11,7 @@
     <div class="styleguide-example-bar">
         <div class="frame-container frame-container-default">
             {% set pager = styleguide_example_pager(exampleName) %}
-            <span class="status-pill status-pill-info is-plain">Example</span>
+            <span class="status-pill status-pill-neutral is-plain">Example</span>
             <span class="styleguide-example-bar-text">
                 {%- if pager %}{{ pager.group }} · {% endif %}{{ block('title') }} with made-up data
             </span>

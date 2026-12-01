@@ -10,7 +10,7 @@
     overflow: hidden;
     border-radius: $ui-radius-pill;
     background: #e4e7ea;
-    color: $ui-focus;
+    color: $ui-accent;
     > span {
         display: block;
         height: 100%;
@@ -29,7 +29,7 @@
     min-width: 2px;
     height: .5rem;
     border-radius: 0 4px 4px 0;
-    background: var(--segment-color, #{$ui-focus});
+    background: var(--segment-color, #{$ui-accent});
 }
 
 //

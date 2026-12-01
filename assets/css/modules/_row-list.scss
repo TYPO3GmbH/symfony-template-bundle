@@ -179,7 +179,7 @@ a.row-list-item {
 .row-list-kind .icon {
     width: 1em;
     height: 1em;
-    color: var(--row-accent, #{$ui-focus});
+    color: var(--row-accent, #{$ui-accent});
 }
 .row-list-id .icon {
     margin-right: .3em;
@@ -189,7 +189,7 @@ a.row-list-item {
     display: inline-flex;
     gap: .35rem;
     align-items: center;
-    color: var(--row-accent, #{$ui-focus});
+    color: var(--row-accent, #{$ui-accent});
     font-size: $ui-font-size-sm;
     font-weight: 700;
     letter-spacing: .04em;

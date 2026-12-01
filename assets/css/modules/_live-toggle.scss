@@ -5,7 +5,7 @@
 // `label.live-toggle` > `.live-toggle-dot` + `.live-toggle-text` + `input.switch[role=switch]`.
 // The switch also works on its own. `.live-indicator` is a quiet "updated" line with a green dot.
 //
-$live-toggle-color: #1d4ed8;
+$live-toggle-color: $ui-accent;
 .live-toggle {
     display: inline-flex;
     flex-shrink: 0;
@@ -24,8 +24,8 @@ $live-toggle-color: #1d4ed8;
     user-select: none;
     transition: border-color $ui-transition ease, background-color $ui-transition ease;
     &:has(.switch:checked) {
-        border-color: #c7d7fe;
-        background: #f3f7ff;
+        border-color: tint-color($ui-accent, 60%);
+        background: $ui-surface-accent;
     }
     .text-muted {
         font-weight: 400;

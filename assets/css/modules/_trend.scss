@@ -52,7 +52,7 @@ $trend-worse: #c5221f;
     }
 }
 svg.sparkline {
-    --sparkline-color: #{$ui-focus};
+    --sparkline-color: #{$ui-accent};
     display: block;
     width: 100%;
     height: 1.75rem;

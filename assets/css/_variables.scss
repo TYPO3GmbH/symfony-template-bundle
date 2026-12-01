@@ -376,7 +376,10 @@ $ui-surface:                #ffffff;
 $ui-surface-muted:          #eef0f2;
 $ui-surface-subtle:         #f9fafb;
 $ui-surface-accent:         #fff1e6;
-$ui-focus:                  #2a78d6;
+// The accent of the UI is the brand color: active tabs, the default
+// color of charts and bars, focus outlines. The UI has no blue.
+$ui-accent:                 $primary;
+$ui-focus:                  $primary;
 $ui-radius:                 .5rem;
 $ui-radius-md:              .75rem;
 $ui-radius-lg:              1rem;

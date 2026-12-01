@@ -9,7 +9,7 @@
 //
 $activity-new: #fff7e6;
 $activity-issue: #eb6834;
-$activity-change: #2a78d6;
+$activity-change: $secondary;
 .activity-days {
     display: flex;
     flex-direction: column;
@@ -54,7 +54,7 @@ $activity-change: #2a78d6;
     }
     // An event since the last visit
     &.is-unseen {
-        background: #f3f7ff;
+        background: $ui-surface-accent;
     }
     &.is-bot {
         color: $ui-text-subtle;

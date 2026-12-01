@@ -19,8 +19,8 @@ $view-tab-accents: (
     border-bottom: 1px solid $ui-border;
 }
 .view-tab {
-    --view-tab-accent: #{$ui-focus};
-    --view-tab-accent-strong: #1d5fb8;
+    --view-tab-accent: #{$ui-accent};
+    --view-tab-accent-strong: #{shade-color($ui-accent, 20%)};
     display: inline-flex;
     gap: .55rem;
     align-items: center;

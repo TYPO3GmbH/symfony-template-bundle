@@ -55,7 +55,7 @@
         color: #b42318;
     }
     &.is-new {
-        color: #1d5fb8;
+        color: shade-color($ui-accent, 20%);
         font-weight: 600;
     }
 }
