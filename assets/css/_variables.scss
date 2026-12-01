@@ -333,7 +333,8 @@ $card-border-radius:        $border-radius-lg;
 $card-spacer-y:             1.25rem;
 $card-spacer-x:             1.25rem;
 $card-cap-bg:               rgba(0, 0, 0, .025);
-$card-border-color:         rgba(0, 0, 0, .05);
+// The frame of a card, the light line of the panels and tables
+$card-border-color:         $gray-100;
 $card-box-shadow:           $box-shadow-card;
 
 //
