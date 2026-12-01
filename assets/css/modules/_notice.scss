@@ -21,7 +21,8 @@
     // White like a card; the border, the tone color lightened like the one
     // of an alert, shows the kind of message without colouring the page
     border: 1px solid var(--notice-border);
-    border-radius: $border-radius;
+    // Round like a card, as it stands among them
+    border-radius: $card-border-radius;
     background: $white;
     box-shadow: $box-shadow-card;
     font-size: $font-size-base;
@@ -66,6 +67,8 @@
     margin: .25rem 0 .35rem;
     padding: .6rem .85rem;
     border-color: var(--notice-strong, var(--notice-border));
+    // A message inside a row, not a card
+    border-radius: $border-radius;
     background: var(--notice-background);
     box-shadow: none;
     font-size: $font-size-base * .8125;
