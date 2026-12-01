@@ -55,13 +55,18 @@
         --notice-border: #{tint-color(map-get($tone-colors, $name), 60%)};
     }
 }
-// The icon in the tone, as high as the first line of the title
+// The icon in a circle of the tone, centered on the first line of the
+// title: the negative margin keeps the circle from pushing the text down
 .notice-icon {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    height: calc(#{$font-size-base} * #{$line-height-base});
+    width: 2rem;
+    height: 2rem;
+    margin-block: calc((#{$font-size-base} * #{$line-height-base} - 2rem) / 2);
+    border-radius: 50%;
+    background: var(--notice-background);
     color: var(--notice-color);
     .icon {
         width: 1rem;
