@@ -168,22 +168,66 @@ $aggregation-breakpoint: 'lg';
 .aggregation-body > .search-field {
     margin-bottom: .5rem;
 }
-// The values of a filter typed in, each a chip that takes it away
-.aggregation-chips {
+// The values of a filter typed in, such as paths: a row each, as wide as
+// the facet, with a button that takes the value away. A long value wraps
+// in its row and breaks anywhere instead of making the filters wider than
+// a phone.
+//
+//   <ul class="aggregation-values">
+//     <li class="aggregation-value">
+//       <span class="aggregation-value-text">typo3/sysext/core</span>
+//       <button type="button" class="aggregation-value-remove" aria-label="Remove typo3/sysext/core">{{ icon('actions-close') }}</button>
+//     </li>
+//   </ul>
+.aggregation-values {
     display: flex;
-    flex-wrap: wrap;
-    gap: .4rem;
+    flex-direction: column;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
-.aggregation-chip {
-    max-width: 100%;
-    font-family: inherit;
-    cursor: pointer;
+.aggregation-value {
+    display: flex;
+    gap: .25rem;
+    align-items: flex-start;
+    padding: .125rem .125rem .125rem .5rem;
+    border: 1px solid $gray-100;
+    border-radius: $border-radius-sm;
+    background: $lighter;
 }
-// A long value breaks anywhere instead of making the filters wider than a phone
-.aggregation-chip-text {
+.aggregation-value-text {
+    flex: 1;
     min-width: 0;
+    padding: .1875rem 0;
+    color: $body-color;
+    font-size: $font-size-sm;
+    line-height: 1.125rem;
     overflow-wrap: anywhere;
-    text-align: left;
+}
+.aggregation-value-remove {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: $border-radius-sm;
+    background: none;
+    color: $gray-700;
+    &:hover {
+        background: $gray-100;
+        color: $body-color;
+    }
+    &:focus-visible {
+        @include focus-ring(0);
+    }
+    .icon {
+        width: 1rem;
+        height: 1rem;
+    }
 }
 // Whether a thing has to match all values of the filter or any of them
 .aggregation-match {

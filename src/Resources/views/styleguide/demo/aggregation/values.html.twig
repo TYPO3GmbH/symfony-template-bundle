@@ -4,14 +4,15 @@
             <span class="aggregation-title-text">File</span>
         </div>
         <div class="aggregation-body d-flex flex-column gap-2">
-            <div class="aggregation-chips">
+            <ul class="aggregation-values">
                 {% for path in paths %}
-                    <button type="button" class="chip aggregation-chip" title="Remove {{ path }}">
-                        <span class="aggregation-chip-text">{{ path }}</span>
-                        {{ icon('actions-close') }}
-                    </button>
+                    <li class="aggregation-value">
+                        {# A path breaks after its slashes first #}
+                        <span class="aggregation-value-text">{{ path|e|replace({'/': '/<wbr>'})|raw }}</span>
+                        <button type="button" class="aggregation-value-remove" aria-label="Remove {{ path }}" title="Remove {{ path }}">{{ icon('actions-close') }}</button>
+                    </li>
                 {% endfor %}
-            </div>
+            </ul>
             <fieldset class="aggregation-match">
                 <legend class="aggregation-match-legend">A change touches</legend>
                 <div class="form-check form-check-inline">

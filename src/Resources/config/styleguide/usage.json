@@ -125,13 +125,6 @@
         "aggregation": {
             "Forger": [
                 {
-                    "file": "assets/ts/filter/path-filter.ts",
-                    "via": "bundle",
-                    "matches": [
-                        "aggregation-chips"
-                    ]
-                },
-                {
                     "file": "templates/_partials/aggregations.html.twig",
                     "via": "bundle",
                     "matches": [

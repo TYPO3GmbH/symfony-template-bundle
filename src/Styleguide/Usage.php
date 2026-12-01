@@ -106,7 +106,7 @@ final class Usage
         'codename' => ['bundle' => ['code-name'], 'own' => ['runs-job']],
         'codebox' => ['bundle' => ['code-box', 'code-light', 'code-copy'], 'own' => ['detail-command-text', 'detail-message']],
         'logview' => ['bundle' => ['log-view'], 'own' => ['runs-log']],
-        'aggregation' => ['bundle' => ['aggregations', 'aggregation', 'aggregation-chips']],
+        'aggregation' => ['bundle' => ['aggregations', 'aggregation', 'aggregation-values']],
         'accordion' => ['bundle' => ['accordion', 'accordion-item']],
         'showmore' => ['bundle' => ['show-more', 'show-more-rows', 'show-more-link'], 'own' => ['runs-more']],
         'user' => ['bundle' => ['user', 'user-large']],
