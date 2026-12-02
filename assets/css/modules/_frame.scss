@@ -32,14 +32,12 @@ $frame-outer-spacing-scaling:  map-merge(
     ),
     $frame-outer-spacing-scaling
 );
-$frame-border-width:            .375rem !default;
-
 // The backgrounds in the colors of typo3.com ($background-colors-strong
 // and -light in _variables.scss). On a strong one the primary button is
 // its tint and the default button a ghost with a white border; on a light
 // one links and the primary button take the accent, the default button a
 // darker border (3:1 on every light color), and the border frames a card
-// or an embedded frame.
+// (see _card.scss).
 @function frame-background-strong($settings) {
     $tint: map-get($settings, 'tint');
     @return (
@@ -485,11 +483,6 @@ $frame-background-button-properties: (
     .frame-background-#{$name} {
         @extend %frame-has-backgroundimage;
         @include frame-background-variables($settings);
-        @if (map-get($settings, 'border-color')) {
-            &.frame-layout-embedded > .frame-group-container > .frame-group-inner {
-                border: $frame-border-width solid map-get($settings, 'border-color');
-            }
-        }
     }
     .frame-size-default.frame-background-#{$name}.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage):not(.frame-layout-embedded) +
     .frame-size-default.frame-background-#{$name}.frame-space-before-none:not(.frame-ruler-before):not(.frame-has-backgroundimage):not(.frame-layout-embedded) {

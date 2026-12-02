@@ -5,6 +5,7 @@ $card-title-size:  1.35rem !default;
 $card-subtitle-size: 1.25rem !default;
 $card-link-color: $link-color !default;
 $card-link-hover-color: $link-hover-color !default;
+$card-background-border-width: .375rem !default;
 
 //
 // Card
@@ -509,8 +510,8 @@ $card-link-hover-color: $link-hover-color !default;
             --#{$prefix}card-border-color: transparent;
             @if (map-get($settings, 'border-color')) {
                 --#{$prefix}card-border-color: #{map-get($settings, 'border-color')};
-                --#{$prefix}card-border-width: #{$frame-border-width};
-                --#{$prefix}card-inner-border-radius: #{subtract($card-border-radius, $frame-border-width)};
+                --#{$prefix}card-border-width: #{$card-background-border-width};
+                --#{$prefix}card-inner-border-radius: #{subtract($card-border-radius, $card-background-border-width)};
             }
             background: var(--frame-background);
             color: var(--frame-color);

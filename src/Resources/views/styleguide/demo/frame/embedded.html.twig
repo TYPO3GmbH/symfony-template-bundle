@@ -1,5 +1,0 @@
-{% for color in ['orange-light', 'blue-light', 'red-light', 'green-light', 'violet-light'] %}
-    {% frame with { color: color, layout: 'embedded', title: color|replace({'-': ' '})|title, titleSize: 3 } %}
-        <p>An embedded frame on a light background takes the border of its color.</p>
-    {% endframe %}
-{% endfor %}
