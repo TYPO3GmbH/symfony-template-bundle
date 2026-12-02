@@ -529,6 +529,12 @@ $frame-background-tokens: (
         }
     }
 }
+// Over an image the muted text of a head would not read: it takes the
+// color of the text. After the backgrounds below in weight, so it holds
+// for each of them.
+.frame.frame-has-backgroundimage {
+    --frame-color-muted: var(--frame-color);
+}
 %frame-collapsible {
     --frame-outer-spacing-before: calc(-1 * var(--frame-spacing));
 }
