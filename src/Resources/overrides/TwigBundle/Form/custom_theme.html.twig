@@ -33,7 +33,12 @@
 {%- endblock collection_widget -%}
 
 {%- block choice_widget_collapsed -%}
-    {%- set attr = attr|merge({class: ('form-select')|trim}) -%}
+    {#- Keeps the classes the template passes, for example form-select-sm -#}
+    {%- set class = attr.class|default('') -%}
+    {%- if 'form-select' not in class|split(' ') -%}
+        {%- set class = (class ~ ' form-select')|trim -%}
+    {%- endif -%}
+    {%- set attr = attr|merge({class: class}) -%}
     {{- parent() -}}
 {%- endblock choice_widget_collapsed -%}
 
