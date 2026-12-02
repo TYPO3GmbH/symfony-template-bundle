@@ -172,6 +172,23 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
         text-align: start;
         vertical-align: middle;
     }
+    // A small muted note below the content of a cell, whatever it is: a
+    // text, a check, a status pill or an image. In a row with a note the
+    // cells stand on the baseline of their first line instead of in the
+    // middle of the row, so what the cells are about lines up across the
+    // row and the notes hang below it; an image stands with its middle on
+    // that line. Icons and avatars stay in the middle of the row.
+    .datatable-note {
+        display: block;
+        margin-top: var(--space-1);
+        color: var(--text-muted);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-regular);
+        white-space: normal;
+    }
+    tr:has(.datatable-note) > :not([data-type="icon"], [data-type="avatar"]) {
+        vertical-align: baseline;
+    }
     // Columns of one width, for example the columns of a matrix of members
     // and certifications: they share --datatable-equal-share of the table
     // evenly, the other columns take the rest. Their content is centered.

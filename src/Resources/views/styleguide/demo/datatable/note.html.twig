@@ -1,0 +1,38 @@
+<div class="datatable">
+    <table class="datatable-table">
+        <thead>
+            <tr>
+                <th scope="col">Member</th>
+                {% for column in notes.columns %}
+                    <th scope="col" data-type="equal">{{ column.label }} <small class="datatable-note">{{ column.price }}</small></th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in notes.rows %}
+                {% set rowIndex = loop.index %}
+                <tr>
+                    <th data-type="title" scope="row">{{ row.name }} <small class="datatable-note">{{ row.username }}</small></th>
+                    {% for cell in row.cells %}
+                        {% set column = notes.columns[loop.index0] %}
+                        <td data-type="equal">
+                            {% if cell.kind == 'badge' %}
+                                <img src="{{ asset('bundles/template/images/badges/certifications/' ~ column.label|lower ~ '.svg', 'template') }}" width="32" height="32" alt="{{ column.label }}">
+                            {% elseif cell.kind == 'status' %}
+                                <span class="status status-success">{{ cell.label }}</span>
+                            {% elseif cell.kind == 'text' %}
+                                <span class="text-muted">{{ cell.label }}</span>
+                            {% else %}
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="datatable-note-{{ rowIndex }}-{{ loop.index }}">
+                                    <label class="form-check-label" for="datatable-note-{{ rowIndex }}-{{ loop.index }}">Add <span class="visually-hidden">{{ column.label }} for {{ row.name }}</span></label>
+                                </div>
+                            {% endif %}
+                            {% if cell.note is defined %}<small class="datatable-note">{{ cell.note }}</small>{% endif %}
+                        </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

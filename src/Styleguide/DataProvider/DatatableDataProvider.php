@@ -31,6 +31,34 @@ final class DatatableDataProvider implements DemoDataProviderInterface
             'wideColumns' => ['ID', 'Title', 'Category', 'Status', 'Author', 'Created', 'Updated', 'Version', 'Assignee', 'Votes', 'Comments', 'Patch sets'],
             'wideRow' => ['105432', 'Page tree does not refresh', 'Backend', 'New', 'Jane Doe', '2026-10-02', '2026-11-18', '13.4', 'Lukas Berger', '5', '12', '3'],
             'visibilities' => ['Public', 'Logged-in users', 'Private'],
+            'notes' => [
+                'columns' => [
+                    ['label' => 'TCCI', 'price' => '€199'],
+                    ['label' => 'TCCD', 'price' => '€199'],
+                    ['label' => 'TCCE', 'price' => '€149'],
+                    ['label' => 'TCCC', 'price' => '€249'],
+                ],
+                'rows' => [
+                    ['name' => 'Jane Doe', 'username' => 'jane.doe', 'cells' => [
+                        ['kind' => 'badge', 'note' => 'Valid until 12 Mar 2028'],
+                        ['kind' => 'check', 'note' => 'Expired 1 Jun 2025'],
+                        ['kind' => 'check'],
+                        ['kind' => 'check'],
+                    ]],
+                    ['name' => 'Lukas Berger', 'username' => 'lukas.berger', 'cells' => [
+                        ['kind' => 'check'],
+                        ['kind' => 'status', 'label' => 'Active'],
+                        ['kind' => 'check', 'note' => 'Expired 14 Sep 2024'],
+                        ['kind' => 'badge', 'note' => 'Valid until 3 Dec 2027'],
+                    ]],
+                    ['name' => 'Mira Svensson', 'username' => 'mira.svensson', 'cells' => [
+                        ['kind' => 'text', 'label' => 'Included in bundle'],
+                        ['kind' => 'text', 'label' => 'Included in bundle'],
+                        ['kind' => 'text', 'label' => 'Included in bundle'],
+                        ['kind' => 'text', 'label' => 'Included in bundle'],
+                    ]],
+                ],
+            ],
             'matrix' => [
                 'columns' => ['TCCI', 'TCCD', 'TCCE', 'TCCC'],
                 'rows' => [
