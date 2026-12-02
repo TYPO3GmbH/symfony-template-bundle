@@ -5,11 +5,11 @@
 {% block content %}
     {{ styleguide_demo('token/font-size', {
         title: 'Font sizes',
-        description: '<code>--text-&lt;step&gt;</code>: eleven steps from <code>3xs</code> to <code>4xl</code>, <code>base</code> is the text of a page. Every font size of a component is one of them; <code>$font-size-sm</code>, <code>$font-size-base</code> and <code>$font-size-lg</code> are the steps <code>sm</code>, <code>base</code> and <code>lg</code>.',
+        description: '<code>--text-&lt;step&gt;</code>: twelve steps from <code>3xs</code> to <code>5xl</code>, <code>base</code> is the text of a page. Every font size of a component is one of them; <code>$font-size-sm</code>, <code>$font-size-base</code> and <code>$font-size-lg</code> are the steps <code>sm</code>, <code>base</code> and <code>lg</code>.',
     }) }}
     {{ styleguide_demo('token/heading', {
         title: 'Headlines',
-        description: '<code>--text-h1</code> to <code>--text-h6</code> are the sizes of the headlines. They grow with the width of the viewport; the value beside each is its size right now.',
+        description: '<code>--text-h1</code> to <code>--text-h6</code> are the sizes of the headlines, each a step of the font size in rem: <code>5xl</code>, <code>4xl</code>, <code>3xl</code>, <code>2xl</code>, <code>xl</code> and <code>md</code>.',
     }) }}
     {{ styleguide_demo('token/font-weight', {
         title: 'Font weights',
@@ -41,11 +41,7 @@
     {{ parent() }}
     <script>
         document.querySelectorAll('[data-token-value]').forEach((output) => {
-            const sample = output.closest('dt')?.nextElementSibling;
-            const value = output.dataset.tokenComputed && sample
-                ? `${parseFloat(getComputedStyle(sample)[output.dataset.tokenComputed === 'font-size' ? 'fontSize' : output.dataset.tokenComputed]).toFixed(1)}px now`
-                : getComputedStyle(document.documentElement).getPropertyValue(output.dataset.tokenValue).trim();
-            output.textContent = value;
+            output.textContent = getComputedStyle(document.documentElement).getPropertyValue(output.dataset.tokenValue).trim();
         });
     </script>
 {% endblock %}

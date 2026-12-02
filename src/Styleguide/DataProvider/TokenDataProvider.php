@@ -22,7 +22,7 @@ final class TokenDataProvider implements DemoDataProviderInterface
     {
         return [
             'sample' => 'The quick brown fox jumps over the lazy dog',
-            'fontSizes' => ['4xl', '3xl', '2xl', 'xl', 'lg', 'md', 'base', 'sm', 'xs', '2xs', '3xs'],
+            'fontSizes' => ['5xl', '4xl', '3xl', '2xl', 'xl', 'lg', 'md', 'base', 'sm', 'xs', '2xs', '3xs'],
             'headings' => ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
             'fontWeights' => ['regular', 'medium', 'semibold', 'bold'],
             'fontFamilies' => [

@@ -4,7 +4,7 @@
 // The values the components are built from, as custom properties at
 // :root, named as in bk2k-ui:
 //
-//   --text-<step>      font sizes, 3xs to 4xl, and h1 to h6 for headlines
+//   --text-<step>      font sizes, 3xs to 5xl, and h1 to h6 for headlines
 //   --weight-<name>    font weights: regular, medium, semibold, bold
 //   --font, --font-mono  font families
 //   --space-<step>     paddings, margins and gaps, 0 to 16
@@ -19,8 +19,8 @@
     @each $name, $size in $font-size-steps {
         --text-#{$name}: #{$size};
     }
-    @each $name, $size in $font-size-headings {
-        --text-#{$name}: #{$size};
+    @each $name, $step in $font-size-headings {
+        --text-#{$name}: var(--text-#{$step});
     }
     @each $name, $weight in $font-weight-steps {
         --weight-#{$name}: #{$weight};
