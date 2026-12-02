@@ -237,6 +237,14 @@ label {
     }
 }
 
+// The text of a select sits a pixel higher than the text of an input of
+// the same height: a pixel of the padding goes from below to above. The
+// other sizes and the selects of the bars set their own padding.
+.form-select:where(:not(.form-select-sm, .form-select-lg)) {
+    padding-top: calc(#{$form-select-padding-y} + 1px);
+    padding-bottom: calc(#{$form-select-padding-y} - 1px);
+}
+
 //
 // Quiet select
 //

@@ -66,10 +66,13 @@
 }
 // Smaller and lighter, like a .toggle-group-sm beside it, for example in
 // a .chart-card-header on a white card
+// The small text in the middle: the line as high as the text, a pixel
+// more above than below, as its capitals are 9px high
 .details-menu-button-sm {
-    padding: var(--space-1-5) var(--space-3);
+    padding: calc(var(--space-2) + 1px) var(--space-3) var(--space-2);
     background: var(--surface-2);
     font-size: var(--text-sm);
+    line-height: var(--leading-solid);
     &:hover {
         background: var(--surface-3);
     }

@@ -51,6 +51,26 @@
         color: shade-color(nth(map-get($tones, "danger"), 1), 20%);
     }
 }
+// The small text in the middle of its chip: the line is as high as the
+// text and the height comes from `min-height`, as a line of 1.5 leaves
+// half a pixel above and below. The capitals are 9px high, so the chip is
+// 27px and a pixel of the padding goes from below to above.
+@mixin chip-text-sm() {
+    min-height: 1.6875rem;
+    padding-top: var(--space-0);
+    padding-bottom: calc(var(--space-0) - 1px);
+    font-size: var(--text-sm);
+    line-height: var(--leading-solid);
+}
+@mixin chip-sm() {
+    @include chip-text-sm();
+    gap: var(--space-1);
+    padding-right: var(--space-2-5);
+    padding-left: var(--space-2-5);
+    .chip-count {
+        font-size: var(--text-xs);
+    }
+}
 .chip {
     @include chip();
     &.is-closed {
@@ -112,11 +132,12 @@ label.chip {
 //   <span class="chip is-meta is-time">2 hours</span>
 //   <span class="chip is-meta">PHP</span>
 .chip.is-meta {
-    padding: var(--space-0) var(--space-2);
+    @include chip-text-sm();
+    padding-right: var(--space-2);
+    padding-left: var(--space-2);
     border-color: transparent;
     background: var(--surface-2);
     color: var(--bs-gray-800);
-    font-size: var(--text-sm);
     cursor: default;
     &.is-time {
         background: var(--active-soft);
@@ -192,19 +213,6 @@ label.chip {
 //       <label class="chip"><input type="checkbox" name="tags[]" value="php"> PHP</label>
 //   </div>
 //
-// A line of 1.5 would leave half a pixel above and below the small text,
-// and the text would sit off the middle: the line is as high as the text,
-// the height comes from `min-height`.
-@mixin chip-sm() {
-    gap: var(--space-1);
-    min-height: 1.75rem;
-    padding: var(--space-0) var(--space-2-5);
-    font-size: var(--text-sm);
-    line-height: var(--leading-solid);
-    .chip-count {
-        font-size: var(--text-xs);
-    }
-}
 .chips.chips-sm,
 .chip-choices.chips-sm:has(> .form-check),
 .chip-choices.chips-sm :has(> .form-check) {
