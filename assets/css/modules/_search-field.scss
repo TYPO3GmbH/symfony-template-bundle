@@ -110,7 +110,7 @@
         right: .65rem;
         width: 1rem;
         height: 1rem;
-        margin-top: -.5rem;
+        margin-top: calc(var(--space-2) * -1);
         border: 2px solid var(--bs-gray-100);
         border-top-color: $component-active-bg;
         border-radius: 50%;
@@ -207,7 +207,7 @@
 .search-field-count {
     flex: 0 0 auto;
     min-width: 1.5rem;
-    padding: .05rem .4rem;
+    padding: .05rem var(--space-1-5);
     border-radius: var(--radius-full);
     background: $gray-50;
     color: var(--bs-gray-700);

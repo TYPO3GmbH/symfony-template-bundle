@@ -69,7 +69,7 @@
 }
 .toast-note-close {
     flex-shrink: 0;
-    margin: -.125rem 0;
+    margin: calc(var(--space-0) * -1) 0;
     padding: var(--space-1);
     border: 0;
     border-radius: var(--radius-md);

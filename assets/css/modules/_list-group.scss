@@ -8,7 +8,7 @@
 .list-group-item {
     display: flex;
     align-items: center;
-    gap: .35rem;
+    gap: var(--space-1-5);
 }
 .card {
     .list-group-item {

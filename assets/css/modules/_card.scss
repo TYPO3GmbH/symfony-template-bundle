@@ -253,7 +253,7 @@ $card-link-hover-color: $link-hover-color !default;
 .card-header-actions {
     flex-shrink: 0;
     display: flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     min-width: max-content;
     margin-left: auto;
 }

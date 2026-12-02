@@ -37,7 +37,7 @@
 //
 .segment-bar {
     display: flex;
-    gap: 2px;
+    gap: var(--space-0);
     height: .6rem;
     overflow: hidden;
     border-radius: var(--radius-sm);
@@ -54,7 +54,7 @@
     color: var(--bs-gray-700);
     font-size: var(--text-xs);
     strong {
-        margin-left: .15rem;
+        margin-left: var(--space-0);
         color: $body-color;
         font-variant-numeric: tabular-nums;
     }
@@ -66,7 +66,7 @@
 .legend-swatch {
     width: .65rem;
     height: .65rem;
-    margin-right: .4rem;
+    margin-right: var(--space-1-5);
     border-radius: $border-radius-sm * .75;
     background: var(--segment-color, #{$gray-600});
 }
@@ -180,7 +180,7 @@ $meter-bar-colors: (
 //
 .history-bars {
     display: flex;
-    gap: 3px;
+    gap: var(--space-1);
     min-width: 0;
     max-width: 100%;
     align-items: flex-end;

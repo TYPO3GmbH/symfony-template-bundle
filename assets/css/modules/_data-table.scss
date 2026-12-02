@@ -27,7 +27,7 @@
     font-variant-numeric: tabular-nums;
     th,
     td {
-        padding: .45rem .85rem;
+        padding: var(--space-2) var(--space-3-5);
         border-bottom: 1px solid $gray-50;
         white-space: nowrap;
     }
@@ -79,11 +79,11 @@
     font-variant-numeric: normal;
     th,
     td {
-        padding: .65rem var(--space-4);
+        padding: var(--space-2-5) var(--space-4);
         border-bottom: 0;
     }
     thead th {
-        padding: .7rem var(--space-4);
+        padding: var(--space-3) var(--space-4);
         border-bottom: 1px solid var(--bs-gray-100);
         background: var(--bs-white);
         color: var(--bs-gray-700);
@@ -143,7 +143,7 @@
     display: inline-flex;
     gap: var(--space-1);
     align-items: center;
-    padding: .2rem var(--space-2);
+    padding: var(--space-1) var(--space-2);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: var(--bs-white);

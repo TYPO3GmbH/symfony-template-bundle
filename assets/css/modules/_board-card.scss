@@ -87,7 +87,7 @@ a.board-card {
     line-height: 1;
 }
 .board-card-note {
-    margin-top: -.375rem;
+    margin-top: calc(var(--space-1-5) * -1);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
 }

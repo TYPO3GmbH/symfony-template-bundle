@@ -65,8 +65,8 @@
 // The box is as wide as its place, like a log beside it; its text keeps a
 // width that reads well.
 .notice.is-tinted {
-    margin: var(--space-1) 0 .35rem;
-    padding: .6rem .85rem;
+    margin: var(--space-1) 0 var(--space-1-5);
+    padding: var(--space-2-5) var(--space-3-5);
     border-color: var(--notice-strong, var(--notice-border));
     // A message inside a row, not a card
     border-radius: var(--radius-md);
@@ -78,11 +78,11 @@
         line-height: inherit;
     }
     ul {
-        margin: .35rem 0 0;
+        margin: var(--space-1-5) 0 0;
         padding-left: 1.1rem;
     }
     li + li {
-        margin-top: .15rem;
+        margin-top: var(--space-0);
     }
     // The whole text of an error in its `pre` takes the width of the box
     .notice-body > :not(details),
@@ -92,8 +92,8 @@
 }
 // The type of an error before the title, a step darker than the ground
 .notice-code {
-    margin-right: .35rem;
-    padding: .05rem .35rem;
+    margin-right: var(--space-1-5);
+    padding: .05rem var(--space-1-5);
     border-radius: var(--radius-sm);
     background: color-mix(in srgb, var(--notice-border) 40%, var(--notice-background));
     color: var(--notice-color);
@@ -102,7 +102,7 @@
 // The text of an error below the title; as `details` its first line, the
 // whole text in a `pre` on a click
 .notice-detail {
-    margin-top: .3rem;
+    margin-top: var(--space-1);
     color: var(--bs-gray-800);
     overflow-wrap: anywhere;
     summary {
@@ -110,7 +110,7 @@
     }
     pre {
         margin: var(--space-2) 0 0;
-        padding: .6rem .8rem;
+        padding: var(--space-2-5) var(--space-3);
         border-radius: var(--radius-md);
         background: var(--bs-white);
         font-size: var(--text-2xs);
@@ -146,7 +146,7 @@
     font-weight: var(--weight-semibold);
     line-height: 1.5rem;
     .text-muted {
-        margin-left: .35rem;
+        margin-left: var(--space-1-5);
         font-weight: var(--weight-regular);
     }
 }
@@ -167,7 +167,7 @@
     }
     @media (max-width: 575.98px) {
         grid-template-columns: minmax(0, 1fr);
-        gap: .15rem;
+        gap: var(--space-0);
         .text-muted {
             margin-bottom: var(--space-2);
         }
@@ -200,9 +200,9 @@
     margin-top: var(--space-3);
     > summary {
         display: inline-flex;
-        gap: .4rem;
+        gap: var(--space-1-5);
         align-items: center;
-        padding: .3rem .6rem .3rem .45rem;
+        padding: var(--space-1) var(--space-2-5) var(--space-1) var(--space-2);
         border-radius: var(--radius-full);
         background: #eef4fc;
         color: #1d5fae;
@@ -228,7 +228,7 @@
 }
 .help-hint-text {
     margin: var(--space-2) 0 0;
-    padding: .65rem .85rem;
+    padding: var(--space-2-5) var(--space-3-5);
     border-radius: var(--radius-md);
     background: #f6f8fb;
     color: var(--bs-gray-800);

@@ -74,7 +74,7 @@
     top: .625rem;
     right: .625rem;
     display: inline-flex;
-    gap: .3rem;
+    gap: var(--space-1);
     align-items: center;
     justify-content: center;
     // As high with its icon alone as with its label

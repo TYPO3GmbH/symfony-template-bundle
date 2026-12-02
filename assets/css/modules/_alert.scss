@@ -11,14 +11,14 @@
     z-index: $zindex-popover;
 }
 .alert-pagegroup {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
     max-width: 600px;
     margin: 0 auto;
     position: relative;
     .alert {
         border: 0;
-        margin: 10px 0;
+        margin: var(--space-2-5) 0;
         padding: 0;
         border-radius: $alert-border-radius;
         box-shadow: $card-box-shadow;

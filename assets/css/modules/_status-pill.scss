@@ -106,10 +106,10 @@
     font-size: var(--text-2xs);
     &.is-block {
         display: block;
-        margin-top: .2rem;
+        margin-top: var(--space-1);
         white-space: normal;
     }
 }
 .status-pill + .status-note {
-    margin-left: .4rem;
+    margin-left: var(--space-1-5);
 }

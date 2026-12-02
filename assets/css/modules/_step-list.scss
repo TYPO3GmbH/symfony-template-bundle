@@ -18,7 +18,7 @@ $step-list-green: nth(map-get($tones, "success"), 1);
 $step-list-red: nth(map-get($tones, "danger"), 1);
 .progress-segments {
     display: flex;
-    gap: 4px;
+    gap: var(--space-1);
     height: .5rem;
 }
 .progress-segment {
@@ -64,7 +64,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 .step-list {
     display: flex;
     flex-direction: column;
-    gap: .15rem;
+    gap: var(--space-0);
     margin: var(--space-3) 0 0;
     padding: 0;
     list-style: none;
@@ -130,7 +130,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 .step-list-body {
     flex: 1;
     min-width: 0;
-    padding-top: .15rem;
+    padding-top: var(--space-0);
 }
 .step-list-head {
     display: flex;
@@ -167,10 +167,10 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 // A step that waits, for a rate limit for example
 .step-list-waiting {
     display: inline-flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
-    margin-top: .35rem;
-    padding: .15rem var(--space-2);
+    margin-top: var(--space-1-5);
+    padding: var(--space-0) var(--space-2);
     border-radius: var(--radius-sm);
     background: var(--tone-warning);
     color: var(--tone-warning-text);
@@ -184,7 +184,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 .step-progress {
     display: flex;
     flex-direction: column;
-    gap: .35rem;
+    gap: var(--space-1-5);
 }
 .step-progress-label {
     display: flex;
@@ -208,7 +208,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 .step-progress-total {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) .6rem;
+    gap: var(--space-1) var(--space-2-5);
     align-items: baseline;
     margin: 0 0 var(--space-2);
     color: var(--bs-gray-800);
@@ -219,7 +219,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
-    margin-top: .35rem;
+    margin-top: var(--space-1-5);
     color: var(--bs-gray-700);
     font-size: var(--text-2xs);
 }

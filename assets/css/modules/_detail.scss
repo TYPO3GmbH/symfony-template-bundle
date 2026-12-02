@@ -47,7 +47,7 @@
     box-shadow: var(--elev-1);
     color: $body-color;
     > :not(.detail-header, .detail-body, .detail-section) {
-        margin: 1rem var(--detail-inset) 0;
+        margin: var(--space-4) var(--detail-inset) 0;
         &:last-child {
             margin-bottom: var(--space-4);
         }
@@ -59,7 +59,7 @@
     gap: var(--space-4) var(--space-8);
     align-items: flex-start;
     justify-content: space-between;
-    padding: 1.5rem var(--detail-inset) 1.25rem;
+    padding: var(--space-6) var(--detail-inset) var(--space-5);
     border-bottom: 1px solid var(--bs-gray-100);
 }
 .detail-header-main {
@@ -77,7 +77,7 @@
 }
 .detail-kind {
     display: inline-flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     margin-right: var(--space-1);
     color: var(--row-accent, #{$primary});
@@ -105,7 +105,7 @@
     font-variant-numeric: tabular-nums;
 }
 .detail-count {
-    margin-left: .35rem;
+    margin-left: var(--space-1-5);
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
@@ -161,7 +161,7 @@
     min-width: 0;
 }
 .detail-section {
-    padding: 1.25rem var(--detail-inset) 1.5rem;
+    padding: var(--space-5) var(--detail-inset) var(--space-6);
     & + & {
         border-top: 1px solid var(--bs-gray-100);
     }
@@ -234,7 +234,7 @@
 // Below the sections it begins where they do, beside them it is a
 // column with its own, smaller inset
 .detail-aside {
-    padding: 1.25rem var(--detail-inset) 1.5rem;
+    padding: var(--space-5) var(--detail-inset) var(--space-6);
     border-top: 1px solid var(--bs-gray-100);
     background: var(--bs-lighter);
     @media (min-width: 992px) {

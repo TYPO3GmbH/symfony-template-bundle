@@ -41,7 +41,7 @@
         align-items: center;
         display: flex;
         .btn {
-            margin-left: .55rem;
+            margin-left: var(--space-2);
         }
         .dropdown-toggle:after {
             display: none;
@@ -92,14 +92,14 @@
     &.navbar-mainnavigation {
         .navbar-nav {
             &:first-child {
-                margin-top: 13px;
+                margin-top: var(--space-3-5);
             }
         }
     }
     &.navbar-subnavigation {
         .navbar-nav {
             &:first-child {
-                margin-top: 7px;
+                margin-top: var(--space-2);
             }
         }
     }
@@ -156,7 +156,7 @@
 .nav-link {
     width: 100%;
     white-space: nowrap;
-    gap: .4rem;
+    gap: var(--space-1-5);
     display: flex;
     align-items: center;
     line-height: 1;
@@ -331,7 +331,7 @@
     margin-top: -18px;
 }
 .navbar-brand-text {
-    gap: .4rem;
+    gap: var(--space-1-5);
     display: flex;
     align-items: flex-end;
     > .icon {
@@ -350,7 +350,7 @@
     font-size: 26px;
     font-weight: var(--weight-medium);
     line-height: 1;
-    margin-bottom: -5px;
+    margin-bottom: calc(var(--space-1-5) * -1);
     letter-spacing: -.03rem;
 }
 

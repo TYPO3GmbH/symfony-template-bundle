@@ -7,7 +7,7 @@
     margin-left: var(--space-6);
     margin-right: var(--space-6);
     + .guide-item {
-        margin-top: -2px;
+        margin-top: calc(var(--space-0) * -1);
     }
     &:before {
         z-index: 1;

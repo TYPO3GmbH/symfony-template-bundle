@@ -33,9 +33,9 @@ $trend-worse: #c5221f;
 .stat-tile-delta {
     display: inline-flex;
     flex-shrink: 0;
-    gap: .15rem;
+    gap: var(--space-0);
     align-items: center;
-    padding: .1rem .45rem;
+    padding: var(--space-0) var(--space-2);
     border-radius: var(--radius-full);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);

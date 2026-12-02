@@ -26,9 +26,9 @@
 .details-menu-button {
     display: inline-flex;
     flex-shrink: 0;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
-    padding: var(--space-2) .9rem;
+    padding: var(--space-2) var(--space-3-5);
     border: 0;
     border-radius: var(--radius-full);
     background: #e4e6ea;
@@ -61,13 +61,13 @@
     // reaches into the padding, so the button keeps its height
     > .avatar {
         flex: none;
-        margin: -.25rem 0 -.25rem -.35rem;
+        margin: calc(var(--space-1) * -1) 0 calc(var(--space-1) * -1) calc(var(--space-1-5) * -1);
     }
 }
 // Smaller and lighter, like a .toggle-group-sm beside it, for example in
 // a .chart-card-header on a white card
 .details-menu-button-sm {
-    padding: .4rem .8rem;
+    padding: var(--space-1-5) var(--space-3);
     background: $gray-50;
     font-size: var(--text-sm);
     &:hover {
@@ -85,10 +85,10 @@
     left: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-0);
     min-width: 14rem;
     max-height: min(34rem, 80vh);
-    padding: .4rem;
+    padding: var(--space-1-5);
     overflow-y: auto;
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-md);
@@ -122,7 +122,7 @@
     display: flex;
     gap: var(--space-2);
     align-items: center;
-    padding: .4rem var(--space-2);
+    padding: var(--space-1-5) var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;
@@ -197,7 +197,7 @@
 }
 .details-menu-label {
     display: block;
-    margin-bottom: .2rem;
+    margin-bottom: var(--space-1);
     padding: 0 var(--space-2);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
@@ -210,7 +210,7 @@
     gap: var(--space-1);
 }
 .details-menu-pick {
-    padding: .4rem var(--space-1);
+    padding: var(--space-1-5) var(--space-1);
     border-radius: var(--radius-sm);
     color: var(--bs-gray-900);
     font-size: var(--text-sm);

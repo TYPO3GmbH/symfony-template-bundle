@@ -22,10 +22,10 @@ $view-tab-accents: (
     --view-tab-accent: #{$primary};
     --view-tab-accent-strong: #{$primary};
     display: inline-flex;
-    gap: .55rem;
+    gap: var(--space-2);
     align-items: center;
     margin-bottom: -1px;
-    padding: .7rem 1.1rem .8rem;
+    padding: var(--space-3) 1.1rem var(--space-3);
     border-bottom: 3px solid transparent;
     color: var(--bs-gray-700);
     font-size: var(--text-md);
@@ -78,8 +78,8 @@ $view-tab-accents: (
     }
     .view-tab {
         flex: none;
-        gap: .4rem;
-        padding: .6rem var(--space-1) .7rem;
+        gap: var(--space-1-5);
+        padding: var(--space-2-5) var(--space-1) var(--space-3);
         font-size: var(--text-sm);
         .icon,
         .view-tab-count,

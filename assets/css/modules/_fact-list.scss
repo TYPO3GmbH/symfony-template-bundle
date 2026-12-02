@@ -68,7 +68,7 @@
         font-size: var(--text-2xs);
     }
     dd {
-        margin-top: .1rem;
+        margin-top: var(--space-0);
         color: $body-color;
         font-size: var(--text-sm);
     }
@@ -83,7 +83,7 @@
         gap: var(--space-3);
         @include media-breakpoint-down(sm) {
             grid-template-columns: minmax(0, 1fr);
-            gap: .1rem;
+            gap: var(--space-0);
         }
     }
     dt {
@@ -110,12 +110,12 @@
     gap: var(--space-3);
     margin: 0;
     > div {
-        padding: .9rem var(--space-4);
+        padding: var(--space-3-5) var(--space-4);
         border-radius: var(--radius-md);
         background: #f7f8fa;
     }
     dt {
-        margin-bottom: .2rem;
+        margin-bottom: var(--space-1);
     }
     dd {
         margin: 0;

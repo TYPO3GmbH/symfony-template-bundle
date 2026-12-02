@@ -32,7 +32,7 @@
 .line-chart {
     position: relative;
     display: flex;
-    gap: 2px;
+    gap: var(--space-0);
     align-items: flex-end;
     height: 10rem;
     padding-bottom: var(--space-6);
@@ -53,7 +53,7 @@
     position: absolute;
     top: 100%;
     left: 0;
-    padding-top: .35rem;
+    padding-top: var(--space-1-5);
     color: var(--bs-gray-600);
     font-size: var(--text-3xs);
     white-space: nowrap;

@@ -260,7 +260,7 @@ $btn-toggle-color: nth(map-get($tones, "info"), 1);
 }
 .pending-note {
     display: inline-flex;
-    gap: .4rem;
+    gap: var(--space-1-5);
     align-items: center;
     color: var(--bs-gray-700);
     .icon {

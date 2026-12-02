@@ -301,8 +301,8 @@
 }
 .public-profile__certification-icon {
     align-self: end;
-    margin-top: -.75rem;
-    margin-bottom: -.5rem;
+    margin-top: calc(var(--space-3) * -1);
+    margin-bottom: calc(var(--space-2) * -1);
     img {
         display: block;
         width: auto;

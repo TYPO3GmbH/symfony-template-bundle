@@ -23,7 +23,7 @@
     display: grid;
     grid-template-columns: 2rem repeat(var(--weeks), minmax(.625rem, 1fr));
     grid-template-rows: 1.1rem repeat(7, auto);
-    gap: 3px;
+    gap: var(--space-1);
     min-width: 36rem;
     font-size: var(--text-3xs);
 }

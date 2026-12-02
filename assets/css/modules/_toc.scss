@@ -43,7 +43,7 @@
 // A small label in capitals, so it does not read as one of the links
 .toc-title {
     margin: 0;
-    padding: var(--space-1) .6rem var(--space-2);
+    padding: var(--space-1) var(--space-2-5) var(--space-2);
     color: var(--bs-gray-600);
     font-size: var(--text-2xs);
     font-weight: var(--weight-bold);
@@ -61,9 +61,9 @@
 }
 .toc-link {
     display: flex;
-    gap: .6rem;
+    gap: var(--space-2-5);
     align-items: center;
-    padding: .45rem .6rem;
+    padding: var(--space-2) var(--space-2-5);
     border-radius: var(--radius-md);
     color: var(--bs-gray-800);
     font-size: var(--text-base);

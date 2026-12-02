@@ -67,12 +67,12 @@
 .record-card-badges {
     display: inline-flex;
     flex-shrink: 0;
-    gap: .4rem;
+    gap: var(--space-1-5);
     align-items: center;
 }
 .record-card-foot {
     display: flex;
-    gap: .4rem;
+    gap: var(--space-1-5);
     align-items: center;
     justify-content: flex-end;
     margin-top: auto;

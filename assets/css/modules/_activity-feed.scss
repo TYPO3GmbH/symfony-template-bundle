@@ -63,7 +63,7 @@ $activity-change: map-get($chart-colors, 1);
     }
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
-        row-gap: .2rem;
+        row-gap: var(--space-1);
         padding: var(--space-2-5) var(--space-3);
     }
 }
@@ -96,7 +96,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-event-what {
     display: inline-flex;
     flex: none;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     a {
         color: inherit;
@@ -135,7 +135,7 @@ $activity-change: map-get($chart-colors, 1);
         }
     }
     .tag-label {
-        margin-right: .15rem;
+        margin-right: var(--space-0);
         font-size: var(--text-sm);
     }
     @include media-breakpoint-down(sm) {
@@ -155,7 +155,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-event-meta {
     display: inline-flex;
     flex: 0 1 auto;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     max-width: 40%;
     min-width: 0;
@@ -193,7 +193,7 @@ $activity-change: map-get($chart-colors, 1);
     grid-template-columns: auto auto minmax(0, 1fr) auto;
     gap: var(--space-2-5);
     align-items: center;
-    padding: .6rem 0;
+    padding: var(--space-2-5) 0;
     font-size: var(--text-sm);
     transition: background-color 1.5s;
     & + & {
@@ -207,7 +207,7 @@ $activity-change: map-get($chart-colors, 1);
         .activity-row-side {
             flex-flow: row wrap;
             grid-column: 3;
-            gap: .2rem var(--space-2);
+            gap: var(--space-1) var(--space-2);
             align-items: center;
             white-space: normal;
         }
@@ -234,7 +234,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-row-main {
     display: flex;
     flex-direction: column;
-    gap: .1rem;
+    gap: var(--space-0);
     min-width: 0;
 }
 // Who did what: cut at the end, the name stays whole
@@ -272,14 +272,14 @@ $activity-change: map-get($chart-colors, 1);
         }
     }
     .tag-label {
-        margin-right: .15rem;
+        margin-right: var(--space-0);
         font-size: var(--text-sm);
     }
 }
 .activity-row-side {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: var(--space-1);
     align-items: flex-end;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);

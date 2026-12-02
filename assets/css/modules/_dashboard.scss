@@ -291,7 +291,7 @@ $dashboard-grid-rowstart-fallbacks: (
     align-items: center;
     &.dashboard-list-entry-external:after {
         background-image: url(svg-inline($dashboard-list-icon-show));
-        margin-right: -.3rem;
+        margin-right: calc(var(--space-1) * -1);
     }
     small {
         display: block;
@@ -379,7 +379,7 @@ $dashboard-grid-rowstart-fallbacks: (
         background-image: url(svg-inline($dashboard-list-icon-show));
         flex-shrink: 0;
         flex-grow: 0;
-        margin-right: -.3rem;
+        margin-right: calc(var(--space-1) * -1);
     }
     &:nth-child(odd) {
         background-color: rgba(245, 245, 246, .5);

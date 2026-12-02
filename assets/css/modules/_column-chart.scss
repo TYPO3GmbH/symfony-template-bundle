@@ -9,7 +9,7 @@
 .chart-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: .35rem var(--space-4);
+    gap: var(--space-1-5) var(--space-4);
     margin: 0 0 var(--space-3);
     padding: 0;
     color: var(--bs-gray-800);
@@ -17,7 +17,7 @@
     list-style: none;
     li {
         display: inline-flex;
-        gap: .4rem;
+        gap: var(--space-1-5);
         align-items: center;
     }
 }
@@ -30,9 +30,9 @@
 // A series of a legend to switch on and off: its swatch is hollow while it is off
 .chart-legend-toggle {
     display: inline-flex;
-    gap: .4rem;
+    gap: var(--space-1-5);
     align-items: center;
-    padding: .1rem .4rem .1rem var(--space-1);
+    padding: var(--space-0) var(--space-1-5) var(--space-0) var(--space-1);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;
@@ -75,7 +75,7 @@
 .column-chart {
     position: relative;
     display: flex;
-    gap: 2px;
+    gap: var(--space-0);
     align-items: flex-end;
     height: 12rem;
     padding-bottom: var(--space-6);
@@ -103,7 +103,7 @@
 .column-chart-stack {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-0);
     min-height: 0;
     overflow: hidden;
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
@@ -117,7 +117,7 @@
     position: absolute;
     top: 100%;
     left: 0;
-    padding-top: .35rem;
+    padding-top: var(--space-1-5);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
     white-space: nowrap;
@@ -138,7 +138,7 @@
     top: 0;
     right: 0;
     display: inline-flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
@@ -175,7 +175,7 @@
     line-height: 1.2;
 }
 .chart-card-note {
-    margin: .15rem 0 0;
+    margin: var(--space-0) 0 0;
     color: var(--bs-gray-600);
     font-size: var(--text-xs);
 }
@@ -246,7 +246,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
 }
 .column-pairs-bars {
     display: flex;
-    gap: 2px;
+    gap: var(--space-0);
     align-items: flex-end;
     justify-content: center;
     height: 9rem;
@@ -310,14 +310,14 @@ $column-pairs-previous: map-get($chart-sequential, 3);
     margin: 0 0 var(--space-4);
     dt {
         display: flex;
-        gap: .35rem;
+        gap: var(--space-1-5);
         align-items: center;
         color: var(--bs-gray-600);
         font-size: var(--text-xs);
         font-weight: var(--weight-semibold);
     }
     dd {
-        margin: .15rem 0 0;
+        margin: var(--space-0) 0 0;
         color: $body-color;
         font-size: var(--text-lg);
         font-weight: var(--weight-bold);

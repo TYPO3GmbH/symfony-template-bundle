@@ -44,7 +44,7 @@
         border-radius: 50%;
         & + .avatar,
         & + .avatar-stack-more {
-            margin-left: -.5rem;
+            margin-left: calc(var(--space-2) * -1);
         }
     }
 }
@@ -68,7 +68,7 @@
         height: 2.5rem;
         & + .avatar,
         & + .avatar-stack-more {
-            margin-left: -.75rem;
+            margin-left: calc(var(--space-3) * -1);
         }
     }
     .avatar-stack-more {

@@ -121,7 +121,7 @@ input.form-control:not(.input-group .form-control) {
     border: $input-border-width solid $input-border-color;
     border-radius: $input-border-radius;
     .form-check-input {
-        margin-left: -2rem;
+        margin-left: calc(var(--space-8) * -1);
     }
     .form-check-label {
         display: block;

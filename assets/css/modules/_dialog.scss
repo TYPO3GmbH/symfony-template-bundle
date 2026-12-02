@@ -57,7 +57,7 @@
     }
 }
 .search-dialog-hint {
-    padding: .1rem .45rem;
+    padding: var(--space-0) var(--space-2);
     border: 1px solid #d1d5db;
     border-radius: var(--radius-sm);
     background-color: #f3f4f6;

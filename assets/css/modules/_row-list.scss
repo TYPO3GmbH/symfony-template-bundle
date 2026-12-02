@@ -36,7 +36,7 @@
     display: flex;
     gap: var(--space-3-5);
     align-items: center;
-    padding: 1rem var(--row-edge, 1rem);
+    padding: var(--space-4) var(--row-edge, 1rem);
     font-size: var(--text-base);
 }
 a.row-list-item {
@@ -55,7 +55,7 @@ a.row-list-item {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: .3rem;
+    gap: var(--space-1);
     min-width: 0;
 }
 .row-list-title {
@@ -98,7 +98,7 @@ a.row-list-item {
     border-radius: var(--radius-lg);
     box-shadow: var(--elev-1);
     .row-list-item {
-        padding: 1.25rem var(--row-edge, 1.25rem);
+        padding: var(--space-5) var(--row-edge, 1.25rem);
     }
 }
 
@@ -113,7 +113,7 @@ a.row-list-item {
     grid-template-columns: minmax(0, 1fr) var(--row-aside-width, 15rem);
     gap: var(--space-2) var(--space-6);
     align-items: start;
-    padding: 1.5rem var(--row-edge, 1.5rem);
+    padding: var(--space-6) var(--row-edge, 1.5rem);
     font-size: var(--text-base);
     .row-list-main {
         gap: var(--row-line-gap);
@@ -249,7 +249,7 @@ a.row-list-item {
 }
 .row-list-kind {
     display: inline-flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     color: var(--row-accent, #{$primary});
     font-size: var(--text-sm);
@@ -361,14 +361,14 @@ a.row-list-item.is-current:focus-visible {
     flex-wrap: wrap;
     gap: var(--space-2);
     align-items: center;
-    padding: 0 var(--row-edge, 1rem) 1rem;
+    padding: 0 var(--row-edge, 1rem) var(--space-4);
     font-size: var(--text-sm);
 }
 .row-list-item-detailed ~ .row-list-sub {
-    padding: 0 var(--row-edge, 1.5rem) 1.5rem;
+    padding: 0 var(--row-edge, 1.5rem) var(--space-6);
 }
 .row-list-panel .row-list-sub {
-    padding: 0 var(--row-edge, 1.25rem) 1.25rem;
+    padding: 0 var(--row-edge, 1.25rem) var(--space-5);
 }
 .row-list > li > .row-list-item:has(+ .row-list-sub),
 .row-list-nested > .row-list-item:has(+ .row-list-sub) {
@@ -398,7 +398,7 @@ a.row-list-item.is-current:focus-visible {
 //
 .row-list-item.row-list-path {
     gap: 0;
-    padding: .5rem var(--row-edge, 1rem);
+    padding: var(--space-2) var(--row-edge, 1rem);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     white-space: nowrap;

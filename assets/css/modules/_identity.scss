@@ -7,7 +7,7 @@
 //
 .identity {
     display: inline-flex;
-    gap: .6rem;
+    gap: var(--space-2-5);
     align-items: center;
     color: inherit;
     .avatar {
@@ -39,7 +39,7 @@ a.identity-name {
 // person did or a link to an account elsewhere. The avatar stays at the
 // top, beside the name.
 .identity-note {
-    margin-top: .2rem;
+    margin-top: var(--space-1);
     color: var(--bs-gray-600);
     font-size: var(--text-2xs);
     font-weight: var(--weight-regular);
@@ -67,10 +67,10 @@ a.identity-name {
 // How the place changed since the window before
 .rank-move {
     display: inline-flex;
-    gap: .1rem;
+    gap: var(--space-0);
     align-items: center;
     min-width: 2.25rem;
-    margin-left: .3rem;
+    margin-left: var(--space-1);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
     text-align: left;

@@ -31,13 +31,13 @@
 }
 .link-tile-icon {
     flex: none;
-    padding-top: .1rem;
+    padding-top: var(--space-0);
     color: var(--bs-primary);
 }
 .link-tile-body {
     display: flex;
     flex-direction: column;
-    gap: .2rem;
+    gap: var(--space-1);
 }
 .link-tile-title {
     font-size: var(--text-md);

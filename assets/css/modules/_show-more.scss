@@ -9,12 +9,12 @@
 .show-more > summary,
 button.show-more {
     display: inline-flex;
-    gap: .35rem;
+    gap: var(--space-1-5);
     align-items: center;
     // Room around the text for the hover and the focus ring; the text
     // stays in line with what stands above it
-    margin: 0 -.5rem;
-    padding: .35rem var(--space-2);
+    margin: 0 calc(var(--space-2) * -1);
+    padding: var(--space-1-5) var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
     background: none;

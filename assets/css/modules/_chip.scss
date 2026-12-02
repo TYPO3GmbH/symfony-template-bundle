@@ -6,14 +6,14 @@
 .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: .4rem;
+    gap: var(--space-1-5);
 }
 // The look of a chip, also for the labels of a `.chip-choices` group
 @mixin chip() {
     display: inline-flex;
-    gap: .4rem;
+    gap: var(--space-1-5);
     align-items: center;
-    padding: .3rem var(--space-3);
+    padding: var(--space-1) var(--space-3);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: #ffffff;
@@ -148,7 +148,7 @@ label.chip {
 .chip-choices :has(> .form-check) {
     display: flex;
     flex-wrap: wrap;
-    gap: .4rem;
+    gap: var(--space-1-5);
 }
 .chip-choices {
     .form-check {
