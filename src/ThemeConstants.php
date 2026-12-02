@@ -62,7 +62,6 @@ class ThemeConstants
             'violet',
             'violet-light',
             'stone',
-            'coal',
             'gradient',
         ];
     }

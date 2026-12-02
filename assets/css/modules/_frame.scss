@@ -178,14 +178,6 @@ $frame-backgrounds: map-merge(
             'link-decoration-color': $primary,
             'link-decoration-hover-color': $link-hover-color
         ),
-        'coal': (
-            'background':       $coal,
-            'color':            $white,
-            'link-color':       $white,
-            'link-hover-color': $white,
-            'link-decoration-color': $white,
-            'link-decoration-hover-color': $white
-        ),
         'gradient': (
             'background':       linear-gradient(180deg, $white 0%, $stone 100%),
             'color':            color-contrast($white),

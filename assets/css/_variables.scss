@@ -73,7 +73,9 @@ $chart-sequential: (
     3: #86b6ef
 );
 
-$secondary:         #333333;
+// The dark neutral of typo3.com (its "coal"); $stone is the light one
+$secondary:         #2a2a2a;
+$stone:             #f0f0f0;
 $secondary-dark:    shade-color($secondary, 20%);
 $secondary-light:   tint-color($secondary, 20%);
 
@@ -94,10 +96,8 @@ $darker:            $gray-900;
 // A light color (<name>-light) carries dark text: with it the border that
 // frames it, a dark accent for links and buttons on it, and the shade;
 // the orange has a button color of its own.
-// Orange is $primary. Not theme colors: alerts, badges and utilities
+// Orange is $primary, the dark neutral $secondary. Not theme colors: alerts, badges and utilities
 // don't take them.
-$stone:             #f0f0f0;
-$coal:              #2a2a2a;
 $background-colors-strong: (
     'blue':   ('color': #006792, 'tint': #cce4f2, 'shade': #00384f),
     'red':    ('color': #db2b39, 'tint': #f9c5c9, 'shade': #7f1620),

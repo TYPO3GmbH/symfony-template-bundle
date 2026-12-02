@@ -770,7 +770,7 @@ Returns a string representing the difference between a date and now() such as "1
 
 `color` is one of `default`, `primary`, `secondary`, `white`, `lighter`,
 `light`, `dark`, `darker`, or one of the colors of typo3.com: `orange`, `blue`, `red`, `green`, `violet`, each also
-as `<color>-light`, `stone`, `coal` and `gradient`. A card takes the same
+as `<color>-light`, `stone` and `gradient`. A card takes the same
 backgrounds with `.card-background-<color>`, a button the colors with
 `.btn-<color>`.
 

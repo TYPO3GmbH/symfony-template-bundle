@@ -30,7 +30,7 @@ $btn-default-excludes:
     ".btn-outline-lighter",
     ".btn-outline-dark",
     ".btn-outline-darker";
-@each $name in join(join(map-keys($background-colors-strong), map-keys($background-colors-light)), ('stone', 'coal')) {
+@each $name in join(join(map-keys($background-colors-strong), map-keys($background-colors-light)), ('stone',)) {
     $btn-default-excludes: join($btn-default-excludes, (".btn-#{$name}", ".btn-outline-#{$name}"), comma);
 }
 $btn-default-selector: ".btn";
@@ -158,7 +158,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-disabled-border-color: #{$input-border-color};
     --#{$prefix}btn-disabled-opacity: 1;
 }
-@each $name, $color in map-merge(map-merge((), $background-colors-strong), ('coal': ('color': $coal))) {
+@each $name, $color in $background-colors-strong {
     .btn-#{$name} {
         @include button-variant(map-get($color, 'color'), map-get($color, 'color'));
         @include btn-disabled-gray();
