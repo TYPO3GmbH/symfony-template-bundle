@@ -23,7 +23,7 @@
     background: $secondary;
 }
 .dashboard-promotion-analytics {
-    background: shade-color($tertiary, 60%);
+    background: map-get(map-get($background-colors-strong, 'blue'), 'shade');
 }
 .dashboard-promotion-content {
     display: flex;

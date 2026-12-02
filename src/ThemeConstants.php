@@ -16,8 +16,6 @@ class ThemeConstants
         return [
             'primary',
             'secondary',
-            'tertiary',
-            'quaternary',
             'success',
             'info',
             'warning',
@@ -36,8 +34,6 @@ class ThemeConstants
         return [
             'primary',
             'secondary',
-            'tertiary',
-            'quaternary',
             'white',
             'lighter',
             'light',

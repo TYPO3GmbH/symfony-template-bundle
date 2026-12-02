@@ -117,38 +117,6 @@ $frame-backgrounds: map-merge(
             'link-decoration-color': $primary-light,
             'link-decoration-hover-color': color-contrast($secondary)
         ),
-        'tertiary': (
-            'background':       $tertiary,
-            'color':            color-contrast($tertiary),
-            'link-color':       $link-color,
-            'link-hover-color': $link-hover-color,
-            'link-decoration-color': $primary,
-            'link-decoration-hover-color': $link-hover-color
-        ),
-        'tertiary-gradient': (
-            'background':       linear-gradient(135deg, shade-color($tertiary, 15%) 15%, tint-color($tertiary, 15%)  85%),
-            'color':            color-contrast($tertiary),
-            'link-color':       $link-color,
-            'link-hover-color': $link-hover-color,
-            'link-decoration-color': $primary,
-            'link-decoration-hover-color': $link-hover-color
-        ),
-        'quaternary': (
-            'background':       $quaternary,
-            'color':            color-contrast($quaternary),
-            'link-color':       $link-color,
-            'link-hover-color': $link-hover-color,
-            'link-decoration-color': $primary,
-            'link-decoration-hover-color': $link-hover-color
-        ),
-        'quaternary-gradient': (
-            'background':       linear-gradient(135deg, shade-color($quaternary, 15%) 15%, tint-color($quaternary, 15%)  85%),
-            'color':            color-contrast($quaternary),
-            'link-color':       $link-color,
-            'link-hover-color': $link-hover-color,
-            'link-decoration-color': $primary,
-            'link-decoration-hover-color': $link-hover-color
-        ),
         'default': (
         ),
         'white': (
