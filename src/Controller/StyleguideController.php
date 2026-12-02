@@ -204,14 +204,6 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
-    public function componentOptionswitch(): Response
-    {
-        return $this->render('@Template/styleguide/component/optionswitch.html.twig');
-    }
-
-    /**
-     * @return Response
-     */
     public function componentPricing(): Response
     {
         return $this->render('@Template/styleguide/component/pricing.html.twig');

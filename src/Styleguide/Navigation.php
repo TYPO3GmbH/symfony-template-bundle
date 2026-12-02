@@ -50,7 +50,6 @@ final class Navigation
             'form' => ['label' => 'Form'],
             'formlayout' => ['label' => 'Form layout', 'since' => '7.2'],
             'titlefield' => ['label' => 'Title field', 'since' => '7.2'],
-            'optionswitch' => ['label' => 'Optionswitch'],
             'chip' => ['label' => 'Chip', 'since' => '7.2'],
             'chipselect' => ['label' => 'Chip select', 'since' => '7.2'],
             'iconpicker' => ['label' => 'Icon picker', 'since' => '7.2'],
