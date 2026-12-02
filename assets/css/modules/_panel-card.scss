@@ -61,10 +61,7 @@ $panel-card-tones: (
     grid-template-rows: subgrid;
     row-gap: 0;
     overflow: hidden;
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
 }
 // A card on its own, outside of .panel-cards
 :not(.panel-cards) > .panel-card {

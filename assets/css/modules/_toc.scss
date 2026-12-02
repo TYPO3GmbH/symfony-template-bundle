@@ -29,10 +29,7 @@
 }
 .toc {
     padding: var(--space-3);
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: $card-border-radius;
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     @include media-breakpoint-up(lg) {
         position: sticky;
         top: 1.5rem;

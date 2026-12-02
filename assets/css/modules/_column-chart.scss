@@ -159,10 +159,7 @@
 .chart-card {
     height: 100%;
     padding: var(--space-5) var(--space-6);
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     @include media-breakpoint-down(sm) {
         padding: var(--space-4);
     }

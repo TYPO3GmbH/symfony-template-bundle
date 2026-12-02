@@ -65,13 +65,10 @@ $dashboard-grid-rowstart-fallbacks: (
     display: flex;
     flex-direction: column;
     height: 100%;
-    border-radius: $card-border-radius;
+    @include panel();
     color: var(--bs-gray-800);
-    background-color: $dashboard-bg;
     overflow: hidden;
     // The frame and the shadow of a card
-    border: var(--bs-border-width) solid var(--line);
-    box-shadow: $card-box-shadow;
     @each $name, $value in $theme-colors {
         &.dashboard-item-severity-#{$name} {
             --dashboard-item-title-icon-color: #{$value};

@@ -30,10 +30,7 @@
     gap: var(--space-4);
     min-width: 0;
     padding: 1.125rem var(--space-5);
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     // The status pill and the head say the state, the border repeats it
     &.is-danger {
         border-color: tint-color(map-get($tone-colors, "danger"), 60%);

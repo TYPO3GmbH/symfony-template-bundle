@@ -26,15 +26,12 @@ $pricing-spacer: $card-spacer-y;
     height: 100%;
     flex-direction: column;
     position: relative;
-    border: $card-border-width solid $gray-100;
-    border-radius: $card-border-radius;
-    background-color: $card-bg;
-    box-shadow: $card-box-shadow;
+    @include panel();
     transition: box-shadow ease-in-out var(--duration), background-color ease-in-out var(--duration);
     gap: $pricing-spacer;
     &:hover,
     &[data-active="true"] {
-        box-shadow: var(--elev-3);
+        box-shadow: var(--panel-shadow-hover);
     }
 }
 // The image fills the top of the card inside its border, so the border of

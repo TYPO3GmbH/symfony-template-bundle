@@ -31,10 +31,7 @@ $activity-change: map-get($chart-colors, 1);
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     list-style: none;
 }
 .activity-event {

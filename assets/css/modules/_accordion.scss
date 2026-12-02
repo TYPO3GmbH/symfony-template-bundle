@@ -27,10 +27,7 @@
     --accordion-item-inner-radius: calc(#{$accordion-border-radius} - 1px);
     margin-bottom: 0;
     overflow: hidden;
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: $accordion-border-radius;
-    background-color: var(--surface);
-    box-shadow: $card-box-shadow;
+    @include panel();
     + .accordion-item {
         margin-top: var(--space-2);
     }

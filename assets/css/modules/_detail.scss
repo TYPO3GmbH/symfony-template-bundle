@@ -41,10 +41,7 @@
 .detail {
     --detail-inset: 1.75rem;
     overflow: hidden;
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     color: var(--text);
     > :not(.detail-header, .detail-body, .detail-section) {
         margin: var(--space-4) var(--detail-inset) 0;

@@ -796,7 +796,9 @@ headlines (smaller steps below the breakpoint `md`), `--weight-<name>` (`regular
 `-solid` for line heights, `--tracking-label`, `--duration` with `-fast` and `-slow`,
 `--space-<step>` (`0` to `16`, a step is four
 pixels), `--radius-<step>` (`sm`, `md`, `lg`, `full`)
-and `--elev-1` (a card) to `--elev-4` (a dialog). The focus has
+and `--elev-1` (a card) to `--elev-4` (a dialog). Every panel (cards, tiles,
+the filters beside a list) takes `--panel-bg`, `--panel-border`,
+`--panel-radius` and `--panel-shadow`. The focus has
 `--focus-color`, `--focus-width`, `--focus-offset`, `--focus-offset-inset`,
 `--focus-ring` (an outline) and `--ring-focus` (the soft ring of a field);
 selected text takes `--selection-bg`. The components take

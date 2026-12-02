@@ -22,9 +22,9 @@
     // of an alert, shows the kind of message without colouring the page
     border: var(--bs-border-width) solid var(--notice-border);
     // Round like a card, as it stands among them
-    border-radius: $card-border-radius;
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    border-radius: var(--panel-radius);
+    background: var(--panel-bg);
+    box-shadow: var(--panel-shadow);
     font-size: var(--text-base);
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
     :where(p) {

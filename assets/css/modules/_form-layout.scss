@@ -54,10 +54,7 @@
 // A part of a form as a card
 .form-section {
     padding: var(--space-5) var(--space-6);
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
 }
 .form-section-title {
     margin: 0 0 var(--space-4);

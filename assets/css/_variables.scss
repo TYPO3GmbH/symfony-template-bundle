@@ -436,13 +436,14 @@ $pagination-active-border-color: $primary;
 // Cards
 // --------------------------------------------------
 $card-border-width:         1px;
-$card-border-radius:        var(--radius-lg);
+$card-border-radius:        var(--panel-radius);
 $card-spacer-y:             1.25rem;
 $card-spacer-x:             1.25rem;
 $card-cap-bg:               rgba(0, 0, 0, .025);
 // The frame of a card, the light line of the panels and tables
-$card-border-color:         $gray-100;
-$card-box-shadow:           var(--elev-1);
+$card-border-color:         var(--panel-border-color);
+$card-bg:                   var(--panel-bg);
+$card-box-shadow:           var(--panel-shadow);
 
 //
 // Alerts

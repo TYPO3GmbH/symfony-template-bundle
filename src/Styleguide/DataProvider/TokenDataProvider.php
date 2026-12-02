@@ -35,6 +35,14 @@ final class TokenDataProvider implements DemoDataProviderInterface
                 ['token' => '--duration', 'use' => 'What opens and closes'],
                 ['token' => '--duration-slow', 'use' => 'Large parts that move'],
             ],
+            'panel' => [
+                ['token' => '--panel-bg', 'use' => 'The ground'],
+                ['token' => '--panel-border-color', 'use' => 'The color of the border'],
+                ['token' => '--panel-border', 'use' => 'The border, one thin line'],
+                ['token' => '--panel-radius', 'use' => 'The radius'],
+                ['token' => '--panel-shadow', 'use' => 'The shadow'],
+                ['token' => '--panel-shadow-hover', 'use' => 'The shadow of a panel that is a link, under the pointer'],
+            ],
             'focus' => [
                 ['token' => '--focus-color', 'use' => 'The color of the focus'],
                 ['token' => '--focus-width', 'use' => 'How thick the ring is'],

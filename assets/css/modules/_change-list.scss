@@ -8,9 +8,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
+    @include panel();
 }
 .change-list-item {
     display: flex;
