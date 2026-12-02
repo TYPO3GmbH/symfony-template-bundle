@@ -10,8 +10,8 @@
                             <h1 class="hero-title">{{ hero.title }}</h1>
                             <p class="hero-lead">{{ hero.lead }}</p>
                         </div>
-                        <figure class="hero-image is-contained{% if variant.align %} {{ variant.align }}{% endif %}">
-                            <img src="{{ asset('bundles/template/images/typo3-soul.svg', 'template') }}" alt="" width="160">
+                        <figure class="hero-image is-contained{% if variant.align %} {{ variant.align }}{% endif %}" style="max-width: 10rem">
+                            <img src="{{ asset('bundles/template/images/typo3-soul.svg', 'template') }}" alt="">
                         </figure>
                     </section>
                 {% else %}

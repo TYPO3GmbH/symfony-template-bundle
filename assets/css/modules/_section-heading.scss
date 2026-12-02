@@ -101,11 +101,13 @@
     margin: 0;
 }
 // The hero with a figure beside it, for example the people of a project
-// or a `.hero-image`: the text on the left, the figure on the right, 24rem
-// wide where there is room and narrower before the two part. Where the
-// layout itself is narrower than 40rem the figure goes above the text,
-// whatever the width of the window is (a container query on the layout):
-// the lines wrap upwards.
+// or a `.hero-image`: the text on the left, the figure on the right, two
+// fifths of the layout. Where the layout itself is narrower than 40rem
+// the figure goes above the text, whatever the width of the window is (a
+// container query on the layout): the lines wrap upwards. A `.hero-image`
+// scales with its share and takes the width above the text; a graphic
+// (`.is-contained`) keeps its proportions, a photo is cropped to 14rem.
+// The `.hero-people` are 24rem wide at most.
 .hero-layout {
     container: hero-layout / inline-size;
     display: flex;
@@ -118,10 +120,14 @@
     }
     > :nth-child(2) {
         flex: 2 1 0;
-        max-width: 24rem;
     }
-    // Above the text the figure keeps its width and stands in the middle,
-    // `.is-start` and `.is-end` move it to a side
+    // A graphic as high as its proportions make it, not cut to a height
+    .hero-image.is-contained img {
+        height: auto;
+        max-height: none;
+    }
+    // Above the text a figure that is narrower than the layout stands in
+    // the middle, `.is-start` and `.is-end` move it to a side
     @container hero-layout (max-width: 40rem) {
         > * {
             flex: 1 1 100%;
@@ -133,6 +139,7 @@
     }
 }
 .hero-people {
+    max-width: 24rem;
     margin: 0;
     figcaption {
         margin-top: var(--space-1);

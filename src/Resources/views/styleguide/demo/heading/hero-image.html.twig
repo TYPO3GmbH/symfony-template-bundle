@@ -18,6 +18,21 @@
         {% endframe %}
     </div>
     <div>
+        <p class="styleguide-variant-label">stone · .hero-image.is-contained, a graphic that scales</p>
+        {% frame with { color: 'stone' } %}
+            <section class="hero-layout">
+                <div class="hero">
+                    <h1 class="hero-title">{{ hero.title }}</h1>
+                    <p class="hero-lead">{{ hero.lead }}</p>
+                    <p class="hero-actions"><a class="btn btn-primary" href="#">Find an issue</a></p>
+                </div>
+                <figure class="hero-image is-contained">
+                    <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="">
+                </figure>
+            </section>
+        {% endframe %}
+    </div>
+    <div>
         <p class="styleguide-variant-label">dark · the image as background of the frame, centered hero</p>
         {% frame with { color: 'dark', backgroundImage: asset('bundles/template/images/placeholder.png', 'template') } %}
             <div class="hero is-centered">
