@@ -212,6 +212,19 @@ $frame-background-button-properties: (
         --frame-#{$property}: initial;
     }
 }
+// The border of a card on a background (--frame-border-color): its own
+// ('border-color', the tint of a light color), else a background with
+// dark text takes a tenth of the text color, which on white is the gray
+// border of a card, and one with light text has none.
+@function frame-background-border-color($settings) {
+    @if (map-get($settings, 'border-color')) {
+        @return map-get($settings, 'border-color');
+    }
+    @if (lightness(map-get($settings, 'color')) > 50%) {
+        @return transparent;
+    }
+    @return color-mix(in srgb, var(--frame-color) 10%, var(--frame-background));
+}
 @mixin frame-background-variables($settings) {
     @each $property in $frame-background-properties {
         @if (map-get($settings, $property)) {
@@ -219,6 +232,7 @@ $frame-background-button-properties: (
         }
     }
     @if (length($settings) > 0) {
+        --frame-border-color: #{frame-background-border-color($settings)};
         --frame-background-gradient-amount: #{map-get($settings, 'gradient-amount') or $frame-background-gradient-amount};
         @each $property in $frame-background-button-properties {
             --frame-#{$property}: #{map-get($settings, $property) or initial};
