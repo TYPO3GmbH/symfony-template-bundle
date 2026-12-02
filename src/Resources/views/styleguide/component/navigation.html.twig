@@ -76,6 +76,18 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders: <code>.tag-label.nav-item-tag</code> after the <code>.nav-item-label</code>, on items with an image and without, also on the active one.',
     }) }}
 
+        <h2 class="mt-5">Long names</h2>
+        <p>
+            A long label, such as the name of a user or an organisation, does not widen the navigation:
+            the link that opens a dropdown is 18rem wide at most above the breakpoint, an entry of a
+            dropdown as wide as its menu, and the label ends in an ellipsis. Applications need no styles
+            for this.
+        </p>
+    {{ styleguide_demo('navigation/long', {
+        title: 'Long label',
+        description: 'The <code>.nav-item-label</code> of a <code>.nav-link.dropdown-toggle</code> and of a <code>.dropdown-item</code> is cut with an ellipsis.',
+    }) }}
+
         <h2 class="mt-5">Show more</h2>
         <p>
             The extra <code>collapsed</code> keeps an item of a dropdown behind a "Show more" button, which

@@ -37,6 +37,15 @@
             }
         }
     }
+    // The link that opens a dropdown cuts a long label and is 18rem at
+    // most. Its item does not shrink below that: what does not fit moves
+    // to the More dropdown (see navbar-fit.js), it is not cut further.
+    .navbar-nav > .dropdown {
+        flex: none;
+        > .dropdown-toggle {
+            max-width: 18rem;
+        }
+    }
     .nav-item {
         align-items: center;
         display: flex;
@@ -330,14 +339,18 @@
     background: var(--surface);
     line-height: var(--leading-snug);
 }
-.nav-link,
-.dropdown-item {
-    &:has(> .nav-item-tag) > .nav-item-label {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+// So does a long label of any entry of a dropdown, which is no wider
+// than its menu, and of the link that opens a dropdown, such as the name
+// of a user or an organisation: above the breakpoint that link is 18rem
+// at most (see make-navbar-breakpoint-up()), so a name does not widen
+// the navigation.
+.nav-link:has(> .nav-item-tag) > .nav-item-label,
+.navbar-nav > .dropdown > .dropdown-toggle > .nav-item-label,
+.dropdown-item > .nav-item-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 // A dot that marks an item with something new, for example unread
 // messages (the extra `notification` of a menu item). It sits on the
