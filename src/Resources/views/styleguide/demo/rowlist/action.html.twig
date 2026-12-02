@@ -1,0 +1,21 @@
+<div class="list-toolbar">
+    <form class="search-field search-field-small" action="#" method="get" role="search">
+        <label class="visually-hidden" for="demo-action-query">Search in this list</label>
+        <div class="input-group input-group-sm">
+            <input type="search" id="demo-action-query" name="query" class="form-control" placeholder="Search issues">
+            <button type="submit" class="btn btn-default btn-sm" title="Search in this list">{{ icon('actions-search') }}</button>
+        </div>
+    </form>
+    <form class="list-sort">
+        <label class="list-sort-label" for="demo-action-sort">Sort by</label>
+        <select class="form-select form-select-sm list-sort-select" id="demo-action-sort">
+            {% for sort in sorts %}
+                <option{{ loop.first ? ' selected' }}>{{ sort }}</option>
+            {% endfor %}
+        </select>
+    </form>
+    <div class="list-toolbar-actions">
+        <a href="#" class="btn btn-default btn-sm">Export</a>
+        <a href="#" class="btn btn-primary">{{ icon('actions-plus') }} New issue</a>
+    </div>
+</div>

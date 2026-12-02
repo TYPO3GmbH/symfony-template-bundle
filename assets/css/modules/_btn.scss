@@ -73,7 +73,9 @@ $btn-default-selector: ".btn";
     // centers the capitals in the button and keeps its height
     padding-top: calc(var(--#{$prefix}btn-padding-y) + 1px);
     padding-bottom: calc(var(--#{$prefix}btn-padding-y) - 1px);
-    &:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-pill) {
+    // Without weight of its own, so a place that sets the height of its
+    // controls, such as a `.list-toolbar`, sets this one too
+    &:where(:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-pill)) {
         min-height: $input-height;
     }
     &:hover,

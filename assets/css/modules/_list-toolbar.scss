@@ -3,9 +3,12 @@
 //
 // The bar above a list: a count, a search or a row of `.chips` on the
 // left, the sort field or `.list-toolbar-actions` on the right. When the
-// room runs out, the right part goes to the next line.
+// room runs out, the right part goes to the next line. Its controls have
+// one height, `--list-control-height`: the small search field, the sort
+// field and every button in it, whatever its size.
 //
 .list-toolbar {
+    --list-control-height: 2.25rem;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3) var(--space-6);
@@ -15,6 +18,13 @@
     > :last-child {
         margin-left: auto;
     }
+}
+// A button in the bar is as high as the fields beside it: its padding
+// fills what its line leaves of the height. The button of a search field
+// is set by the field, a link button has no height to show.
+.list-toolbar .btn:not(.btn-link):where(:not(.input-group > .btn)) {
+    --#{$prefix}btn-padding-y: calc((var(--list-control-height) - var(--#{$prefix}btn-font-size) * var(--#{$prefix}btn-line-height) - 2 * var(--#{$prefix}btn-border-width)) / 2);
+    min-height: var(--list-control-height);
 }
 // The count of a list in the bar takes the room beside the sort and no
 // margin of its own, so both sit on one line
@@ -46,7 +56,7 @@
 }
 .list-sort-select {
     width: auto;
-    height: 2.25rem;
+    height: var(--list-control-height, 2.25rem);
     padding-top: 0;
     padding-bottom: 0;
 }
