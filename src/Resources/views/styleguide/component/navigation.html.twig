@@ -25,6 +25,21 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders for a dropdown with headings and icons.',
     }) }}
 
+        <h2 class="mt-5">Sidebar menu</h2>
+        <p>
+            <code>@Template/menu/sidebar.html.twig</code> renders a menu for the block
+            <code>sidebar</code> of the layout, for example the pages of the settings. It is shaped
+            like a dropdown: the rows sit inset in the panel, the current page takes a soft tint and
+            <code>aria-current="page"</code>. The extra <code>icon</code> puts an icon before the label.
+        </p>
+<pre><code class="language-twig">{% verbatim %}{% block sidebar %}
+    {{ knp_menu_render('settings', {'template': '@Template/menu/sidebar.html.twig'}) }}
+{% endblock %}{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/sidebar', {
+        title: 'Menu in the sidebar',
+        description: 'The markup the template renders: a <code>.list-group.list-group-menu</code> of <code>a.list-group-item.list-group-item-action</code>, the current one with <code>.active</code>.',
+    }) }}
+
         <h2 class="mt-5">Notification</h2>
         <p>
             The extra <code>notification</code> marks a menu item with something new, for example unread

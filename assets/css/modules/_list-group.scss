@@ -10,6 +10,52 @@
     align-items: center;
     gap: var(--space-1-5);
 }
+// A menu, as `@Template/menu/sidebar.html.twig` renders it: shaped like a
+// dropdown. The rows sit inset in the panel with rounded corners and a
+// small gap, without lines between them, and the current one takes the
+// soft tint of the active entry of a dropdown, not the strong bar.
+.list-group-menu {
+    --#{$prefix}list-group-border-width: 0;
+    --#{$prefix}list-group-border-radius: #{$dropdown-border-radius};
+    --#{$prefix}list-group-item-padding-x: #{$dropdown-item-padding-x};
+    --#{$prefix}list-group-item-padding-y: #{$dropdown-item-padding-y};
+    --#{$prefix}list-group-action-hover-bg: #{$dropdown-link-hover-bg};
+    --#{$prefix}list-group-action-active-bg: #{$dropdown-link-hover-bg};
+    --#{$prefix}list-group-active-color: #{$dropdown-link-active-color};
+    --#{$prefix}list-group-active-bg: #{$dropdown-link-active-bg};
+    gap: var(--space-0);
+    padding: $dropdown-padding-y $dropdown-padding-x;
+    background-color: var(--#{$prefix}list-group-bg);
+    > .list-group-item {
+        gap: var(--space-2-5);
+        border-radius: $dropdown-item-border-radius;
+        line-height: var(--leading-tight);
+        @include transition($btn-transition);
+        .icon {
+            flex: none;
+            opacity: .75;
+        }
+        &:focus-visible {
+            z-index: 3;
+            @include focus-ring(0);
+        }
+        &.active {
+            font-weight: var(--weight-semibold);
+            .icon {
+                opacity: 1;
+            }
+        }
+        &.active:hover,
+        &.active:focus {
+            background-color: var(--active-soft-hover);
+        }
+    }
+    // The menu of an entry, below it: indented, in the same panel
+    .list-group-menu {
+        padding: 0 0 0 var(--space-4);
+        box-shadow: none;
+    }
+}
 .card {
     .list-group-item {
         border-left: 0;
