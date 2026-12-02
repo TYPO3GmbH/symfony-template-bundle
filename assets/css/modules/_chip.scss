@@ -180,6 +180,38 @@ label.chip {
     }
 }
 //
+// Small chips
+//
+// For dense panels, a `.form-compact` side column, or beside other small
+// controls such as a `.toggle-group-sm` or a `.btn-xs`: the text of
+// `--text-sm`, the chip as high as those. `.chips-sm` on `.chips` or on
+// `.chip-choices` makes all its chips small, `.chip-sm` one chip. A
+// `.chip.is-meta` keeps its own size.
+//
+//   <div class="chips chips-sm">
+//       <label class="chip"><input type="checkbox" name="tags[]" value="php"> PHP</label>
+//   </div>
+//
+@mixin chip-sm() {
+    gap: var(--space-1);
+    padding: var(--space-0) var(--space-2-5);
+    font-size: var(--text-sm);
+    .chip-count {
+        font-size: var(--text-xs);
+    }
+}
+.chips.chips-sm,
+.chip-choices.chips-sm:has(> .form-check),
+.chip-choices.chips-sm :has(> .form-check) {
+    gap: var(--space-1);
+}
+.chip.chip-sm,
+.chips-sm .chip:not(.is-meta),
+.chip-choices.chips-sm .form-check-label {
+    @include chip-sm();
+}
+
+//
 // Chip filter
 //
 // A filter that picks values or leaves them out, like the trackers of a

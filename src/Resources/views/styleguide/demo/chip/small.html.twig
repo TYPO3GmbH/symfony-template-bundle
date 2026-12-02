@@ -1,0 +1,37 @@
+<form class="form-compact d-flex flex-column gap-3" style="max-width: 16rem">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="toggle-group toggle-group-sm" role="group" aria-label="Choices">
+            <button type="button" class="toggle-item" aria-pressed="true">Pick</button>
+            <button type="button" class="toggle-item" aria-pressed="false">Leave out</button>
+        </span>
+        <button type="button" class="btn btn-default btn-xs">Reset</button>
+    </div>
+    <fieldset>
+        <legend class="fs-6 fw-bold">Category</legend>
+        <div class="chips chips-sm">
+            {% for category in categories %}
+                <label class="chip">
+                    <input type="radio" name="small-category" value="{{ category.value }}"{{ category.checked ? ' checked' }}>
+                    {{ category.label }}
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    <fieldset>
+        <legend class="fs-6 fw-bold">Versions</legend>
+        <div class="chips chips-sm">
+            {% for version in versions %}
+                <label class="chip">
+                    <input type="checkbox" name="small-versions[]" value="{{ version.value }}"{{ version.checked ? ' checked' }}>
+                    {{ version.value }}
+                </label>
+            {% endfor %}
+        </div>
+    </fieldset>
+    <div class="chips">
+        {% for state in states|slice(0, 2) %}
+            <a class="chip chip-sm{{ state.active ? ' is-active' }}" href="#">{{ state.label }} <span class="chip-count">{{ state.count }}</span></a>
+        {% endfor %}
+        <button type="button" class="chip chip-sm">Everything</button>
+    </div>
+</form>
