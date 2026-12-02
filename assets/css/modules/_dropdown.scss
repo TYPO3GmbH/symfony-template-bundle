@@ -34,7 +34,7 @@
     }
     &.active,
     &:active {
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
         .icon {
             opacity: 1;
         }
@@ -53,8 +53,8 @@
 .dropdown-menu > .dropdown-header {
     padding-top: .5rem;
     padding-bottom: .25rem;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     &:not(:first-child) {
         margin-top: .25rem;
         padding-top: .75rem;

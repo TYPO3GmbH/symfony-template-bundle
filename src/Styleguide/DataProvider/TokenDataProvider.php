@@ -24,17 +24,17 @@ final class TokenDataProvider implements DemoDataProviderInterface
             'sample' => 'The quick brown fox jumps over the lazy dog',
             'fontSizes' => ['4xl', '3xl', '2xl', 'xl', 'lg', 'md', 'base', 'sm', 'xs', '2xs', '3xs'],
             'headings' => ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'],
-            'fontWeights' => ['normal', 'medium', 'semibold', 'bold'],
+            'fontWeights' => ['regular', 'medium', 'semibold', 'bold'],
             'fontFamilies' => [
-                ['token' => '--bs-font-sans-serif', 'sample' => 'The quick brown fox jumps over the lazy dog'],
-                ['token' => '--bs-font-monospace', 'sample' => 'const quick = "brown fox";'],
+                ['token' => '--font', 'sample' => 'The quick brown fox jumps over the lazy dog'],
+                ['token' => '--font-mono', 'sample' => 'const quick = "brown fox";'],
             ],
-            'radii' => ['--bs-border-radius-sm', '--bs-border-radius', '--bs-border-radius-lg', '--bs-border-radius-pill'],
+            'radii' => ['--radius-sm', '--radius-md', '--radius-lg', '--radius-full'],
             'shadows' => [
-                ['token' => '--box-shadow-card', 'use' => 'Cards'],
-                ['token' => '--bs-box-shadow-sm', 'use' => 'Panels and images'],
-                ['token' => '--bs-box-shadow', 'use' => 'Dropdowns and menus'],
-                ['token' => '--bs-box-shadow-lg', 'use' => 'Dialogs'],
+                ['token' => '--elev-1', 'use' => 'Cards'],
+                ['token' => '--elev-2', 'use' => 'Panels and images'],
+                ['token' => '--elev-3', 'use' => 'Dropdowns and menus'],
+                ['token' => '--elev-4', 'use' => 'Dialogs'],
             ],
         ];
     }

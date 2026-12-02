@@ -11,7 +11,7 @@
     align-items: center;
     padding: 2rem;
     border: 1px dashed var(--bs-gray-200);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     color: var(--bs-gray-600);
     text-align: center;
     > * {
@@ -24,7 +24,7 @@
 }
 .empty-state-title {
     color: var(--bs-gray-800);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
 }
 .empty-state-hint strong {
     color: #1f2937;

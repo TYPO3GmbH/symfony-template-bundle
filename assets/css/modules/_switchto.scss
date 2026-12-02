@@ -15,7 +15,7 @@
     padding: 1rem;
     border: 1px solid rgba(0, 0, 0, .15);
     width: 300px;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     max-width: 100%;
     display: flex;
     flex-direction: column;
@@ -29,10 +29,10 @@
 .switchto-user-name {
     margin-top: .5rem;
     line-height: 1.1em;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--weight-bold);
 }
 .switchto-user-type {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     opacity: .75;
 }
 .switchto-indicator {

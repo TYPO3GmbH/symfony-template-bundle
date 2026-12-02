@@ -15,11 +15,11 @@
     align-items: center;
     padding: .3rem .75rem;
     border: 1px solid $input-border-color;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: #ffffff;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     text-decoration: none;
     transition: border-color .15s, background-color .15s, color .15s;
     &:hover {
@@ -72,12 +72,12 @@
 .chip-count {
     min-width: 1.4em;
     padding: 1px .4em 0;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     // A share of the color of the text: the bubble stays in sight on a
     // white, a gray, a blue and a black chip alike
     background: color-mix(in srgb, currentcolor 12%, transparent);
     color: inherit;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     line-height: calc(1.5em - 1px);
     text-align: center;
 }
@@ -116,7 +116,7 @@ label.chip {
     border-color: transparent;
     background: $gray-50;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     cursor: default;
     &.is-time {
         background: tint-color($component-active-bg, 90%);
@@ -208,13 +208,13 @@ label.chip {
     margin-bottom: .5rem;
 }
 .chip-filter-label {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
 }
 .chip-filter-summary {
     margin: .5rem 0 0;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     &:empty {
         display: none;
     }

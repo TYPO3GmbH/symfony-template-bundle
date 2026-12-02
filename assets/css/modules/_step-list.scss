@@ -25,7 +25,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     position: relative;
     flex: 1 1 0;
     overflow: hidden;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: tint-color($component-active-bg, 90%);
     &.is-skipped {
         background: repeating-linear-gradient(135deg, $gray-50 0 4px, $gray-100 4px 8px);
@@ -99,8 +99,8 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     border-radius: 50%;
     background: var(--bs-white);
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     // One line as high as the text, so the number sits in the middle
     line-height: 1;
     .icon {
@@ -137,13 +137,13 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     gap: 1rem;
     align-items: baseline;
     justify-content: space-between;
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
 }
 .step-list-name {
     color: var(--bs-gray-800);
     .is-current & {
         color: $body-color;
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
     }
     .is-upcoming &,
     .is-skipped & {
@@ -153,12 +153,12 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
 .step-list-meta {
     flex-shrink: 0;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     white-space: nowrap;
     .is-current & {
         color: var(--bs-gray-800);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-semibold);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-semibold);
     }
     .is-stopped & {
         color: $step-list-red;
@@ -171,10 +171,10 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     align-items: center;
     margin-top: .35rem;
     padding: .15rem .5rem;
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
     background: var(--tone-warning);
     color: var(--tone-warning-text);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     .icon {
         width: .75rem;
         height: .75rem;
@@ -191,16 +191,16 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     gap: 1rem;
     justify-content: space-between;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
     .step-progress-caption {
         margin-right: .25rem;
     }
 }
 .step-progress-caption {
     color: var(--bs-gray-700);
-    font-size: var(--font-size-3xs);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-3xs);
+    font-weight: var(--weight-semibold);
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -212,7 +212,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     align-items: baseline;
     margin: 0 0 .5rem;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-xs);
+    font-size: var(--text-xs);
 }
 // The speed of a current step and when it is done, below its name
 .step-list-eta {
@@ -221,7 +221,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     gap: .25rem 1rem;
     margin-top: .35rem;
     color: var(--bs-gray-700);
-    font-size: var(--font-size-2xs);
+    font-size: var(--text-2xs);
 }
 @media (prefers-reduced-motion: reduce) {
     .progress-segment.is-indeterminate .progress-segment-fill {

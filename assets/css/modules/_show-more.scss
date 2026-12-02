@@ -16,12 +16,12 @@ button.show-more {
     margin: 0 -.5rem;
     padding: .35rem .5rem;
     border: 0;
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
     background: none;
     color: var(--bs-gray-800);
     font-family: inherit;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     list-style: none;
     cursor: pointer;
     &::-webkit-details-marker {
@@ -98,6 +98,6 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
 // A link below a list to more of it, for example the latest 200 runs
 .show-more-link {
     margin: 1rem 0 0;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     text-align: center;
 }

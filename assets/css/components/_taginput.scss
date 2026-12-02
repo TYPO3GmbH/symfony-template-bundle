@@ -23,11 +23,11 @@
     // The values as in a `.chip-select`
     .tagify__tag,
     .tagify__input {
-        font-size: var(--font-size-sm);
+        font-size: var(--text-sm);
         line-height: 1.25rem;
     }
     .tagify__tag {
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
     }
     .tagify__tag__removeBtn {
         width: 1.25rem;

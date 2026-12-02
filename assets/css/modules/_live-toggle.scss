@@ -17,11 +17,11 @@ $live-toggle-color: $component-active-bg;
     margin: 0;
     padding: .3rem .4rem .3rem .75rem;
     border: 1px solid $input-border-color;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: var(--bs-white);
-    box-shadow: var(--box-shadow-card);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
+    box-shadow: var(--elev-1);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
@@ -31,7 +31,7 @@ $live-toggle-color: $component-active-bg;
         background: tint-color($live-toggle-color, 90%);
     }
     .text-muted {
-        font-weight: var(--font-weight-normal);
+        font-weight: var(--weight-regular);
     }
 }
 .live-toggle-dot {
@@ -69,7 +69,7 @@ $live-toggle-color: $component-active-bg;
     width: 2rem;
     height: 1.125rem;
     margin: 0;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: #d1d5db;
     cursor: pointer;
     transition: background-color .15s ease;
@@ -107,7 +107,7 @@ $live-toggle-color: $component-active-bg;
     gap: .1875rem;
     align-items: center;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     // The line is as high as its type, so the dot centers on the text
     line-height: 1;

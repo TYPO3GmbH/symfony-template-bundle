@@ -8,7 +8,7 @@
     display: block;
     height: .375rem;
     overflow: hidden;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: #e4e7ea;
     color: $component-active-bg;
     > span {
@@ -25,7 +25,7 @@
     display: block;
     min-width: 2px;
     height: .5rem;
-    border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     background: var(--segment-color, #{$component-active-bg});
 }
 
@@ -40,7 +40,7 @@
     gap: 2px;
     height: .6rem;
     overflow: hidden;
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
 }
 .segment {
     flex-basis: 0;
@@ -52,7 +52,7 @@
     flex-wrap: wrap;
     gap: .25rem 1rem;
     color: var(--bs-gray-700);
-    font-size: var(--font-size-xs);
+    font-size: var(--text-xs);
     strong {
         margin-left: .15rem;
         color: $body-color;
@@ -80,7 +80,7 @@
     margin: .75rem 0 0;
     padding: 0;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     list-style: none;
     .legend-item {
         display: flex;
@@ -142,7 +142,7 @@ $meter-bar-colors: (
     position: relative;
     display: flex;
     height: .5rem;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--share-color) 15%, #ffffff);
     > span {
         flex: none;
@@ -151,7 +151,7 @@ $meter-bar-colors: (
         border-right: 2px solid var(--bs-white);
         background: var(--share-color);
         &:first-child {
-            border-radius: var(--bs-border-radius-pill) 0 0 var(--bs-border-radius-pill);
+            border-radius: var(--radius-full) 0 0 var(--radius-full);
         }
     }
     // Taller than the bar, so it shows on the segments too

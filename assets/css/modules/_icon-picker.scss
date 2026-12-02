@@ -39,8 +39,8 @@
     align-items: center;
     min-width: 12rem;
     color: var(--bs-gray-800);
-    font-family: var(--bs-font-monospace);
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
 }
 // The picked icon, tinted like a selected option
 .icon-picker-preview-icon {
@@ -50,10 +50,10 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: tint-color($component-active-bg, 90%);
     color: $body-color;
-    font-size: var(--font-size-lg);
+    font-size: var(--text-lg);
 }
 .icon-picker-grid {
     display: grid;
@@ -63,7 +63,7 @@
     padding: .5rem;
     overflow-y: auto;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: var(--bs-white);
 }
 .icon-picker-option {
@@ -73,9 +73,9 @@
     justify-content: center;
     height: 2.75rem;
     border: 1px solid transparent;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     color: var(--bs-gray-800);
-    font-size: var(--font-size-md);
+    font-size: var(--text-md);
     cursor: pointer;
     &[hidden] {
         display: none;
@@ -101,5 +101,5 @@
 .icon-picker-empty {
     margin: .5rem 0 0;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
 }

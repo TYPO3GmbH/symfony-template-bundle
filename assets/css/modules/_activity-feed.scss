@@ -22,8 +22,8 @@ $activity-change: map-get($chart-colors, 1);
 .activity-day-title {
     margin: 0 0 .5rem;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     letter-spacing: .02em;
     text-transform: uppercase;
 }
@@ -32,9 +32,9 @@ $activity-change: map-get($chart-colors, 1);
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     background: var(--bs-white);
-    box-shadow: var(--box-shadow-card);
+    box-shadow: var(--elev-1);
     list-style: none;
 }
 .activity-event {
@@ -42,7 +42,7 @@ $activity-change: map-get($chart-colors, 1);
     gap: .625rem;
     align-items: center;
     padding: .5rem 1rem;
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     white-space: nowrap;
     transition: background-color 1.5s;
     & + & {
@@ -90,7 +90,7 @@ $activity-change: map-get($chart-colors, 1);
     }
 }
 .activity-event-who {
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
 }
 // Who did what: the avatar, the name and the action
 .activity-event-what {
@@ -136,7 +136,7 @@ $activity-change: map-get($chart-colors, 1);
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: var(--font-size-sm);
+        font-size: var(--text-sm);
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -149,7 +149,7 @@ $activity-change: map-get($chart-colors, 1);
     min-width: 0;
     overflow: hidden;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     text-overflow: ellipsis;
 }
 .activity-event-meta {
@@ -161,7 +161,7 @@ $activity-change: map-get($chart-colors, 1);
     min-width: 0;
     overflow: hidden;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     .tag-label {
         flex: none;
     }
@@ -178,7 +178,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-event-time {
     flex: none;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
 }
 // The list of .activity-row, as a <ul>/<ol> or a <div>
@@ -194,7 +194,7 @@ $activity-change: map-get($chart-colors, 1);
     gap: .625rem;
     align-items: center;
     padding: .6rem 0;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     transition: background-color 1.5s;
     & + & {
         border-top: 1px solid $gray-50;
@@ -273,7 +273,7 @@ $activity-change: map-get($chart-colors, 1);
     }
     .tag-label {
         margin-right: .15rem;
-        font-size: var(--font-size-sm);
+        font-size: var(--text-sm);
     }
 }
 .activity-row-side {
@@ -282,10 +282,10 @@ $activity-change: map-get($chart-colors, 1);
     gap: .2rem;
     align-items: flex-end;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 .activity-row-note {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }

@@ -74,7 +74,7 @@ $timeline-line: $gray-50;
     gap: .5rem;
     align-items: center;
     color: var(--bs-gray-700);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     cursor: pointer;
     // Centered on the text by the flex box: without the margin on top of
     // a checkbox in a .form-check
@@ -139,14 +139,14 @@ $timeline-line: $gray-50;
     gap: .25rem .5rem;
     align-items: center;
     margin: 0;
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
 }
 .timeline-event,
 .timeline-time {
     color: var(--bs-gray-700);
 }
 .timeline-time {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 a.timeline-time {
     text-decoration: none;
@@ -163,25 +163,25 @@ a.timeline-time {
     align-items: center;
     padding: .0625rem .5rem;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     color: var(--bs-gray-700);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     s {
         opacity: .75;
     }
 }
 .timeline-change-to {
     color: var(--bs-gray-800);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
 }
 .timeline-comment {
     margin-top: .5rem;
     padding: .625rem .875rem;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: var(--bs-white);
     color: var(--bs-gray-800);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     line-height: 1.6;
     overflow-wrap: anywhere;
     // A link to a comment, such as one to the first open thread, keeps the
@@ -270,14 +270,14 @@ a.timeline-time {
 .timeline-text {
     margin: .125rem 0 0;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     overflow-wrap: anywhere;
 }
 .timeline-earlier-label {
     padding: .125rem .625rem;
     border: 1px solid $input-border-color;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: var(--bs-white);
     color: var(--bs-gray-700);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }

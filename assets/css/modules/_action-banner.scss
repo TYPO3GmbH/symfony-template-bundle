@@ -17,9 +17,9 @@
     margin-top: 1.5rem;
     padding: 1rem 1.5rem;
     border: 1px solid var(--action-banner-border);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--action-banner-background) 0%, $white 70%);
-    box-shadow: var(--box-shadow-card);
+    box-shadow: var(--elev-1);
     color: inherit;
     text-decoration: none;
 }
@@ -28,7 +28,7 @@ a.action-banner {
     &:hover,
     &:focus-visible {
         border-color: var(--action-banner-color);
-        box-shadow: var(--bs-box-shadow);
+        box-shadow: var(--elev-3);
         color: inherit;
         .action-banner-action {
             text-decoration: underline;
@@ -45,7 +45,7 @@ a.action-banner {
 .action-banner-icon {
     display: flex;
     color: var(--action-banner-color);
-    font-size: var(--font-size-lg);
+    font-size: var(--text-lg);
 }
 .action-banner-text {
     flex: 1 1 20rem;
@@ -60,6 +60,6 @@ a.action-banner {
     gap: .375rem;
     align-items: center;
     color: $body-color;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--weight-bold);
     white-space: nowrap;
 }

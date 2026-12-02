@@ -235,10 +235,10 @@ label {
     height: 2.375rem;
     min-height: 0;
     padding: 0 2rem 0 .75rem;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     &:focus {
         border-color: $input-focus-border-color;
     }

@@ -20,7 +20,7 @@
         height: 3rem;
         width: 3rem;
         text-align: center;
-        font-size: var(--font-size-2xl);
+        font-size: var(--text-2xl);
         line-height: 3rem;
     }
     &:nth-child(odd):before {
@@ -42,13 +42,13 @@
     }
     &:nth-child(odd):after {
         left: 0;
-        border-radius: var(--bs-border-radius-lg) 0 0 var(--bs-border-radius-lg);
+        border-radius: var(--radius-lg) 0 0 var(--radius-lg);
         border-right: none;
     }
     &:nth-child(even):after {
         right: 0;
         border-left: none;
-        border-radius: 0 var(--bs-border-radius-lg) var(--bs-border-radius-lg) 0;
+        border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
     }
     &:first-child:after {
         border-top-left-radius: 0;

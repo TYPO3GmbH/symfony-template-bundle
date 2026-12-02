@@ -12,8 +12,8 @@
     margin: 0;
     padding: 0;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     list-style: none;
 }
 .step {
@@ -48,7 +48,7 @@
     border: 1px solid #d1d5db;
     border-radius: 50%;
     background: var(--bs-white);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     // One line as high as the text, so the number sits in the middle
     line-height: 1;
     .is-current & {

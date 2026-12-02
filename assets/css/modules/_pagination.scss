@@ -49,10 +49,10 @@
 .pagination-count {
     margin: 0;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     strong {
         color: $body-color;
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
     }
 }
 

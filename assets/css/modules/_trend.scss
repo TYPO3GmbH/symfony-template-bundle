@@ -36,9 +36,9 @@ $trend-worse: #c5221f;
     gap: .15rem;
     align-items: center;
     padding: .1rem .45rem;
-    border-radius: var(--bs-border-radius-pill);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     .icon {

@@ -52,13 +52,13 @@
 //
 .accordion-title {
     font-size: ($font-size-base * 1.1);
-    font-weight: var(--font-weight-normal);
+    font-weight: var(--weight-regular);
     margin-bottom: 0;
     line-height: 1.2em;
 }
 .accordion-title-link {
     color: $body-color !important;
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--weight-bold);
     &,
     &:focus,
     &:hover {
@@ -152,7 +152,7 @@
 }
 .accordion-content-media {
     img {
-        border-radius: var(--bs-border-radius-sm);
+        border-radius: var(--radius-sm);
         height: auto;
         max-width: 100%;
     }

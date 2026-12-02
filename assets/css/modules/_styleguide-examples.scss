@@ -20,9 +20,9 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     background: var(--bs-white);
-    box-shadow: var(--bs-box-shadow-sm);
+    box-shadow: var(--elev-2);
 }
 .styleguide-example-preview {
     position: relative;
@@ -52,8 +52,8 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
 }
 .styleguide-example-title {
     margin: 0;
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
     a {
         color: $body-color;
         text-decoration: none;
@@ -66,11 +66,11 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
 .styleguide-example-original {
     margin: 0;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 .styleguide-example-components {
     width: 100%;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     .chips {
         margin: .5rem 0 0;
     }

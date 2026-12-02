@@ -2,24 +2,24 @@
 // Text
 //
 h1 {
-    font-size: var(--font-size-h1);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--text-h1);
+    font-weight: var(--weight-medium);
 }
 h2 {
-    font-size: var(--font-size-h2);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-medium);
 }
 h3 {
-    font-size: var(--font-size-h3);
+    font-size: var(--text-h3);
 }
 h4 {
-    font-size: var(--font-size-h4);
+    font-size: var(--text-h4);
 }
 h5 {
-    font-size: var(--font-size-h5);
+    font-size: var(--text-h5);
 }
 h6 {
-    font-size: var(--font-size-h6);
+    font-size: var(--text-h6);
 }
 // Line breaks: a heading and a lead break into lines of even length;
 // running text keeps its full lines, but leaves no word alone on the last
@@ -97,7 +97,7 @@ $text-link-not: "";
     text-decoration-thickness: 2px;
     text-underline-offset: 2px;
     border-bottom: 0;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--weight-medium);
     transition: all .1s ease-in;
     &:hover,
     &:focus {

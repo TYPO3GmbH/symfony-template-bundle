@@ -27,10 +27,10 @@ $heatmap-levels: (
     border-collapse: separate;
     border-spacing: 3px;
     table-layout: fixed;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     th {
         color: var(--bs-gray-700);
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
         text-align: left;
     }
     thead th {
@@ -44,7 +44,7 @@ $heatmap-levels: (
     td {
         position: relative;
         height: 1.5rem;
-        border-radius: var(--bs-border-radius-sm);
+        border-radius: var(--radius-sm);
     }
 }
 @each $level, $color in $heatmap-levels {

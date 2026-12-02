@@ -785,14 +785,13 @@ a class does not fit: `--color-<name>` is the background,
 that text. The tones of tinted elements are `--tone-<name>` and
 `--tone-<name>-text`. The styleguide page "Colors" shows them all.
 
-The font has tokens too: `--font-size-<step>` from `3xs` to `4xl`,
-`--font-size-h1` to `--font-size-h6` for the headlines and
-`--font-weight-<name>` (`normal`, `medium`, `semibold`, `bold`).
-`--box-shadow-card` is the shadow of a card. Radii, the other shadows and
-the font families are the custom properties of Bootstrap
-(`--bs-border-radius-lg`, `--bs-box-shadow-sm`, `--bs-font-monospace`). The
-components take their values from these tokens; the page "Tokens" shows
-them.
+The font, the radii and the shadows have tokens too, named as in bk2k-ui:
+`--text-<step>` from `3xs` to `4xl` and `--text-h1` to `--text-h6` for the
+headlines, `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
+`--font` and `--font-mono`, `--radius-<step>` (`sm`, `md`, `lg`, `full`)
+and `--elev-1` (a card) to `--elev-4` (a dialog). The components take
+their values from these tokens, and the custom properties of Bootstrap
+follow them; the page "Tokens" shows them.
 
 ### Usage
 

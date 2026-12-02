@@ -9,14 +9,14 @@
     }
 }
 .header-headline {
-    font-size: var(--font-size-2xl);
+    font-size: var(--text-2xl);
     line-height: 1.2em;
     margin-bottom: .25rem;
     a {
         color: inherit;
     }
     @include media-breakpoint-up(md) {
-        font-size: var(--font-size-3xl);
+        font-size: var(--text-3xl);
         margin-bottom: 0;
     }
 }

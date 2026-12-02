@@ -34,7 +34,7 @@ $pricing-spacer: $card-spacer-y;
     gap: $pricing-spacer;
     &:hover,
     &[data-active="true"] {
-        box-shadow: var(--bs-box-shadow);
+        box-shadow: var(--elev-3);
     }
 }
 // The image fills the top of the card inside its border, so the border of
@@ -50,19 +50,19 @@ $pricing-spacer: $card-spacer-y;
     text-align: center;
 }
 .pricing-header-title {
-    font-size: var(--font-size-lg);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
     line-height: 1.25;
 }
 .pricing-header-subtitle {
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-normal);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
     line-height: 1.25;
     opacity: .75;
     margin-bottom: 0;
 }
 .pricing-content {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     text-align: center;
     flex-grow: 1;
     > *:first-child {
@@ -82,7 +82,7 @@ $pricing-spacer: $card-spacer-y;
 .pricing-item {
     line-height: 1;
     .pricing-item-price {
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
         &[data-currency]:before {
             margin-right: .2em;
             font-size: .75em;
@@ -94,7 +94,7 @@ $pricing-spacer: $card-spacer-y;
     small {
         display: block;
         margin-top: .25rem;
-        font-size: var(--font-size-2xs);
+        font-size: var(--text-2xs);
         opacity: .75;
     }
     + .pricing-item {
@@ -137,7 +137,7 @@ $pricing-spacer: $card-spacer-y;
     border-radius: $btn-border-radius;
     background: var(--tone-success);
     color: var(--tone-success-text);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
     line-height: 1.25;
 }
 .pricing-option {
@@ -166,24 +166,24 @@ $pricing-spacer: $card-spacer-y;
     gap: $spacer * .125;
 }
 .pricing-option-setup .pricing-option-amount {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 .pricing-option-amount {
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-semibold);
     line-height: 1.1;
     color: $body-color;
 }
 .pricing-option-label,
 .pricing-option-interval {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     color: $text-muted;
 }
 .pricing-option-current {
     display: inline-block;
     margin-top: $spacer * .25;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     color: var(--bs-primary);
     text-transform: uppercase;
 }

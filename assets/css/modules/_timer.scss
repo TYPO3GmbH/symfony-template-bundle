@@ -15,12 +15,12 @@
 }
 .timer-label {
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 .timer-time {
     color: $body-color;
-    font-size: var(--font-size-xl);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
 }
 .timer.is-ending .timer-time {
@@ -42,9 +42,9 @@
     gap: .5rem;
     align-items: baseline;
     padding: .5rem 1rem;
-    border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: var(--bs-primary);
-    box-shadow: var(--bs-box-shadow);
+    box-shadow: var(--elev-3);
     transform: translateX(-50%);
     .timer-label,
     .timer-time {

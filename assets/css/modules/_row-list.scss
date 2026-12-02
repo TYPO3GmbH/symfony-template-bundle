@@ -14,7 +14,7 @@
     padding: 0;
     overflow: hidden;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: var(--bs-white);
     list-style: none;
     > li + li {
@@ -37,7 +37,7 @@
     gap: .875rem;
     align-items: center;
     padding: 1rem var(--row-edge, 1rem);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
 }
 a.row-list-item {
     color: inherit;
@@ -61,8 +61,8 @@ a.row-list-item {
 .row-list-title {
     overflow: hidden;
     color: $body-color;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     text-overflow: ellipsis;
     white-space: nowrap;
     // A title that is a sentence wraps instead of losing its end
@@ -79,7 +79,7 @@ a.row-list-item {
     gap: .25rem .75rem;
     align-items: center;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 // The number of a row before its title, followed by a space: muted, in
 // figures of one width
@@ -95,8 +95,8 @@ a.row-list-item {
 }
 .row-list-panel {
     margin-bottom: 1.5rem;
-    border-radius: var(--bs-border-radius-lg);
-    box-shadow: var(--box-shadow-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-1);
     .row-list-item {
         padding: 1.25rem var(--row-edge, 1.25rem);
     }
@@ -114,13 +114,13 @@ a.row-list-item {
     gap: .5rem 1.5rem;
     align-items: start;
     padding: 1.5rem var(--row-edge, 1.5rem);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     .row-list-main {
         gap: var(--row-line-gap);
     }
     .row-list-title {
         overflow: visible;
-        font-size: var(--font-size-base);
+        font-size: var(--text-base);
         line-height: var(--row-line);
         text-overflow: clip;
         white-space: normal;
@@ -128,7 +128,7 @@ a.row-list-item {
     .row-list-meta {
         gap: 0 .75rem;
         min-height: var(--row-line);
-        font-size: var(--font-size-base);
+        font-size: var(--text-base);
         line-height: var(--row-line);
     }
     .tag-label,
@@ -199,12 +199,12 @@ a.row-list-item {
 .row-list-empty {
     margin: 0;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
 }
 .row-list-note {
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
 }
 // Compact rows for narrow cards: the meta line stays one line and cuts the
 // names in it. On a phone it wraps instead, so no pill is cut off. The rows
@@ -252,8 +252,8 @@ a.row-list-item {
     gap: .35rem;
     align-items: center;
     color: var(--row-accent, #{$primary});
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -362,7 +362,7 @@ a.row-list-item.is-current:focus-visible {
     gap: .5rem;
     align-items: center;
     padding: 0 var(--row-edge, 1rem) 1rem;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 .row-list-item-detailed ~ .row-list-sub {
     padding: 0 var(--row-edge, 1.5rem) 1.5rem;
@@ -399,8 +399,8 @@ a.row-list-item.is-current:focus-visible {
 .row-list-item.row-list-path {
     gap: 0;
     padding: .5rem var(--row-edge, 1rem);
-    font-family: var(--bs-font-monospace);
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
     white-space: nowrap;
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
@@ -441,7 +441,7 @@ a.row-list-path:hover {
     margin-left: auto;
     padding-left: 1rem;
     color: var(--bs-gray-600);
-    font-family: var(--bs-font-sans-serif);
+    font-family: var(--font);
     > * {
         display: inline-flex;
         gap: .125rem;
@@ -451,7 +451,7 @@ a.row-list-path:hover {
     // text color of its tone
     > .is-warning {
         color: var(--tone-warning-text);
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
     }
     > .is-danger {
         color: var(--tone-danger-text);

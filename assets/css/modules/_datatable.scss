@@ -71,7 +71,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
             border-top: 1px solid #e0e3e4;
         }
         th {
-            font-weight: var(--font-weight-normal);
+            font-weight: var(--weight-regular);
             background-color: rgba(0, 0, 0, .025);
         }
         tr {
@@ -163,7 +163,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     }
 }
 .datatable-table-compact {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     th,
     td {
         &:first-child {
@@ -181,7 +181,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
 }
 .datatable-sorting {
     &:focus-visible {
-        border-radius: var(--bs-border-radius-sm);
+        border-radius: var(--radius-sm);
     }
     display: inline-block;
     position: relative;

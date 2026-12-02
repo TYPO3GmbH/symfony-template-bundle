@@ -32,7 +32,7 @@
     border: 1px solid var(--bs-gray-100);
     border-radius: $card-border-radius;
     background: var(--bs-white);
-    box-shadow: var(--box-shadow-card);
+    box-shadow: var(--elev-1);
     @include media-breakpoint-up(lg) {
         position: sticky;
         top: 1.5rem;
@@ -45,8 +45,8 @@
     margin: 0;
     padding: .25rem .6rem .5rem;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-2xs);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-bold);
     letter-spacing: .04em;
     text-transform: uppercase;
 }
@@ -64,9 +64,9 @@
     gap: .6rem;
     align-items: center;
     padding: .45rem .6rem;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     color: var(--bs-gray-800);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     line-height: 1.4;
     text-decoration: none;
     transition: background-color .15s, color .15s;
@@ -84,7 +84,7 @@
     &[aria-current]:not([aria-current="false"]) {
         background: tint-color($component-active-bg, 90%);
         color: $body-color;
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
         .icon {
             color: $component-active-bg;
         }

@@ -1,24 +1,48 @@
 //
 // Tokens
 //
-// The sizes and weights of the font and the shadow of a card, as custom
-// properties at :root beside the ones of Bootstrap for the font families
-// (--bs-font-sans-serif, --bs-font-monospace), the radii
-// (--bs-border-radius, -sm, -lg, -pill) and the shadows (--bs-box-shadow,
-// -sm, -lg). The components take their values from them. The color tokens
-// are in _color.scss.
+// The values the components are built from, as custom properties at
+// :root, named as in bk2k-ui:
+//
+//   --text-<step>      font sizes, 3xs to 4xl, and h1 to h6 for headlines
+//   --weight-<name>    font weights: regular, medium, semibold, bold
+//   --font, --font-mono  font families
+//   --radius-<step>    radii: sm, md, lg, full
+//   --elev-<level>     shadows, 1 (a card) to 4 (a dialog)
+//
+// The custom properties of Bootstrap for the same things follow them
+// (--bs-border-radius is --radius-md), so its own components take the
+// same values. The color tokens are in _color.scss.
 //
 :root {
     @each $name, $size in $font-size-steps {
-        --font-size-#{$name}: #{$size};
+        --text-#{$name}: #{$size};
     }
     @each $name, $size in $font-size-headings {
-        --font-size-#{$name}: #{$size};
+        --text-#{$name}: #{$size};
     }
     @each $name, $weight in $font-weight-steps {
-        --font-weight-#{$name}: #{$weight};
+        --weight-#{$name}: #{$weight};
     }
-    --box-shadow-card: #{$box-shadow-card};
+    --font: #{inspect($font-family-sans-serif)};
+    --font-mono: #{inspect($font-family-monospace)};
+    --radius-sm: #{$border-radius-sm};
+    --radius-md: #{$border-radius};
+    --radius-lg: #{$border-radius-lg};
+    --radius-full: #{$border-radius-pill};
+    --elev-1: #{$box-shadow-card};
+    --elev-2: #{$box-shadow-sm};
+    --elev-3: #{$box-shadow};
+    --elev-4: #{$box-shadow-lg};
+    --#{$prefix}font-sans-serif: var(--font);
+    --#{$prefix}font-monospace: var(--font-mono);
+    --#{$prefix}border-radius-sm: var(--radius-sm);
+    --#{$prefix}border-radius: var(--radius-md);
+    --#{$prefix}border-radius-lg: var(--radius-lg);
+    --#{$prefix}border-radius-pill: var(--radius-full);
+    --#{$prefix}box-shadow-sm: var(--elev-2);
+    --#{$prefix}box-shadow: var(--elev-3);
+    --#{$prefix}box-shadow-lg: var(--elev-4);
 }
 
 //
@@ -34,7 +58,7 @@
     align-items: baseline;
     margin: 0;
     dt {
-        font-weight: var(--font-weight-normal);
+        font-weight: var(--weight-regular);
     }
     dd {
         min-width: 0;
@@ -50,13 +74,13 @@
     }
 }
 .token-list-name {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
 }
 .token-list-value {
     display: block;
     color: $gray-700;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
 }
 
@@ -84,7 +108,7 @@
     width: 6rem;
     height: 4rem;
     border: 1px solid $card-border-color;
-    border-radius: var(--token-box-radius, var(--bs-border-radius));
+    border-radius: var(--token-box-radius, var(--radius-md));
     background: $white;
     box-shadow: var(--token-box-shadow, none);
 }

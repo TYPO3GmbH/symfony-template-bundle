@@ -78,9 +78,9 @@
     padding: .25rem;
     overflow-y: auto;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: var(--bs-white);
-    box-shadow: var(--bs-box-shadow);
+    box-shadow: var(--elev-3);
     list-style: none;
     &[hidden] {
         display: none;
@@ -88,8 +88,8 @@
 }
 .chip-select-option {
     padding: .375rem .5rem;
-    border-radius: var(--bs-border-radius-sm);
-    font-size: var(--font-size-sm);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
     cursor: pointer;
     &.is-active,
     &:hover {

@@ -62,9 +62,9 @@ $panel-card-tones: (
     row-gap: 0;
     overflow: hidden;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     background: var(--bs-white);
-    box-shadow: var(--box-shadow-card);
+    box-shadow: var(--elev-1);
 }
 // A card on its own, outside of .panel-cards
 :not(.panel-cards) > .panel-card {
@@ -87,33 +87,33 @@ $panel-card-tones: (
 .panel-card-title {
     margin: 0;
     color: $body-color;
-    font-size: var(--font-size-md);
-    font-weight: var(--font-weight-medium);
+    font-size: var(--text-md);
+    font-weight: var(--weight-medium);
     text-wrap: balance;
 }
 // The number of items beside the title: muted, with a tone a tinted pill
 .panel-card-count {
     margin-left: .35rem;
     color: var(--bs-gray-600);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
     white-space: nowrap;
 }
 @each $name, $tone in $panel-card-tones {
     .panel-card-#{$name} .panel-card-count {
         margin-left: .25rem;
         padding: .0625rem .5rem;
-        border-radius: var(--bs-border-radius-pill);
+        border-radius: var(--radius-full);
         background: var(--panel-tone-soft);
         color: var(--panel-tone);
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--weight-bold);
     }
 }
 .panel-card-action {
     flex: none;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
 }
 // A short line about the card below its head, as the first child of
 // .panel-card-body: muted, with an inline link or a few .chip.is-meta
@@ -122,9 +122,9 @@ $panel-card-tones: (
     padding: .75rem var(--panel-space);
     border-bottom: 1px solid $gray-50;
     color: var(--bs-gray-700);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     a {
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--weight-semibold);
     }
     .chip {
         margin-left: .25rem;
@@ -157,12 +157,12 @@ $panel-card-tones: (
     }
     .row-list-title {
         grid-column: 1;
-        font-size: var(--font-size-base);
+        font-size: var(--text-base);
     }
     .row-list-aside {
         grid-row: 1;
         grid-column: 2;
-        font-size: var(--font-size-sm);
+        font-size: var(--text-sm);
         white-space: nowrap;
     }
     // One line as in a compact row, see _row-list.scss
@@ -182,7 +182,7 @@ $panel-card-tones: (
     min-height: 4.5rem;
     padding: 1rem var(--panel-space);
     color: var(--bs-gray-600);
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     text-align: center;
     p {
         max-width: 22rem;
@@ -197,8 +197,8 @@ $panel-card-tones: (
     padding: .625rem var(--panel-space);
     border-top: 1px solid $gray-50;
     background: var(--bs-lighter);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     text-align: center;
     a {
         text-decoration: none;

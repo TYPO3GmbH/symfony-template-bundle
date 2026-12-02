@@ -70,11 +70,11 @@
     width: 2.75rem;
     aspect-ratio: 1;
     border: 1px solid color-mix(in srgb, #{$black} 10%, var(--color-swatch-background));
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     color: var(--color-swatch-text);
     background: var(--color-swatch-background);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-bold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     line-height: 1;
 }
 .color-swatch-body {
@@ -83,11 +83,11 @@
     min-width: 0;
 }
 .color-swatch-token {
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
 }
 .color-swatch-contrast {
     color: $gray-700;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
 }

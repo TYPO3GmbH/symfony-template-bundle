@@ -112,7 +112,7 @@
     }
     .dropdown-item {
         height: 2.5rem;
-        border-radius: var(--bs-border-radius-sm);
+        border-radius: var(--radius-sm);
     }
     .dropdown-divider {
         margin-left: 1rem;
@@ -145,7 +145,7 @@
 // "More" dropdown, filled by navbar-fit.js with the items that don't fit
 .navbar-more {
     .dropdown-item-parent {
-        font-weight: var(--font-weight-bold);
+        font-weight: var(--weight-bold);
     }
     .dropdown-divider:first-child,
     .dropdown-divider:last-child,
@@ -217,12 +217,12 @@
     }
     .nav-link.active {
         .nav-item-label {
-            font-weight: var(--font-weight-bold);
+            font-weight: var(--weight-bold);
         }
     }
     .dropdown-item.active {
         .nav-item-label {
-            font-weight: var(--font-weight-bold);
+            font-weight: var(--weight-bold);
         }
     }
     .nav-item-label {
@@ -348,7 +348,7 @@
 }
 .navbar-brand-name {
     font-size: 26px;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--weight-medium);
     line-height: 1;
     margin-bottom: -5px;
     letter-spacing: -.03rem;

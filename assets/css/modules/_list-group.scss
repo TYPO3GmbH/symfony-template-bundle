@@ -3,7 +3,7 @@
 //
 .list-group {
     border-radius: var(--#{$prefix}list-group-border-radius);
-    box-shadow: var(--bs-box-shadow-sm);
+    box-shadow: var(--elev-2);
 }
 .list-group-item {
     display: flex;

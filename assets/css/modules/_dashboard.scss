@@ -80,7 +80,7 @@ $dashboard-grid-rowstart-fallbacks: (
 // One line, so the headers of a row are equally high: a title too long
 // for it ends with an ellipsis
 .dashboard-item-title {
-    font-size: var(--font-size-md);
+    font-size: var(--text-md);
     padding: var(--dashboard-padding);
     padding-bottom: 0;
     margin-bottom: 0;
@@ -271,7 +271,7 @@ $dashboard-grid-rowstart-fallbacks: (
         width: 100%;
         max-width: 17rem;
         margin: 0 auto;
-        border-radius: var(--bs-border-radius);
+        border-radius: var(--radius-md);
     }
     &.membership-unpaid img {
         opacity: .33;
@@ -304,7 +304,7 @@ $dashboard-grid-rowstart-fallbacks: (
         margin: 0 0 0 .25rem;
         color: var(--bs-gray-600);
         font-size: $small-font-size;
-        font-weight: var(--font-weight-normal);
+        font-weight: var(--weight-regular);
         opacity: 1;
     }
 }
@@ -316,7 +316,7 @@ $dashboard-grid-rowstart-fallbacks: (
     width: 4rem;
     height: 4rem;
     overflow: hidden;
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
     background: $gray-50;
 }
 .simple-product-widget-image {
@@ -327,8 +327,8 @@ $dashboard-grid-rowstart-fallbacks: (
 .simple-product-widget-image-placeholder {
     display: grid;
     place-items: center;
-    font-size: var(--font-size-2xs);
-    font-weight: var(--font-weight-normal);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-regular);
     white-space: nowrap;
     color: var(--bs-gray-600);
     background: var(--bs-gray-100);
@@ -416,7 +416,7 @@ $dashboard-grid-rowstart-fallbacks: (
     width: 4rem;
     height: 4rem;
     overflow: hidden;
-    border-radius: var(--bs-border-radius);
+    border-radius: var(--radius-md);
     background: $gray-50;
     img {
         display: block;
@@ -448,7 +448,7 @@ $dashboard-grid-rowstart-fallbacks: (
     small {
         color: var(--bs-gray-600);
         font-size: $small-font-size;
-        font-weight: var(--font-weight-normal);
+        font-weight: var(--weight-regular);
     }
     // The utility makes text half transparent; here it is the same gray
     // as every other small line

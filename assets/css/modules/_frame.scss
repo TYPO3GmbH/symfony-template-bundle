@@ -335,7 +335,7 @@ $frame-background-tokens: (
     }
     .frame-group-inner {
         position: relative;
-        border-radius: var(--bs-border-radius-lg);
+        border-radius: var(--radius-lg);
         background: var(--frame-background);
         padding: var(--frame-spacing);
     }
@@ -343,7 +343,7 @@ $frame-background-tokens: (
         padding: 0;
     }
     .frame-backgroundimage-container {
-        border-radius: var(--bs-border-radius-lg);
+        border-radius: var(--radius-lg);
     }
 }
 

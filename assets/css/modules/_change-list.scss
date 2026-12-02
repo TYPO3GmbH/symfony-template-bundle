@@ -9,7 +9,7 @@
     padding: 0;
     list-style: none;
     border: 1px solid var(--bs-gray-100);
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--radius-lg);
     background: var(--bs-white);
 }
 .change-list-item {
@@ -35,8 +35,8 @@
 .change-list-hash {
     flex: none;
     color: var(--bs-gray-600);
-    font-family: var(--bs-font-monospace);
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
     @at-root a#{&} {
         color: inherit;
     }

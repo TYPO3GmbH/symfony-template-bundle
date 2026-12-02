@@ -23,7 +23,7 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: var(--font-size-base);
+    font-size: var(--text-base);
     font-variant-numeric: tabular-nums;
     th,
     td {
@@ -38,8 +38,8 @@
         border-bottom-color: var(--bs-gray-100);
         background: var(--bs-lighter);
         color: var(--bs-gray-600);
-        font-size: var(--font-size-sm);
-        font-weight: var(--font-weight-semibold);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-semibold);
         text-align: right;
         &:first-child {
             text-align: left;
@@ -47,7 +47,7 @@
     }
     tbody th {
         color: var(--bs-gray-800);
-        font-weight: var(--font-weight-medium);
+        font-weight: var(--weight-medium);
         text-align: left;
     }
     td {
@@ -75,7 +75,7 @@
 }
 .data-table.is-list {
     border-collapse: collapse;
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
     font-variant-numeric: normal;
     th,
     td {
@@ -87,7 +87,7 @@
         border-bottom: 1px solid var(--bs-gray-100);
         background: var(--bs-white);
         color: var(--bs-gray-700);
-        font-size: var(--font-size-2xs);
+        font-size: var(--text-2xs);
         text-align: left;
     }
     td {
@@ -145,11 +145,11 @@
     align-items: center;
     padding: .2rem .5rem;
     border: 1px solid $input-border-color;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: var(--bs-white);
     color: var(--bs-gray-800);
-    font-size: var(--font-size-2xs);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-semibold);
     list-style: none;
     cursor: pointer;
     &::-webkit-details-marker {

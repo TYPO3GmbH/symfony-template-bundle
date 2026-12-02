@@ -3,7 +3,7 @@
 //
 .example {
     border: 1px solid rgba(0, 0, 0, .15);
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
 }
 .example-render {
     padding: 2rem;
@@ -13,7 +13,7 @@
 }
 .example-code {
     pre {
-        border-radius: 0 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
         margin: 0;
     }
 }

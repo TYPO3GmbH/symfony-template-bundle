@@ -12,7 +12,7 @@
 .calendar-heatmap-summary {
     margin: 0 0 .75rem;
     color: var(--bs-gray-800);
-    font-size: var(--font-size-sm);
+    font-size: var(--text-sm);
 }
 .calendar-heatmap-scroll {
     position: relative;
@@ -25,25 +25,25 @@
     grid-template-rows: 1.1rem repeat(7, auto);
     gap: 3px;
     min-width: 36rem;
-    font-size: var(--font-size-3xs);
+    font-size: var(--text-3xs);
 }
 .calendar-heatmap-month {
     grid-row: 1;
     color: var(--bs-gray-600);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
     white-space: nowrap;
 }
 .calendar-heatmap-weekday {
     grid-column: 1;
     align-self: center;
     color: var(--bs-gray-600);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--weight-semibold);
 }
 .calendar-heatmap-day {
     position: relative;
     display: block;
     aspect-ratio: 1;
-    border-radius: var(--bs-border-radius-sm);
+    border-radius: var(--radius-sm);
     &:hover {
         filter: brightness(.88);
     }

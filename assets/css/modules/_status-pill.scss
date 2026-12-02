@@ -17,11 +17,11 @@
     --status-background: var(--tone-neutral);
     display: inline-block;
     padding: .2em .7em .2em .6em;
-    border-radius: var(--bs-border-radius-pill);
+    border-radius: var(--radius-full);
     background: var(--status-background);
     color: var(--status-color);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
     line-height: 1.4;
     white-space: nowrap;
     vertical-align: middle;
@@ -103,7 +103,7 @@
 // A small note beside a pill, or below it with .is-block
 .status-note {
     color: var(--bs-gray-700);
-    font-size: var(--font-size-2xs);
+    font-size: var(--text-2xs);
     &.is-block {
         display: block;
         margin-top: .2rem;
