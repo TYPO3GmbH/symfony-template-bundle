@@ -1,10 +1,10 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Status{% endblock %}
-{% block page_summary %}Colored badges for the workflow status of a Forge issue.{% endblock %}
+{% block page_summary %}The workflow status of a Forge issue, as a status pill in the tone of the state.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('status/badges', {
-        title: 'Status badges',
-        description: '<code>.status.status-&lt;status&gt;</code> extends <code>.badge</code>.',
+        title: 'Status',
+        description: '<code>.status.status-&lt;status&gt;</code> is a <a href="' ~ path('_template_styleguide_component_statuspill') ~ '">status pill</a> in the tone of the status: new is danger, accepted neutral, underreview success, onhold orange, needsfeedback warning, nextup purple, inprogress info and done dark. The classes are kept for what uses them; for anything new take <code>.status-pill.status-pill-&lt;tone&gt;</code>, which also has the variants <code>.is-plain</code> and <code>.is-solid</code>.',
     }) }}
 {% endblock %}

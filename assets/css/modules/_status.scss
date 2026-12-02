@@ -1,12 +1,17 @@
 //
 // Status
 //
+// The workflow state of a Forge issue: `.status.status-<state>` is a
+// status pill (see _status-pill.scss) in the tone of the state
+// ($status-tones). The classes are kept for what uses them; for anything
+// new take `.status-pill.status-pill-<tone>`.
+//
 .status {
-    @extend .badge;
+    @extend .status-pill;
 }
-@each $color, $value in $status-colors {
-    .status-#{$color} {
-        background-color: $value;
-        color: color-contrast($value);
+@each $state, $tone in $status-tones {
+    .status-#{$state} {
+        --status-color: var(--tone-#{$tone}-text);
+        --status-background: var(--tone-#{$tone});
     }
 }

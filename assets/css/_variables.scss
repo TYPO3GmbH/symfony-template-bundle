@@ -153,15 +153,17 @@ $issue-colors: (
     story: $yellow
 );
 
-$status-colors: (
-    new: #ae4a32,
-    accepted: #d1c4b1,
-    underreview: #8db173,
-    onhold: #f38725,
-    needsfeedback: #f38725,
-    nextup: #7373b1,
-    inprogress: #62c0dc,
-    done: #696969
+// The workflow states of a Forge issue (.status-<state>) and the tone of
+// the status pill each one shows as
+$status-tones: (
+    new: "danger",
+    accepted: "neutral",
+    underreview: "success",
+    onhold: "orange",
+    needsfeedback: "warning",
+    nextup: "purple",
+    inprogress: "info",
+    done: "dark"
 );
 
 $progress-colors: (
