@@ -43,6 +43,31 @@ class ThemeConstants
             'light',
             'dark',
             'darker',
+            ...self::getBackgroundColors(),
+        ];
+    }
+
+    /**
+     * The colors of typo3.com: frames and cards take them as background,
+     * buttons as color (orange is the primary button, white and gradient
+     * are backgrounds only).
+     */
+    public static function getBackgroundColors(): array
+    {
+        return [
+            'orange',
+            'orange-light',
+            'blue',
+            'blue-light',
+            'red',
+            'red-light',
+            'green',
+            'green-light',
+            'violet',
+            'violet-light',
+            'stone',
+            'coal',
+            'gradient',
         ];
     }
 

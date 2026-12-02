@@ -12,14 +12,21 @@ $card-link-hover-color: $link-hover-color !default;
 // A light frame and a shadow. What lies at a corner of the card takes the
 // radius inside the frame.
 .card {
+    // A card is a ground of its own: its links and buttons don't take the
+    // colors of a frame background around it
+    --frame-link-color: #{$card-link-color};
+    --frame-link-hover-color: #{$card-link-hover-color};
+    --frame-link-decoration-color: #{$primary};
+    --frame-link-decoration-hover-color: #{$card-link-hover-color};
+    @include frame-background-reset-buttons();
     box-shadow: $card-box-shadow;
     margin-bottom: $spacer * 2;
     border-radius: $card-border-radius;
     a[class=""],
     a:not([class]) {
-        color: $card-link-color;
+        color: var(--frame-link-color);
         &:hover {
-            color: $card-link-hover-color;
+            color: var(--frame-link-hover-color);
         }
     }
     > .datatable {
@@ -483,5 +490,30 @@ $card-link-hover-color: $link-hover-color !default;
     }
     a:not([class]) {
         color: $white;
+    }
+}
+
+//
+// Background
+//
+// A card on one of the frame backgrounds: its text, links and buttons take
+// the colors that go with it. A light background frames the card with its
+// border.
+//
+@each $name, $settings in $frame-backgrounds {
+    @if (length($settings) > 0) {
+        .card.card-background-#{$name} {
+            @include frame-background-variables($settings);
+            --#{$prefix}card-color: var(--frame-color);
+            --#{$prefix}card-cap-bg: transparent;
+            --#{$prefix}card-border-color: transparent;
+            @if (map-get($settings, 'border-color')) {
+                --#{$prefix}card-border-color: #{map-get($settings, 'border-color')};
+                --#{$prefix}card-border-width: #{$frame-border-width};
+                --#{$prefix}card-inner-border-radius: #{subtract($card-border-radius, $frame-border-width)};
+            }
+            background: var(--frame-background);
+            color: var(--frame-color);
+        }
     }
 }

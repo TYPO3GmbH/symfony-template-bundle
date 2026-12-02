@@ -751,7 +751,7 @@ Returns a string representing the difference between a date and now() such as "1
 | id                        | string                                                          |         |
 | layout                    | embedded/default                                                | default |
 | size                      | small/default                                                   | default |
-| color                     | default/primary/secondary/tertiary/quaternary/light/dark/white  | default |
+| color                     | see below                                                       | default |
 | indent                    | bool/left/right                                                 | false   |
 | rulerBefore               | bool                                                            | false   |
 | rulerAfter                | bool                                                            | false   |
@@ -767,6 +767,13 @@ Returns a string representing the difference between a date and now() such as "1
 | title                     | string                                                          |         |
 | titleSize                 | int                                                             | 2       |
 | titleAnchor               | bool                                                            | true    |
+
+`color` is one of `default`, `primary`, `secondary`, `tertiary`,
+`quaternary`, `white`, `lighter`, `light`, `dark`, `darker`, or one of the
+colors of typo3.com: `orange`, `blue`, `red`, `green`, `violet`, each also
+as `<color>-light`, `stone`, `coal` and `gradient`. A card takes the same
+backgrounds with `.card-background-<color>`, a button the colors with
+`.btn-<color>`.
 
 ### Usage
 

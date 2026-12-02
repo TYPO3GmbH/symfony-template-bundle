@@ -32,6 +32,56 @@ $frame-outer-spacing-scaling:  map-merge(
     ),
     $frame-outer-spacing-scaling
 );
+$frame-border-width:            .375rem !default;
+
+// The backgrounds in the colors of typo3.com ($background-colors-strong
+// and -light in _variables.scss). On a strong one the primary button is
+// its tint and the default button a ghost with a white border; on a light
+// one links and the primary button take the accent, the default button a
+// darker border (3:1 on every light color), and the border frames a card
+// or an embedded frame.
+@function frame-background-strong($settings) {
+    $tint: map-get($settings, 'tint');
+    @return (
+        'background':       map-get($settings, 'color'),
+        'color':            $white,
+        'link-color':       $white,
+        'link-hover-color': $white,
+        'link-decoration-color': $white,
+        'link-decoration-hover-color': $white,
+        'primary-button-color': $gray-900,
+        'primary-button-background': $tint,
+        'primary-button-border-color': $tint,
+        'primary-button-hover-background': $tint,
+        'primary-button-hover-border-color': map-get($settings, 'shade'),
+        'secondary-button-color': $white,
+        'secondary-button-background': transparent,
+        'secondary-button-border-color': $white,
+        'secondary-button-hover-background': rgba($white, .15),
+        'secondary-button-hover-border-color': $white
+    );
+}
+@function frame-background-light($settings) {
+    $background: map-get($settings, 'color');
+    $accent: map-get($settings, 'accent');
+    $button: map-get($settings, 'button') or $accent;
+    @return (
+        'background':       $background,
+        'color':            color-contrast($background),
+        'link-color':       $accent,
+        'link-hover-color': color-contrast($background),
+        'link-decoration-color': $accent,
+        'link-decoration-hover-color': color-contrast($background),
+        'border-color':     map-get($settings, 'border'),
+        'primary-button-color': $white,
+        'primary-button-background': $button,
+        'primary-button-border-color': $button,
+        'primary-button-hover-background': $accent,
+        'primary-button-hover-border-color': map-get($settings, 'shade'),
+        'secondary-button-border-color': $gray-600,
+        'secondary-button-hover-border-color': $gray-600
+    );
+}
 $frame-backgrounds: () !default;
 $frame-backgrounds: map-merge(
     (
@@ -141,9 +191,94 @@ $frame-backgrounds: map-merge(
             'link-decoration-color': $primary-light,
             'link-decoration-hover-color': color-contrast($darker)
         ),
+        'orange': (
+            'background':       $primary,
+            'color':            $white,
+            'link-color':       $white,
+            'link-hover-color': $white,
+            'link-decoration-color': $white,
+            'link-decoration-hover-color': $white,
+            'primary-button-color': $white,
+            'primary-button-background': $gray-900,
+            'primary-button-border-color': $gray-900,
+            'primary-button-hover-background': $gray-800,
+            'primary-button-hover-border-color': $black
+        ),
+        'stone': (
+            'background':       $stone,
+            'color':            color-contrast($stone),
+            'link-color':       $link-color,
+            'link-hover-color': $link-hover-color,
+            'link-decoration-color': $primary,
+            'link-decoration-hover-color': $link-hover-color
+        ),
+        'coal': (
+            'background':       $coal,
+            'color':            $white,
+            'link-color':       $white,
+            'link-hover-color': $white,
+            'link-decoration-color': $white,
+            'link-decoration-hover-color': $white
+        ),
+        'gradient': (
+            'background':       linear-gradient(180deg, $white 0%, $stone 100%),
+            'color':            color-contrast($white),
+            'link-color':       $link-color,
+            'link-hover-color': $link-hover-color,
+            'link-decoration-color': $primary,
+            'link-decoration-hover-color': $link-hover-color
+        ),
     ),
     $frame-backgrounds
 );
+@each $name, $settings in $background-colors-strong {
+    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-strong($settings)));
+}
+@each $name, $settings in $background-colors-light {
+    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-light($settings)));
+}
+
+// The custom properties of a background, for a frame or a card. Buttons
+// read theirs (see _btn.scss); a background without colors for them sets
+// these back, so its buttons don't take the colors of a background around
+// it.
+$frame-background-properties: (
+    'color',
+    'background',
+    'link-color',
+    'link-hover-color',
+    'link-decoration-color',
+    'link-decoration-hover-color'
+);
+$frame-background-button-properties: (
+    'primary-button-color',
+    'primary-button-background',
+    'primary-button-border-color',
+    'primary-button-hover-background',
+    'primary-button-hover-border-color',
+    'secondary-button-color',
+    'secondary-button-background',
+    'secondary-button-border-color',
+    'secondary-button-hover-background',
+    'secondary-button-hover-border-color'
+);
+@mixin frame-background-reset-buttons() {
+    @each $property in $frame-background-button-properties {
+        --frame-#{$property}: initial;
+    }
+}
+@mixin frame-background-variables($settings) {
+    @each $property in $frame-background-properties {
+        @if (map-get($settings, $property)) {
+            --frame-#{$property}: #{map-get($settings, $property)};
+        }
+    }
+    @if (length($settings) > 0) {
+        @each $property in $frame-background-button-properties {
+            --frame-#{$property}: #{map-get($settings, $property) or initial};
+        }
+    }
+}
 
 //
 // CSS Variables
@@ -381,29 +516,11 @@ $frame-backgrounds: map-merge(
 @each $name, $settings in $frame-backgrounds {
     .frame-background-#{$name} {
         @extend %frame-has-backgroundimage;
-        $color: map-get($settings, 'color');
-        $background: map-get($settings, 'background');
-        $link-color: map-get($settings, 'link-color');
-        $link-hover-color: map-get($settings, 'link-hover-color');
-        $link-decoration-color: map-get($settings, 'link-decoration-color');
-        $link-decoration-hover-color: map-get($settings, 'link-decoration-hover-color');
-        @if ($color) {
-            --frame-color: #{$color};
-        }
-        @if ($background) {
-            --frame-background: #{$background};
-        }
-        @if ($link-color) {
-            --frame-link-color: #{$link-color};
-        }
-        @if ($link-hover-color) {
-            --frame-link-hover-color: #{$link-hover-color};
-        }
-        @if ($link-decoration-color) {
-            --frame-link-decoration-color: #{$link-decoration-color};
-        }
-        @if ($link-decoration-hover-color) {
-            --frame-link-decoration-hover-color: #{$link-decoration-hover-color};
+        @include frame-background-variables($settings);
+        @if (map-get($settings, 'border-color')) {
+            &.frame-layout-embedded > .frame-group-container > .frame-group-inner {
+                border: $frame-border-width solid map-get($settings, 'border-color');
+            }
         }
     }
     .frame-size-default.frame-background-#{$name}.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage):not(.frame-layout-embedded) +

@@ -23,6 +23,7 @@ final class FrameDataProvider implements DemoDataProviderInterface
     {
         return [
             'colors' => ThemeConstants::getFrameColors(),
+            'backgroundColors' => ['white', ...ThemeConstants::getBackgroundColors()],
             'layouts' => ['default', 'embedded'],
             'sizes' => ['default', 'small'],
             'heights' => ['auto', 'small', 'medium', 'max'],

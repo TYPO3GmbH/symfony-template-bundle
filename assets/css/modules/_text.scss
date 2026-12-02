@@ -104,7 +104,8 @@ $text-link-not: "";
         text-decoration-color: currentColor;
     }
 }
-.page-main .frame[class*="frame-background-"] p a#{$text-link-not}:not(.card *) {
+.page-main .frame[class*="frame-background-"] p a#{$text-link-not}:not(.card *),
+.page-main .card[class*="card-background-"] p a#{$text-link-not} {
     color: var(--frame-link-color);
     text-decoration-line: underline;
     text-decoration-color: var(--frame-link-decoration-color);

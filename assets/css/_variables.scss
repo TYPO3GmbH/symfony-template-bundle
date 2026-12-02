@@ -95,6 +95,31 @@ $lighter:           #f5f5f5;
 $dark:              $gray-800;
 $darker:            $gray-900;
 
+// The colors of typo3.com for frame backgrounds, cards and buttons
+// (.frame-background-<name>, .card-background-<name>, .btn-<name>). They
+// come in pairs. A strong color carries white text: with it a tint, for
+// the primary button on it, and a dark shade for the states of buttons.
+// A light color (<name>-light) carries dark text: with it the border that
+// frames it, a dark accent for links and buttons on it, and the shade;
+// the orange has a button color of its own.
+// Orange is $primary. Not theme colors: alerts, badges and utilities
+// don't take them.
+$stone:             #f0f0f0;
+$coal:              #2a2a2a;
+$background-colors-strong: (
+    'blue':   ('color': #006792, 'tint': #cce4f2, 'shade': #00384f),
+    'red':    ('color': #db2b39, 'tint': #f9c5c9, 'shade': #7f1620),
+    'green':  ('color': #417a60, 'tint': #aed6c4, 'shade': #244d3b),
+    'violet': ('color': #674873, 'tint': #cabfd0, 'shade': #25182b)
+);
+$background-colors-light: (
+    'orange-light': ('color': #ffd8a3, 'border': #ffb84d, 'accent': #a34700, 'shade': #763300, 'button': #c65400),
+    'blue-light':   ('color': #e8f3f8, 'border': #cce4f2, 'accent': #005171, 'shade': #00384f),
+    'red-light':    ('color': #fff0f1, 'border': #f9c5c9, 'accent': #b51f2b, 'shade': #7f1620),
+    'green-light':  ('color': #edf6f2, 'border': #d4e9e1, 'accent': #417a60, 'shade': #244d3b),
+    'violet-light': ('color': #f1edf4, 'border': #cabfd0, 'accent': #32213a, 'shade': #25182b)
+);
+
 $theme-colors: (
     primary: $primary,
     secondary: $secondary,

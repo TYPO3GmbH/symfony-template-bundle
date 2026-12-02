@@ -6,7 +6,17 @@
     {{ styleguide_demo('frame/basic', {
         title: 'Basic frames',
         plain: true,
-        description: '<code>color</code> sets the background. The frame colors are <code>primary</code>, <code>secondary</code>, <code>tertiary</code>, <code>quaternary</code>, <code>white</code>, <code>lighter</code>, <code>light</code>, <code>dark</code> and <code>darker</code>.',
+        description: '<code>color</code> sets the background. The frame colors are <code>primary</code>, <code>secondary</code>, <code>tertiary</code>, <code>quaternary</code>, <code>white</code>, <code>lighter</code>, <code>light</code>, <code>dark</code> and <code>darker</code>, and the colors of typo3.com below.',
+    }) }}
+    {{ styleguide_demo('frame/background', {
+        title: 'Backgrounds of typo3.com',
+        plain: true,
+        description: 'The colors of typo3.com: <code>orange</code>, <code>blue</code>, <code>red</code>, <code>green</code> and <code>violet</code>, each also as <code>&lt;color&gt;-light</code>, and <code>white</code>, <code>stone</code>, <code>coal</code> and <code>gradient</code>. Each sets the colors of its text and links. On the colored ones a <code>.btn-primary</code> and a default button take colors that go with the background. A <code>.card-background-&lt;color&gt;</code> gives a card the same.',
+    }) }}
+    {{ styleguide_demo('frame/embedded', {
+        title: 'Embedded on a light background',
+        plain: true,
+        description: 'With <code>layout: \'embedded\'</code> a <code>&lt;color&gt;-light</code> background is framed by a border in its color.',
     }) }}
     {{ styleguide_demo('frame/linked', {
         title: 'Linked frames',

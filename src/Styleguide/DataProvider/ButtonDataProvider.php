@@ -23,6 +23,8 @@ final class ButtonDataProvider implements DemoDataProviderInterface
     {
         return [
             'colors' => ThemeConstants::getThemeColors(),
+            'backgroundColors' => array_values(array_diff(ThemeConstants::getBackgroundColors(), ['orange', 'gradient'])),
+            'backgroundOutlineColors' => ['blue', 'red', 'green', 'violet', 'coal'],
             'busy' => [
                 'action' => 'Run now',
                 'pending' => 'Stopping within seconds: paused by mmuster',

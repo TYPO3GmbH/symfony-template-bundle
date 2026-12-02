@@ -1,0 +1,15 @@
+<div class="card-grid" data-grid-columns="4">
+    {% for background in backgrounds %}
+        <div class="card card-background-{{ background.color }}">
+            <div class="card-body">
+                <h3>{{ background.label }}</h3>
+                <h4>{{ background.title }}</h4>
+                <p>{{ background.text|raw }}</p>
+                <div class="d-flex flex-column align-items-start gap-2">
+                    <a class="btn btn-primary btn-sm" href="#">{{ background.action }}</a>
+                    <a class="btn btn-default btn-sm" href="#">Another Button</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

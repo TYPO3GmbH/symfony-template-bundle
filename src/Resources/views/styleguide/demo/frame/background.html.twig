@@ -1,0 +1,9 @@
+{% for color in backgroundColors %}
+    {% frame with { color: color, title: color|replace({'-': ' '})|title, titleSize: 3 } %}
+        <p>Each background brings the colors of its text, its <a href="#">links</a> and its buttons.</p>
+        <p class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="#">Discover more</a>
+            <a class="btn btn-default" href="#">Another Button</a>
+        </p>
+    {% endframe %}
+{% endfor %}
