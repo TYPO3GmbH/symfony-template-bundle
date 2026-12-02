@@ -1,10 +1,15 @@
 //
 // Action banner
 //
-// A wide invitation below a section: an icon, a line of text with a bold
-// start and an action on the right, which moves below the text when there
-// is no room. As a link as a whole its border takes the primary color on
-// hover. `.action-banner-<tone>` tints it in a tone of `$tones`.
+// A wide invitation: an icon, a line of text with a bold start and an
+// action on the right, which moves below the text when there is no room.
+// As a link as a whole its border takes the primary color on hover.
+// `.action-banner-<tone>` tints it in a tone of `$tones`.
+//
+// It keeps a distance of 1rem to its neighbours and none to its
+// container: no margin above as the first element and none below as the
+// last, so alone in a frame it adds nothing to the padding of the frame.
+// No application has to correct this with a spacing utility.
 //
 .action-banner {
     --action-banner-color: #{$primary};
@@ -14,7 +19,7 @@
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-4);
     align-items: center;
-    margin-top: var(--space-6);
+    margin: 0 0 var(--space-4);
     padding: var(--space-4) var(--space-6);
     border: var(--bs-border-width) solid var(--action-banner-border);
     border-radius: var(--panel-radius);
@@ -22,6 +27,12 @@
     box-shadow: var(--panel-shadow);
     color: inherit;
     text-decoration: none;
+}
+* + .action-banner {
+    margin-top: var(--space-4);
+}
+.action-banner:last-child {
+    margin-bottom: 0;
 }
 a.action-banner {
     transition: box-shadow var(--duration-fast), border-color var(--duration-fast);
