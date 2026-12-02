@@ -141,6 +141,7 @@
         {{ block('image') }}
         {{ block('icon') }}
         {{ block('label') }}
+        {{ block('tag') }}
         {% if not item.getExtra('image') %}{{ block('notification') }}{% endif %}
     </a>
 {% endblock %}
@@ -162,6 +163,13 @@
 {% block image %}
     {% if item.getExtra('image') %}
         <span class="nav-item-image"><img src="{{ item.getExtra('image') }}" class="avatar" width="32" height="32" />{{ block('notification') }}</span>
+    {% endif %}
+{% endblock %}
+
+{# tag: a small tag after the label, for example what kind of thing the item is #}
+{% block tag %}
+    {% if item.getExtra('tag') %}
+        <span class="tag-label nav-item-tag">{{ item.getExtra('tag') }}</span>
     {% endif %}
 {% endblock %}
 

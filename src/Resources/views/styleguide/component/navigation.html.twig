@@ -43,6 +43,24 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders: <code>.nav-item-notification</code> in the <code>.nav-item-image</code>, or beside the <code>.nav-item-label</code> of a link or a dropdown item.',
     }) }}
 
+        <h2 class="mt-5">Tag</h2>
+        <p>
+            The extra <code>tag</code> puts a small tag after the label of a menu item, for example
+            "Partner" behind an organisation. The tag stays whole at the end of the item; a long label
+            gets shorter and ends in an ellipsis.
+        </p>
+<pre><code class="language-php">{% verbatim %}$menu->addChild('organisation_' . $organisation->getId(), [
+    'label' => $organisation->getName(),
+    'extras' => [
+        'image' => $logoUrl,
+        'tag' => $organisation->isPartner() ? 'Partner' : null,
+    ],
+]);{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/tag', {
+        title: 'Tag after the label',
+        description: 'The markup the navigation renders: <code>.tag-label.nav-item-tag</code> after the <code>.nav-item-label</code>, on items with an image and without, also on the active one.',
+    }) }}
+
         <h2 class="mt-5">Search</h2>
         <p>
             <code>addSearchItem()</code> adds a search icon to a menu, best to

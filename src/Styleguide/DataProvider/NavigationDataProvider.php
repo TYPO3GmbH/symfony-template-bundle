@@ -42,6 +42,14 @@ final class NavigationDataProvider implements DemoDataProviderInterface
                     ['label' => 'System Messages', 'icon' => 'actions-newspaper', 'notification' => true],
                 ],
             ],
+            'tag' => [
+                'items' => [
+                    ['label' => 'Petra Example', 'tag' => null, 'active' => false],
+                    ['label' => 'Example Agency', 'tag' => 'Partner', 'active' => true],
+                    ['label' => 'Max-Planck-Institut für Innovation und Wettbewerb', 'tag' => 'Partner', 'active' => false],
+                    ['label' => 'Stadt Musterhausen', 'tag' => null, 'active' => false],
+                ],
+            ],
             'search' => [
                 'label' => 'Search reviews and issues',
                 'help' => 'Words find the open ones, a number the issue and the change with it.',

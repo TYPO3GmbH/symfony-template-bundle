@@ -320,6 +320,25 @@
         display: block;
     }
 }
+// A small tag after the label of an item (the extra `tag` of a menu
+// item), for example "Partner" behind an organisation. It keeps its
+// width at the end of the item; a long label gets shorter instead and
+// ends in an ellipsis.
+.nav-item-tag {
+    flex: none;
+    margin-left: auto;
+    background: var(--surface);
+    line-height: var(--leading-snug);
+}
+.nav-link,
+.dropdown-item {
+    &:has(> .nav-item-tag) > .nav-item-label {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
 // A dot that marks an item with something new, for example unread
 // messages (the extra `notification` of a menu item). It sits on the
 // upper right of the image of the item, with a ring in the color of the

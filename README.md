@@ -246,6 +246,22 @@ $menu->addChild('account', [
 ]);
 ```
 
+### Tag
+
+The extra `tag` puts a small tag after the label of a menu item, for example
+"Partner" behind an organisation. The tag stays whole at the end of the item;
+a long label gets shorter and ends in an ellipsis.
+
+```php
+$menu->addChild('organisation_' . $organisation->getId(), [
+    'label' => $organisation->getName(),
+    'extras' => [
+        'image' => $logoUrl,
+        'tag' => $organisation->isPartner() ? 'Partner' : null,
+    ],
+]);
+```
+
 ### Search
 
 `addSearchItem()` adds a search icon to a menu, best to `mainProfile`. It opens
