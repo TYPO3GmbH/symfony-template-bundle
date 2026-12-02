@@ -215,7 +215,7 @@
         color: var(--text);
     }
     &:focus-visible {
-        @include focus-ring(-2px);
+        @include focus-ring(var(--focus-offset-inset));
     }
 }
 .styleguide-demo-name {
@@ -232,7 +232,7 @@
     }
     pre {
         &:focus-visible {
-            @include focus-ring(-2px);
+            @include focus-ring(var(--focus-offset-inset));
         }
         max-height: 32rem;
         margin: 0;
@@ -483,7 +483,7 @@
         background: var(--bs-lighter);
     }
     &:focus-visible {
-        @include focus-ring(-2px);
+        @include focus-ring(var(--focus-offset-inset));
     }
     .icon {
         flex: none;

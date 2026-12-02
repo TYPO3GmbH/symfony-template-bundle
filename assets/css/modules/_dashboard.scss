@@ -399,7 +399,7 @@ $dashboard-grid-rowstart-fallbacks: (
     }
     // The item clips its round corners, the ring goes inside the entry
     &:focus-visible {
-        @include focus-ring(-2px);
+        @include focus-ring(var(--focus-offset-inset));
     }
     &-external {
         &:after {

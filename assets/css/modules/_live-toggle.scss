@@ -93,8 +93,8 @@ $live-toggle-color: var(--active);
         }
     }
     &:focus-visible {
-        outline: 2px solid $live-toggle-color;
-        outline-offset: 2px;
+        outline: var(--focus-width) solid $live-toggle-color;
+        outline-offset: var(--focus-offset);
     }
     &:disabled {
         opacity: .5;

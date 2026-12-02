@@ -2,8 +2,40 @@
 // Focus
 //
 // Everything the keyboard reaches shows the same ring, instead of the
-// black outline of the browser. Form controls keep the focus shadow of
-// Bootstrap, as they show it on a click as well.
+// black outline of the browser. Form controls show the soft ring of a
+// field instead, as they show it on a click as well. The tokens, named as
+// in bk2k-ui:
+//
+//   --focus-color         the color of the focus, the blue of the states
+//   --focus-width         how thick the ring is
+//   --focus-offset        its distance from the element
+//   --focus-offset-inset  the same inside an element that clips
+//   --focus-ring          the ring, a value for `outline`
+//   --ring-focus          the soft ring of a field, a value for `box-shadow`
+//   --selection-bg        the background of selected text
+//
+:root {
+    --focus-color: var(--active);
+    --focus-width: 2px;
+    --focus-offset: 2px;
+    --focus-offset-inset: calc(var(--focus-width) * -1);
+    --focus-ring: var(--focus-width) solid var(--focus-color);
+    --ring-focus: 0 0 0 #{$focus-ring-width} color-mix(in srgb, var(--focus-color) #{percentage($focus-ring-opacity)}, transparent);
+    --selection-bg: color-mix(in srgb, var(--active) 30%, transparent);
+}
+
+//
+// Selection
+//
+// Selected text takes a translucent tint of the blue of the states and
+// keeps its own color, so it reads on a light and on a dark background.
+//
+::selection {
+    background-color: var(--selection-bg);
+}
+
+//
+// Focus ring
 //
 :focus-visible {
     @include focus-ring();
@@ -24,7 +56,7 @@
 // Inside the header, as the item cuts off what leaves it
 .accordion-button:focus-visible {
     z-index: 3;
-    outline-offset: -2px;
+    outline-offset: var(--focus-offset-inset);
 }
 .btn-close:focus-visible,
 .nav-link:focus-visible,

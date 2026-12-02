@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Tokens{% endblock %}
-{% block page_summary %}The tokens of the font, the spacing, the radii, the shadows and the motion: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
+{% block page_summary %}The tokens of the font, the spacing, the focus, the radii, the shadows and the motion: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('token/font-size', {
@@ -31,6 +31,14 @@
         title: 'Durations',
         description: '<code>--duration-fast</code>, <code>--duration</code> and <code>--duration-slow</code>: how long a transition takes.',
     }) }}
+    {{ styleguide_demo('token/focus', {
+        title: 'Focus',
+        description: 'Everything the keyboard reaches shows the same ring: <code>--focus-ring</code>, an outline of <code>--focus-width</code> in <code>--focus-color</code>, at a distance of <code>--focus-offset</code> or, inside an element that clips, <code>--focus-offset-inset</code>. A field shows the soft ring <code>--ring-focus</code> and a border in <code>--focus-color</code>, also on a click. Use the mixin <code>focus-ring()</code> in a component. Press the tab key to walk through the examples.',
+    }) }}
+    {{ styleguide_demo('token/selection', {
+        title: 'Selected text',
+        description: '<code>::selection</code> takes <code>--selection-bg</code>, a translucent tint of the blue of the states, and keeps the color of the text, so it reads on a light and on a dark background.',
+    }) }}
     {{ styleguide_demo('token/radius', {
         title: 'Radii',
         description: '<code>--radius-sm</code> for small parts such as a badge, <code>--radius-md</code> for buttons and fields, <code>--radius-lg</code> for cards and <code>--radius-full</code> for pills. The custom properties of Bootstrap follow them: <code>--bs-border-radius</code> is <code>--radius-md</code>.',
@@ -41,7 +49,7 @@
     }) }}
     {{ styleguide_demo('token/list', {
         title: 'Token list and boxes',
-        description: '<code>.token-list</code> shows tokens in rows: a <code>dt</code> with the <code>.token-list-name</code> and a <code>.token-list-value</code>, a <code>dd</code> with a sample. <code>.token-boxes</code> shows each as a <code>.token-box</code> with a <code>.token-box-sample</code>, which takes <code>--token-box-radius</code> and <code>--token-box-shadow</code>.',
+        description: '<code>.token-list</code> shows tokens in rows: a <code>dt</code> with the <code>.token-list-name</code> and a <code>.token-list-value</code>, a <code>dd</code> with a sample. <code>.token-boxes</code> shows each as a <code>.token-box</code> with a <code>.token-box-sample</code>, which takes <code>--token-box-radius</code>, <code>--token-box-shadow</code>, <code>--token-box-outline</code> and <code>--token-box-outline-offset</code>.',
     }) }}
 {% endblock %}
 

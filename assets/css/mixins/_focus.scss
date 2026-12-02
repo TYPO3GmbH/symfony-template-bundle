@@ -1,16 +1,18 @@
-// The focus ring of the bundle: a blue outline that follows the radius
-// of the element. Pass a negative offset to draw it inside the element,
-// where a parent with `overflow: hidden` would clip it.
-@mixin focus-ring($offset: 2px) {
-    outline: 2px solid $component-active-bg;
+// The focus ring of the bundle: an outline in the color of the focus
+// (--focus-ring) that follows the radius of the element. Pass
+// var(--focus-offset-inset) to draw it inside the element, where a parent
+// with `overflow: hidden` would clip it.
+@mixin focus-ring($offset: var(--focus-offset)) {
+    outline: var(--focus-ring);
     outline-offset: $offset;
 }
 // For a text link in a box that cuts off its overflow (an ellipsis, a
-// clamped title), where no ring fits: a thick blue underline.
+// clamped title), where no ring fits: a thick underline in the color of
+// the focus.
 @mixin focus-underline() {
     outline: 0;
     text-decoration: underline;
-    text-decoration-color: $component-active-bg;
-    text-decoration-thickness: 2px;
+    text-decoration-color: var(--focus-color);
+    text-decoration-thickness: var(--focus-width);
     text-underline-offset: 3px;
 }

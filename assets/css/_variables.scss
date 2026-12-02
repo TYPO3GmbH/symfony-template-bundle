@@ -51,7 +51,14 @@ $primary-light:     tint-color($primary, 20%);
 // (checked, selected, current, in focus) and the data of charts take the
 // blue of the charts.
 $component-active-bg: $blue;
-$focus-ring-color:  rgba($blue, .25);
+// The focus: --focus-color and the soft ring of a field, --ring-focus
+// (modules/_focus.scss). The components of Bootstrap take them too.
+$focus-ring-width:      .25rem;
+$focus-ring-opacity:    .25;
+$focus-ring-color:      rgba($blue, $focus-ring-opacity);
+$focus-ring-box-shadow: var(--ring-focus);
+$form-select-focus-box-shadow: var(--ring-focus);
+$form-check-input-focus-box-shadow: var(--ring-focus);
 
 // The colors of the data of charts, the only colors that also exist as
 // custom properties: --chart-1 to --chart-8 and --chart-seq-1 to
@@ -392,7 +399,7 @@ $input-border-width: $input-btn-border-width;
 $input-border-color: $gray-500;
 // In focus the border takes the blue of the states, darker than the border
 // at rest, with the pale ring around it.
-$input-focus-border-color: $component-active-bg;
+$input-focus-border-color: var(--focus-color);
 // A disabled field stands on a light gray, its value stays readable.
 $input-disabled-bg: $gray-50;
 $input-disabled-color: $gray-700;

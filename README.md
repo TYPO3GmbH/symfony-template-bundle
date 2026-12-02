@@ -796,7 +796,10 @@ headlines (smaller steps below the breakpoint `md`), `--weight-<name>` (`regular
 `-solid` for line heights, `--tracking-label`, `--duration` with `-fast` and `-slow`,
 `--space-<step>` (`0` to `16`, a step is four
 pixels), `--radius-<step>` (`sm`, `md`, `lg`, `full`)
-and `--elev-1` (a card) to `--elev-4` (a dialog). The components take
+and `--elev-1` (a card) to `--elev-4` (a dialog). The focus has
+`--focus-color`, `--focus-width`, `--focus-offset`, `--focus-offset-inset`,
+`--focus-ring` (an outline) and `--ring-focus` (the soft ring of a field);
+selected text takes `--selection-bg`. The components take
 their values from these tokens, and so do the components of Bootstrap:
 its custom properties and the variables of its components are set to
 them; the page "Tokens" shows them.

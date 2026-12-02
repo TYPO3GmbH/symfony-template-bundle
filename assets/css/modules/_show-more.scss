@@ -58,7 +58,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
         border-bottom-left-radius: inherit;
     }
     &:has(> summary:focus-visible) {
-        @include focus-ring(-2px);
+        @include focus-ring(var(--focus-offset-inset));
     }
     > summary {
         display: flex;

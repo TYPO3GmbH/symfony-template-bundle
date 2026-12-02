@@ -55,7 +55,7 @@
         pointer-events: none;
     }
     &:has(input:focus-visible) {
-        @include focus-ring(2px);
+        @include focus-ring();
     }
     // A choice that is shown, not made
     &.is-fixed {

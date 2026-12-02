@@ -286,7 +286,7 @@ $daypicker-between: var(--tone-info);
     white-space: nowrap;
     cursor: pointer;
     &:focus-visible {
-        @include focus-ring(2px);
+        @include focus-ring();
     }
 }
 .daypicker-quick {

@@ -14,6 +14,8 @@
 //   --space-<step>     paddings, margins and gaps, 0 to 16
 //   --radius-<step>    radii: sm, md, lg, full
 //   --elev-<level>     shadows, 1 (a card) to 4 (a dialog)
+//   --focus-*, --ring-focus, --selection-bg  the focus and selected text
+//                      (modules/_focus.scss)
 //
 // The custom properties of Bootstrap for the same things follow them
 // (--bs-border-radius is --radius-md), so its own components take the
@@ -146,4 +148,6 @@
     border-radius: var(--token-box-radius, var(--radius-md));
     background: $white;
     box-shadow: var(--token-box-shadow, none);
+    outline: var(--token-box-outline, none);
+    outline-offset: var(--token-box-outline-offset, 0);
 }

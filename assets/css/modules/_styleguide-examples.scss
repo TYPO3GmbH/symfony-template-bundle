@@ -32,7 +32,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     border-bottom: var(--bs-border-width) solid var(--line);
     background: var(--surface-3);
     &:focus-visible {
-        @include focus-ring(-2px);
+        @include focus-ring(var(--focus-offset-inset));
     }
     iframe {
         width: 1440px;

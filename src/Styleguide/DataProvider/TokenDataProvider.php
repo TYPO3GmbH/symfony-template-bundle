@@ -35,6 +35,14 @@ final class TokenDataProvider implements DemoDataProviderInterface
                 ['token' => '--duration', 'use' => 'What opens and closes'],
                 ['token' => '--duration-slow', 'use' => 'Large parts that move'],
             ],
+            'focus' => [
+                ['token' => '--focus-color', 'use' => 'The color of the focus'],
+                ['token' => '--focus-width', 'use' => 'How thick the ring is'],
+                ['token' => '--focus-offset', 'use' => 'Its distance from the element'],
+                ['token' => '--focus-offset-inset', 'use' => 'The same inside an element that clips'],
+                ['token' => '--focus-ring', 'use' => 'The ring, a value for outline'],
+                ['token' => '--ring-focus', 'use' => 'The soft ring of a field, a value for box-shadow'],
+            ],
             'spaces' => ['0', '1', '1-5', '2', '2-5', '3', '3-5', '4', '5', '6', '8', '10', '12', '16'],
             'radii' => ['--radius-sm', '--radius-md', '--radius-lg', '--radius-full'],
             'shadows' => [

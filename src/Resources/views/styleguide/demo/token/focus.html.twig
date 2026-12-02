@@ -1,0 +1,30 @@
+<ul class="token-boxes mb-4">
+    <li class="token-box">
+        <span class="token-box-sample" style="--token-box-outline: var(--focus-ring); --token-box-outline-offset: var(--focus-offset);" aria-hidden="true"></span>
+        <span><code class="token-list-name">--focus-ring</code> with <code class="token-list-name">--focus-offset</code></span>
+    </li>
+    <li class="token-box">
+        <span class="token-box-sample" style="--token-box-outline: var(--focus-ring); --token-box-outline-offset: var(--focus-offset-inset);" aria-hidden="true"></span>
+        <span><code class="token-list-name">--focus-ring</code> with <code class="token-list-name">--focus-offset-inset</code></span>
+    </li>
+    <li class="token-box">
+        <span class="token-box-sample" style="--token-box-shadow: var(--ring-focus); border-color: var(--focus-color);" aria-hidden="true"></span>
+        <span><code class="token-list-name">--ring-focus</code></span>
+    </li>
+</ul>
+<dl class="token-list mb-4">
+    {% for item in focus %}
+        <dt><code class="token-list-name">{{ item.token }}</code><span class="token-list-value" data-token-value="{{ item.token }}"></span></dt>
+        <dd>{{ item.use }}</dd>
+    {% endfor %}
+</dl>
+<div class="d-flex flex-wrap gap-3 align-items-center">
+    <button type="button" class="btn btn-primary">Button</button>
+    <button type="button" class="btn btn-secondary">Button</button>
+    <a href="#">A link in a text</a>
+    <input type="text" class="form-control w-auto" value="A field" aria-label="A field">
+    <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" id="token-focus-check">
+        <label class="form-check-label" for="token-focus-check">A checkbox</label>
+    </div>
+</div>

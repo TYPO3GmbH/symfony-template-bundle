@@ -62,7 +62,7 @@
                 background: var(--active-soft);
             }
             &:focus-visible {
-                @include focus-ring(-2px);
+                @include focus-ring(var(--focus-offset-inset));
             }
         }
     }
