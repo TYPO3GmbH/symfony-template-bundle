@@ -1,0 +1,23 @@
+<div class="datatable">
+    <table class="datatable-table">
+        <tbody>
+            {% for registration in registrations %}
+                <tr>
+                    <th data-type="title">{{ registration.name }}</th>
+                    <td data-type="text"><a href="#">{{ registration.email }}</a></td>
+                    <td data-type="fill"></td>
+                    <td data-type="actions" data-label="Actions">
+                        <div class="btn-group">
+                            <a class="btn btn-sm btn-success" href="#">{{ icon('actions-check') }} Approve</a>
+                            <button class="btn btn-sm btn-success dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">More ways to approve</span></button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><span>Approve and whitelist <strong>{{ registration.domain }}</strong></span></a></li>
+                            </ul>
+                        </div>
+                        <a class="btn btn-sm btn-outline-danger" href="#">Decline</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

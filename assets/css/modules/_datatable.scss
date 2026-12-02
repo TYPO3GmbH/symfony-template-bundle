@@ -47,8 +47,9 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
         white-space: nowrap;
         line-height: 1.2rem;
     }
-    // A thin grey underline close to the text, darker on hover
-    a:not(.datatable-action, .dropdown-item, .datatable-sorting, .datatable-link-highlight) {
+    // A thin grey underline close to the text, darker on hover. A button
+    // is no text link: it keeps its own colors and its ring
+    a:not(.btn, .datatable-action, .dropdown-item, .datatable-sorting, .datatable-link-highlight) {
         color: inherit;
         text-decoration: underline;
         text-decoration-color: var(--bs-gray-300);
@@ -58,7 +59,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
             text-decoration-color: currentColor;
         }
     }
-    a:not(.datatable-action, .dropdown-item) {
+    a:not(.btn, .datatable-action, .dropdown-item) {
         // The scrolling table cuts off a ring at its edges
         &:not(.datatable-sorting):focus-visible {
             @include focus-underline();
