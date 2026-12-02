@@ -186,7 +186,9 @@ $card-link-hover-color: $link-hover-color !default;
         object-fit: contain;
     }
 }
-.card-body + .card-body {
+// A line between two bodies below each other, not between two that are
+// the columns of a `.row`
+:not(.row) > .card-body + .card-body {
     border-top: var(--bs-border-width) solid var(--line-overlay);
 }
 .card-datatable {
@@ -586,4 +588,19 @@ $card-link-hover-color: $link-hover-color !default;
 //
 .card.card-gradient {
     background: frame-background-gradient(var(--#{$prefix}card-bg));
+}
+
+//
+// Gradient into the brand color
+//
+// `.card-gradient-primary` lets the background of a card run sideways from
+// its color into a warm tint of the primary color, for a card that
+// promotes a product, with its artwork on the tinted side: the first half
+// keeps the color of the card, so the text stands on it. It is a part of
+// the brand, like the primary button; `--card-gradient-tint` is the color
+// it runs into.
+//
+.card.card-gradient-primary {
+    --card-gradient-tint: var(--#{$prefix}primary);
+    background: linear-gradient(110deg, var(--#{$prefix}card-bg) 52%, color-mix(in srgb, var(--card-gradient-tint) 12%, var(--#{$prefix}card-bg)));
 }
