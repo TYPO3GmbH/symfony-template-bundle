@@ -40,8 +40,9 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'heroEyebrow' => 'Contribute',
                 'gradients' => ['white', 'dark', 'blue', 'green-soft', 'orange-soft'],
                 'images' => [
-                    ['color' => 'dark', 'contained' => false, 'actions' => true],
-                    ['color' => 'blue-soft', 'contained' => true, 'actions' => false],
+                    ['color' => 'dark', 'contained' => false, 'actions' => true, 'first' => false],
+                    ['color' => 'blue-soft', 'contained' => true, 'actions' => false, 'first' => false],
+                    ['color' => 'green', 'contained' => false, 'actions' => true, 'first' => true],
                 ],
             ],
             'sections' => [
