@@ -120,11 +120,15 @@
         flex: 2 1 0;
         max-width: 24rem;
     }
+    // Above the text the figure keeps its width and stands in the middle,
+    // `.is-start` and `.is-end` move it to a side
     @container hero-layout (max-width: 40rem) {
-        > *,
-        > :nth-child(2) {
+        > * {
             flex: 1 1 100%;
-            max-width: none;
+        }
+        > :nth-child(2) {
+            margin-right: auto;
+            margin-left: auto;
         }
     }
 }

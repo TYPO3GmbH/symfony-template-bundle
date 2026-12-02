@@ -38,6 +38,16 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'colors' => ['dark', 'dark', 'primary', 'green', 'blue-soft', 'lighter'],
                 'heroColors' => ['dark', 'orange-soft'],
                 'heroEyebrow' => 'Contribute',
+                'alignments' => [
+                    ['hero' => false, 'narrow' => false, 'align' => null, 'color' => 'blue-soft'],
+                    ['hero' => false, 'narrow' => false, 'align' => 'is-top', 'color' => 'blue-soft'],
+                    ['hero' => false, 'narrow' => false, 'align' => 'is-bottom', 'color' => 'blue-soft'],
+                    ['hero' => false, 'narrow' => true, 'align' => null, 'color' => 'green-soft'],
+                    ['hero' => false, 'narrow' => true, 'align' => 'is-center', 'color' => 'green-soft'],
+                    ['hero' => false, 'narrow' => true, 'align' => 'is-end', 'color' => 'green-soft'],
+                    ['hero' => true, 'narrow' => true, 'align' => null, 'color' => 'orange-soft'],
+                    ['hero' => true, 'narrow' => true, 'align' => 'is-start', 'color' => 'orange-soft'],
+                ],
                 'gradients' => ['white', 'dark', 'blue', 'green-soft', 'orange-soft'],
                 'images' => [
                     ['color' => 'dark', 'contained' => false, 'actions' => true, 'first' => false, 'reversed' => false],

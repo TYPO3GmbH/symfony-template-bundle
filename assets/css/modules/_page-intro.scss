@@ -129,6 +129,32 @@
         justify-content: flex-end;
     }
 }
+// Where the media of a head stands in its place, the image of a page
+// intro or the figure of a `.hero-layout`: beside the text in the middle
+// of its height, `.is-top` and `.is-bottom` move it to an end. Above or
+// below the text an image starts at the left and the figure of a hero
+// stands in the middle; `.is-start`, `.is-center` and `.is-end` set it.
+.page-intro-image,
+.hero-layout > :nth-child(2) {
+    &.is-top {
+        margin-bottom: auto;
+    }
+    &.is-bottom {
+        margin-top: auto;
+    }
+    &.is-start {
+        margin-right: auto;
+        margin-left: 0;
+    }
+    &.is-center {
+        margin-right: auto;
+        margin-left: auto;
+    }
+    &.is-end {
+        margin-right: 0;
+        margin-left: auto;
+    }
+}
 // The image of a page intro or a hero: a photo fills its place and is
 // cropped to it, `.is-contained` keeps a graphic whole
 .page-intro-image,
