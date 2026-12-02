@@ -10,25 +10,27 @@
     align-items: center;
     gap: var(--space-1-5);
 }
-// A menu, as `@Template/menu/sidebar.html.twig` renders it: shaped like a
-// dropdown. The rows sit inset in the panel with rounded corners and a
-// small gap, without lines between them, and the current one takes the
-// soft tint of the active entry of a dropdown, not the strong bar.
+// A menu, as `@Template/menu/sidebar.html.twig` renders it: a panel like
+// a card, with its border, shaped inside like a dropdown. The rows sit
+// inset in the panel with rounded corners and a small gap, without lines
+// between them, and the current one takes the soft tint of the active
+// entry of a dropdown, not the strong bar.
 .list-group-menu {
     --#{$prefix}list-group-border-width: 0;
-    --#{$prefix}list-group-border-radius: #{$dropdown-border-radius};
     --#{$prefix}list-group-item-padding-x: #{$dropdown-item-padding-x};
     --#{$prefix}list-group-item-padding-y: #{$dropdown-item-padding-y};
     --#{$prefix}list-group-action-hover-bg: #{$dropdown-link-hover-bg};
     --#{$prefix}list-group-action-active-bg: #{$dropdown-link-hover-bg};
     --#{$prefix}list-group-active-color: #{$dropdown-link-active-color};
     --#{$prefix}list-group-active-bg: #{$dropdown-link-active-bg};
+    --list-group-menu-padding: var(--space-2);
+    @include panel();
     gap: var(--space-0);
-    padding: $dropdown-padding-y $dropdown-padding-x;
-    background-color: var(--#{$prefix}list-group-bg);
+    padding: var(--list-group-menu-padding);
     > .list-group-item {
         gap: var(--space-2-5);
-        border-radius: $dropdown-item-border-radius;
+        // As round as the panel around it, less the room between them
+        border-radius: calc(var(--panel-radius) - var(--panel-border-width) - var(--list-group-menu-padding));
         line-height: var(--leading-tight);
         @include transition($btn-transition);
         .icon {
@@ -53,6 +55,9 @@
     // The menu of an entry, below it: indented, in the same panel
     .list-group-menu {
         padding: 0 0 0 var(--space-4);
+        border: 0;
+        border-radius: 0;
+        background: none;
         box-shadow: none;
     }
 }
