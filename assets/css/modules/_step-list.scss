@@ -102,7 +102,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
     // One line as high as the text, so the number sits in the middle
-    line-height: 1;
+    line-height: var(--leading-solid);
     .icon {
         width: .75rem;
         height: .75rem;

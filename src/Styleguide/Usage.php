@@ -41,8 +41,8 @@ final class Usage
     public const array SIGNATURES = [
         'text' => ['bundle' => ['text-pre-wrap', 'text-inherit', 'text-underline'], 'own' => ['timeline-comment-text']],
         'heading' => ['bundle' => ['section-heading', 'section-title', 'hero', 'hero-layout', 'page-intro', 'page-section'], 'own' => ['runs-heading', 'runs-intro', 'runs-section', 'runs-list-header', 'people-person'], 'patterns' => ['/{%\s*block\s+page_title\b/']],
-        'color' => ['bundle' => ['color-swatches', 'color-swatch'], 'patterns' => ['/var\(--(color|tone)-[a-z-]+\)/']],
-        'token' => ['bundle' => ['token-list', 'token-boxes'], 'patterns' => ['/var\(--(text|weight|space|radius|elev|font)[a-z0-9-]*\)/']],
+        'color' => ['bundle' => ['color-swatches', 'color-swatch'], 'patterns' => ['/var\(--((color|tone)-[a-z-]+|text(-muted|-faint)?|link(-hover)?|surface(-[23])?|line(-strong|-overlay)?|active)\)/']],
+        'token' => ['bundle' => ['token-list', 'token-boxes'], 'patterns' => ['/var\(--(text-(?!muted|faint)|weight|leading|duration|space|radius|elev|font)[a-z0-9-]*\)/']],
         'frame' => ['patterns' => ['/{%\s*frame\b/']],
         'contentsection' => ['bundle' => ['content-section']],
         'navigation' => ['patterns' => ['/extends\s+[\\\\\w]*\\\\TemplateBundle\\\\Menu\\\\MenuBuilder|use T3G\\\\Bundle\\\\TemplateBundle\\\\Menu\\\\MenuBuilder/']],

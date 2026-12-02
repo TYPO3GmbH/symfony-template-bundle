@@ -29,6 +29,12 @@ final class TokenDataProvider implements DemoDataProviderInterface
                 ['token' => '--font', 'sample' => 'The quick brown fox jumps over the lazy dog'],
                 ['token' => '--font-mono', 'sample' => 'const quick = "brown fox";'],
             ],
+            'leadings' => ['--leading', '--leading-snug', '--leading-tight', '--leading-solid'],
+            'durations' => [
+                ['token' => '--duration-fast', 'use' => 'Hover and focus'],
+                ['token' => '--duration', 'use' => 'What opens and closes'],
+                ['token' => '--duration-slow', 'use' => 'Large parts that move'],
+            ],
             'spaces' => ['0', '1', '1-5', '2', '2-5', '3', '3-5', '4', '5', '6', '8', '10', '12', '16'],
             'radii' => ['--radius-sm', '--radius-md', '--radius-lg', '--radius-full'],
             'shadows' => [

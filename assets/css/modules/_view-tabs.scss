@@ -31,7 +31,7 @@ $view-tab-accents: (
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
     text-decoration: none;
-    transition: color .15s, border-color .15s;
+    transition: color var(--duration-fast), border-color var(--duration-fast);
     &:hover,
     &:focus-visible {
         color: var(--text);

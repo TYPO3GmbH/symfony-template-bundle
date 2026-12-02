@@ -172,7 +172,7 @@
     color: var(--text);
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
-    line-height: 1.2;
+    line-height: var(--leading-tight);
 }
 .chart-card-note {
     margin: var(--space-0) 0 0;

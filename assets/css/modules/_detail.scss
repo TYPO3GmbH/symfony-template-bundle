@@ -94,7 +94,7 @@
     margin: 0;
     font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
     font-weight: var(--weight-medium);
-    line-height: 1.3;
+    line-height: var(--leading-tight);
     overflow-wrap: anywhere;
     text-wrap: balance;
 }

@@ -36,7 +36,7 @@
     color: $tooltip-color;
     font-size: var(--text-2xs);
     font-variant-numeric: tabular-nums;
-    line-height: 1.5;
+    line-height: var(--leading);
     white-space: pre-line;
     pointer-events: none;
     &[hidden] {

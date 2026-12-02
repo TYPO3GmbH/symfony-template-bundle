@@ -48,7 +48,7 @@
     text-decoration: none;
 }
 a.stat-tile {
-    transition: box-shadow .15s, transform .15s;
+    transition: box-shadow var(--duration-fast), transform var(--duration-fast);
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
@@ -128,7 +128,7 @@ a.stat-tile {
     font-size: var(--text-xl);
     font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
-    line-height: 1.2;
+    line-height: var(--leading-tight);
 }
 .stat-figure-label {
     color: var(--text-faint);
@@ -140,7 +140,7 @@ a.stat-tile {
     margin: 0 0 var(--space-2-5);
     .stat-figure-value {
         font-size: var(--text-4xl);
-        line-height: 1;
+        line-height: var(--leading-solid);
     }
     .stat-figure-label {
         color: var(--text-muted);
@@ -171,7 +171,7 @@ a.stat-tile {
     }
     .stat-tile-note {
         font-size: var(--text-2xs);
-        line-height: 1.35;
+        line-height: var(--leading-snug);
     }
     .stat-tile-delta {
         font-size: var(--text-2xs);

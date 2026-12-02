@@ -217,7 +217,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     }
 }
 .datatable-text {
-    line-height: 1.5;
+    line-height: var(--leading);
     vertical-align: center;
     & + & {
         margin-left: var(--space-1);
@@ -267,7 +267,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     flex: 0 0 auto;
     width: var(--datatable-action-line-height);
     height: var(--datatable-action-line-height);
-    line-height: 1;
+    line-height: var(--leading-solid);
     .icon,
     svg {
         display: block;

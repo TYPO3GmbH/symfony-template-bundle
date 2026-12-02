@@ -35,7 +35,7 @@
     padding: 0 var(--space-1-5);
     border-radius: $input-border-radius;
     cursor: text;
-    transition: background-color .15s;
+    transition: background-color var(--duration-fast);
     &:hover,
     &:focus-visible {
         background: var(--surface-2);

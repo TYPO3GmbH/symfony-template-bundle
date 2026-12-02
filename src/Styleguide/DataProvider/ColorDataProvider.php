@@ -24,6 +24,11 @@ final class ColorDataProvider implements DemoDataProviderInterface
             'tones' => ['neutral', 'info', 'teal', 'success', 'warning', 'orange', 'danger', 'purple', 'dark'],
             'palette' => [
                 [
+                    'title' => 'Roles',
+                    'description' => 'What a color is for: text from the strongest to the lightest, links, grounds, lines and the color of a state.',
+                    'tokens' => ['--text', '--text-muted', '--text-faint', '--link', '--link-hover', '--surface', '--surface-2', '--surface-3', '--line', '--line-strong', '--line-overlay', '--active'],
+                ],
+                [
                     'title' => 'Theme colors',
                     'description' => 'The colors of buttons, alerts and badges, as Bootstrap sets them.',
                     'tokens' => ['--bs-primary', '--bs-secondary', '--bs-success', '--bs-info', '--bs-warning', '--bs-danger', '--bs-notice', '--bs-default', '--bs-lighter', '--bs-light', '--bs-dark', '--bs-darker'],

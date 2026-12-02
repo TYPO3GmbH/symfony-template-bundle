@@ -22,9 +22,9 @@
     background-color: transparent;
     user-select: none;
     border-radius: var(--radius-sm);
-    line-height: 1.25;
+    line-height: var(--leading-tight);
     border: 1px solid var(--line-strong);
-    transition: all .3s ease-in-out;
+    transition: all var(--duration-slow) ease-in-out;
     justify-content: center;
     text-align: center;
     width: 110px;
@@ -44,7 +44,7 @@
         background-size: 16px 16px;
         background-position: center;
         background-repeat: no-repeat;
-        transition: all .3s ease-in-out;
+        transition: all var(--duration-slow) ease-in-out;
     }
 }
 .optionswitch-button-title {

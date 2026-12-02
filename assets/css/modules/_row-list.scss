@@ -133,7 +133,7 @@ a.row-list-item {
     }
     .tag-label,
     .status-pill {
-        line-height: 1.4;
+        line-height: var(--leading-snug);
     }
     @include media-breakpoint-down(md) {
         grid-template-columns: minmax(0, 1fr);

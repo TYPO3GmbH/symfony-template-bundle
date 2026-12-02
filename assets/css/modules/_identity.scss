@@ -17,7 +17,7 @@
 }
 .identity-text {
     display: grid;
-    line-height: 1.25;
+    line-height: var(--leading-tight);
 }
 .identity-name {
     font-weight: var(--weight-semibold);

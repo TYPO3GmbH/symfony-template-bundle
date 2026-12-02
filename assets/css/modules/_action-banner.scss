@@ -24,7 +24,7 @@
     text-decoration: none;
 }
 a.action-banner {
-    transition: box-shadow .15s, border-color .15s;
+    transition: box-shadow var(--duration-fast), border-color var(--duration-fast);
     &:hover,
     &:focus-visible {
         border-color: var(--action-banner-color);

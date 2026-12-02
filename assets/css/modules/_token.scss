@@ -7,6 +7,8 @@
 //   --text-<step>      font sizes, 3xs to 5xl, and h1 to h6 for headlines
 //   --weight-<name>    font weights: regular, medium, semibold, bold
 //   --font, --font-mono  font families
+//   --leading, -snug, -tight, -solid  line heights: 1.5, 1.4, 1.25, 1
+//   --duration, -fast, -slow          how long a transition takes
 //   --space-<step>     paddings, margins and gaps, 0 to 16
 //   --radius-<step>    radii: sm, md, lg, full
 //   --elev-<level>     shadows, 1 (a card) to 4 (a dialog)
@@ -28,6 +30,13 @@
     @each $name, $space in $space-steps {
         --space-#{$name}: #{$space};
     }
+    --leading: 1.5;
+    --leading-snug: 1.4;
+    --leading-tight: 1.25;
+    --leading-solid: 1;
+    --duration-fast: .15s;
+    --duration: .2s;
+    --duration-slow: .3s;
     --font: #{inspect($font-family-sans-serif)};
     --font-mono: #{inspect($font-family-monospace)};
     --radius-sm: #{$border-radius-sm};
@@ -39,6 +48,7 @@
     --elev-3: #{$box-shadow};
     --elev-4: #{$box-shadow-lg};
     --#{$prefix}body-font-size: var(--text-base);
+    --#{$prefix}body-line-height: var(--leading);
     --#{$prefix}body-font-weight: var(--weight-regular);
     --#{$prefix}font-sans-serif: var(--font);
     --#{$prefix}font-monospace: var(--font-mono);

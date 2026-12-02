@@ -29,7 +29,7 @@
     text-decoration: none;
 }
 a.certification-tile {
-    transition: box-shadow .15s, border-color .15s;
+    transition: box-shadow var(--duration-fast), border-color var(--duration-fast);
     &:hover,
     &:focus-visible {
         border-color: var(--bs-gray-200);
@@ -56,13 +56,13 @@ a.certification-tile {
     color: var(--text);
     font-size: var(--text-base);
     font-weight: var(--weight-bold);
-    line-height: 1.25;
+    line-height: var(--leading-tight);
     overflow-wrap: anywhere;
 }
 .certification-tile-meta {
     color: var(--text-faint);
     font-size: var(--text-sm);
-    line-height: 1.3;
+    line-height: var(--leading-tight);
 }
 // The status sits at the foot, the tiles of a row line up
 .certification-tile > .status-pill {

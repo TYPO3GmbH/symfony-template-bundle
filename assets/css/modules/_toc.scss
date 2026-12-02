@@ -67,9 +67,9 @@
     border-radius: var(--radius-md);
     color: var(--bs-gray-800);
     font-size: var(--text-base);
-    line-height: 1.4;
+    line-height: var(--leading-snug);
     text-decoration: none;
-    transition: background-color .15s, color .15s;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
     .icon {
         flex: none;
         color: var(--text-faint);

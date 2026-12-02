@@ -95,7 +95,7 @@ $log-view-levels: (
         background: var(--bs-gray-900);
         color: var(--bs-gray-100);
         font-size: var(--text-2xs);
-        line-height: 1.5;
+        line-height: var(--leading);
         white-space: pre;
     }
 }

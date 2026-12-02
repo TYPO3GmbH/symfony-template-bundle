@@ -57,7 +57,7 @@ $board-state-colors: (
     }
 }
 a.board-card {
-    transition: box-shadow .15s, transform .15s;
+    transition: box-shadow var(--duration-fast), transform var(--duration-fast);
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
@@ -76,7 +76,7 @@ a.board-card {
     color: var(--text);
     font-size: var(--text-md);
     font-weight: var(--weight-bold);
-    line-height: 1.25;
+    line-height: var(--leading-tight);
 }
 .board-card-percent {
     flex: none;
@@ -84,7 +84,7 @@ a.board-card {
     font-size: var(--text-2xl);
     font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
-    line-height: 1;
+    line-height: var(--leading-solid);
 }
 .board-card-note {
     margin-top: calc(var(--space-1-5) * -1);

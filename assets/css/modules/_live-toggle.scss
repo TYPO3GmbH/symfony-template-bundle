@@ -25,7 +25,7 @@ $live-toggle-color: $component-active-bg;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: border-color .15s ease, background-color .15s ease;
+    transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
     &:has(.switch:checked) {
         border-color: $live-toggle-color;
         background: tint-color($live-toggle-color, 90%);
@@ -72,7 +72,7 @@ $live-toggle-color: $component-active-bg;
     border-radius: var(--radius-full);
     background: #d1d5db;
     cursor: pointer;
-    transition: background-color .15s ease;
+    transition: background-color var(--duration-fast) ease;
     appearance: none;
     &:before {
         content: '';
@@ -84,7 +84,7 @@ $live-toggle-color: $component-active-bg;
         border-radius: 50%;
         background: var(--surface);
         box-shadow: 0 1px 2px rgba(16, 24, 40, .2);
-        transition: transform .15s ease;
+        transition: transform var(--duration-fast) ease;
     }
     &:checked {
         background: $live-toggle-color;
@@ -110,7 +110,7 @@ $live-toggle-color: $component-active-bg;
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     // The line is as high as its type, so the dot centers on the text
-    line-height: 1;
+    line-height: var(--leading-solid);
     &:before {
         flex: none;
         width: .5rem;
@@ -130,13 +130,13 @@ $live-toggle-color: $component-active-bg;
 // element with aria-busy="true"
 [aria-busy="true"] .live-region {
     opacity: .6;
-    transition: opacity .15s;
+    transition: opacity var(--duration-fast);
 }
 // Or the region is busy itself: it fades only when the load takes longer
 // than .2s, so a quick one does not flicker
 .live-region[aria-busy="true"] {
     opacity: .6;
-    transition: opacity .15s .2s;
+    transition: opacity var(--duration-fast) var(--duration);
 }
 @media (prefers-reduced-motion: reduce) {
     .live-toggle-dot:after {

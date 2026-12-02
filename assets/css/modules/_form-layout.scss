@@ -125,7 +125,7 @@
     }
     .form-text {
         font-size: var(--text-sm);
-        line-height: 1.4;
+        line-height: var(--leading-snug);
     }
 }
 .form-no-optional .form-group > label:not(.required):after,

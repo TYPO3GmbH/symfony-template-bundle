@@ -55,7 +55,7 @@
     font-size: var(--text-base);
     text-decoration: none;
     cursor: pointer;
-    transition: background-color .15s, color .15s;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
     &:hover,
     &:focus-visible {
         background: var(--surface-2);
@@ -78,7 +78,7 @@
         min-width: 2rem;
         padding: 0 var(--space-2);
         font-size: var(--text-sm);
-        line-height: 1;
+        line-height: var(--leading-solid);
         white-space: nowrap;
     }
 }

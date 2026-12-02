@@ -1,0 +1,6 @@
+<dl class="token-list">
+    {% for duration in durations %}
+        <dt><code class="token-list-name">{{ duration.token }}</code><span class="token-list-value" data-token-value="{{ duration.token }}"></span></dt>
+        <dd>{{ duration.use }}</dd>
+    {% endfor %}
+</dl>

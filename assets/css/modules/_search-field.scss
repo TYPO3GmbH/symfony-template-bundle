@@ -81,7 +81,7 @@
     box-shadow: inset 1px 0 0 var(--bs-gray-100);
     color: var(--bs-gray-800);
     // Without the leading of the text, so box and label center exactly
-    line-height: 1;
+    line-height: var(--leading-solid);
     white-space: nowrap;
     cursor: pointer;
     .form-check-input {
@@ -115,7 +115,7 @@
         border-top-color: var(--active);
         border-radius: 50%;
         opacity: 0;
-        transition: opacity .15s ease-in-out;
+        transition: opacity var(--duration-fast) ease-in-out;
         pointer-events: none;
     }
     .search-field.is-loading &:after {
@@ -164,7 +164,7 @@
     padding: var(--space-1-5) var(--space-2);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: background-color .15s ease-in-out;
+    transition: background-color var(--duration-fast) ease-in-out;
     &.is-active {
         background: var(--surface-2);
     }

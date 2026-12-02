@@ -50,7 +50,7 @@
     background: var(--surface);
     font-size: var(--text-sm);
     // One line as high as the text, so the number sits in the middle
-    line-height: 1;
+    line-height: var(--leading-solid);
     .is-current & {
         border-color: var(--active);
         background: var(--active);

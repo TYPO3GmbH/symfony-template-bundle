@@ -61,7 +61,7 @@
     margin: 0;
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
-    line-height: 1.3;
+    line-height: var(--leading-tight);
     overflow-wrap: anywhere;
 }
 .record-card-badges {

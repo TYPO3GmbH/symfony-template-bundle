@@ -95,7 +95,7 @@
         height: 1px;
         width: 100%;
         background-color: currentColor;
-        transition: all .2s ease-in-out;
+        transition: all var(--duration) ease-in-out;
     }
     &:before {
         transform: rotate(-45deg);

@@ -161,7 +161,7 @@
         background: var(--bs-lighter);
     }
     .icon {
-        transition: transform .15s ease;
+        transition: transform var(--duration-fast) ease;
     }
 }
 .row-toggle[open] > summary .icon {

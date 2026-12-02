@@ -24,7 +24,7 @@
 }
 a.info-card {
     text-decoration: none;
-    transition: box-shadow .15s, transform .15s;
+    transition: box-shadow var(--duration-fast), transform var(--duration-fast);
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
@@ -54,7 +54,7 @@ a.info-card {
     color: var(--text);
     font-size: var(--text-md);
     font-weight: var(--weight-bold);
-    line-height: 1.2;
+    line-height: var(--leading-tight);
     text-wrap: balance;
 }
 // A short text: its lines break evenly, no word stands alone on the last
@@ -62,7 +62,7 @@ a.info-card {
     margin: 0;
     color: var(--text-muted);
     font-size: var(--text-base);
-    line-height: 1.5;
+    line-height: var(--leading);
     text-wrap: balance;
 }
 .info-card-link {
@@ -141,7 +141,7 @@ a.info-card {
     color: var(--text);
     font-size: var(--text-md);
     font-weight: $font-weight-medium;
-    line-height: 1.3;
+    line-height: var(--leading-tight);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -156,7 +156,7 @@ a.info-card {
     overflow: hidden;
     color: var(--bs-gray-800);
     font-size: var(--text-base);
-    line-height: 1.45;
+    line-height: var(--leading);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
 }

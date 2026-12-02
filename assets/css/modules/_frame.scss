@@ -573,7 +573,7 @@ $frame-background-tokens: (
     vertical-align: middle;
     color: inherit;
     opacity: .25;
-    transition: opacity ease-in-out .3s;
+    transition: opacity ease-in-out var(--duration-slow);
     visibility: hidden;
     top: -.1em;
     &:hover {

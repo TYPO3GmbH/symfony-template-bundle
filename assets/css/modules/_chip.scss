@@ -21,7 +21,7 @@
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
     text-decoration: none;
-    transition: border-color .15s, background-color .15s, color .15s;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
     &:hover {
         border-color: var(--bs-gray-600);
         background: var(--surface-2);

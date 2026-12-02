@@ -20,7 +20,7 @@
     box-shadow: var(--elev-1);
     color: inherit;
     text-decoration: none;
-    transition: border-color .15s, box-shadow .15s, transform .15s;
+    transition: border-color var(--duration-fast), box-shadow var(--duration-fast), transform var(--duration-fast);
     &:is(a):hover,
     &:is(a):focus-visible {
         transform: translateY(-1px);
@@ -47,5 +47,5 @@
 .link-tile-text {
     color: var(--text-faint);
     font-size: var(--text-base);
-    line-height: 1.45;
+    line-height: var(--leading);
 }

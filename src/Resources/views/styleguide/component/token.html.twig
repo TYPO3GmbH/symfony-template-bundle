@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Tokens{% endblock %}
-{% block page_summary %}The tokens of the font, the spacing, the radii and the shadows: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
+{% block page_summary %}The tokens of the font, the spacing, the radii, the shadows and the motion: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('token/font-size', {
@@ -15,6 +15,10 @@
         title: 'Font weights',
         description: '<code>--weight-&lt;name&gt;</code>: <code>regular</code> for text, <code>medium</code> for links, <code>semibold</code> for headlines and labels, <code>bold</code> for buttons and what has to stand out.',
     }) }}
+    {{ styleguide_demo('token/leading', {
+        title: 'Line heights',
+        description: '<code>--leading</code> for text, <code>--leading-snug</code> for short texts in cards, <code>--leading-tight</code> for headlines and labels, <code>--leading-solid</code> for a single line such as a button or a pill.',
+    }) }}
     {{ styleguide_demo('token/font-family', {
         title: 'Font families',
         description: '<code>--font</code> for text, <code>--font-mono</code> for code.',
@@ -22,6 +26,10 @@
     {{ styleguide_demo('token/space', {
         title: 'Spacing',
         description: '<code>--space-&lt;step&gt;</code> for paddings, margins and gaps. A step is four pixels: <code>--space-4</code> is 1rem, <code>--space-1-5</code> lies between 1 and 2. <code>.token-list-bar</code> shows a length.',
+    }) }}
+    {{ styleguide_demo('token/duration', {
+        title: 'Durations',
+        description: '<code>--duration-fast</code>, <code>--duration</code> and <code>--duration-slow</code>: how long a transition takes.',
     }) }}
     {{ styleguide_demo('token/radius', {
         title: 'Radii',

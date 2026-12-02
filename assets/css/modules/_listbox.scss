@@ -17,7 +17,7 @@
 }
 .listbox-small {
     font-size: var(--text-sm);
-    line-height: 1.25;
+    line-height: var(--leading-tight);
 }
 .listbox-header {
     display: flex;

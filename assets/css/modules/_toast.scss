@@ -35,7 +35,7 @@
     box-shadow: var(--elev-3);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
-    line-height: 1.45;
+    line-height: var(--leading);
     animation: toast-note-in .2s ease-out;
     &:before {
         flex: none;
@@ -77,8 +77,8 @@
     color: var(--text-faint);
     // The cross of the icons, whatever sign the button holds
     font-size: 0;
-    line-height: 1;
-    transition: background-color .15s, color .15s;
+    line-height: var(--leading-solid);
+    transition: background-color var(--duration-fast), color var(--duration-fast);
     &:before {
         @include icon-close(1rem);
         content: "";

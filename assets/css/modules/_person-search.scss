@@ -64,7 +64,7 @@
     border-radius: 50%;
     background: none;
     color: var(--text-faint);
-    transition: background-color .15s, color .15s;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
     &:hover,
     &:focus-visible {
         background: var(--tone-danger);

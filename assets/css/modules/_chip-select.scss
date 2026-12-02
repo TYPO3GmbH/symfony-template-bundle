@@ -27,7 +27,7 @@
     border: $input-border-width solid var(--line-strong);
     border-radius: $input-border-radius;
     background: $input-bg;
-    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    transition: border-color var(--duration-fast) ease-in-out, box-shadow var(--duration-fast) ease-in-out;
     &:focus-within {
         border-color: $input-focus-border-color;
         box-shadow: $input-focus-box-shadow;

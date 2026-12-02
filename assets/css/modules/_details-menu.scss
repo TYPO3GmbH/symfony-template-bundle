@@ -35,10 +35,10 @@
     color: var(--bs-gray-800);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
-    line-height: 1.4;
+    line-height: var(--leading-snug);
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color .15s, color .15s;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
     &:hover {
         background: #d8dbe0;
         color: var(--text);

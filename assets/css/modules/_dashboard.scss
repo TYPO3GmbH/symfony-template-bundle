@@ -368,7 +368,7 @@ $dashboard-grid-rowstart-fallbacks: (
     align-items: center;
     color: inherit;
     border-top: 1px solid var(--line);
-    line-height: 1.2;
+    line-height: var(--leading-tight);
     gap: var(--space-3);
     text-decoration: none !important;
     &:after {
@@ -408,7 +408,7 @@ $dashboard-grid-rowstart-fallbacks: (
     }
 }
 .dashboard-list-entry-icon {
-    line-height: 1;
+    line-height: var(--leading-solid);
 }
 // A thumbnail at the start of an entry, for example of a news article
 .dashboard-list-entry-image {
@@ -537,7 +537,7 @@ $dashboard-grid-rowstart-fallbacks: (
 // The connected account: an avatar beside the name
 .dashboard-actions-entry-content-section--body .d-flex {
     gap: var(--space-1);
-    line-height: 1.25;
+    line-height: var(--leading-tight);
 }
 .dashboard-actions-entry-title {
     margin-bottom: 0;
@@ -581,7 +581,7 @@ $dashboard-grid-rowstart-fallbacks: (
     display: flex;
     align-items: center;
     min-height: calc(1em * var(--dashboard-entry-line));
-    line-height: 1;
+    line-height: var(--leading-solid);
 }
 .dashboard-actions-entry-actions {
     align-self: center;

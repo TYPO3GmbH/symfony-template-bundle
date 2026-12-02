@@ -65,7 +65,7 @@ $card-link-hover-color: $link-hover-color !default;
     h5 {
         font-size: var(--text-md);
         font-weight: var(--weight-bold);
-        line-height: 1;
+        line-height: var(--leading-solid);
         display: flex;
         gap: var(--space-2);
         align-items: center;
@@ -137,7 +137,7 @@ $card-link-hover-color: $link-hover-color !default;
 //
 .card-badge {
     font-size: var(--text-sm);
-    line-height: 1;
+    line-height: var(--leading-solid);
     padding: calc(#{$spacer-responsive} / 2) $spacer-responsive;
     text-transform: uppercase;
     border-bottom: 1px solid var(--line-overlay);
@@ -223,7 +223,7 @@ $card-link-hover-color: $link-hover-color !default;
     width: 2rem;
     height: 2rem;
     font-size: var(--text-4xl);
-    line-height: 1;
+    line-height: var(--leading-solid);
     opacity: .75;
     @include media-breakpoint-up('sm') {
         width: 3rem;

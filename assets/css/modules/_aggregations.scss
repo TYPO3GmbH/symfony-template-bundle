@@ -91,7 +91,7 @@ $aggregation-breakpoint: 'lg';
         pointer-events: none;
         display: block;
         content: "";
-        transition: all .15s ease-in-out;
+        transition: all var(--duration-fast) ease-in-out;
     }
     &:before {
         top: 50%;

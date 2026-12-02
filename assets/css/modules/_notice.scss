@@ -210,7 +210,7 @@
         font-weight: var(--weight-semibold);
         list-style: none;
         cursor: pointer;
-        transition: background-color .15s;
+        transition: background-color var(--duration-fast);
         &::-webkit-details-marker {
             display: none;
         }
@@ -219,7 +219,7 @@
             background: #dbe8f8;
         }
         .icon {
-            transition: transform .15s;
+            transition: transform var(--duration-fast);
         }
     }
     &[open] > summary .icon:last-child {
@@ -233,7 +233,7 @@
     background: var(--bs-lighter);
     color: var(--bs-gray-800);
     font-size: var(--text-base);
-    line-height: 1.5;
+    line-height: var(--leading);
 }
 @media (prefers-reduced-motion: reduce) {
     .help-hint > summary,
