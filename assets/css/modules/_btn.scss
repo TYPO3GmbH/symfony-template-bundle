@@ -330,3 +330,25 @@ $btn-default-selector: ".btn";
         height: .875rem;
     }
 }
+
+// A split button: in a `.btn-group`, a button and a
+// `.dropdown-toggle-split` beside it that opens more ways of its action.
+// The toggle is narrow, just its arrow, and a line in the color of its
+// text divides the two, so two solid buttons of one color do not read as
+// one. The line lies on the border of the toggle: an outlined one shows
+// its border there, as before.
+.btn-group > .dropdown-toggle-split {
+    position: relative;
+    padding-right: var(--space-1-5);
+    padding-left: var(--space-1-5);
+    &:before {
+        content: '';
+        position: absolute;
+        top: calc(-1 * var(--#{$prefix}btn-border-width));
+        bottom: calc(-1 * var(--#{$prefix}btn-border-width));
+        left: calc(-1 * var(--#{$prefix}btn-border-width));
+        width: var(--#{$prefix}btn-border-width);
+        background-color: currentcolor;
+        opacity: .5;
+    }
+}
