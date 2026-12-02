@@ -52,12 +52,15 @@
 
 // Sizes, like .form-control-sm and .form-control-lg: the choices smaller or
 // larger
-// The small text in the middle: the line as high as the text, a pixel
-// more above than below, as its capitals are 9px high
+// The small text in the middle: the line as high as the text, the height
+// from `min-height`, and a pixel more above than below, as its capitals
+// are 9px high. The padding stays small, so a pill in a choice does not
+// make it higher than it has to be.
 .toggle-group-sm .toggle-item,
 .toggle-group-page.toggle-group-sm .toggle-item {
-    padding-top: calc(var(--space-1-5) + 1px);
-    padding-bottom: var(--space-1-5);
+    min-height: 1.6875rem;
+    padding-top: var(--space-1);
+    padding-bottom: calc(var(--space-1) - 1px);
     font-size: var(--text-sm);
     line-height: var(--leading-solid);
 }
