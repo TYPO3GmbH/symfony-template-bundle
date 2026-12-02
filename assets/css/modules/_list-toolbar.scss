@@ -85,6 +85,8 @@
     .btn {
         height: 2.25rem;
         min-height: 0;
+        // No pixel for the text either, see .btn
+        --btn-text-shift: 0;
         padding-top: 0;
         padding-bottom: 0;
     }

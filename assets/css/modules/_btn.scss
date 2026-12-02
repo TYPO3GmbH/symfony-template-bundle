@@ -70,9 +70,17 @@ $btn-default-selector: ".btn";
 .btn:not(.btn-link) {
     align-items: center;
     // Source Sans sits high in its line: a pixel more above and less below
-    // centers the capitals in the button and keeps its height
-    padding-top: calc(var(--#{$prefix}btn-padding-y) + 1px);
-    padding-bottom: calc(var(--#{$prefix}btn-padding-y) - 1px);
+    // centers the capitals in the button and keeps its height. The pixel
+    // is --btn-text-shift, a number of pixels; a button with the same
+    // padding above and below sets it to 0.
+    --btn-text-shift: 1;
+    padding-top: calc(var(--#{$prefix}btn-padding-y) + var(--btn-text-shift) * 1px);
+    padding-bottom: calc(var(--#{$prefix}btn-padding-y) - var(--btn-text-shift) * 1px);
+    // The pixel is for the text. An icon has no line it sits high in: it
+    // stays in the middle of the button
+    .icon {
+        top: calc(var(--btn-text-shift) * -1px);
+    }
     // Without weight of its own, so a place that sets the height of its
     // controls, such as a `.list-toolbar`, sets this one too
     &:where(:not(.btn-xs):not(.btn-sm):not(.btn-lg):not(.btn-pill)) {
@@ -101,8 +109,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-line-height: #{$btn-line-height-sm};
     min-height: $input-height-sm;
     &:not(.btn-link) {
-        padding-top: var(--#{$prefix}btn-padding-y);
-        padding-bottom: var(--#{$prefix}btn-padding-y);
+        --btn-text-shift: 0;
     }
 }
 .btn-input-group-clear {
@@ -242,8 +249,7 @@ $btn-default-selector: ".btn";
     min-height: 2.25rem;
     box-shadow: var(--elev-1);
     &:not(.btn-link) {
-        padding-top: var(--#{$prefix}btn-padding-y);
-        padding-bottom: var(--#{$prefix}btn-padding-y);
+        --btn-text-shift: 0;
     }
     .icon {
         width: 1em;
