@@ -22,6 +22,11 @@
 //
 .page-intro {
     margin-bottom: var(--space-6);
+    // Its last line keeps no distance: the intro keeps the one to what
+    // follows, and in a band the band does
+    > :last-child {
+        margin-bottom: 0;
+    }
 }
 // The small line above a title, of a page intro or a hero
 .page-intro-eyebrow,
