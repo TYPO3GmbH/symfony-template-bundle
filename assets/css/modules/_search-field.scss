@@ -67,7 +67,7 @@
     }
     .form-control,
     .search-field-closed {
-        font-size: var(--text-sm);
+        font-size: var(--list-control-font-size, var(--text-sm));
     }
 }
 .search-field-closed {

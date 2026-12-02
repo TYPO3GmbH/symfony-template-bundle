@@ -130,6 +130,10 @@ final class RowlistDataProvider implements DemoDataProviderInterface
                 ['path' => 'typo3/sysext/core/Documentation/Changelog/14.0/Feature-105432-ConfigurableCacheClearingPerTable.rst', 'added' => 52, 'removed' => 0, 'comments' => 0, 'unresolved' => 0, 'status' => 'new', 'conflict' => false],
             ],
             'sorts' => ['Last update', 'Created', 'Relevance'],
+            'filters' => [
+                ['label' => 'Version', 'options' => ['All versions', '10.4', '9.5', '8.7']],
+                ['label' => 'Owner', 'options' => ['All owners', 'Jane Doe', 'Example GmbH']],
+            ],
             'pages' => ['current' => 2, 'last' => 13],
             'links' => [
                 ['id' => 105824, 'subject' => 'Allow to configure the default sorting of the record list', 'meta' => 'Feature · Under Review · In review'],
