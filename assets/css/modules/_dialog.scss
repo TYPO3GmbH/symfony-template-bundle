@@ -5,7 +5,7 @@
 // a confirmation before something is deleted.
 //
 %dialog-base {
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     box-shadow: var(--bs-box-shadow-lg);
     &::backdrop {
         background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
@@ -36,7 +36,7 @@
 }
 .search-dialog-icon {
     display: flex;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     .icon {
         width: 1.25rem;
         height: 1.25rem;
@@ -52,7 +52,7 @@
     color: $body-color;
     font-size: var(--font-size-md);
     &::placeholder {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         opacity: 1;
     }
 }
@@ -61,7 +61,7 @@
     border: 1px solid #d1d5db;
     border-radius: var(--bs-border-radius-sm);
     background-color: #f3f4f6;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-family: inherit;
     font-size: var(--font-size-sm);
     line-height: 1.4;
@@ -69,9 +69,9 @@
 .search-dialog-help {
     margin: 0;
     padding: .625rem 1.25rem;
-    border-top: 1px solid $gray-100;
-    background: $lighter;
-    color: $gray-700;
+    border-top: 1px solid var(--bs-gray-100);
+    background: var(--bs-lighter);
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
 }
 
@@ -120,7 +120,7 @@
 }
 .confirm-dialog-text {
     margin: 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
 }
 .confirm-dialog-buttons {
     display: flex;

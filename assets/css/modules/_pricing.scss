@@ -17,7 +17,7 @@ $pricing-spacer: $card-spacer-y;
 // The current product: only the border changes, so the image stays in place
 .pricing-grid-item-active {
     .pricing {
-        border-color: $primary;
+        border-color: var(--bs-primary);
     }
 }
 .pricing {
@@ -135,8 +135,8 @@ $pricing-spacer: $card-spacer-y;
     min-height: $input-height;
     padding: $btn-padding-y $btn-padding-x;
     border-radius: $btn-border-radius;
-    background: nth(map-get($tones, "success"), 2);
-    color: nth(map-get($tones, "success"), 1);
+    background: var(--tone-success);
+    color: var(--tone-success-text);
     font-weight: var(--font-weight-semibold);
     line-height: 1.25;
 }
@@ -184,7 +184,7 @@ $pricing-spacer: $card-spacer-y;
     margin-top: $spacer * .25;
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
-    color: $primary;
+    color: var(--bs-primary);
     text-transform: uppercase;
 }
 .pricing-option-muted {
@@ -199,5 +199,5 @@ $pricing-spacer: $card-spacer-y;
     width: 1.25rem;
     height: 1.25rem;
     cursor: pointer;
-    accent-color: $primary;
+    accent-color: var(--bs-primary);
 }

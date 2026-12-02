@@ -46,7 +46,7 @@
 }
 .title-field-edit {
     flex: none;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-base);
     vertical-align: middle;
 }

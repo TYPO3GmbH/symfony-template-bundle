@@ -79,11 +79,11 @@
     justify-content: center;
     width: 2em;
     height: 2em;
-    background-color: $gray-800;
+    background-color: var(--bs-gray-800);
     border-radius: var(--bs-border-radius-sm);
     &:hover {
         color: inherit;
-        background-color: $gray-700;
+        background-color: var(--bs-gray-700);
     }
 }
 .page-footer-meta {

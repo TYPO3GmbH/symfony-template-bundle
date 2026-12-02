@@ -30,9 +30,9 @@
     gap: 1rem;
     min-width: 0;
     padding: 1.125rem 1.25rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     // The status pill and the head say the state, the border repeats it
     &.is-danger {
@@ -77,6 +77,6 @@
     justify-content: flex-end;
     margin-top: auto;
     padding-top: .75rem;
-    border-top: 1px solid $gray-100;
+    border-top: 1px solid var(--bs-gray-100);
     font-size: var(--font-size-xs);
 }

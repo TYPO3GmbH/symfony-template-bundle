@@ -8,9 +8,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
 }
 .change-list-item {
     display: flex;
@@ -34,7 +34,7 @@
 }
 .change-list-hash {
     flex: none;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-family: var(--bs-font-monospace);
     font-size: var(--font-size-sm);
     @at-root a#{&} {

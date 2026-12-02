@@ -37,9 +37,9 @@ a.action-banner {
 }
 @each $name, $tone in $tones {
     .action-banner-#{$name} {
-        --action-banner-color: #{nth($tone, 1)};
+        --action-banner-color: var(--tone-#{$name}-text);
         --action-banner-border: #{mix(nth($tone, 1), nth($tone, 2), 25%)};
-        --action-banner-background: #{nth($tone, 2)};
+        --action-banner-background: var(--tone-#{$name});
     }
 }
 .action-banner-icon {
@@ -49,7 +49,7 @@ a.action-banner {
 }
 .action-banner-text {
     flex: 1 1 20rem;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     text-wrap: balance;
     strong {
         color: $body-color;

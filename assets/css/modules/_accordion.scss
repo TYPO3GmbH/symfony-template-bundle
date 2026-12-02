@@ -27,9 +27,9 @@
     --accordion-item-inner-radius: calc(#{$accordion-border-radius} - 1px);
     margin-bottom: 0;
     overflow: hidden;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: $accordion-border-radius;
-    background-color: $white;
+    background-color: var(--bs-white);
     box-shadow: $card-box-shadow;
     + .accordion-item {
         margin-top: .5rem;
@@ -84,7 +84,7 @@
     top: 50%;
     right: $card-spacer-x;
     transform: translate(0, -50%);
-    color: $primary;
+    color: var(--bs-primary);
     &:before,
     &:after {
         content: '';

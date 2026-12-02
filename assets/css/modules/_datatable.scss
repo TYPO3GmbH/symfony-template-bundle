@@ -49,7 +49,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     a:not(.datatable-action, .dropdown-item, .datatable-sorting, .datatable-link-highlight) {
         color: inherit;
         text-decoration: underline;
-        text-decoration-color: $gray-300;
+        text-decoration-color: var(--bs-gray-300);
         text-decoration-thickness: 1px;
         text-underline-offset: 3px;
         &:hover {

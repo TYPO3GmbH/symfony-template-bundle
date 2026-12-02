@@ -23,7 +23,7 @@
     flex-direction: column;
     justify-content: space-between;
     height: calc(10rem - 1.5rem);
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-2xs);
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -37,7 +37,7 @@
     height: 10rem;
     padding-bottom: 1.5rem;
     border-top: 1px solid #e1e0d9;
-    border-bottom: 1px solid $gray-200;
+    border-bottom: 1px solid var(--bs-gray-200);
 }
 // A column per bar of time: it holds the title and the tick of its point
 .line-chart-point {
@@ -54,7 +54,7 @@
     top: 100%;
     left: 0;
     padding-top: .35rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-3xs);
     white-space: nowrap;
 }
@@ -89,7 +89,7 @@ svg.line-chart-line {
     gap: .5rem;
     align-items: center;
     margin: .25rem 0 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-xs);
     &:before {
         width: 1rem;

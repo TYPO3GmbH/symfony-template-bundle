@@ -43,9 +43,9 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     position: relative;
     border: 1px solid $input-border-color;
     border-radius: var(--bs-border-radius);
-    background: $white;
+    background: var(--bs-white);
     &:hover {
-        border-color: $gray-600;
+        border-color: var(--bs-gray-600);
     }
     // The end a day clicked sets, as a field that has the focus
     &.is-active {
@@ -59,7 +59,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: inherit;
     background: transparent;
-    color: $gray-900;
+    color: var(--bs-gray-900);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -71,12 +71,12 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     }
     span {
         display: block;
-        color: $gray-700;
+        color: var(--bs-gray-700);
         font-weight: var(--font-weight-normal);
     }
     // An end left open
     em {
-        color: $gray-700;
+        color: var(--bs-gray-700);
         font-style: normal;
         font-weight: var(--font-weight-normal);
     }
@@ -95,12 +95,12 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     cursor: pointer;
     &:hover {
         background: $gray-50;
-        color: $gray-900;
+        color: var(--bs-gray-900);
     }
     &:focus-visible {
         @include focus-ring(0);
@@ -120,7 +120,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         border: 0;
         border-radius: var(--bs-border-radius-pill);
         background: transparent;
-        color: $gray-800;
+        color: var(--bs-gray-800);
         cursor: pointer;
         &:hover:not(:disabled) {
             background: $gray-50;
@@ -162,7 +162,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 }
 .daypicker-weekday {
     padding-bottom: .25rem;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     text-align: center;
@@ -174,15 +174,15 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: $gray-900;
+    color: var(--bs-gray-900);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     &.is-outside {
-        color: $gray-600;
+        color: var(--bs-gray-600);
     }
     &.is-today {
-        box-shadow: inset 0 0 0 1px $gray-600;
+        box-shadow: inset 0 0 0 1px var(--bs-gray-600);
     }
     &:hover:not(:disabled) {
         background: $gray-50;
@@ -191,7 +191,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     &.is-between {
         border-radius: 0;
         background: $daypicker-between;
-        color: $gray-900;
+        color: var(--bs-gray-900);
     }
     &.is-end,
     &.is-end:hover {
@@ -220,7 +220,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     }
     // Out of reach, but still readable (3:1)
     &:disabled {
-        color: $gray-500;
+        color: var(--bs-gray-500);
         cursor: default;
     }
     &:focus-visible {
@@ -245,7 +245,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         border: 0;
         border-radius: var(--bs-border-radius);
         background: transparent;
-        color: $gray-900;
+        color: var(--bs-gray-900);
         font-size: var(--font-size-sm);
         font-variant-numeric: tabular-nums;
         cursor: pointer;
@@ -260,7 +260,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
             font-weight: var(--font-weight-semibold);
         }
         &:disabled {
-            color: $gray-200;
+            color: var(--bs-gray-200);
             cursor: default;
         }
         &:focus-visible {
@@ -279,7 +279,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-quick,
 .daypicker-submit {
     padding: .45rem .6rem;
-    border: 1px solid $gray-900;
+    border: 1px solid var(--bs-gray-900);
     border-radius: var(--bs-border-radius);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
@@ -291,21 +291,21 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 }
 .daypicker-quick {
     border-color: $input-border-color;
-    background: $white;
-    color: $gray-900;
+    background: var(--bs-white);
+    color: var(--bs-gray-900);
     &:hover:not(:disabled) {
-        border-color: $gray-600;
+        border-color: var(--bs-gray-600);
     }
     &:disabled {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         cursor: default;
     }
 }
 .daypicker-submit {
-    background: $gray-900;
+    background: var(--bs-gray-900);
     color: #ffffff;
     &:hover {
-        border-color: $gray-800;
-        background: $gray-800;
+        border-color: var(--bs-gray-800);
+        background: var(--bs-gray-800);
     }
 }

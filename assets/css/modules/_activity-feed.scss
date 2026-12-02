@@ -21,7 +21,7 @@ $activity-change: map-get($chart-colors, 1);
 }
 .activity-day-title {
     margin: 0 0 .5rem;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
     letter-spacing: .02em;
@@ -31,9 +31,9 @@ $activity-change: map-get($chart-colors, 1);
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     list-style: none;
 }
@@ -52,14 +52,14 @@ $activity-change: map-get($chart-colors, 1);
     // tint and a bar on the left, which takes no room from the line
     &.is-new {
         background: $activity-new;
-        box-shadow: inset 3px 0 0 $warning;
+        box-shadow: inset 3px 0 0 var(--bs-warning);
     }
     &.is-unseen {
         background: tint-color($component-active-bg, 90%);
         box-shadow: inset 3px 0 0 $component-active-bg;
     }
     &.is-bot {
-        color: $gray-600;
+        color: var(--bs-gray-600);
     }
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
@@ -75,7 +75,7 @@ $activity-change: map-get($chart-colors, 1);
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
-    background: $gray-700;
+    background: var(--bs-gray-700);
     color: #ffffff;
     // In the color of the channel: where it happened shows first, the icon says what
     &.is-issue {
@@ -123,12 +123,12 @@ $activity-change: map-get($chart-colors, 1);
     flex: 1 1 auto;
     min-width: 4rem;
     overflow: hidden;
-    color: $gray-900;
+    color: var(--bs-gray-900);
     text-decoration: none;
     text-overflow: ellipsis;
     // The line sits under the words only, not under the tags and the space after them
     &:hover {
-        color: $gray-900;
+        color: var(--bs-gray-900);
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -148,7 +148,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-event-details {
     min-width: 0;
     overflow: hidden;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     text-overflow: ellipsis;
 }
@@ -160,7 +160,7 @@ $activity-change: map-get($chart-colors, 1);
     max-width: 40%;
     min-width: 0;
     overflow: hidden;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     .tag-label {
         flex: none;
@@ -177,7 +177,7 @@ $activity-change: map-get($chart-colors, 1);
 }
 .activity-event-time {
     flex: none;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
 }
@@ -240,7 +240,7 @@ $activity-change: map-get($chart-colors, 1);
 // Who did what: cut at the end, the name stays whole
 .activity-row-head {
     overflow: hidden;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     text-overflow: ellipsis;
     white-space: nowrap;
     a {
@@ -260,12 +260,12 @@ $activity-change: map-get($chart-colors, 1);
 }
 .activity-row-title {
     overflow: hidden;
-    color: $gray-900;
+    color: var(--bs-gray-900);
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
     &:hover {
-        color: $gray-900;
+        color: var(--bs-gray-900);
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -281,7 +281,7 @@ $activity-change: map-get($chart-colors, 1);
     flex-direction: column;
     gap: .2rem;
     align-items: flex-end;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

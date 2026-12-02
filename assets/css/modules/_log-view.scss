@@ -13,9 +13,9 @@
 .log-view {
     margin: .35rem 0;
     padding: .35rem 0;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius);
-    background: $lighter;
+    background: var(--bs-lighter);
     font-size: var(--font-size-xs);
 }
 .log-view-entries {
@@ -40,7 +40,7 @@
     white-space: nowrap;
 }
 .log-view-time {
-    color: $gray-700;
+    color: var(--bs-gray-700);
 }
 // The text colors of the tones, 4.5:1 at least on the light ground
 $log-view-levels: (
@@ -50,12 +50,12 @@ $log-view-levels: (
     "error": "danger",
 );
 .log-view-level {
-    color: nth(map-get($tones, "neutral"), 1);
+    color: var(--tone-neutral-text);
     font-weight: var(--font-weight-bold);
     letter-spacing: .02em;
     @each $level, $tone in $log-view-levels {
         .is-#{$level} > & {
-            color: nth(map-get($tones, $tone), 1);
+            color: var(--tone-#{$tone}-text);
         }
     }
 }
@@ -70,7 +70,7 @@ $log-view-levels: (
     font-size: var(--font-size-2xs);
 }
 .log-view-step {
-    color: $gray-700;
+    color: var(--bs-gray-700);
     &:before {
         content: "\00B7  ";
     }
@@ -78,12 +78,12 @@ $log-view-levels: (
 .log-view-exception {
     margin-top: .2rem;
     summary {
-        color: $gray-700;
+        color: var(--bs-gray-700);
         font-size: var(--font-size-2xs);
         cursor: pointer;
     }
     code {
-        color: $gray-800;
+        color: var(--bs-gray-800);
         font-size: inherit;
     }
     pre {
@@ -92,8 +92,8 @@ $log-view-levels: (
         padding: .6rem .75rem;
         overflow: auto;
         border-radius: var(--bs-border-radius);
-        background: $gray-900;
-        color: $gray-100;
+        background: var(--bs-gray-900);
+        color: var(--bs-gray-100);
         font-size: var(--font-size-2xs);
         line-height: 1.5;
         white-space: pre;
@@ -103,6 +103,6 @@ $log-view-levels: (
     margin: 0;
     padding: .35rem .85rem 0;
     border-top: 1px solid $gray-50;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-2xs);
 }

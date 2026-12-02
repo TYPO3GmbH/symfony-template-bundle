@@ -16,9 +16,9 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     .is-added {
-        color: nth(map-get($tones, success), 1);
+        color: var(--tone-success-text);
     }
     .is-removed {
-        color: nth(map-get($tones, danger), 1);
+        color: var(--tone-danger-text);
     }
 }

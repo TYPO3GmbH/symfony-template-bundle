@@ -70,7 +70,7 @@ $card-link-hover-color: $link-hover-color !default;
         gap: .5rem;
         align-items: center;
         .icon {
-            color: $primary;
+            color: var(--bs-primary);
         }
     }
     padding: $spacer-responsive;
@@ -242,7 +242,7 @@ $card-link-hover-color: $link-hover-color !default;
     flex-direction: column;
     gap: .25rem;
     align-items: flex-end;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     text-align: right;
     @include media-breakpoint-down('sm') {
@@ -467,7 +467,7 @@ $card-link-hover-color: $link-hover-color !default;
     --bs-card-cap-bg: transparent;
     --frame-link-color: #{$white};
     --frame-link-hover-color: #{$white};
-    color: $white;
+    color: var(--bs-white);
     .card-header,
     .card-footer {
         border-color: rgba($white, .15);
@@ -479,17 +479,17 @@ $card-link-hover-color: $link-hover-color !default;
     h4,
     h5,
     h6 {
-        color: $white;
+        color: var(--bs-white);
     }
     hr {
         border-color: rgba($white, .25);
         opacity: 1;
     }
     .text-muted {
-        color: $white !important;
+        color: var(--bs-white) !important;
     }
     a:not([class]) {
-        color: $white;
+        color: var(--bs-white);
     }
 }
 

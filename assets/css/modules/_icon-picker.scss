@@ -38,7 +38,7 @@
     gap: .5rem;
     align-items: center;
     min-width: 12rem;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-family: var(--bs-font-monospace);
     font-size: var(--font-size-sm);
 }
@@ -62,9 +62,9 @@
     max-height: 18rem;
     padding: .5rem;
     overflow-y: auto;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius);
-    background: $white;
+    background: var(--bs-white);
 }
 .icon-picker-option {
     position: relative;
@@ -74,7 +74,7 @@
     height: 2.75rem;
     border: 1px solid transparent;
     border-radius: var(--bs-border-radius);
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-md);
     cursor: pointer;
     &[hidden] {
@@ -87,7 +87,7 @@
         pointer-events: none;
     }
     &:hover {
-        background: $lighter;
+        background: var(--bs-lighter);
     }
     &:has(input:focus-visible) {
         @include focus-ring(1px);
@@ -100,6 +100,6 @@
 }
 .icon-picker-empty {
     margin: .5rem 0 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-base);
 }

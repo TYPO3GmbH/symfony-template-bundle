@@ -13,8 +13,8 @@
 // without text-box keep the line height.
 //
 .status-pill {
-    --status-color: #{nth(map-get($tones, neutral), 1)};
-    --status-background: #{nth(map-get($tones, neutral), 2)};
+    --status-color: var(--tone-neutral-text);
+    --status-background: var(--tone-neutral);
     display: inline-block;
     padding: .2em .7em .2em .6em;
     border-radius: var(--bs-border-radius-pill);
@@ -83,8 +83,8 @@
 }
 @each $name, $tone in $tones {
     .status-pill-#{$name} {
-        --status-color: #{nth($tone, 1)};
-        --status-background: #{nth($tone, 2)};
+        --status-color: var(--tone-#{$name}-text);
+        --status-background: var(--tone-#{$name});
     }
 }
 .status-pills,
@@ -102,7 +102,7 @@
 }
 // A small note beside a pill, or below it with .is-block
 .status-note {
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-2xs);
     &.is-block {
         display: block;

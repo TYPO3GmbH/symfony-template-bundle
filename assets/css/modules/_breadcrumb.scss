@@ -13,16 +13,16 @@
         font-size: var(--font-size-base);
     }
     a {
-        color: $gray-700;
+        color: var(--bs-gray-700);
         text-decoration: none;
         &:hover,
         &:focus-visible {
-            color: $black;
+            color: var(--bs-black);
             text-decoration: underline;
         }
     }
     .breadcrumb-item.active {
-        color: $black;
+        color: var(--bs-black);
         font-weight: var(--font-weight-semibold);
     }
 }

@@ -41,9 +41,9 @@
 .detail {
     --detail-inset: 1.75rem;
     overflow: hidden;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     color: $body-color;
     > :not(.detail-header, .detail-body, .detail-section) {
@@ -60,7 +60,7 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: 1.5rem var(--detail-inset) 1.25rem;
-    border-bottom: 1px solid $gray-100;
+    border-bottom: 1px solid var(--bs-gray-100);
 }
 .detail-header-main {
     flex: 1 1 30rem;
@@ -100,13 +100,13 @@
 }
 .detail-number {
     margin-right: .5rem;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-weight: var(--font-weight-normal);
     font-variant-numeric: tabular-nums;
 }
 .detail-count {
     margin-left: .35rem;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     font-weight: var(--font-weight-semibold);
@@ -122,7 +122,7 @@
     gap: .25rem 1rem;
     align-items: center;
     margin: .625rem 0 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
     strong,
     .user-name {
@@ -163,7 +163,7 @@
 .detail-section {
     padding: 1.25rem var(--detail-inset) 1.5rem;
     & + & {
-        border-top: 1px solid $gray-100;
+        border-top: 1px solid var(--bs-gray-100);
     }
     // The content from edge to edge, only the title keeps the inset; a
     // framed content loses its frame at the edges of the panel
@@ -189,7 +189,7 @@
 }
 .detail-empty {
     margin: 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
 }
 // Text written by users, as HTML
@@ -235,12 +235,12 @@
 // column with its own, smaller inset
 .detail-aside {
     padding: 1.25rem var(--detail-inset) 1.5rem;
-    border-top: 1px solid $gray-100;
-    background: $lighter;
+    border-top: 1px solid var(--bs-gray-100);
+    background: var(--bs-lighter);
     @media (min-width: 992px) {
         padding-inline: 1.5rem;
         border-top: 0;
-        border-left: 1px solid $gray-100;
+        border-left: 1px solid var(--bs-gray-100);
     }
 }
 .detail-facts {
@@ -249,13 +249,13 @@
     margin: 0;
     dt {
         margin-bottom: .25rem;
-        color: $gray-700;
+        color: var(--bs-gray-700);
         font-size: var(--font-size-sm);
         font-weight: var(--font-weight-semibold);
     }
     dd {
         margin: 0;
-        color: $gray-900;
+        color: var(--bs-gray-900);
         font-size: var(--font-size-base);
         overflow-wrap: anywhere;
     }
@@ -263,13 +263,13 @@
     dd a {
         color: inherit;
         text-decoration: underline;
-        text-decoration-color: $gray-200;
+        text-decoration-color: var(--bs-gray-200);
         text-decoration-thickness: 1px;
         text-underline-offset: 3px;
         &:hover,
         &:focus-visible {
             color: $body-color;
-            text-decoration-color: $primary;
+            text-decoration-color: var(--bs-primary);
             text-decoration-thickness: 2px;
         }
     }
@@ -282,6 +282,6 @@
     }
 }
 .detail-fact-note {
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
 }

@@ -10,8 +10,8 @@
 // longer explanation below a status.
 //
 .notice {
-    --notice-color: #{nth(map-get($tones, "neutral"), 1)};
-    --notice-background: #{nth(map-get($tones, "neutral"), 2)};
+    --notice-color: var(--tone-neutral-text);
+    --notice-background: var(--tone-neutral);
     --notice-border: #{tint-color(map-get($tone-colors, "neutral"), 60%)};
     display: flex;
     gap: .75rem;
@@ -23,7 +23,7 @@
     border: 1px solid var(--notice-border);
     // Round like a card, as it stands among them
     border-radius: $card-border-radius;
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     font-size: var(--font-size-base);
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
@@ -54,8 +54,8 @@
 }
 @each $name, $tone in $tones {
     .notice-#{$name} {
-        --notice-color: #{nth($tone, 1)};
-        --notice-background: #{nth($tone, 2)};
+        --notice-color: var(--tone-#{$name}-text);
+        --notice-background: var(--tone-#{$name});
         --notice-border: #{tint-color(map-get($tone-colors, $name), 60%)};
         --notice-strong: #{map-get($tone-colors, $name)};
     }
@@ -103,7 +103,7 @@
 // whole text in a `pre` on a click
 .notice-detail {
     margin-top: .3rem;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     overflow-wrap: anywhere;
     summary {
         cursor: pointer;
@@ -112,7 +112,7 @@
         margin: .5rem 0 0;
         padding: .6rem .8rem;
         border-radius: var(--bs-border-radius);
-        background: $white;
+        background: var(--bs-white);
         font-size: var(--font-size-2xs);
         white-space: pre-wrap;
     }
@@ -141,7 +141,7 @@
 }
 .notice-title {
     margin: 0;
-    color: $gray-900;
+    color: var(--bs-gray-900);
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
     line-height: 1.5rem;
@@ -231,7 +231,7 @@
     padding: .65rem .85rem;
     border-radius: var(--bs-border-radius);
     background: #f6f8fb;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-base);
     line-height: 1.5;
 }

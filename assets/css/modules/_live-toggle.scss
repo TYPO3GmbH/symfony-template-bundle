@@ -18,7 +18,7 @@ $live-toggle-color: $component-active-bg;
     padding: .3rem .4rem .3rem .75rem;
     border: 1px solid $input-border-color;
     border-radius: var(--bs-border-radius-pill);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
@@ -106,7 +106,7 @@ $live-toggle-color: $component-active-bg;
     display: inline-flex;
     gap: .1875rem;
     align-items: center;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     // The line is as high as its type, so the dot centers on the text

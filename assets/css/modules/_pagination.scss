@@ -48,7 +48,7 @@
 }
 .pagination-count {
     margin: 0;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-base);
     strong {
         color: $body-color;

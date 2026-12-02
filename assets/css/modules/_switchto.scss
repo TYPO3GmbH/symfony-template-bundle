@@ -11,7 +11,7 @@
     }
 }
 .switchto-user {
-    background-color: $white;
+    background-color: var(--bs-white);
     padding: 1rem;
     border: 1px solid rgba(0, 0, 0, .15);
     width: 300px;
@@ -40,8 +40,8 @@
     flex-grow: 0;
     padding: .5rem;
     border-radius: 50%;
-    background-color: $primary;
-    color: $white;
+    background-color: var(--bs-primary);
+    color: var(--bs-white);
     align-self: center;
     height: 2.5rem;
     width: 2.5rem;

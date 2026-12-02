@@ -13,9 +13,9 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius);
-    background: $white;
+    background: var(--bs-white);
     list-style: none;
     > li + li {
         border-top: 1px solid $gray-50;
@@ -44,7 +44,7 @@ a.row-list-item {
     text-decoration: none;
     &:hover,
     &:focus-visible {
-        background: $lighter;
+        background: var(--bs-lighter);
     }
     // The list clips its round corners, the ring goes inside the row
     &:focus-visible {
@@ -78,19 +78,19 @@ a.row-list-item {
     flex-wrap: wrap;
     gap: .25rem .75rem;
     align-items: center;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
 }
 // The number of a row before its title, followed by a space: muted, in
 // figures of one width
 .row-list-id {
     margin-right: .25rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-variant-numeric: tabular-nums;
 }
 .row-list-aside {
     flex: none;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     text-align: right;
 }
 .row-list-panel {
@@ -150,7 +150,7 @@ a.row-list-item {
     gap: var(--row-line-gap, .375rem);
     align-items: flex-end;
     min-width: 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     text-align: right;
     > * {
         display: flex;
@@ -167,7 +167,7 @@ a.row-list-item {
 .row-list-teaser {
     display: -webkit-box;
     overflow: hidden;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     line-height: var(--row-line, 1.5rem);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -198,11 +198,11 @@ a.row-list-item {
 // In place of a list without rows
 .row-list-empty {
     margin: 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-base);
 }
 .row-list-note {
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
 }
@@ -283,7 +283,7 @@ a.row-list-item.is-current:focus-visible {
 // with a `.row-list-tool` keeps two links that light up on their own.
 //
 .row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible):not(:has(> .row-list-tool)) {
-    background: $lighter;
+    background: var(--bs-lighter);
     &.is-current {
         background: tint-color($component-active-bg, 85%);
     }
@@ -383,7 +383,7 @@ a.row-list-item.is-current:focus-visible {
 .row-list-nested {
     min-width: 0;
     > .row-list-item + .row-list-item {
-        border-top: 1px dashed $gray-100;
+        border-top: 1px dashed var(--bs-gray-100);
     }
 }
 
@@ -440,7 +440,7 @@ a.row-list-path:hover {
     align-items: center;
     margin-left: auto;
     padding-left: 1rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-family: var(--bs-font-sans-serif);
     > * {
         display: inline-flex;
@@ -450,11 +450,11 @@ a.row-list-path:hover {
     // A fact to see to, such as unresolved comments or a conflict, in the
     // text color of its tone
     > .is-warning {
-        color: nth(map-get($tones, "warning"), 1);
+        color: var(--tone-warning-text);
         font-weight: var(--font-weight-semibold);
     }
     > .is-danger {
-        color: nth(map-get($tones, "danger"), 1);
+        color: var(--tone-danger-text);
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -482,10 +482,10 @@ a.row-list-path:hover {
     align-items: center;
     padding: .5rem .75rem;
     border-left: 1px solid $gray-50;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     &:hover,
     &:focus-visible {
-        background: $lighter;
+        background: var(--bs-lighter);
         color: $body-color;
     }
     &:focus-visible {

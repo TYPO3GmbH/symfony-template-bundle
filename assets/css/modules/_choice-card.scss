@@ -42,11 +42,11 @@
     padding: .875rem 1rem;
     border: 1px solid $input-border-color;
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     cursor: pointer;
     transition: border-color .15s, background-color .15s;
     &:hover {
-        border-color: $gray-600;
+        border-color: var(--bs-gray-600);
     }
     // The radio stays for the keyboard and the form, out of sight
     input {
@@ -64,8 +64,8 @@
     // A choice that cannot be made now
     &.is-disabled {
         border-style: dashed;
-        background: $lighter;
-        color: $gray-600;
+        background: var(--bs-lighter);
+        color: var(--bs-gray-600);
         cursor: not-allowed;
         &:hover {
             border-color: $input-border-color;
@@ -88,7 +88,7 @@ a.choice-card {
     height: 2.5rem;
     border-radius: var(--bs-border-radius);
     background: #f3f4f6;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-md);
 }
 .choice-card-text {
@@ -98,7 +98,7 @@ a.choice-card {
     min-width: 0;
     line-height: 1.35;
     small {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         font-size: var(--font-size-sm);
     }
 }

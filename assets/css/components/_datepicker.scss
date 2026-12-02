@@ -40,9 +40,9 @@
             &.prevMonthDay,
             &.nextMonthDay {
                 font-weight: var(--font-weight-semibold);
-                color: $white;
-                background: nth(map-get($tones, "info"), 1);
-                border-color: nth(map-get($tones, "info"), 1);
+                color: var(--bs-white);
+                background: var(--tone-info-text);
+                border-color: var(--tone-info-text);
             }
         }
         &:focus-visible {

@@ -51,7 +51,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1rem;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-xs);
     strong {
         margin-left: .15rem;
@@ -79,7 +79,7 @@
     gap: 0;
     margin: .75rem 0 0;
     padding: 0;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     list-style: none;
     .legend-item {
@@ -95,9 +95,9 @@
         margin-left: auto;
     }
     .legend-item.is-empty {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         strong {
-            color: $gray-600;
+            color: var(--bs-gray-600);
         }
         .legend-swatch {
             opacity: .5;
@@ -148,7 +148,7 @@ $meter-bar-colors: (
         flex: none;
         box-sizing: border-box;
         height: 100%;
-        border-right: 2px solid $white;
+        border-right: 2px solid var(--bs-white);
         background: var(--share-color);
         &:first-child {
             border-radius: var(--bs-border-radius-pill) 0 0 var(--bs-border-radius-pill);
@@ -162,7 +162,7 @@ $meter-bar-colors: (
         left: 50%;
         width: 2px;
         border-radius: 1px;
-        background: $gray-900;
+        background: var(--bs-gray-900);
         content: "";
     }
 }
@@ -190,7 +190,7 @@ $meter-bar-colors: (
     list-style: none;
 }
 .history-bar {
-    --history-color: #{nth(map-get($tones, "neutral"), 1)};
+    --history-color: var(--tone-neutral-text);
     flex: 0 1 .5rem;
     min-width: 1px;
     height: 100%;
@@ -206,6 +206,6 @@ $meter-bar-colors: (
 }
 @each $name, $tone in $tones {
     .history-bar-#{$name} {
-        --history-color: #{nth($tone, 1)};
+        --history-color: var(--tone-#{$name}-text);
     }
 }

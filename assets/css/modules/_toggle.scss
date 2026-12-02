@@ -21,7 +21,7 @@
     border: 0;
     border-radius: var(--bs-border-radius-pill);
     background: transparent;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
     line-height: 1.4;
@@ -65,10 +65,10 @@
 .toggle-group-page {
     flex-wrap: wrap;
     border-radius: 1.25rem;
-    background: $gray-100;
+    background: var(--bs-gray-100);
     .toggle-item {
         padding: .3rem .8rem;
-        color: $gray-600;
+        color: var(--bs-gray-600);
         &:hover,
         &.is-active,
         &[aria-current] {

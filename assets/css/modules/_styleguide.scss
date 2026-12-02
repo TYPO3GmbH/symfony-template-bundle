@@ -10,7 +10,7 @@
 }
 .styleguide-nav-count {
     margin-left: auto;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-normal);
 }
@@ -21,7 +21,7 @@
 .styleguide-nav-heading {
     margin: 0 0 .5rem;
     padding: 0 .75rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
     letter-spacing: .04em;
@@ -39,7 +39,7 @@
     justify-content: space-between;
     padding: .3rem .75rem;
     border-radius: var(--bs-border-radius);
-    color: $gray-800;
+    color: var(--bs-gray-800);
     line-height: 1.4;
     text-decoration: none;
     transition: background-color .15s, color .15s;
@@ -50,7 +50,7 @@
         text-decoration: none;
     }
     &.is-active {
-        background: $gray-900;
+        background: var(--bs-gray-900);
         color: #ffffff;
         font-weight: var(--font-weight-semibold);
         .styleguide-nav-new {
@@ -63,8 +63,8 @@
     flex: none;
     padding: 0 .4rem;
     border-radius: var(--bs-border-radius-pill);
-    background: nth(map-get($tones, "success"), 2);
-    color: nth(map-get($tones, "success"), 1);
+    background: var(--tone-success);
+    color: var(--tone-success-text);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-bold);
     line-height: 1.5;
@@ -99,7 +99,7 @@
     > p:not([class]),
     > .frame p:not([class]) {
         max-width: 48rem;
-        color: $gray-700;
+        color: var(--bs-gray-700);
     }
 }
 
@@ -123,7 +123,7 @@
 .styleguide-summary {
     max-width: 48rem;
     margin: 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-base);
     line-height: 1.5;
 }
@@ -155,7 +155,7 @@
 }
 .styleguide-demo-description {
     margin: 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-base);
     line-height: 1.5;
     code {
@@ -163,9 +163,9 @@
     }
 }
 .styleguide-demo-frame {
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     // The frame doesn't clip, so an open dropdown or popover of a demo can
     // reach out of it; its parts take the rounded corners themselves.
@@ -186,13 +186,13 @@
     }
     // On the gray of a page, as most components stand there
     &.is-plain {
-        background: $lighter;
+        background: var(--bs-lighter);
     }
 }
 .styleguide-demo-code {
     overflow: hidden;
-    border-top: 1px solid $gray-100;
-    background: $lighter;
+    border-top: 1px solid var(--bs-gray-100);
+    background: var(--bs-lighter);
 }
 .styleguide-demo-code-toggle {
     display: flex;
@@ -202,7 +202,7 @@
     padding: .5rem 1rem;
     border: 0;
     background: none;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     text-align: left;
@@ -216,13 +216,13 @@
 }
 .styleguide-demo-name {
     margin-left: auto;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-family: var(--bs-font-monospace);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-normal);
 }
 .styleguide-demo-code-body {
-    border-top: 1px solid $gray-100;
+    border-top: 1px solid var(--bs-gray-100);
     .tab-pane {
         position: relative;
     }
@@ -243,7 +243,7 @@
     display: flex;
     gap: .25rem;
     padding: .375rem .5rem 0;
-    border-bottom: 1px solid $gray-100;
+    border-bottom: 1px solid var(--bs-gray-100);
 }
 .styleguide-demo-tab {
     margin-bottom: -1px;
@@ -251,7 +251,7 @@
     border: 1px solid transparent;
     border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
     background: none;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     &:hover,
@@ -259,7 +259,7 @@
         color: $body-color;
     }
     &.active {
-        border-color: $gray-100;
+        border-color: var(--bs-gray-100);
         border-bottom-color: #272822;
         background: #272822;
         color: #ffffff;
@@ -324,7 +324,7 @@
     line-height: 1.3;
 }
 .styleguide-asset-file {
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: $font-size-sm * .9;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -342,12 +342,12 @@
     border-radius: 50%;
     font-size: var(--font-size-sm);
     &.is-yes {
-        background: nth(map-get($tones, "success"), 2);
-        color: nth(map-get($tones, "success"), 1);
+        background: var(--tone-success);
+        color: var(--tone-success-text);
     }
     &.is-no {
         background: $gray-50;
-        color: $gray-600;
+        color: var(--bs-gray-600);
     }
 }
 
@@ -355,8 +355,8 @@
 // Example bar
 //
 .styleguide-example-bar {
-    border-top: 1px solid $gray-100;
-    background: $lighter;
+    border-top: 1px solid var(--bs-gray-100);
+    background: var(--bs-lighter);
     font-size: var(--font-size-sm);
     .frame-container {
         display: flex;
@@ -370,7 +370,7 @@
         display: inline-flex;
         gap: .3rem;
         align-items: center;
-        color: $gray-800;
+        color: var(--bs-gray-800);
         font-weight: var(--font-weight-semibold);
         text-decoration: none;
         &:hover,
@@ -382,7 +382,7 @@
 }
 .styleguide-example-bar-text {
     margin-right: auto;
-    color: $gray-700;
+    color: var(--bs-gray-700);
 }
 // Previous and next example, with the position among all of them
 .styleguide-example-pager {
@@ -390,7 +390,7 @@
     gap: .75rem;
     align-items: center;
     padding-left: 1rem;
-    border-left: 1px solid $gray-100;
+    border-left: 1px solid var(--bs-gray-100);
     a {
         max-width: 12rem;
     }
@@ -404,13 +404,13 @@
     }
 }
 .styleguide-example-pager-position {
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
 .styleguide-example-pager-end {
     display: inline-flex;
-    color: $gray-200;
+    color: var(--bs-gray-200);
 }
 // A button that opens a Bootstrap collapse, with a chevron that turns
 // when it is open. "Show"/"Hide" labels swap with the state.
@@ -421,7 +421,7 @@
     padding: .25rem 0;
     border: 0;
     background: none;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     text-align: left;
@@ -449,7 +449,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-sm);
     list-style: none;
 }
@@ -461,7 +461,7 @@
     font-weight: var(--font-weight-bold);
 }
 .styleguide-usage-item + .styleguide-usage-item {
-    border-top: 1px solid $gray-100;
+    border-top: 1px solid var(--bs-gray-100);
 }
 .styleguide-usage-toggle {
     display: flex;
@@ -476,14 +476,14 @@
     transition: background-color .15s;
     &:hover,
     &:focus-visible {
-        background: $lighter;
+        background: var(--bs-lighter);
     }
     &:focus-visible {
         @include focus-ring(-2px);
     }
     .icon {
         flex: none;
-        color: $gray-600;
+        color: var(--bs-gray-600);
     }
 }
 // The name takes the room, the counts and the chevron stand at the end
@@ -495,8 +495,8 @@
 .styleguide-usage-files {
     margin: 0;
     padding: .625rem 1rem;
-    border-top: 1px solid $gray-100;
-    background: $lighter;
+    border-top: 1px solid var(--bs-gray-100);
+    background: var(--bs-lighter);
     font-size: var(--font-size-sm);
     list-style: none;
     li + li {
@@ -507,5 +507,5 @@
     }
 }
 .styleguide-usage-matches {
-    color: $gray-600;
+    color: var(--bs-gray-600);
 }

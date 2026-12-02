@@ -14,7 +14,7 @@
     line-height: 1.15;
 }
 .timer-label {
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
 }
 .timer-time {
@@ -24,10 +24,10 @@
     font-variant-numeric: tabular-nums;
 }
 .timer.is-ending .timer-time {
-    color: nth(map-get($tones, "danger"), 1);
+    color: var(--tone-danger-text);
 }
 .timer.is-expired .timer-time {
-    color: $gray-600;
+    color: var(--bs-gray-600);
 }
 // Keeps the place of the timer while it floats
 .timer-anchor {
@@ -43,14 +43,14 @@
     align-items: baseline;
     padding: .5rem 1rem;
     border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
-    background: $primary;
+    background: var(--bs-primary);
     box-shadow: var(--bs-box-shadow);
     transform: translateX(-50%);
     .timer-label,
     .timer-time {
-        color: $white;
+        color: var(--bs-white);
     }
     &.is-ending {
-        background: nth(map-get($tones, "danger"), 1);
+        background: var(--tone-danger-text);
     }
 }

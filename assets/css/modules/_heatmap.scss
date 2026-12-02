@@ -29,7 +29,7 @@ $heatmap-levels: (
     table-layout: fixed;
     font-size: var(--font-size-sm);
     th {
-        color: $gray-700;
+        color: var(--bs-gray-700);
         font-weight: var(--font-weight-semibold);
         text-align: left;
     }

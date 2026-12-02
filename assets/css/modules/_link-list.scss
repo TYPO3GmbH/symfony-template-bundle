@@ -28,17 +28,17 @@
     }
 }
 .link-list-id {
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-variant-numeric: tabular-nums;
     font-weight: var(--font-weight-normal);
 }
 .link-list-meta {
     display: block;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
 }
 .link-list-more {
     margin: .75rem 0 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
 }

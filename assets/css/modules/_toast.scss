@@ -23,17 +23,17 @@
 // White like the other surfaces, a neutral border and a small shadow; the
 // tone only colours the dot before the text, as on the status pills
 .toast-note {
-    --toast-color: #{nth(map-get($tones, "neutral"), 1)};
-    --toast-background: #{nth(map-get($tones, "neutral"), 2)};
+    --toast-color: var(--tone-neutral-text);
+    --toast-background: var(--tone-neutral);
     display: flex;
     gap: .625rem;
     align-items: flex-start;
     padding: .625rem .625rem .625rem .875rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--bs-box-shadow);
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     line-height: 1.45;
     animation: toast-note-in .2s ease-out;
@@ -60,12 +60,12 @@
     --toast-background: #{tint-color($component-active-bg, 90%)};
 }
 .toast-note-success {
-    --toast-color: #{nth(map-get($tones, "success"), 1)};
-    --toast-background: #{nth(map-get($tones, "success"), 2)};
+    --toast-color: var(--tone-success-text);
+    --toast-background: var(--tone-success);
 }
 .toast-note-danger {
-    --toast-color: #{nth(map-get($tones, "danger"), 1)};
-    --toast-background: #{nth(map-get($tones, "danger"), 2)};
+    --toast-color: var(--tone-danger-text);
+    --toast-background: var(--tone-danger);
 }
 .toast-note-close {
     flex-shrink: 0;
@@ -74,7 +74,7 @@
     border: 0;
     border-radius: var(--bs-border-radius);
     background: none;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     // The cross of the icons, whatever sign the button holds
     font-size: 0;
     line-height: 1;

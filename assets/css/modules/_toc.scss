@@ -29,9 +29,9 @@
 }
 .toc {
     padding: .75rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: $card-border-radius;
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     @include media-breakpoint-up(lg) {
         position: sticky;
@@ -44,7 +44,7 @@
 .toc-title {
     margin: 0;
     padding: .25rem .6rem .5rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-bold);
     letter-spacing: .04em;
@@ -65,17 +65,17 @@
     align-items: center;
     padding: .45rem .6rem;
     border-radius: var(--bs-border-radius);
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-base);
     line-height: 1.4;
     text-decoration: none;
     transition: background-color .15s, color .15s;
     .icon {
         flex: none;
-        color: $gray-600;
+        color: var(--bs-gray-600);
     }
     &:hover {
-        background: $lighter;
+        background: var(--bs-lighter);
         color: $body-color;
     }
     &:focus-visible {

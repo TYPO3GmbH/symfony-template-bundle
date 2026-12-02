@@ -39,7 +39,7 @@
 }
 .list-sort-label {
     margin: 0;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     white-space: nowrap;

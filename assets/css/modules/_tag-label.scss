@@ -6,9 +6,9 @@
 .tag-label {
     display: inline-block;
     padding: 0 .45rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-sm);
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
@@ -37,11 +37,11 @@
     &.is-backport {
         border-color: #d9dce1;
         background: $gray-50;
-        color: $gray-800;
+        color: var(--bs-gray-800);
     }
 }
 a.tag-label:hover,
 a.tag-label:focus-visible {
-    border-color: $gray-200;
-    color: $gray-900;
+    border-color: var(--bs-gray-200);
+    color: var(--bs-gray-900);
 }

@@ -18,7 +18,7 @@ button.show-more {
     border: 0;
     border-radius: var(--bs-border-radius-sm);
     background: none;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-family: inherit;
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
@@ -67,7 +67,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
         border-radius: 0;
         &:hover,
         &:focus-visible {
-            background: $lighter;
+            background: var(--bs-lighter);
         }
         &:focus-visible {
             outline: 0;

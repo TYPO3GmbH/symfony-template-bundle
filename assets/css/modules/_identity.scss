@@ -23,7 +23,7 @@
     font-weight: var(--font-weight-semibold);
 }
 .identity-key {
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-normal);
 }
@@ -40,13 +40,13 @@ a.identity-name {
 // top, beside the name.
 .identity-note {
     margin-top: .2rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-normal);
     a {
         color: $body-color;
         text-decoration: underline;
-        text-decoration-color: $gray-300;
+        text-decoration-color: var(--bs-gray-300);
         text-underline-offset: 2px;
         &:hover,
         &:focus-visible {
@@ -71,7 +71,7 @@ a.identity-name {
     align-items: center;
     min-width: 2.25rem;
     margin-left: .3rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     text-align: left;
     .icon {
@@ -85,7 +85,7 @@ a.identity-name {
         color: #b42318;
     }
     &.is-new {
-        color: $primary;
+        color: var(--bs-primary);
         font-weight: var(--font-weight-semibold);
     }
 }

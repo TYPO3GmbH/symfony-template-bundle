@@ -11,7 +11,7 @@
 //
 .calendar-heatmap-summary {
     margin: 0 0 .75rem;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
 }
 .calendar-heatmap-scroll {
@@ -29,14 +29,14 @@
 }
 .calendar-heatmap-month {
     grid-row: 1;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-weight: var(--font-weight-semibold);
     white-space: nowrap;
 }
 .calendar-heatmap-weekday {
     grid-column: 1;
     align-self: center;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-weight: var(--font-weight-semibold);
 }
 .calendar-heatmap-day {

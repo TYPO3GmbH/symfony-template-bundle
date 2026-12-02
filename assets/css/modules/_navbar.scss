@@ -177,8 +177,8 @@
         z-index: $zindex-dropdown;
         width: 100%;
         padding: calc(#{$spacer-responsive} * 2);
-        background: $white;
-        border-top: 1px solid $gray-400;
+        background: var(--bs-white);
+        border-top: 1px solid var(--bs-gray-400);
         box-shadow:
             43px 82px 37px rgba(0, 0, 0, .01),
             24px 46px 31px rgba(0, 0, 0, .05),
@@ -205,7 +205,7 @@
     }
     .nav-item > .nav-link {
         .nav-item-label {
-            color: $black;
+            color: var(--bs-black);
             font-size: 16px;
             line-height: 1.2;
         }

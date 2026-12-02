@@ -17,15 +17,15 @@
     border: 1px solid $input-border-color;
     border-radius: var(--bs-border-radius-pill);
     background: #ffffff;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-base);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
     transition: border-color .15s, background-color .15s, color .15s;
     &:hover {
-        border-color: $gray-600;
+        border-color: var(--bs-gray-600);
         background: $gray-50;
-        color: $gray-900;
+        color: var(--bs-gray-900);
     }
 }
 // A checked chip: the blue of the states
@@ -41,8 +41,8 @@
 // A checked chip that leaves a value out: red and struck through
 @mixin chip-excluded() {
     border-color: map-get($tone-colors, "danger");
-    background: nth(map-get($tones, "danger"), 2);
-    color: nth(map-get($tones, "danger"), 1);
+    background: var(--tone-danger);
+    color: var(--tone-danger-text);
     text-decoration: line-through;
     &:hover {
         border-color: map-get($tone-colors, "danger");
@@ -55,15 +55,15 @@
     @include chip();
     &.is-closed {
         border-style: dashed;
-        color: $gray-700;
+        color: var(--bs-gray-700);
     }
     &.is-active {
-        border-color: $gray-900;
-        background: $gray-900;
+        border-color: var(--bs-gray-900);
+        background: var(--bs-gray-900);
         color: #ffffff;
         &:hover {
-            border-color: $gray-800;
-            background: $gray-800;
+            border-color: var(--bs-gray-800);
+            background: var(--bs-gray-800);
         }
     }
 }
@@ -115,7 +115,7 @@ label.chip {
     padding: .125rem .5rem;
     border-color: transparent;
     background: $gray-50;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     cursor: default;
     &.is-time {
@@ -213,7 +213,7 @@ label.chip {
 }
 .chip-filter-summary {
     margin: .5rem 0 0;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     &:empty {
         display: none;

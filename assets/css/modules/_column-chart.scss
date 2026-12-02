@@ -12,7 +12,7 @@
     gap: .35rem 1rem;
     margin: 0 0 .75rem;
     padding: 0;
-    color: $gray-800;
+    color: var(--bs-gray-800);
     font-size: var(--font-size-sm);
     list-style: none;
     li {
@@ -47,7 +47,7 @@
         background: #f3f4f6;
     }
     &.is-off {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         .chart-legend-swatch {
             background: transparent;
         }
@@ -68,7 +68,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
 }
@@ -80,7 +80,7 @@
     height: 12rem;
     padding-bottom: 1.5rem;
     border-top: 1px dashed #e1e0d9;
-    border-bottom: 1px solid $gray-200;
+    border-bottom: 1px solid var(--bs-gray-200);
 }
 .column-chart-bar {
     position: relative;
@@ -118,7 +118,7 @@
     top: 100%;
     left: 0;
     padding-top: .35rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     white-space: nowrap;
 }
@@ -129,7 +129,7 @@
     bottom: calc(1.5rem + (100% - 1.5rem) * var(--median));
     left: 0;
     z-index: 1;
-    border-top: 1px dashed $gray-800;
+    border-top: 1px dashed var(--bs-gray-800);
     pointer-events: none;
 }
 // The key of the median line, above the columns opposite the scale
@@ -140,12 +140,12 @@
     display: inline-flex;
     gap: .35rem;
     align-items: center;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     &:before {
         width: 1rem;
-        border-top: 1px dashed $gray-800;
+        border-top: 1px dashed var(--bs-gray-800);
         content: "";
     }
 }
@@ -159,9 +159,9 @@
 .chart-card {
     height: 100%;
     padding: 1.25rem 1.5rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
     @include media-breakpoint-down(sm) {
         padding: 1rem;
@@ -176,7 +176,7 @@
 }
 .chart-card-note {
     margin: .15rem 0 0;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-xs);
 }
 // The title with something on its right, for example a badge, a toggle or
@@ -233,7 +233,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
     grid-template-columns: repeat(12, minmax(0, 1fr));
     margin: 0;
     padding: 0;
-    border-top: 1px dashed $gray-100;
+    border-top: 1px dashed var(--bs-gray-100);
     list-style: none;
 }
 .column-pairs-period {
@@ -250,7 +250,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
     align-items: flex-end;
     justify-content: center;
     height: 9rem;
-    border-bottom: 1px solid $gray-200;
+    border-bottom: 1px solid var(--bs-gray-200);
 }
 .column-pairs-bar {
     width: min(.75rem, 35%);
@@ -262,7 +262,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
 }
 .column-pairs-label {
     padding-top: .25rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-3xs);
     text-align: center;
 }
@@ -295,7 +295,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
     display: inline-flex;
     gap: .5rem;
     align-items: center;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-xs);
 }
 // The title with the swatch of its series in front
@@ -312,7 +312,7 @@ $column-pairs-previous: map-get($chart-sequential, 3);
         display: flex;
         gap: .35rem;
         align-items: center;
-        color: $gray-600;
+        color: var(--bs-gray-600);
         font-size: var(--font-size-xs);
         font-weight: var(--font-weight-semibold);
     }

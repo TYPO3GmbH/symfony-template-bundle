@@ -18,7 +18,7 @@
 }
 .code-name-code {
     display: block;
-    color: $gray-700;
+    color: var(--bs-gray-700);
     font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-normal);
 }

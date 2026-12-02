@@ -17,7 +17,7 @@
     overflow: hidden;
     border-radius: var(--bs-border-radius-lg);
     background: var(--promo-card-background);
-    color: $white;
+    color: var(--bs-white);
     @container promo-card (min-width: 34rem) {
         grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
         align-items: stretch;
@@ -30,7 +30,7 @@
     --promo-card-background: #{$primary};
 }
 .promo-card-info {
-    --promo-card-background: #{nth(map-get($tones, "info"), 1)};
+    --promo-card-background: var(--tone-info-text);
 }
 .promo-card-content {
     display: flex;

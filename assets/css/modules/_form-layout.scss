@@ -54,9 +54,9 @@
 // A part of a form as a card
 .form-section {
     padding: 1.25rem 1.5rem;
-    border: 1px solid $gray-100;
+    border: 1px solid var(--bs-gray-100);
     border-radius: var(--bs-border-radius-lg);
-    background: $white;
+    background: var(--bs-white);
     box-shadow: var(--box-shadow-card);
 }
 .form-section-title {
@@ -67,7 +67,7 @@
 // A line about the part, close below its title
 .form-hint {
     margin: -.5rem 0 1rem;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-sm);
 }
 
@@ -79,7 +79,7 @@
     margin: 1.25rem 0 .75rem;
     padding-top: 1rem;
     border-top: 1px solid $gray-50;
-    color: $gray-600;
+    color: var(--bs-gray-600);
     font-size: var(--font-size-2xs);
     font-weight: var(--font-weight-bold);
     letter-spacing: .04em;

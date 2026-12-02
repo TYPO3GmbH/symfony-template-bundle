@@ -75,11 +75,11 @@
 
     .#{$choices-selector}__item--selectable.is-highlighted {
         color: $input-color;
-        background-color: $gray-100;
+        background-color: var(--bs-gray-100);
     }
 
     .#{$choices-selector}__item--selectable.is-highlighted::after {
-        color: $gray-600;
+        color: var(--bs-gray-600);
         opacity: 1;
     }
 }

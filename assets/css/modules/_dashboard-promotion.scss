@@ -19,8 +19,8 @@
     gap: 0;
     min-height: 100%;
     overflow: hidden;
-    color: $white;
-    background: $secondary;
+    color: var(--bs-white);
+    background: var(--bs-secondary);
 }
 .dashboard-promotion-analytics {
     background: map-get(map-get($background-colors-strong, 'blue'), 'shade');
