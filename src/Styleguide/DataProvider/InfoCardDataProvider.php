@@ -21,6 +21,23 @@ final class InfoCardDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'offer' => [
+                'neighbours' => [
+                    ['icon' => 'actions-book', 'title' => 'Certified releases', 'text' => 'Every release is tested and certified before it reaches you.'],
+                    ['icon' => 'actions-key', 'title' => 'Access for your team', 'text' => 'One subscription covers the people who build and run the site.'],
+                    ['icon' => 'actions-globe', 'title' => 'For every instance', 'text' => 'Production, staging and one development instance are included.'],
+                    ['icon' => 'actions-window', 'title' => 'Updates on your schedule', 'text' => 'Take the time you need to plan and test the next upgrade.'],
+                ],
+                'title' => 'Suite Offering',
+                'intro' => 'The TYPO3 Suite includes:',
+                'items' => ['Extended long term support', 'Certified extensions', 'Priority support', 'One development instance'],
+                'priceLabel' => 'List price',
+                'price' => '€12,000',
+                'priceNote' => 'per year and instance, excluding VAT. Includes one development instance.',
+                'message' => 'Only TYPO3 partners can buy the Suite online.',
+                'action' => 'Buy TYPO3 Suite',
+                'secondary' => 'Contact our team',
+            ],
             'steps' => [
                 ['icon' => 'actions-book', 'title' => 'Read the guides', 'text' => 'Learn how the project works before you start.', 'link' => 'To the guides'],
                 ['number' => 2, 'title' => 'Pick an issue', 'text' => 'Start with an issue marked as a good first issue.', 'link' => 'Find an issue'],
