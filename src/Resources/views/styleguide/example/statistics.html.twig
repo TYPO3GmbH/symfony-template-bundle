@@ -20,7 +20,7 @@
 
 {# Chart or table: the chart is shown #}
 {% macro view(label) %}
-    <span class="toggle-group" role="group" aria-label="View of {{ label }}">
+    <span class="toggle-group toggle-group-sm" role="group" aria-label="View of {{ label }}">
         <button type="button" class="toggle-item" aria-pressed="true">Chart</button>
         <button type="button" class="toggle-item" aria-pressed="false">Table</button>
     </span>
@@ -28,7 +28,7 @@
 
 {# The choices of a chart, one of them active #}
 {% macro choices(label, choices, active) %}
-    <span class="toggle-group" role="group" aria-label="{{ label }}">
+    <span class="toggle-group toggle-group-sm" role="group" aria-label="{{ label }}">
         {% for choice in choices %}
             <button type="button" class="toggle-item" aria-pressed="{{ choice == active ? 'true' : 'false' }}">{{ choice }}</button>
         {% endfor %}
@@ -296,7 +296,7 @@
                             <h3 class="chart-card-title">When people are active</h3>
                             <p class="chart-card-note">Events per weekday and hour, in Europe/Berlin</p>
                         </div>
-                        <nav class="toggle-group" aria-label="Time of the hours">
+                        <nav class="toggle-group toggle-group-sm" aria-label="Time of the hours">
                             <a class="toggle-item" href="#" title="The last 30 days">30 d</a>
                             <a class="toggle-item" href="#" title="The last 6 months">6 m</a>
                             <a class="toggle-item is-active" href="#" title="The last year" aria-current="true">1 y</a>
