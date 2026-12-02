@@ -5,7 +5,7 @@
 {% block content %}
     {{ styleguide_demo('toc/layout', {
         title: 'Page with contents',
-        description: '<code>.toc-layout</code> holds a <code>nav.toc</code> and the sections in <code>.toc-layout-main</code>. From lg on the contents are a column of 15rem that sticks 1.5rem below the top; below lg they stack, the contents first. <code>.toc-title</code> is the small label, <code>.toc-list</code> the list of <code>a.toc-link</code>, each with an optional icon. <code>aria-current="true"</code> marks the link of the section in view, set by a script of the application. Sections with an id keep 1.5rem above them when a link scrolls to them.',
+        description: '<code>.toc-layout</code> holds a <code>nav.toc</code> and the sections in <code>.toc-layout-main</code>. From lg on the contents are a column of 15rem that sticks 1.5rem below the top; below lg they stack, the contents first. <code>.toc-title</code> is the small label, <code>.toc-list</code> the list of <code>a.toc-link</code>, each with an optional icon. <code>aria-current="true"</code> marks the link of the section in view: with <code>data-toc-spy</code> on the <code>nav.toc</code> the script of the bundle sets it while the page scrolls and when a link is clicked, and sends the event <code>toc:change</code>. Without the attribute the application sets it, or the list is a plain jump list. Sections with an id keep 1.5rem above them when a link scrolls to them.',
     }) }}
     {{ styleguide_demo('toc/cards', {
         title: 'Cards as sections',

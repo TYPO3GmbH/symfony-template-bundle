@@ -6,8 +6,9 @@
 // contents first; from lg on the contents are a column of 15rem that stays
 // in view while the page scrolls. The `.toc` is a card with a small
 // `.toc-title` and a `.toc-list` of `a.toc-link`, each with an optional
-// icon before its label. A script may mark the link of the section in view
-// with `aria-current="true"`. The sections with an id keep room above
+// icon before its label. With `data-toc-spy` on the `.toc` the script of
+// the bundle marks the link of the section in view with
+// `aria-current="true"` (see assets/js/libs/toc.js). The sections with an id keep room above
 // their title when a link scrolls to them.
 //
 .toc-layout {

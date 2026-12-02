@@ -20,6 +20,7 @@ import './libs/codecopy';
 import './libs/searchdialog';
 import './libs/timer';
 import './libs/kanban';
+import './libs/toc';
 import './form/collection';
 import './form/choices';
 import './form/local_datalist';
