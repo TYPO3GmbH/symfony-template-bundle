@@ -91,13 +91,19 @@ a.info-card {
 // marks the card that matters among its neighbours with a stronger frame
 // and shadow.
 //
-// A frame of two pixels in a gray that shows on white and on a gray
-// ground (3:1), and the shadow of something that lies above its
-// neighbours. The padding gives the pixel back, so the content stays in
-// line with the cards beside it.
+// A frame of two pixels that runs from the brand color into a light tint
+// of it, as `.card-gradient-primary` does for a card that promotes a
+// product, and the shadow of something that lies above its neighbours.
+// `--info-card-featured-color` sets another color to start from. The
+// padding gives the pixel back, so the content stays in line with the
+// cards beside it.
 .info-card.is-featured {
+    --info-card-featured-color: var(--#{$prefix}primary);
     padding: calc(var(--space-5) - 1px) calc(var(--space-6) - 1px);
-    border: 2px solid var(--line-strong);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--panel-bg), var(--panel-bg)) padding-box,
+        linear-gradient(135deg, var(--info-card-featured-color), color-mix(in srgb, var(--info-card-featured-color) 25%, var(--panel-bg))) border-box;
     box-shadow: var(--elev-3);
 }
 // A list in a card keeps the distance of the card, not one of its own
