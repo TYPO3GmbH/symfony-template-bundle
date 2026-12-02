@@ -14,15 +14,28 @@
         margin-top: var(--space-0);
     }
 }
+// No entry leaves the menu, which is 280px wide at most. A long text in an
+// element of its own, a `.nav-item-label`, is cut with an ellipsis (see
+// _navbar.scss); give the entry its full text as `title` then. A text that
+// stands in the entry without an element goes on in the next line, as
+// only an element can cut its text. The icon, the avatar or any image
+// before the text keeps its size.
 .dropdown-item {
     display: flex;
     align-items: center;
     gap: var(--space-2-5);
     line-height: var(--leading-tight);
+    white-space: normal;
+    overflow-wrap: anywhere;
     @include transition($btn-transition);
     .icon {
         flex: none;
         opacity: .75;
+    }
+    > .avatar,
+    > .avatar-initials,
+    > img {
+        flex: none;
     }
     // The ring of the bundle on the edge of the row; the panel's inset
     // leaves room for it.
@@ -59,6 +72,9 @@
 }
 // A group heading in a dropdown, a line above every group but the first.
 .dropdown-menu > .dropdown-header {
+    // A long heading is cut, it does not leave the menu
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding-top: var(--space-2);
     padding-bottom: var(--space-1);
     font-size: var(--text-sm);

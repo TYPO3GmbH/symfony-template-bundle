@@ -22,6 +22,11 @@ final class DropdownDataProvider implements DemoDataProviderInterface
     {
         return [
             'items' => ['Action', 'Another action', 'Something else here'],
+            'long' => [
+                'header' => 'Organizations you can purchase for in this account',
+                'name' => 'Max-Planck-Institut für Innovation und Wettbewerb & Max-Planck-Institut für Steuerrecht und Öffentliche Finanzen',
+                'short' => 'Example Agency',
+            ],
             'versions' => ['14.0', '13.4', '13.3', '13.2', '13.1', '13.0', '12.4', '12.3', '12.2', '12.1', '12.0', '11.5', '10.4', '9.5'],
             'groups' => [
                 ['label' => 'Sort by', 'items' => ['Last update', 'Created', 'Priority']],

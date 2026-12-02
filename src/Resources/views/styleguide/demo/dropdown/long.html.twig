@@ -1,0 +1,27 @@
+<div class="d-flex flex-wrap gap-4 align-items-start">
+    <div class="dropdown-menu show position-static">
+        <h6 class="dropdown-header">{{ long.header }}</h6>
+        <a class="dropdown-item active" href="#">
+            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+            <span class="nav-item-label">{{ long.short }}</span>
+        </a>
+        <a class="dropdown-item" href="#" title="{{ long.name }}">
+            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+            <span class="nav-item-label">{{ long.name }}</span>
+        </a>
+        <a class="dropdown-item" href="#" title="{{ long.name }}">
+            {{ icon('actions-building') }}
+            <span class="nav-item-label">{{ long.name }}</span>
+        </a>
+    </div>
+    <div class="dropdown-menu show position-static">
+        <h6 class="dropdown-header">{{ long.header }}</h6>
+        <a class="dropdown-item" href="#">
+            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+            {{ long.name }}
+        </a>
+        <a class="dropdown-item" href="#">
+            {{ icon('actions-building') }} {{ long.name }}
+        </a>
+    </div>
+</div>
