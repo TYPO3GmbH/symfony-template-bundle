@@ -152,6 +152,68 @@ $card-link-hover-color: $link-hover-color !default;
 }
 
 //
+// Ribbon
+//
+// `.card-ribbon` marks a card, for example an offer for a certain group:
+// it hangs over the upper edge of the card at its right. It is the first
+// child of the `.card-body` (or the `.card-header`) at the top of the
+// card. An image (`img.card-ribbon`) is `--card-ribbon-width` wide,
+// 6.5rem, and reaches into the card: it floats, so the eyebrow, the title
+// and whatever else stands beside it end before it, however high the
+// image and however narrow the card is. A text (`span.card-ribbon`) is a
+// small dark pill on the edge itself and covers nothing.
+//
+//   <article class="card">
+//       <div class="card-body">
+//           <img class="card-ribbon" src="..." alt="Exclusively for partners">
+//           <p class="card-eyebrow">...</p>
+//           <h3 class="card-title">...</h3>
+//       </div>
+//   </article>
+//
+.card {
+    --card-ribbon-width: 6.5rem;
+    // The ribbon leaves the card
+    &:has(.card-ribbon) {
+        overflow: visible;
+    }
+}
+.card-ribbon {
+    position: absolute;
+    top: 0;
+    right: var(--card-inset-x);
+    z-index: 1;
+    padding: var(--space-0) var(--space-2-5);
+    border-radius: var(--radius-full);
+    background: var(--bs-gray-900);
+    color: var(--bs-white);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-label);
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    white-space: nowrap;
+    // Half above the edge, half below
+    transform: translateY(-50%);
+}
+// The image starts 14px above the card: the margin takes back the padding
+// of the body it stands in
+.card-header > img.card-ribbon,
+.card-body > img.card-ribbon {
+    position: relative;
+    top: auto;
+    right: auto;
+    float: right;
+    width: var(--card-ribbon-width);
+    height: auto;
+    margin: calc((#{$spacer-responsive} + var(--space-3-5)) * -1) 0 var(--space-2) var(--space-2);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    transform: none;
+}
+
+//
 // Media
 //
 // `.card-media` puts an image beside the body of a card:

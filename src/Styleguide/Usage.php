@@ -82,7 +82,7 @@ final class Usage
         'toast' => ['bundle' => ['toast-stack', 'toast-note'], 'own' => ['copy-tooltip', 'runs-toasts', 'runs-toast']],
         'notice' => ['bundle' => ['notice', 'help-hint'], 'own' => ['help-callout', 'certification-status-note', 'report-issue-security', 'runs-notice', 'runs-paused', 'runs-error', 'runs-warnings', 'system-why', 'detail-notice', 'restricted-notice']],
         'steplist' => ['bundle' => ['step-list', 'progress-segments', 'step-progress'], 'own' => ['runs-steps', 'runs-segments', 'runs-progress']],
-        'card' => ['bundle' => ['card', 'card-body', 'card-deck', 'card-group-element', 'card-grid', 'card-media'], 'own' => ['certification-bundle-widget', 'suite-hero', 'certification-subscription-teaser']],
+        'card' => ['bundle' => ['card', 'card-body', 'card-deck', 'card-group-element', 'card-grid', 'card-media', 'card-ribbon'], 'own' => ['certification-bundle-widget', 'suite-hero', 'certification-subscription-teaser']],
         'detail' => ['bundle' => ['detail', 'detail-body', 'detail-section-title'], 'own' => ['profile-header', 'review-header']],
         'boardcard' => ['bundle' => ['board-card', 'board-cards'], 'own' => ['sprint-overview-card', 'sprint-overview-cards']],
         'infocard' => ['bundle' => ['info-card', 'info-cards'], 'own' => ['task-card', 'overview-merged-card', 'person-card', 'system-card', 'suite-card']],

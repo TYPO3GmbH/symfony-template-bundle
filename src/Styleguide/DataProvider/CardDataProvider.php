@@ -48,6 +48,10 @@ final class CardDataProvider implements DemoDataProviderInterface
                 ['color' => 'secondary', 'label' => 'Secondary', 'title' => 'Spotlight', 'text' => '<strong>TYPO3</strong> is trusted by leading organizations <a href="#">worldwide</a>.', 'action' => 'Explore references'],
                 ['color' => 'white', 'gradient' => true, 'label' => 'Gradient', 'title' => 'TYPO3 in Action', 'text' => 'Create <a href="#">seamless digital experiences</a> with <strong>TYPO3</strong> across industries.', 'action' => 'See use cases'],
             ],
+            'ribbon' => [
+                'image' => 'Certified Integrator',
+                'text' => 'Partners only',
+            ],
             'teaser' => [
                 'eyebrow' => 'Certification Bundle',
                 'title' => 'Get certified at your own pace',
