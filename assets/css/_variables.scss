@@ -235,6 +235,17 @@ $font-size-headings: (
     'h5': 'xl',
     'h6': 'md'
 );
+// On a phone the headlines take smaller steps, so a title and what stands
+// beside it still fit a line
+$font-size-headings-sm: (
+    'h1': '2xl',
+    'h2': 'xl',
+    'h3': 'lg',
+    'h4': 'md',
+    'h5': 'base',
+    'h6': 'base'
+);
+$font-size-headings-breakpoint: 'md';
 // The steps of the space between and inside the parts, as custom
 // properties --space-<step> (modules/_token.scss): a step is four pixels,
 // --space-4 is 1rem, the $spacer of Bootstrap. Paddings, margins and gaps

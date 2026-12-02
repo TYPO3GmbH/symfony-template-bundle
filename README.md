@@ -791,7 +791,7 @@ styleguide page "Colors" shows them all.
 
 The font, the spacing, the radii and the shadows have tokens too, named as in bk2k-ui:
 `--text-<step>` from `3xs` to `5xl` and `--text-h1` to `--text-h6` for the
-headlines, `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
+headlines (smaller steps below the breakpoint `md`), `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
 `--font` and `--font-mono`, `--leading` with `-snug`, `-tight` and
 `-solid` for line heights, `--tracking-label`, `--duration` with `-fast` and `-slow`,
 `--space-<step>` (`0` to `16`, a step is four

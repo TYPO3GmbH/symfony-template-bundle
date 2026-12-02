@@ -4,7 +4,8 @@
 // The values the components are built from, as custom properties at
 // :root, named as in bk2k-ui:
 //
-//   --text-<step>      font sizes, 3xs to 5xl, and h1 to h6 for headlines
+//   --text-<step>      font sizes, 3xs to 5xl, and h1 to h6 for headlines,
+//                      which take smaller steps on a phone
 //   --weight-<name>    font weights: regular, medium, semibold, bold
 //   --font, --font-mono  font families
 //   --leading, -snug, -tight, -solid  line heights: 1.5, 1.4, 1.25, 1
@@ -61,6 +62,14 @@
     --#{$prefix}box-shadow-sm: var(--elev-2);
     --#{$prefix}box-shadow: var(--elev-3);
     --#{$prefix}box-shadow-lg: var(--elev-4);
+}
+// The headlines of a phone
+@include media-breakpoint-down($font-size-headings-breakpoint) {
+    :root {
+        @each $name, $step in $font-size-headings-sm {
+            --text-#{$name}: var(--text-#{$step});
+        }
+    }
 }
 
 //
