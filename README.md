@@ -262,6 +262,25 @@ $menu->addChild('organisation_' . $organisation->getId(), [
 ]);
 ```
 
+### Show more
+
+The extra `collapsed` keeps an item of a dropdown behind a "Show more" button,
+which the navigation adds after the last of them by itself. The dropdown is
+as wide as its widest item from the start, so it does not change its width when
+the items show, and it is open from the start when one of the collapsed items
+is the current page. The extras `collapsed_more` and `collapsed_less` of the
+parent item set other texts for the button.
+
+```php
+foreach ($organisations as $index => $organisation) {
+    $account->addChild('organisation_' . $organisation->getId(), [
+        'label' => $organisation->getName(),
+        'route' => 'app_switch',
+        'extras' => ['collapsed' => $index >= 3],
+    ]);
+}
+```
+
 ### Search
 
 `addSearchItem()` adds a search icon to a menu, best to `mainProfile`. It opens

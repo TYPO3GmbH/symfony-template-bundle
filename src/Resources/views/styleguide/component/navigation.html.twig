@@ -61,6 +61,27 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders: <code>.tag-label.nav-item-tag</code> after the <code>.nav-item-label</code>, on items with an image and without, also on the active one.',
     }) }}
 
+        <h2 class="mt-5">Show more</h2>
+        <p>
+            The extra <code>collapsed</code> keeps an item of a dropdown behind a "Show more" button, which
+            the navigation adds after the last of them by itself. The dropdown is as wide as its widest
+            item from the start, so it does not change its width when the items show. It is open from the
+            start when one of the collapsed items is the current page. The extras
+            <code>collapsed_more</code> and <code>collapsed_less</code> of the parent item set other texts
+            for the button.
+        </p>
+<pre><code class="language-php">{% verbatim %}foreach ($organisations as $index => $organisation) {
+    $account->addChild('organisation_' . $organisation->getId(), [
+        'label' => $organisation->getName(),
+        'route' => 'app_switch',
+        'extras' => ['collapsed' => $index >= 3],
+    ]);
+}{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/more', {
+        title: 'Items behind "Show more"',
+        description: 'The markup the navigation renders: <code>.is-collapsible</code> on the items and a <code>button.dropdown-item.dropdown-more[data-dropdown-more]</code> with <code>aria-expanded</code>. The script sets <code>.is-expanded</code> on the <code>.dropdown-menu</code>.',
+    }) }}
+
         <h2 class="mt-5">Search</h2>
         <p>
             <code>addSearchItem()</code> adds a search icon to a menu, best to

@@ -36,6 +36,10 @@
         {% if level > 1 %}
             {% set tag = 'div' %}
             {% set classes = ['dropdown-menu'] %}
+            {# a dropdown with items behind "Show more" is open when one of them is the current page #}
+            {% if item.children|filter(child => child.getExtra('collapsed') and matcher.isCurrent(child))|length > 0 %}
+                {% set classes = classes|merge(['is-expanded']) %}
+            {% endif %}
         {% endif %}
         {# prepare attributes #}
         {% set attributes = item.attributes %}
@@ -61,8 +65,13 @@
     {% if options.matchingDepth is not none and options.matchingDepth > 0 %}
         {% set options = options|merge({'matchingDepth': currentOptions.matchingDepth - 1}) %}
     {% endif %}
+    {# the button for the collapsed items of a dropdown comes after the last of them #}
+    {% set lastCollapsed = level > 1 ? currentItem.children|filter(child => child.displayed and child.getExtra('collapsed'))|last : null %}
     {% for item in currentItem.children %}
         {{ block('item') }}
+        {% if lastCollapsed and item is same as(lastCollapsed) %}
+            {{ block('more') }}
+        {% endif %}
     {% endfor %}
     {% set item = currentItem %}
     {% set options = currentOptions %}
@@ -127,6 +136,10 @@
     {% if item.hasChildren and options.depth is not same as(0) and item.displayChildren %}
         {% set classes = classes|merge(['dropdown-toggle']) %}
     {% endif %}
+    {# an item of a dropdown that stays behind "Show more" #}
+    {% if level > 1 and item.getExtra('collapsed') %}
+        {% set classes = classes|merge(['is-collapsible']) %}
+    {% endif %}
     {# prepare attributes #}
     {% set linkAttributes = item.linkAttributes %}
     {% if classes is not empty %}
@@ -146,6 +159,18 @@
     </a>
 {% endblock %}
 
+
+{# more: the button of a dropdown that shows and hides its collapsed items (the extra `collapsed`) #}
+{% block more %}
+    {% if currentItem is defined %}
+        {% set expanded = currentItem.children|filter(child => child.getExtra('collapsed') and matcher.isCurrent(child))|length > 0 %}
+        <button type="button" class="dropdown-item dropdown-more" data-dropdown-more aria-expanded="{{ expanded ? 'true' : 'false' }}">
+            {{ icon('actions-chevron-down') }}
+            <span class="nav-item-label dropdown-more-show">{{ currentItem.getExtra('collapsed_more', 'Show more') }}</span>
+            <span class="nav-item-label dropdown-more-hide">{{ currentItem.getExtra('collapsed_less', 'Show less') }}</span>
+        </button>
+    {% endif %}
+{% endblock %}
 
 {# spanElement #}
 {% block spanElement %}

@@ -1,0 +1,14 @@
+<div class="dropdown-menu show position-static d-inline-block">
+    {% for item in more.items %}
+        <a class="dropdown-item{{ item.active ? ' active' }}{{ item.collapsed ? ' is-collapsible' }}" href="#">
+            <span class="nav-item-image"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" width="32" height="32" alt=""></span>
+            <span class="nav-item-label">{{ item.label }}</span>
+            {% if item.tag %}<span class="tag-label nav-item-tag">{{ item.tag }}</span>{% endif %}
+        </a>
+    {% endfor %}
+    <button type="button" class="dropdown-item dropdown-more" data-dropdown-more aria-expanded="false">
+        {{ icon('actions-chevron-down') }}
+        <span class="nav-item-label dropdown-more-show">Show more</span>
+        <span class="nav-item-label dropdown-more-hide">Show less</span>
+    </button>
+</div>

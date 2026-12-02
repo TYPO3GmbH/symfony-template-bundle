@@ -69,6 +69,47 @@
 // line up whether checked or not.
 $dropdown-check-size: 1rem;
 $dropdown-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' d='M3.5 8.5l3 3L12.5 5'/%3E%3C/svg%3E");
+//
+// Show more
+//
+// A dropdown can keep a part of its items behind a button: items with
+// `.is-collapsible` (the extra `collapsed` of a menu item) show once the
+// `button.dropdown-more[data-dropdown-more]` after them is pressed, which
+// sets `.is-expanded` on the menu and its own `aria-expanded` (see
+// assets/js/libs/dropdown.js). A hidden item keeps its width and has no
+// height, so the menu is as wide as its widest item from the start and
+// does not change its width when the items show.
+//
+.dropdown-menu:not(.is-expanded) > .dropdown-item.is-collapsible {
+    visibility: hidden;
+    height: 0;
+    min-height: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+}
+.dropdown-more {
+    color: var(--text-muted);
+    > .icon {
+        transition: transform var(--duration-fast);
+    }
+    .dropdown-more-hide {
+        display: none;
+    }
+    &[aria-expanded="true"] {
+        > .icon {
+            transform: rotate(180deg);
+        }
+        .dropdown-more-show {
+            display: none;
+        }
+        .dropdown-more-hide {
+            display: inline;
+        }
+    }
+}
 .dropdown-menu-check .dropdown-item {
     padding-inline-end: calc(var(--bs-dropdown-item-padding-x) + #{$dropdown-check-size} + .625rem);
     &:before {
