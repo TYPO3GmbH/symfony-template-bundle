@@ -22,6 +22,7 @@ final class DropdownDataProvider implements DemoDataProviderInterface
     {
         return [
             'items' => ['Action', 'Another action', 'Something else here'],
+            'versions' => ['14.0', '13.4', '13.3', '13.2', '13.1', '13.0', '12.4', '12.3', '12.2', '12.1', '12.0', '11.5', '10.4', '9.5'],
             'groups' => [
                 ['label' => 'Sort by', 'items' => ['Last update', 'Created', 'Priority']],
                 ['label' => 'Show', 'items' => ['All issues', 'Only mine', 'Only unassigned']],

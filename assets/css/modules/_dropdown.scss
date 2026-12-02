@@ -45,6 +45,14 @@
         background-color: var(--active-soft-hover);
     }
 }
+// A long menu, such as a list of types to choose from: with
+// `.dropdown-menu-scroll` it is 16rem high at most and scrolls. Another
+// height goes into --dropdown-menu-max-height.
+.dropdown-menu-scroll {
+    max-height: var(--dropdown-menu-max-height, 16rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
 // Dividers bleed to the panel edges.
 .dropdown-divider {
     margin-inline: calc(-1 * var(--bs-dropdown-padding-x));
