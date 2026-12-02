@@ -116,15 +116,17 @@ input.form-control:not(.input-group .form-control) {
         border: var(--bs-border-width) solid var(--line-overlay);
         border-radius: var(--radius-md);
         padding: 1.5em;
-        legend {
+        // The legend of the entry is its head. A legend further in, of a
+        // group of radios in the entry, is the label of that group.
+        > legend {
             width: auto;
             max-width: none;
-            border-radius: calc(var(--radius-md) - var(--bs-border-width)) calc(var(--radius-md) - var(--bs-border-width)) 0 0;
+            // A tab at the upper left corner of the entry
+            border-radius: calc(var(--radius-md) - var(--bs-border-width)) 0 var(--radius-sm) 0;
             background-color: var(--surface-2);
             margin: -1.5em;
             margin-bottom: 1.5em;
-            padding-left: 1.5em;
-            padding-right: 1.5em;
+            padding: var(--space-2) 1.5em;
         }
         // The buttons of an entry, such as "Remove", below its fields. A
         // button that is part of a field, in an `.input-group`, stays on
@@ -134,6 +136,12 @@ input.form-control:not(.input-group .form-control) {
         }
         .input-group .btn {
             margin-top: 0;
+        }
+        // The last field of the entry brings no margin below it: the
+        // padding of the entry, or the margin of "Remove", follows
+        > :not(legend) > .form-group:last-child,
+        > .form-group:nth-last-child(1 of .form-group) {
+            margin-bottom: 0;
         }
         // "Remove" stands at the right, below the fields of the entry
         > [data-entry-action="remove"] {

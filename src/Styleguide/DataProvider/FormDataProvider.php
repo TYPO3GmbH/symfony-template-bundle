@@ -37,9 +37,13 @@ final class FormDataProvider implements DemoDataProviderInterface
                 ['value' => 'discord', 'label' => 'Discord', 'icon' => 'actions-brand-discord', 'prefix' => 'https://discord.gg/'],
                 ['value' => 'slack', 'label' => 'Slack', 'icon' => 'actions-brand-slack', 'prefix' => 'https://'],
             ],
-            'contacts' => [
-                ['name' => 'Jane Doe', 'email' => 'jane.doe@example.com'],
-                ['name' => 'Lukas Berger', 'email' => 'lukas.berger@example.org'],
+            'members' => [
+                ['username' => 'jane.doe', 'role' => 'admin'],
+                ['username' => 'lukas.berger', 'role' => 'member'],
+            ],
+            'memberRoles' => [
+                ['value' => 'admin', 'label' => 'Administrator'],
+                ['value' => 'member', 'label' => 'Member'],
             ],
             'links' => [
                 ['type' => 'web', 'value' => 'typo3.com', 'highlight' => true],

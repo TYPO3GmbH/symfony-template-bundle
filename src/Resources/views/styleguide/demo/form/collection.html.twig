@@ -1,14 +1,28 @@
-<div data-formtype="collection" data-allow-remove="1">
-    {% for contact in contacts %}
-        <div class="form-group">
-            <div class="mb-3">
-                <label class="form-label" for="form-contacts-{{ loop.index0 }}-name">Name</label>
-                <input type="text" class="form-control" id="form-contacts-{{ loop.index0 }}-name" name="contacts[{{ loop.index0 }}][name]" value="{{ contact.name }}">
+{# What form_row() renders for a CollectionType whose entries hold a text field and a ChoiceType with expanded #}
+<div class="form-group">
+    <legend class="form-label col-form-label">Members</legend>
+    <div id="form-members" data-formtype="collection" data-allow-remove="1">
+        {% for member in members %}
+            <div class="form-group">
+                <legend class="form-label col-form-label required">{{ loop.index0 }}</legend>
+                <div id="form-members-{{ loop.index0 }}">
+                    <div class="form-group">
+                        <label class="form-label required" for="form-members-{{ loop.index0 }}-username">Username</label>
+                        <input type="text" id="form-members-{{ loop.index0 }}-username" name="members[{{ loop.index0 }}][username]" required="required" class="form-control" value="{{ member.username }}">
+                    </div>
+                    <div class="form-group">
+                        <legend class="form-label col-form-label required">Role</legend>
+                        <div id="form-members-{{ loop.index0 }}-role">
+                            {% for role in memberRoles %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" id="form-members-{{ loop.parent.loop.index0 }}-role-{{ loop.index0 }}" name="members[{{ loop.parent.loop.index0 }}][role]" required="required" value="{{ role.value }}"{{ role.value == member.role ? ' checked="checked"' }}>
+                                    <label class="form-check-label required" for="form-members-{{ loop.parent.loop.index0 }}-role-{{ loop.index0 }}">{{ role.label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div>
-                <label class="form-label" for="form-contacts-{{ loop.index0 }}-email">Email</label>
-                <input type="email" class="form-control" id="form-contacts-{{ loop.index0 }}-email" name="contacts[{{ loop.index0 }}][email]" value="{{ contact.email }}">
-            </div>
-        </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
 </div>
