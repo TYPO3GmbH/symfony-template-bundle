@@ -31,6 +31,14 @@ final class DatatableDataProvider implements DemoDataProviderInterface
             'wideColumns' => ['ID', 'Title', 'Category', 'Status', 'Author', 'Created', 'Updated', 'Version', 'Assignee', 'Votes', 'Comments', 'Patch sets'],
             'wideRow' => ['105432', 'Page tree does not refresh', 'Backend', 'New', 'Jane Doe', '2026-10-02', '2026-11-18', '13.4', 'Lukas Berger', '5', '12', '3'],
             'visibilities' => ['Public', 'Logged-in users', 'Private'],
+            'matrix' => [
+                'columns' => ['TCCI', 'TCCD', 'TCCE', 'TCCC'],
+                'rows' => [
+                    ['name' => 'Jane Doe', 'cells' => ['Certified', 'Certified', '', '']],
+                    ['name' => 'Lukas Berger', 'cells' => ['', 'Booked', '', 'Certified']],
+                    ['name' => 'Mira Svensson', 'cells' => ['Certified', '', 'Expired', '']],
+                ],
+            ],
         ];
     }
 }

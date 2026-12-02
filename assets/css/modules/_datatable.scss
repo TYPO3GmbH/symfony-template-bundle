@@ -162,6 +162,25 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     [data-type="actions"] {
         text-align: right;
     }
+    // Columns of one width, for example the columns of a matrix of members
+    // and certifications: they share --datatable-equal-share of the table
+    // evenly, the other columns take the rest. Their content is centered.
+    [data-type="equal"] {
+        text-align: center;
+    }
+    thead [data-type="equal"] {
+        width: calc(var(--datatable-equal-share) / var(--datatable-equal-count, 1));
+    }
+}
+// The number of equal columns, counted from the head: each rule holds for
+// a table with at least that many, the last one that matches wins
+.datatable-table {
+    --datatable-equal-share: 72%;
+    @for $count from 2 through 12 {
+        &:has(thead [data-type="equal"]:nth-child(#{$count} of [data-type="equal"])) {
+            --datatable-equal-count: #{$count};
+        }
+    }
 }
 .datatable-table-compact {
     font-size: var(--text-sm);
