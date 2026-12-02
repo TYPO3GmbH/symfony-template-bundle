@@ -351,4 +351,31 @@ $btn-default-selector: ".btn";
         background-color: currentcolor;
         opacity: .5;
     }
+    // Under the pointer, with the focus or open, its own border divides
+    &:hover,
+    &:focus-visible,
+    &:active,
+    &.show {
+        &:before {
+            opacity: 0;
+        }
+    }
+}
+// The buttons of a group are one piece: the shadow under the pointer lies
+// below the whole group, not below one part of it, and the ring of the
+// focus keeps its distance to the part beside it by a ring in the color
+// of the ground, as it has it to the ground around it.
+.btn-group {
+    > .btn:hover,
+    > .btn:focus {
+        box-shadow: none;
+    }
+    &:has(> .btn:hover),
+    &:has(> .btn:focus-visible) {
+        box-shadow: $btn-hover-shadow;
+    }
+    > .btn:focus-visible {
+        z-index: 2;
+        box-shadow: 0 0 0 var(--focus-offset) var(--surface);
+    }
 }
