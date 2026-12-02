@@ -144,3 +144,10 @@
         padding: $btn-close-padding-y $btn-close-padding-x;
     }
 }
+
+// The focus in an alert takes the color of its text, which shows on
+// every color of an alert
+.alert {
+    --focus-color: currentcolor;
+    --frame-focus-color: currentcolor;
+}

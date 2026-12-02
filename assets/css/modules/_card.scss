@@ -19,6 +19,8 @@ $card-link-hover-color: $link-hover-color !default;
     --frame-link-decoration-color: #{$primary};
     --frame-link-decoration-hover-color: #{$card-link-hover-color};
     @include frame-background-reset-buttons();
+    --focus-color: var(--active);
+    --frame-focus-color: initial;
     box-shadow: $card-box-shadow;
     margin-bottom: var(--space-8);
     border-radius: $card-border-radius;

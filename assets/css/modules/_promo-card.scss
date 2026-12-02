@@ -11,6 +11,9 @@
 }
 .promo-card {
     --promo-card-background: #{$secondary};
+    // The focus in the color of the text, which shows on every background
+    --focus-color: var(--bs-white);
+    --frame-focus-color: var(--bs-white);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     height: 100%;

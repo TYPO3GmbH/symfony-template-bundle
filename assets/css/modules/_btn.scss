@@ -152,6 +152,23 @@ $btn-default-selector: ".btn";
 // ones. A soft color takes the border of its accent, stone the border of
 // a field, so the button stands out from white. Disabled they are gray
 // like the primary button.
+// The focus ring of a button in a color takes that color, the border of
+// the button, so an orange button has an orange ring. A color too light
+// to see on white (below 3:1), such as white, stone or yellow, keeps the
+// focus color of the ground the button lies on. So does every button on
+// a background in a strong color (--frame-focus-color, see _frame.scss),
+// where the color of a button may not show.
+@mixin btn-focus-color($color) {
+    @if (contrast-ratio($white, $color) >= 3) {
+        --focus-color: var(--frame-focus-color, var(--#{$prefix}btn-border-color));
+    }
+}
+@each $name, $color in $theme-colors {
+    .btn-#{$name},
+    .btn-outline-#{$name} {
+        @include btn-focus-color($color);
+    }
+}
 @mixin btn-disabled-gray() {
     --#{$prefix}btn-disabled-color: #{$gray-700};
     --#{$prefix}btn-disabled-bg: #{$lighter};
@@ -162,16 +179,19 @@ $btn-default-selector: ".btn";
     .btn-#{$name} {
         @include button-variant(map-get($color, 'color'), map-get($color, 'color'));
         @include btn-disabled-gray();
+        @include btn-focus-color(map-get($color, 'color'));
     }
     .btn-outline-#{$name} {
         @include button-outline-variant(map-get($color, 'color'));
         @include btn-disabled-gray();
+        @include btn-focus-color(map-get($color, 'color'));
     }
 }
 @each $name, $color in $background-colors-soft {
     .btn-#{$name} {
         @include button-variant(map-get($color, 'color'), map-get($color, 'accent'));
         @include btn-disabled-gray();
+        @include btn-focus-color(map-get($color, 'accent'));
     }
 }
 .btn-stone {

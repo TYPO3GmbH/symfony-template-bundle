@@ -1,9 +1,11 @@
-// The focus ring of the bundle: an outline in the color of the focus
-// (--focus-ring) that follows the radius of the element. Pass
-// var(--focus-offset-inset) to draw it inside the element, where a parent
-// with `overflow: hidden` would clip it.
+// The focus ring of the bundle: an outline of --focus-width in
+// --focus-color that follows the radius of the element. The color is read
+// where the ring is drawn, so it follows the ground and the element: set
+// --focus-color on a dark background or a button in a color. Pass
+// var(--focus-offset-inset) to draw the ring inside the element, where a
+// parent with `overflow: hidden` would clip it.
 @mixin focus-ring($offset: var(--focus-offset)) {
-    outline: var(--focus-ring);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: $offset;
 }
 // For a text link in a box that cuts off its overflow (an ellipsis, a

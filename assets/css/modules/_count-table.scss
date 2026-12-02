@@ -169,6 +169,8 @@ $heat-shades: (
 );
 @each $step, $shade in $heat-shades {
     .heat-#{$step} {
+        // The focus takes the color of the text, which shows on the shade
+        --focus-color: #{nth($shade, 2)};
         background: nth($shade, 1);
         color: nth($shade, 2);
         a {

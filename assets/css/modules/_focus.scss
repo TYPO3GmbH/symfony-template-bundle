@@ -6,21 +6,26 @@
 // field instead, as they show it on a click as well. The tokens, named as
 // in bk2k-ui:
 //
-//   --focus-color         the color of the focus, the blue of the states
+//   --focus-color         the color of the focus: the blue of the states,
+//                         on a background where that does not show the
+//                         color of the text, on a button in a color the
+//                         color of the button
 //   --focus-width         how thick the ring is
 //   --focus-offset        its distance from the element
 //   --focus-offset-inset  the same inside an element that clips
-//   --focus-ring          the ring, a value for `outline`
-//   --ring-focus          the soft ring of a field, a value for `box-shadow`
+//   --focus-field-width   how wide the soft ring of a field is
 //   --selection-bg        the background of selected text
+//
+// A ring is `outline: var(--focus-width) solid var(--focus-color)` (mixin
+// focus-ring()). There is no token for the whole ring: a custom property
+// is worked out where it is set, so it would keep the color of :root.
 //
 :root {
     --focus-color: var(--active);
     --focus-width: 2px;
     --focus-offset: 2px;
     --focus-offset-inset: calc(var(--focus-width) * -1);
-    --focus-ring: var(--focus-width) solid var(--focus-color);
-    --ring-focus: 0 0 0 #{$focus-ring-width} color-mix(in srgb, var(--focus-color) #{percentage($focus-ring-opacity)}, transparent);
+    --focus-field-width: #{$focus-ring-width};
     --selection-bg: color-mix(in srgb, var(--active) 30%, transparent);
 }
 

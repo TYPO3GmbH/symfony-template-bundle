@@ -37,7 +37,7 @@
     }) }}
     {{ styleguide_demo('token/focus', {
         title: 'Focus',
-        description: 'Everything the keyboard reaches shows the same ring: <code>--focus-ring</code>, an outline of <code>--focus-width</code> in <code>--focus-color</code>, at a distance of <code>--focus-offset</code> or, inside an element that clips, <code>--focus-offset-inset</code>. A field shows the soft ring <code>--ring-focus</code> and a border in <code>--focus-color</code>, also on a click. Use the mixin <code>focus-ring()</code> in a component. Press the tab key to walk through the examples.',
+        description: 'Everything the keyboard reaches shows the same ring: an outline of <code>--focus-width</code> in <code>--focus-color</code>, at a distance of <code>--focus-offset</code> or, inside an element that clips, <code>--focus-offset-inset</code>. A field shows a soft ring of <code>--focus-field-width</code> and a border in the same color, also on a click. The color follows where the ring is: the blue of the states by default, the color of the text on a background where the blue does not show (below 3:1), and on a button in a color the color of that button. Use the mixin <code>focus-ring()</code> in a component, and set <code>--focus-color</code> on a ground of its own. Press the tab key to walk through the examples.',
     }) }}
     {{ styleguide_demo('token/selection', {
         title: 'Selected text',

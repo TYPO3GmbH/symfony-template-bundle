@@ -245,6 +245,18 @@ $frame-background-tokens: (
     @if (length($settings) > 0) {
         --frame-border-color: #{frame-background-border-color($settings)};
         --frame-background-gradient-amount: #{map-get($settings, 'gradient-amount') or $frame-background-gradient-amount};
+        // The focus: the blue of the states where it shows on the
+        // background (3:1), else the color of the text. There the buttons
+        // take it too (--frame-focus-color), instead of their own color.
+        $background: map-get($settings, 'background');
+        @if (type-of($background) == 'color' and contrast-ratio($background, $component-active-bg) < 3) {
+            --focus-color: var(--frame-color);
+            --frame-focus-color: var(--frame-color);
+        }
+        @else {
+            --focus-color: var(--active);
+            --frame-focus-color: initial;
+        }
         @each $property in $frame-background-button-properties {
             --frame-#{$property}: #{map-get($settings, $property) or initial};
         }
