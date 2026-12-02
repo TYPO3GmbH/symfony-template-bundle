@@ -21,6 +21,26 @@ final class FormDataProvider implements DemoDataProviderInterface
     public function getData(): array
     {
         return [
+            'linkTypes' => [
+                ['value' => 'web', 'label' => 'Website', 'icon' => 'actions-globe', 'prefix' => 'https://'],
+                ['value' => 'github', 'label' => 'GitHub', 'icon' => 'actions-brand-github', 'prefix' => 'https://github.com/'],
+                ['value' => 'gitlab', 'label' => 'GitLab', 'icon' => 'actions-brand-gitlab', 'prefix' => 'https://gitlab.com/'],
+                ['value' => 'mastodon', 'label' => 'Mastodon', 'icon' => 'actions-brand-mastodon', 'prefix' => 'https://'],
+                ['value' => 'bluesky', 'label' => 'Bluesky', 'icon' => 'actions-brand-bluesky', 'prefix' => 'https://bsky.app/profile/'],
+                ['value' => 'linkedin', 'label' => 'LinkedIn', 'icon' => 'actions-brand-linkedin', 'prefix' => 'https://www.linkedin.com/in/'],
+                ['value' => 'xing', 'label' => 'XING', 'icon' => 'actions-brand-xing', 'prefix' => 'https://www.xing.com/profile/'],
+                ['value' => 'x', 'label' => 'X', 'icon' => 'actions-brand-x', 'prefix' => 'https://x.com/'],
+                ['value' => 'threads', 'label' => 'Threads', 'icon' => 'actions-brand-threads', 'prefix' => 'https://www.threads.net/@'],
+                ['value' => 'instagram', 'label' => 'Instagram', 'icon' => 'actions-brand-instagram', 'prefix' => 'https://www.instagram.com/'],
+                ['value' => 'facebook', 'label' => 'Facebook', 'icon' => 'actions-brand-facebook', 'prefix' => 'https://www.facebook.com/'],
+                ['value' => 'youtube', 'label' => 'YouTube', 'icon' => 'actions-brand-youtube', 'prefix' => 'https://www.youtube.com/@'],
+                ['value' => 'discord', 'label' => 'Discord', 'icon' => 'actions-brand-discord', 'prefix' => 'https://discord.gg/'],
+                ['value' => 'slack', 'label' => 'Slack', 'icon' => 'actions-brand-slack', 'prefix' => 'https://'],
+            ],
+            'links' => [
+                ['type' => 'web', 'value' => 'typo3.com', 'highlight' => true],
+                ['type' => 'github', 'value' => 'jane-doe', 'highlight' => false],
+            ],
             'membershipTypes' => [
                 [
                     'value' => 'personal',

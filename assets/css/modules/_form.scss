@@ -43,6 +43,15 @@ input.form-control:not(.input-group .form-control) {
     min-height: $input-height-sm;
     line-height: $input-btn-line-height-sm;
 }
+// A hidden field at the start of a group, such as the value of a type to
+// choose, takes no room: the part after it is the first one to see and
+// keeps its round corners there. The list of :not() is the one of
+// Bootstrap, whose rule for all parts but the first it takes back.
+.input-group > input[type="hidden"]:first-child + :not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    margin-left: 0;
+    border-top-left-radius: $input-border-radius;
+    border-bottom-left-radius: $input-border-radius;
+}
 .input-group-text {
     .form-check {
         display: flex;
@@ -105,17 +114,22 @@ input.form-control:not(.input-group .form-control) {
 [data-formtype="collection"] {
     > .form-group {
         border: var(--bs-border-width) solid var(--line-overlay);
+        border-radius: var(--radius-md);
         padding: 1.5em;
         legend {
             width: auto;
             max-width: none;
+            border-radius: calc(var(--radius-md) - var(--bs-border-width)) calc(var(--radius-md) - var(--bs-border-width)) 0 0;
             background-color: var(--surface-2);
             margin: -1.5em;
             margin-bottom: 1.5em;
             padding-left: 1.5em;
             padding-right: 1.5em;
         }
-        .btn {
+        // The buttons of an entry, such as "Remove", below its fields. A
+        // button that is part of a field, in an `.input-group`, stays on
+        // the line of that field
+        .btn:not(.input-group .btn) {
             margin-top: var(--space-4);
         }
     }
