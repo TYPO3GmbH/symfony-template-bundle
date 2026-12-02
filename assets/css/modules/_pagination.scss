@@ -51,7 +51,7 @@
     color: var(--bs-gray-800);
     font-size: var(--text-base);
     strong {
-        color: $body-color;
+        color: var(--text);
         font-weight: var(--weight-semibold);
     }
 }

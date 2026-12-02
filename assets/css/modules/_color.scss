@@ -11,7 +11,35 @@
 // The tones of the tinted elements ($tones, for example a status pill) are
 // --tone-<name>, the background, and --tone-<name>-text, the text on it.
 //
+// What a color is for, named as in bk2k-ui:
+//
+//   --text, --text-muted, --text-faint  text, from the strongest to the
+//                                       lightest that still reads (4.5:1)
+//   --link, --link-hover                a link in a text
+//   --surface, --surface-2, --surface-3 the ground of cards and fields, of
+//                                       insets and of what lies in an inset
+//   --line, --line-strong               the light line of cards and tables,
+//                                       and the border of a field (3:1)
+//   --active                            a state: checked, selected, current
+//
+// The custom properties of Bootstrap for text and links follow them.
+//
 :root {
+    --text: #{$body-color};
+    --text-muted: #{$gray-700};
+    --text-faint: #{$gray-600};
+    --link: #{$link-color};
+    --link-hover: #{$link-hover-color};
+    --surface: #{$white};
+    --surface-2: #{$gray-50};
+    --surface-3: #{$gray-100};
+    --line: #{$card-border-color};
+    --line-strong: #{$input-border-color};
+    --active: #{$component-active-bg};
+    --#{$prefix}gray-50: #{$gray-50};
+    --#{$prefix}body-color: var(--text);
+    --#{$prefix}link-color: var(--link);
+    --#{$prefix}link-hover-color: var(--link-hover);
     @each $name, $tone in $tones {
         --tone-#{$name}: #{nth($tone, 2)};
         --tone-#{$name}-text: #{nth($tone, 1)};

@@ -14,7 +14,7 @@
     list-style: none;
 }
 .bar-row {
-    --bar-color: #{$component-active-bg};
+    --bar-color: var(--active);
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
     gap: var(--space-3);
@@ -82,7 +82,7 @@
     height: .875rem;
 }
 .bar-band-bar {
-    --bar-color: #{$component-active-bg};
+    --bar-color: var(--active);
     display: flex;
     gap: var(--space-0);
     min-width: 2px;
@@ -95,7 +95,7 @@
     }
 }
 .bar-band-count {
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     font-variant-numeric: tabular-nums;

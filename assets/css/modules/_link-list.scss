@@ -16,7 +16,7 @@
     list-style: none;
     a {
         display: block;
-        color: $body-color;
+        color: var(--text);
         font-size: var(--text-sm);
         font-weight: var(--weight-semibold);
         line-height: 1.35;
@@ -28,17 +28,17 @@
     }
 }
 .link-list-id {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-variant-numeric: tabular-nums;
     font-weight: var(--weight-regular);
 }
 .link-list-meta {
     display: block;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }
 .link-list-more {
     margin: var(--space-3) 0 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }

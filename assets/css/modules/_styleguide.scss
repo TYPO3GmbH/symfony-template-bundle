@@ -10,7 +10,7 @@
 }
 .styleguide-nav-count {
     margin-left: auto;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-weight: var(--weight-regular);
 }
@@ -21,7 +21,7 @@
 .styleguide-nav-heading {
     margin: 0 0 var(--space-2);
     padding: 0 var(--space-3);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
     letter-spacing: .04em;
@@ -45,8 +45,8 @@
     transition: background-color .15s, color .15s;
     &:hover,
     &:focus-visible {
-        background: $gray-50;
-        color: $body-color;
+        background: var(--surface-2);
+        color: var(--text);
         text-decoration: none;
     }
     &.is-active {
@@ -92,14 +92,14 @@
     > h2,
     > .frame h2:not([class]) {
         margin: var(--space-10) 0 var(--space-3);
-        color: $body-color;
+        color: var(--text);
         font-size: var(--text-xl);
         font-weight: var(--weight-semibold);
     }
     > p:not([class]),
     > .frame p:not([class]) {
         max-width: 48rem;
-        color: var(--bs-gray-700);
+        color: var(--text-muted);
     }
 }
 
@@ -115,7 +115,7 @@
 }
 .styleguide-title {
     margin: 0 0 var(--space-1-5);
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-3xl);
     font-weight: var(--weight-medium);
     line-height: 1.25;
@@ -123,7 +123,7 @@
 .styleguide-summary {
     max-width: 48rem;
     margin: 0;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-base);
     line-height: 1.5;
 }
@@ -145,7 +145,7 @@
     font-weight: var(--weight-semibold);
     line-height: 1.3;
     a {
-        color: $body-color;
+        color: var(--text);
         text-decoration: none;
         &:hover,
         &:focus-visible {
@@ -155,7 +155,7 @@
 }
 .styleguide-demo-description {
     margin: 0;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-base);
     line-height: 1.5;
     code {
@@ -163,9 +163,9 @@
     }
 }
 .styleguide-demo-frame {
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
     // The frame doesn't clip, so an open dropdown or popover of a demo can
     // reach out of it; its parts take the rounded corners themselves.
@@ -191,7 +191,7 @@
 }
 .styleguide-demo-code {
     overflow: hidden;
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     background: var(--bs-lighter);
 }
 .styleguide-demo-code-toggle {
@@ -208,7 +208,7 @@
     text-align: left;
     &:hover,
     &:focus-visible {
-        color: $body-color;
+        color: var(--text);
     }
     &:focus-visible {
         @include focus-ring(-2px);
@@ -216,13 +216,13 @@
 }
 .styleguide-demo-name {
     margin-left: auto;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     font-weight: var(--weight-regular);
 }
 .styleguide-demo-code-body {
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     .tab-pane {
         position: relative;
     }
@@ -243,7 +243,7 @@
     display: flex;
     gap: var(--space-1);
     padding: var(--space-1-5) var(--space-2) 0;
-    border-bottom: 1px solid var(--bs-gray-100);
+    border-bottom: 1px solid var(--line);
 }
 .styleguide-demo-tab {
     margin-bottom: -1px;
@@ -251,15 +251,15 @@
     border: 1px solid transparent;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     background: none;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     &:hover,
     &:focus-visible {
-        color: $body-color;
+        color: var(--text);
     }
     &.active {
-        border-color: var(--bs-gray-100);
+        border-color: var(--line);
         border-bottom-color: #272822;
         background: #272822;
         color: #ffffff;
@@ -318,13 +318,13 @@
     object-fit: contain;
 }
 .styleguide-asset-name {
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     line-height: 1.3;
 }
 .styleguide-asset-file {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: $font-size-sm * .9;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -346,8 +346,8 @@
         color: var(--tone-success-text);
     }
     &.is-no {
-        background: $gray-50;
-        color: var(--bs-gray-600);
+        background: var(--surface-2);
+        color: var(--text-faint);
     }
 }
 
@@ -355,7 +355,7 @@
 // Example bar
 //
 .styleguide-example-bar {
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     .frame-container {
@@ -375,14 +375,14 @@
         text-decoration: none;
         &:hover,
         &:focus-visible {
-            color: $body-color;
+            color: var(--text);
             text-decoration: underline;
         }
     }
 }
 .styleguide-example-bar-text {
     margin-right: auto;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
 }
 // Previous and next example, with the position among all of them
 .styleguide-example-pager {
@@ -390,7 +390,7 @@
     gap: var(--space-3);
     align-items: center;
     padding-left: var(--space-4);
-    border-left: 1px solid var(--bs-gray-100);
+    border-left: 1px solid var(--line);
     a {
         max-width: 12rem;
     }
@@ -404,7 +404,7 @@
     }
 }
 .styleguide-example-pager-position {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -427,7 +427,7 @@
     text-align: left;
     &:hover,
     &:focus-visible {
-        color: $body-color;
+        color: var(--text);
     }
 }
 .styleguide-collapse-toggle,
@@ -449,7 +449,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     list-style: none;
 }
@@ -461,7 +461,7 @@
     font-weight: var(--weight-bold);
 }
 .styleguide-usage-item + .styleguide-usage-item {
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
 }
 .styleguide-usage-toggle {
     display: flex;
@@ -471,7 +471,7 @@
     padding: var(--space-2-5) var(--space-4);
     border: 0;
     background: none;
-    color: $body-color;
+    color: var(--text);
     text-align: left;
     transition: background-color .15s;
     &:hover,
@@ -483,7 +483,7 @@
     }
     .icon {
         flex: none;
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
     }
 }
 // The name takes the room, the counts and the chevron stand at the end
@@ -495,7 +495,7 @@
 .styleguide-usage-files {
     margin: 0;
     padding: var(--space-2-5) var(--space-4);
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     list-style: none;
@@ -503,9 +503,9 @@
         margin-top: var(--space-1);
     }
     code {
-        color: $body-color;
+        color: var(--text);
     }
 }
 .styleguide-usage-matches {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
 }

@@ -23,7 +23,7 @@
     border: 1px solid var(--notice-border);
     // Round like a card, as it stands among them
     border-radius: $card-border-radius;
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
     font-size: var(--text-base);
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
@@ -112,7 +112,7 @@
         margin: var(--space-2) 0 0;
         padding: var(--space-2-5) var(--space-3);
         border-radius: var(--radius-md);
-        background: var(--bs-white);
+        background: var(--surface);
         font-size: var(--text-2xs);
         white-space: pre-wrap;
     }
@@ -141,7 +141,7 @@
 }
 .notice-title {
     margin: 0;
-    color: var(--bs-gray-900);
+    color: var(--text);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
     line-height: 1.5rem;

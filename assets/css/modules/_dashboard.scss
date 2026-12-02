@@ -69,7 +69,7 @@ $dashboard-grid-rowstart-fallbacks: (
     background-color: $dashboard-bg;
     overflow: hidden;
     // The frame and the shadow of a card
-    border: 1px solid $card-border-color;
+    border: 1px solid var(--line);
     box-shadow: $card-box-shadow;
     @each $name, $value in $theme-colors {
         &.dashboard-item-severity-#{$name} {
@@ -302,7 +302,7 @@ $dashboard-grid-rowstart-fallbacks: (
     .pricing-item .pricing-item-addition {
         display: inline;
         margin: 0 0 0 var(--space-1);
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         font-size: $small-font-size;
         font-weight: var(--weight-regular);
         opacity: 1;
@@ -317,7 +317,7 @@ $dashboard-grid-rowstart-fallbacks: (
     height: 4rem;
     overflow: hidden;
     border-radius: var(--radius-sm);
-    background: $gray-50;
+    background: var(--surface-2);
 }
 .simple-product-widget-image {
     width: 100%;
@@ -330,8 +330,8 @@ $dashboard-grid-rowstart-fallbacks: (
     font-size: var(--text-2xs);
     font-weight: var(--weight-regular);
     white-space: nowrap;
-    color: var(--bs-gray-600);
-    background: var(--bs-gray-100);
+    color: var(--text-faint);
+    background: var(--surface-3);
 }
 
 //
@@ -417,7 +417,7 @@ $dashboard-grid-rowstart-fallbacks: (
     height: 4rem;
     overflow: hidden;
     border-radius: var(--radius-md);
-    background: $gray-50;
+    background: var(--surface-2);
     img {
         display: block;
         width: 100%;
@@ -446,14 +446,14 @@ $dashboard-grid-rowstart-fallbacks: (
         font-weight: $font-weight-semibold;
     }
     small {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         font-size: $small-font-size;
         font-weight: var(--weight-regular);
     }
     // The utility makes text half transparent; here it is the same gray
     // as every other small line
     .text-muted {
-        color: var(--bs-gray-600) !important;
+        color: var(--text-faint) !important;
         opacity: 1;
     }
 }
@@ -502,9 +502,9 @@ $dashboard-grid-rowstart-fallbacks: (
     color: inherit;
     line-height: var(--dashboard-entry-line);
     gap: var(--space-3);
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     &:last-child {
-        border-bottom: 1px solid var(--bs-gray-100);
+        border-bottom: 1px solid var(--line);
     }
     &:hover {
         text-decoration: none;
@@ -548,7 +548,7 @@ $dashboard-grid-rowstart-fallbacks: (
 .dashboard-actions-entry-subtitle {
     margin-top: var(--space-0);
     margin-bottom: 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: $small-font-size;
     text-wrap: balance;
 }
@@ -567,7 +567,7 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 .dashboard-actions-entry-note {
     margin: var(--space-2) 0 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: $small-font-size;
     text-wrap: pretty;
 }

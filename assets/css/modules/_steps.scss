@@ -11,7 +11,7 @@
     gap: var(--space-2) var(--space-5);
     margin: 0;
     padding: 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
     list-style: none;
@@ -29,7 +29,7 @@
     }
     &.is-current,
     &.is-done {
-        color: $body-color;
+        color: var(--text);
     }
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
@@ -47,13 +47,13 @@
     height: 1.75rem;
     border: 1px solid #d1d5db;
     border-radius: 50%;
-    background: var(--bs-white);
+    background: var(--surface);
     font-size: var(--text-sm);
     // One line as high as the text, so the number sits in the middle
     line-height: 1;
     .is-current & {
-        border-color: $component-active-bg;
-        background: $component-active-bg;
+        border-color: var(--active);
+        background: var(--active);
         color: #ffffff;
     }
     .is-done & {

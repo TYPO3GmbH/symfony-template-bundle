@@ -23,7 +23,7 @@
         border-radius: $alert-border-radius;
         box-shadow: $card-box-shadow;
         &:not(.alert-danger) {
-            background-color: #ffffff;
+            background-color: var(--surface);
             color: color-contrast(#ffffff);
         }
         &:first-child {

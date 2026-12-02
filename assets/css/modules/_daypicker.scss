@@ -41,9 +41,9 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 }
 .daypicker-end {
     position: relative;
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
-    background: var(--bs-white);
+    background: var(--surface);
     &:hover {
         border-color: var(--bs-gray-600);
     }
@@ -59,7 +59,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: inherit;
     background: transparent;
-    color: var(--bs-gray-900);
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -71,12 +71,12 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     }
     span {
         display: block;
-        color: var(--bs-gray-700);
+        color: var(--text-muted);
         font-weight: var(--weight-regular);
     }
     // An end left open
     em {
-        color: var(--bs-gray-700);
+        color: var(--text-muted);
         font-style: normal;
         font-weight: var(--weight-regular);
     }
@@ -95,12 +95,12 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     cursor: pointer;
     &:hover {
-        background: $gray-50;
-        color: var(--bs-gray-900);
+        background: var(--surface-2);
+        color: var(--text);
     }
     &:focus-visible {
         @include focus-ring(0);
@@ -123,7 +123,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         color: var(--bs-gray-800);
         cursor: pointer;
         &:hover:not(:disabled) {
-            background: $gray-50;
+            background: var(--surface-2);
         }
         &:disabled {
             cursor: default;
@@ -142,7 +142,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 // The month shown: it opens the months and the years
 .daypicker-title {
     padding: 0 var(--space-3);
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
 }
@@ -162,7 +162,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 }
 .daypicker-weekday {
     padding-bottom: var(--space-1);
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     text-align: center;
@@ -174,24 +174,24 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border: 0;
     border-radius: 50%;
     background: transparent;
-    color: var(--bs-gray-900);
+    color: var(--text);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     &.is-outside {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
     }
     &.is-today {
         box-shadow: inset 0 0 0 1px var(--bs-gray-600);
     }
     &:hover:not(:disabled) {
-        background: $gray-50;
+        background: var(--surface-2);
     }
     // A band through the row: no gap between the days of a window
     &.is-between {
         border-radius: 0;
         background: $daypicker-between;
-        color: var(--bs-gray-900);
+        color: var(--text);
     }
     &.is-end,
     &.is-end:hover {
@@ -245,12 +245,12 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         border: 0;
         border-radius: var(--radius-md);
         background: transparent;
-        color: var(--bs-gray-900);
+        color: var(--text);
         font-size: var(--text-sm);
         font-variant-numeric: tabular-nums;
         cursor: pointer;
         &:hover:not(:disabled) {
-            background: $gray-50;
+            background: var(--surface-2);
         }
         // Also under the pointer: the gray of a hover would hide its white name
         &.is-shown,
@@ -290,14 +290,14 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     }
 }
 .daypicker-quick {
-    border-color: $input-border-color;
-    background: var(--bs-white);
-    color: var(--bs-gray-900);
+    border-color: var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
     &:hover:not(:disabled) {
         border-color: var(--bs-gray-600);
     }
     &:disabled {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         cursor: default;
     }
 }

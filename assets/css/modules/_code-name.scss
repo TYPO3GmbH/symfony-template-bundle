@@ -8,7 +8,7 @@
 // titles of the other rows that are links.
 //
 .code-name {
-    color: $body-color;
+    color: var(--text);
     overflow-wrap: anywhere;
 }
 .code-name-label {
@@ -18,7 +18,7 @@
 }
 .code-name-code {
     display: block;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-2xs);
     font-weight: var(--weight-regular);
 }
@@ -26,7 +26,7 @@ a.code-name {
     text-decoration: none;
     &:hover,
     &:focus-visible {
-        color: $body-color;
+        color: var(--text);
         .code-name-label {
             text-decoration: underline;
         }

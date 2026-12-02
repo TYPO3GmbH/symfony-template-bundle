@@ -12,14 +12,14 @@
     padding: var(--space-8);
     border: 1px dashed var(--bs-gray-200);
     border-radius: var(--radius-lg);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     text-align: center;
     > * {
         max-width: 32rem;
         margin: 0;
     }
     .icon {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
     }
 }
 .empty-state-title {

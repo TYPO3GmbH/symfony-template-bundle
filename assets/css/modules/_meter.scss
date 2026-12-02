@@ -10,7 +10,7 @@
     overflow: hidden;
     border-radius: var(--radius-full);
     background: #e4e7ea;
-    color: $component-active-bg;
+    color: var(--active);
     > span {
         display: block;
         height: 100%;
@@ -51,11 +51,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-4);
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-xs);
     strong {
         margin-left: var(--space-0);
-        color: $body-color;
+        color: var(--text);
         font-variant-numeric: tabular-nums;
     }
 }
@@ -95,9 +95,9 @@
         margin-left: auto;
     }
     .legend-item.is-empty {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         strong {
-            color: var(--bs-gray-600);
+            color: var(--text-faint);
         }
         .legend-swatch {
             opacity: .5;
@@ -138,7 +138,7 @@ $meter-bar-colors: (
 // their share. The mark in the middle stands at half of the work.
 //
 .share-meter {
-    --share-color: #{$component-active-bg};
+    --share-color: var(--active);
     position: relative;
     display: flex;
     height: .5rem;

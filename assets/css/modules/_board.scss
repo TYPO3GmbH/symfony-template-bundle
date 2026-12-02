@@ -4,7 +4,7 @@
 .board {
     display: flex;
     overflow-x: auto;
-    background-color: #ffffff;
+    background-color: var(--surface);
     padding-top: var(--space-4);
     padding-bottom: var(--space-4);
 }

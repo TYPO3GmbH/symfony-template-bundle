@@ -35,9 +35,9 @@
     max-width: 100%;
     align-items: center;
     padding: var(--space-0);
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
-    background: var(--bs-white);
+    background: var(--surface);
 }
 .icon-tool {
     display: inline-flex;
@@ -51,15 +51,15 @@
     // The frame around it keeps the same distance on every side
     border-radius: calc(#{$border-radius} - .125rem);
     background: none;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-base);
     text-decoration: none;
     cursor: pointer;
     transition: background-color .15s, color .15s;
     &:hover,
     &:focus-visible {
-        background: $gray-50;
-        color: $body-color;
+        background: var(--surface-2);
+        color: var(--text);
     }
     &.is-danger:hover,
     &.is-danger:focus-visible {
@@ -89,7 +89,7 @@
     & + & {
         margin-left: var(--space-0);
         padding-left: var(--space-0);
-        border-left: 1px solid var(--bs-gray-100);
+        border-left: 1px solid var(--line);
     }
 }
 .icon-toolbar .form-select {
@@ -102,12 +102,12 @@
     background-color: transparent;
     background-position: right .5rem center;
     box-shadow: none;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-sm);
     cursor: pointer;
     &:hover {
-        background-color: $gray-50;
-        color: $body-color;
+        background-color: var(--surface-2);
+        color: var(--text);
     }
     &:focus {
         box-shadow: none;

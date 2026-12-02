@@ -23,7 +23,7 @@
     flex-direction: column;
     justify-content: space-between;
     height: calc(10rem - 1.5rem);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-2xs);
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -54,12 +54,12 @@
     top: 100%;
     left: 0;
     padding-top: var(--space-1-5);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-3xs);
     white-space: nowrap;
 }
 svg.line-chart-line {
-    --line-color: #{$component-active-bg};
+    --line-color: var(--active);
     position: absolute;
     inset: 0 0 1.5rem;
     width: 100%;
@@ -89,7 +89,7 @@ svg.line-chart-line {
     gap: var(--space-2);
     align-items: center;
     margin: var(--space-1) 0 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-xs);
     &:before {
         width: 1rem;

@@ -23,7 +23,7 @@
     font-weight: var(--weight-semibold);
 }
 .identity-key {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-weight: var(--weight-regular);
 }
@@ -40,11 +40,11 @@ a.identity-name {
 // top, beside the name.
 .identity-note {
     margin-top: var(--space-1);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-2xs);
     font-weight: var(--weight-regular);
     a {
-        color: $body-color;
+        color: var(--text);
         text-decoration: underline;
         text-decoration-color: var(--bs-gray-300);
         text-underline-offset: 2px;
@@ -71,7 +71,7 @@ a.identity-name {
     align-items: center;
     min-width: 2.25rem;
     margin-left: var(--space-1);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     text-align: left;
     .icon {
@@ -119,6 +119,6 @@ a.identity-name {
         background: #f1f3f5;
     }
     thead th.is-sorted a {
-        color: $body-color;
+        color: var(--text);
     }
 }

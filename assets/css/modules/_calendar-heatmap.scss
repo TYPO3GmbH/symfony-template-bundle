@@ -29,14 +29,14 @@
 }
 .calendar-heatmap-month {
     grid-row: 1;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-weight: var(--weight-semibold);
     white-space: nowrap;
 }
 .calendar-heatmap-weekday {
     grid-column: 1;
     align-self: center;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-weight: var(--weight-semibold);
 }
 .calendar-heatmap-day {

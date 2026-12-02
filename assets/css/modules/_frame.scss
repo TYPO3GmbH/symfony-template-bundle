@@ -256,10 +256,10 @@ $frame-background-tokens: (
 // --------------------------------------------------
 :root {
     --frame-color: #{$frame-color};
-    --frame-link-color: #{$link-color};
-    --frame-link-hover-color: #{$link-hover-color};
+    --frame-link-color: var(--link);
+    --frame-link-hover-color: var(--link-hover);
     --frame-link-decoration-color: #{$primary};
-    --frame-link-decoration-hover-color: #{$link-hover-color};
+    --frame-link-decoration-hover-color: var(--link-hover);
     --frame-background: #{$frame-background};
     --frame-background-gradient-amount: #{$frame-background-gradient-amount};
     --frame-width-large: #{$frame-width-large};

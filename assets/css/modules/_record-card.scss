@@ -30,9 +30,9 @@
     gap: var(--space-4);
     min-width: 0;
     padding: 1.125rem var(--space-5);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
     // The status pill and the head say the state, the border repeats it
     &.is-danger {
@@ -43,7 +43,7 @@
     }
     // Only the border says which card is selected: the blue itself, 4.4:1
     &.is-selected {
-        border-color: $component-active-bg;
+        border-color: var(--active);
     }
 }
 .record-card-head {
@@ -77,6 +77,6 @@
     justify-content: flex-end;
     margin-top: auto;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     font-size: var(--text-xs);
 }

@@ -21,9 +21,9 @@
     align-items: center;
     height: 100%;
     padding: var(--space-4) var(--space-3);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     color: inherit;
     text-align: center;
     text-decoration: none;
@@ -53,14 +53,14 @@ a.certification-tile {
     }
 }
 .certification-tile-title {
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-base);
     font-weight: var(--weight-bold);
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
 .certification-tile-meta {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     line-height: 1.3;
 }

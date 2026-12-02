@@ -20,7 +20,7 @@
     line-height: $input-line-height;
     color: $input-color;
     background-color: $input-bg;
-    border: $input-border-width solid $input-border-color;
+    border: $input-border-width solid var(--line-strong);
     border-radius: $input-border-radius;
     border-width: $input-border-width;
     .is-focused &,
@@ -54,7 +54,7 @@
     z-index: 2;
     color: $input-color;
     background-color: $input-bg;
-    border-color: $input-border-color;
+    border-color: var(--line-strong);
     border-radius: $input-border-radius !important;
     box-shadow: var(--elev-2);
 
@@ -66,7 +66,7 @@
         padding: $input-padding-y $input-padding-x;
         font-size: $input-font-size;
         line-height: $input-line-height;
-        border-color: $input-border-color;
+        border-color: var(--line-strong);
     }
 
     .#{$choices-selector}__item {
@@ -75,11 +75,11 @@
 
     .#{$choices-selector}__item--selectable.is-highlighted {
         color: $input-color;
-        background-color: var(--bs-gray-100);
+        background-color: var(--surface-3);
     }
 
     .#{$choices-selector}__item--selectable.is-highlighted::after {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         opacity: 1;
     }
 }

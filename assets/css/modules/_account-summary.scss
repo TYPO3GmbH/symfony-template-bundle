@@ -49,7 +49,7 @@
 }
 .account-summary-name {
     margin: 0;
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-md);
     font-weight: var(--weight-bold);
     overflow-wrap: anywhere;

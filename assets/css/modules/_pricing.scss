@@ -172,7 +172,7 @@ $pricing-spacer: $card-spacer-y;
     font-size: var(--text-2xl);
     font-weight: var(--weight-semibold);
     line-height: 1.1;
-    color: $body-color;
+    color: var(--text);
 }
 .pricing-option-label,
 .pricing-option-interval {

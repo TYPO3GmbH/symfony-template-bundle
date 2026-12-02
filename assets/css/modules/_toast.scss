@@ -29,9 +29,9 @@
     gap: var(--space-2-5);
     align-items: flex-start;
     padding: var(--space-2-5) var(--space-2-5) var(--space-2-5) var(--space-3-5);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-3);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
@@ -74,7 +74,7 @@
     border: 0;
     border-radius: var(--radius-md);
     background: none;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     // The cross of the icons, whatever sign the button holds
     font-size: 0;
     line-height: 1;
@@ -86,8 +86,8 @@
     }
     &:hover,
     &:focus-visible {
-        background: $gray-50;
-        color: $body-color;
+        background: var(--surface-2);
+        color: var(--text);
     }
 }
 @keyframes toast-note-in {

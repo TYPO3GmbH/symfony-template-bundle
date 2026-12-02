@@ -55,13 +55,13 @@ $btn-default-selector: ".btn";
     // field and gray text, at full strength
     --#{$prefix}btn-disabled-color: #{$gray-700};
     --#{$prefix}btn-disabled-bg: #{$lighter};
-    --#{$prefix}btn-disabled-border-color: #{$input-border-color};
+    --#{$prefix}btn-disabled-border-color: var(--line-strong);
     --#{$prefix}btn-disabled-opacity: 1;
 }
 .btn-notice,
 .btn-light,
 .btn-lighter {
-    --#{$prefix}btn-border-color: #{$input-border-color};
+    --#{$prefix}btn-border-color: var(--line-strong);
     --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-border-color);
 }
 .btn-light {
@@ -90,7 +90,7 @@ $btn-default-selector: ".btn";
 }
 .btn-input-group-clear {
     background-color: #e9e9e9;
-    border-color: $input-border-color;
+    border-color: var(--line-strong);
     &:hover {
         background-color: darken(#e9e9e9, 5%);
     }
@@ -131,7 +131,7 @@ $btn-default-selector: ".btn";
     // of a half transparent button is no ground for white text
     --#{$prefix}btn-disabled-color: #{$gray-700};
     --#{$prefix}btn-disabled-bg: #{$lighter};
-    --#{$prefix}btn-disabled-border-color: #{$input-border-color};
+    --#{$prefix}btn-disabled-border-color: var(--line-strong);
     --#{$prefix}btn-disabled-opacity: 1;
 }
 .btn-outline-primary {
@@ -143,7 +143,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-active-border-color: #{$primary-dark};
     --#{$prefix}btn-disabled-color: #{$gray-700};
     --#{$prefix}btn-disabled-bg: #{$lighter};
-    --#{$prefix}btn-disabled-border-color: #{$input-border-color};
+    --#{$prefix}btn-disabled-border-color: var(--line-strong);
     --#{$prefix}btn-disabled-opacity: 1;
 }
 
@@ -155,7 +155,7 @@ $btn-default-selector: ".btn";
 @mixin btn-disabled-gray() {
     --#{$prefix}btn-disabled-color: #{$gray-700};
     --#{$prefix}btn-disabled-bg: #{$lighter};
-    --#{$prefix}btn-disabled-border-color: #{$input-border-color};
+    --#{$prefix}btn-disabled-border-color: var(--line-strong);
     --#{$prefix}btn-disabled-opacity: 1;
 }
 @each $name, $color in $background-colors-strong {
@@ -189,13 +189,13 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-line-height: 1.4;
     --#{$prefix}btn-border-width: 1px;
     --#{$prefix}btn-border-radius: var(--radius-full);
-    --#{$prefix}btn-color: #{$body-color};
+    --#{$prefix}btn-color: var(--text);
     --#{$prefix}btn-bg: #{$white};
-    --#{$prefix}btn-border-color: #{$input-border-color};
-    --#{$prefix}btn-hover-color: #{$body-color};
-    --#{$prefix}btn-hover-bg: #{$gray-50};
+    --#{$prefix}btn-border-color: var(--line-strong);
+    --#{$prefix}btn-hover-color: var(--text);
+    --#{$prefix}btn-hover-bg: var(--bs-gray-50);
     --#{$prefix}btn-hover-border-color: #{$gray-600};
-    --#{$prefix}btn-active-color: #{$body-color};
+    --#{$prefix}btn-active-color: var(--text);
     --#{$prefix}btn-active-bg: #{$gray-100};
     --#{$prefix}btn-active-border-color: #{$gray-600};
     gap: .35em;
@@ -237,7 +237,7 @@ $btn-toggle-color: nth(map-get($tones, "info"), 1);
         --#{$prefix}btn-bg: #{$white};
         --#{$prefix}btn-border-color: #{$gray-500};
         --#{$prefix}btn-hover-color: #{$btn-toggle-color};
-        --#{$prefix}btn-hover-bg: #{$gray-50};
+        --#{$prefix}btn-hover-bg: var(--bs-gray-50);
         --#{$prefix}btn-hover-border-color: #{$gray-600};
         --#{$prefix}btn-active-color: #{$btn-toggle-color};
         --#{$prefix}btn-active-bg: #{$gray-100};
@@ -262,7 +262,7 @@ $btn-toggle-color: nth(map-get($tones, "info"), 1);
     display: inline-flex;
     gap: var(--space-1-5);
     align-items: center;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     .icon {
         width: .875rem;
         height: .875rem;

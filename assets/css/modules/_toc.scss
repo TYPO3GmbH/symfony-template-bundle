@@ -29,9 +29,9 @@
 }
 .toc {
     padding: var(--space-3);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: $card-border-radius;
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
     @include media-breakpoint-up(lg) {
         position: sticky;
@@ -44,7 +44,7 @@
 .toc-title {
     margin: 0;
     padding: var(--space-1) var(--space-2-5) var(--space-2);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-2xs);
     font-weight: var(--weight-bold);
     letter-spacing: .04em;
@@ -72,21 +72,21 @@
     transition: background-color .15s, color .15s;
     .icon {
         flex: none;
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
     }
     &:hover {
         background: var(--bs-lighter);
-        color: $body-color;
+        color: var(--text);
     }
     &:focus-visible {
         @include focus-ring(-2px);
     }
     &[aria-current]:not([aria-current="false"]) {
         background: tint-color($component-active-bg, 90%);
-        color: $body-color;
+        color: var(--text);
         font-weight: var(--weight-semibold);
         .icon {
-            color: $component-active-bg;
+            color: var(--active);
         }
     }
 }

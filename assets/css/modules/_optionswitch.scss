@@ -23,7 +23,7 @@
     user-select: none;
     border-radius: var(--radius-sm);
     line-height: 1.25;
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     transition: all .3s ease-in-out;
     justify-content: center;
     text-align: center;
@@ -60,7 +60,7 @@
     &:checked {
         + .optionswitch-button {
             border: 1px solid $form-feedback-icon-valid-color;
-            background-color: #ffffff;
+            background-color: var(--surface);
             box-shadow: var(--elev-2);
             &:after {
                 opacity: 1;

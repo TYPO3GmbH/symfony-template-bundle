@@ -3,7 +3,7 @@
 //
 .avatar {
     flex: none;
-    background-color: #ffffff;
+    background-color: var(--surface);
     display: block;
     border-radius: 50%;
     border: 1px solid rgba(20, 30, 40, .15);
@@ -20,7 +20,7 @@
     height: var(--avatar-size, 1.75rem);
     border-radius: 50%;
     background: tint-color($primary, 90%);
-    color: var(--bs-gray-900);
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
     object-fit: cover;
@@ -57,7 +57,7 @@
     padding: 0 var(--space-1);
     border: 2px solid var(--bs-white);
     border-radius: var(--radius-full);
-    background: $gray-50;
+    background: var(--surface-2);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);

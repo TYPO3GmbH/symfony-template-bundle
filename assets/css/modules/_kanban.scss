@@ -58,7 +58,7 @@
     margin-left: auto;
     padding: .0625rem var(--space-2);
     border-radius: var(--radius-full);
-    background: var(--bs-gray-100);
+    background: var(--surface-3);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     font-weight: var(--weight-regular);
@@ -68,7 +68,7 @@
     padding: var(--space-6) var(--space-2);
     border: 1px dashed #d1d5db;
     border-radius: var(--radius-lg);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     text-align: center;
 }
@@ -85,9 +85,9 @@
     flex-direction: column;
     gap: var(--space-1-5);
     padding: var(--space-3) var(--space-3-5);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
     transition: box-shadow .15s;
     &:hover {
@@ -102,7 +102,7 @@
     gap: var(--space-2);
     align-items: center;
     min-width: 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     white-space: nowrap;
     > * {
@@ -136,7 +136,7 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     a {
-        color: $body-color;
+        color: var(--text);
         text-decoration: none;
         &:hover {
             text-decoration: underline;
@@ -167,7 +167,7 @@
     align-items: center;
     justify-content: space-between;
     min-width: 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }
 // The change of an issue as the end of its card: what it still needs and its votes
@@ -178,7 +178,7 @@
     align-items: center;
     margin: var(--space-0) calc(var(--space-3-5) * -1) calc(var(--space-3) * -1);
     padding: var(--space-2) var(--space-3-5);
-    border-top: 1px solid var(--bs-gray-100);
+    border-top: 1px solid var(--line);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: #f7f8fa;
     color: var(--bs-gray-800);
@@ -187,19 +187,19 @@
     &:hover,
     &:focus-visible {
         background: #eef0f3;
-        color: $body-color;
+        color: var(--text);
     }
 }
 .kanban-card-strip-state {
     display: inline-flex;
     gap: var(--space-1-5);
     align-items: center;
-    color: $body-color;
+    color: var(--text);
     font-weight: var(--weight-bold);
 }
 .kanban-card-strip-id {
     flex-basis: 100%;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
 }
 .kanban-card-strip .status-votes {
     margin-left: auto;
@@ -231,7 +231,7 @@
 .kanban-page {
     padding-top: var(--space-6);
     padding-bottom: var(--space-8);
-    background: var(--bs-white);
+    background: var(--surface);
 }
 // The board in full screen, on a shared screen to look at: the page scrolls
 // and the tools that change the board, `.kanban-page-manage`, step aside

@@ -14,11 +14,11 @@
     line-height: 1.15;
 }
 .timer-label {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }
 .timer-time {
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-xl);
     font-weight: var(--weight-bold);
     font-variant-numeric: tabular-nums;
@@ -27,7 +27,7 @@
     color: var(--tone-danger-text);
 }
 .timer.is-expired .timer-time {
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
 }
 // Keeps the place of the timer while it floats
 .timer-anchor {

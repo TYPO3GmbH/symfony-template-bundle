@@ -52,7 +52,7 @@ $panel-card-tones: (
 }
 .panel-card {
     --panel-tone: #{$gray-800};
-    --panel-tone-soft: #{$gray-50};
+    --panel-tone-soft: var(--bs-gray-50);
     --panel-space: 1.5rem;
     // Head, body and foot take a row of the grid of .panel-cards each
     display: grid;
@@ -61,9 +61,9 @@ $panel-card-tones: (
     grid-template-rows: subgrid;
     row-gap: 0;
     overflow: hidden;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
 }
 // A card on its own, outside of .panel-cards
@@ -82,11 +82,11 @@ $panel-card-tones: (
     align-items: baseline;
     justify-content: space-between;
     padding: var(--space-4) var(--panel-space);
-    border-bottom: 1px solid var(--bs-gray-100);
+    border-bottom: 1px solid var(--line);
 }
 .panel-card-title {
     margin: 0;
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
     text-wrap: balance;
@@ -94,7 +94,7 @@ $panel-card-tones: (
 // The number of items beside the title: muted, with a tone a tinted pill
 .panel-card-count {
     margin-left: var(--space-1-5);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     font-weight: var(--weight-semibold);
@@ -120,8 +120,8 @@ $panel-card-tones: (
 .panel-card-intro {
     margin: 0;
     padding: var(--space-3) var(--panel-space);
-    border-bottom: 1px solid $gray-50;
-    color: var(--bs-gray-700);
+    border-bottom: 1px solid var(--bs-gray-50);
+    color: var(--text-muted);
     font-size: var(--text-sm);
     a {
         font-weight: var(--weight-semibold);
@@ -181,7 +181,7 @@ $panel-card-tones: (
     justify-content: center;
     min-height: 4.5rem;
     padding: var(--space-4) var(--panel-space);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-base);
     text-align: center;
     p {
@@ -195,7 +195,7 @@ $panel-card-tones: (
 }
 .panel-card-foot {
     padding: var(--space-2-5) var(--panel-space);
-    border-top: 1px solid $gray-50;
+    border-top: 1px solid var(--bs-gray-50);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);

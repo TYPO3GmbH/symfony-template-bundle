@@ -118,7 +118,7 @@ input.form-control:not(.input-group .form-control) {
     padding: var(--space-3);
     padding-left: 2.75rem;
     background-color: $input-bg;
-    border: $input-border-width solid $input-border-color;
+    border: $input-border-width solid var(--line-strong);
     border-radius: $input-border-radius;
     .form-check-input {
         margin-left: calc(var(--space-8) * -1);
@@ -129,7 +129,7 @@ input.form-control:not(.input-group .form-control) {
     &:has(.form-check-input[type="radio"]:checked),
     &:has(.form-check-input[type="checkbox"]:checked) {
         background-color: tint-color($component-active-bg, 95%);
-        border-color: $component-active-bg;
+        border-color: var(--active);
     }
     svg,
     .cert {
@@ -163,7 +163,7 @@ input.form-control:not(.input-group .form-control) {
     flex-shrink: 0;
     min-width: 2em;
     margin-left: var(--space-2);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-variant-numeric: tabular-nums;
     text-align: right;
 }
@@ -195,7 +195,7 @@ label {
 .form-select {
     &.is-valid,
     .was-validated &:valid {
-        border-color: $input-border-color;
+        border-color: var(--line-strong);
         &:focus {
             border-color: $input-focus-border-color;
             box-shadow: $input-focus-box-shadow;
@@ -281,7 +281,7 @@ label {
     max-height: 20rem;
     padding: $input-padding-y-sm $input-padding-x-sm;
     overflow-y: auto;
-    border: $input-border-width solid $input-border-color;
+    border: $input-border-width solid var(--line-strong);
     border-radius: $input-border-radius;
     background: $input-bg;
     .form-check {
@@ -304,7 +304,7 @@ label {
 //
 .form-frame {
     overflow: hidden;
-    border: $input-border-width solid $input-border-color;
+    border: $input-border-width solid var(--line-strong);
     border-radius: $input-border-radius;
     background-color: $input-bg;
     @include box-shadow($input-box-shadow);
@@ -330,9 +330,9 @@ input[type="search"]::-webkit-search-cancel-button {
     @include icon-close(1rem);
     margin: 0 0 0 var(--space-2);
     appearance: none;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     cursor: pointer;
     &:hover {
-        color: $body-color;
+        color: var(--text);
     }
 }

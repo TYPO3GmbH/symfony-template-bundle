@@ -177,7 +177,7 @@
         z-index: $zindex-dropdown;
         width: 100%;
         padding: calc(#{$spacer-responsive} * 2);
-        background: var(--bs-white);
+        background: var(--surface);
         border-top: 1px solid var(--bs-gray-400);
         box-shadow:
             43px 82px 37px rgba(0, 0, 0, .01),

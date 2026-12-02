@@ -102,7 +102,7 @@
 }
 // A small note beside a pill, or below it with .is-block
 .status-note {
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-2xs);
     &.is-block {
         display: block;

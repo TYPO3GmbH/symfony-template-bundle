@@ -20,7 +20,7 @@
     margin-top: var(--space-3);
     padding: var(--space-4);
     border-radius: var(--radius-md);
-    background: $gray-50;
+    background: var(--surface-2);
     .search-field {
         margin: 0;
     }
@@ -47,9 +47,9 @@
     gap: var(--space-1-5);
     align-items: center;
     padding: var(--space-1) var(--space-1) var(--space-1) var(--space-1-5);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-full);
-    background: var(--bs-white);
+    background: var(--surface);
     font-size: var(--text-sm);
 }
 .person-picked-remove {
@@ -63,7 +63,7 @@
     border: 0;
     border-radius: 50%;
     background: none;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     transition: background-color .15s, color .15s;
     &:hover,
     &:focus-visible {
@@ -74,7 +74,7 @@
 .person-picked-empty,
 .person-picked-hint {
     margin: 0 0 var(--space-2-5);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }
 .person-picked-hint {

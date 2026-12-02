@@ -11,7 +11,7 @@
     --tag-remove-bg: #{nth($picked-tone, 2)};
     --tag-remove-btn-color: #{nth($picked-tone, 1)};
     --tag-remove-btn-bg--hover: #{tint-color($component-active-bg, 70%)};
-    --tags-border-color: #{$input-border-color};
+    --tags-border-color: var(--line-strong);
     --tags-focus-border-color: #{$input-focus-border-color};
     border-width: $input-border-width;
     min-height: $input-height;

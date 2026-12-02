@@ -11,7 +11,7 @@
     padding: var(--space-1);
     border: 0;
     border-radius: var(--radius-full);
-    background: $gray-50;
+    background: var(--surface-2);
 }
 .toggle-item {
     display: inline-flex;
@@ -21,7 +21,7 @@
     border: 0;
     border-radius: var(--radius-full);
     background: transparent;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
     line-height: 1.4;
@@ -31,7 +31,7 @@
     transition: background-color .15s, color .15s;
     &:hover {
         background: transparent;
-        color: $body-color;
+        color: var(--text);
         text-decoration: none;
     }
     &:focus-visible {
@@ -40,9 +40,9 @@
     &.is-active,
     &[aria-pressed="true"],
     &[aria-current] {
-        background: #ffffff;
+        background: var(--surface);
         box-shadow: 0 1px 3px rgba(16, 24, 40, .12);
-        color: $body-color;
+        color: var(--text);
     }
     .icon {
         width: 1em;
@@ -65,14 +65,14 @@
 .toggle-group-page {
     flex-wrap: wrap;
     border-radius: 1.25rem;
-    background: var(--bs-gray-100);
+    background: var(--surface-3);
     .toggle-item {
         padding: var(--space-1) var(--space-3);
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         &:hover,
         &.is-active,
         &[aria-current] {
-            color: $body-color;
+            color: var(--text);
         }
     }
 }

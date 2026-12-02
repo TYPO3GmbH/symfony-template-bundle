@@ -28,16 +28,16 @@
     th,
     td {
         padding: var(--space-2) var(--space-3-5);
-        border-bottom: 1px solid $gray-50;
+        border-bottom: 1px solid var(--bs-gray-50);
         white-space: nowrap;
     }
     thead th {
         position: sticky;
         top: 0;
         z-index: 1;
-        border-bottom-color: var(--bs-gray-100);
+        border-bottom-color: var(--line);
         background: var(--bs-lighter);
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         font-size: var(--text-sm);
         font-weight: var(--weight-semibold);
         text-align: right;
@@ -51,7 +51,7 @@
         text-align: left;
     }
     td {
-        color: $body-color;
+        color: var(--text);
         text-align: right;
         &.is-empty {
             color: #c4c9d0;
@@ -84,9 +84,9 @@
     }
     thead th {
         padding: var(--space-3) var(--space-4);
-        border-bottom: 1px solid var(--bs-gray-100);
-        background: var(--bs-white);
-        color: var(--bs-gray-700);
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text-muted);
         font-size: var(--text-2xs);
         text-align: left;
     }
@@ -113,7 +113,7 @@
         white-space: nowrap;
     }
     tbody.is-group {
-        border-bottom: 1px solid var(--bs-gray-100);
+        border-bottom: 1px solid var(--line);
         &:last-child {
             border-bottom: 0;
         }
@@ -144,9 +144,9 @@
     gap: var(--space-1);
     align-items: center;
     padding: var(--space-1) var(--space-2);
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-full);
-    background: var(--bs-white);
+    background: var(--surface);
     color: var(--bs-gray-800);
     font-size: var(--text-2xs);
     font-weight: var(--weight-semibold);

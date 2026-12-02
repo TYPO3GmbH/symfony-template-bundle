@@ -41,7 +41,7 @@
     transition: background-color .15s, color .15s;
     &:hover {
         background: #d8dbe0;
-        color: $body-color;
+        color: var(--text);
     }
     &.is-active {
         background: var(--bs-gray-900);
@@ -68,10 +68,10 @@
 // a .chart-card-header on a white card
 .details-menu-button-sm {
     padding: var(--space-1-5) var(--space-3);
-    background: $gray-50;
+    background: var(--surface-2);
     font-size: var(--text-sm);
     &:hover {
-        background: var(--bs-gray-100);
+        background: var(--surface-3);
     }
     .icon {
         width: .75rem;
@@ -90,9 +90,9 @@
     max-height: min(34rem, 80vh);
     padding: var(--space-1-5);
     overflow-y: auto;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
     .details-menu-end > & {
         right: 0;
@@ -133,14 +133,14 @@
     cursor: pointer;
     &:hover {
         background: #f3f4f6;
-        color: var(--bs-gray-900);
+        color: var(--text);
         text-decoration: none;
     }
     &:focus-visible {
         @include focus-ring(-2px);
     }
     &.is-active {
-        color: var(--bs-gray-900);
+        color: var(--text);
         font-weight: var(--weight-semibold);
     }
 }
@@ -151,7 +151,7 @@
     flex: none;
     justify-content: center;
     width: 1.25rem;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     .icon {
         width: 1rem;
         height: 1rem;
@@ -165,7 +165,7 @@
     display: flex;
     flex-direction: column;
     small {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         font-size: var(--text-sm);
         font-weight: var(--weight-regular);
     }
@@ -185,21 +185,21 @@
 }
 .details-menu-count {
     margin-left: auto;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-variant-numeric: tabular-nums;
 }
 .details-menu-divider {
     width: 100%;
     margin: var(--space-1) 0;
     border: 0;
-    border-top: 1px solid $gray-50;
+    border-top: 1px solid var(--bs-gray-50);
     opacity: 1;
 }
 .details-menu-label {
     display: block;
     margin-bottom: var(--space-1);
     padding: 0 var(--space-2);
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
 }
@@ -212,14 +212,14 @@
 .details-menu-pick {
     padding: var(--space-1-5) var(--space-1);
     border-radius: var(--radius-sm);
-    color: var(--bs-gray-900);
+    color: var(--text);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     text-align: center;
     text-decoration: none;
     &:hover {
-        background: $gray-50;
-        color: var(--bs-gray-900);
+        background: var(--surface-2);
+        color: var(--text);
         text-decoration: none;
     }
     // Dark like the choice of a daypicker, also under the pointer

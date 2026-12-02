@@ -14,9 +14,9 @@
     gap: var(--space-1-5);
     align-items: center;
     padding: var(--space-1) var(--space-3);
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-full);
-    background: #ffffff;
+    background: var(--surface);
     color: var(--bs-gray-800);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
@@ -24,17 +24,17 @@
     transition: border-color .15s, background-color .15s, color .15s;
     &:hover {
         border-color: var(--bs-gray-600);
-        background: $gray-50;
-        color: var(--bs-gray-900);
+        background: var(--surface-2);
+        color: var(--text);
     }
 }
 // A checked chip: the blue of the states
 @mixin chip-checked() {
-    border-color: $component-active-bg;
+    border-color: var(--active);
     background: tint-color($component-active-bg, 90%);
-    color: $body-color;
+    color: var(--text);
     &:hover {
-        border-color: $component-active-bg;
+        border-color: var(--active);
         background: tint-color($component-active-bg, 80%);
     }
 }
@@ -55,7 +55,7 @@
     @include chip();
     &.is-closed {
         border-style: dashed;
-        color: var(--bs-gray-700);
+        color: var(--text-muted);
     }
     &.is-active {
         border-color: var(--bs-gray-900);
@@ -114,7 +114,7 @@ label.chip {
 .chip.is-meta {
     padding: var(--space-0) var(--space-2);
     border-color: transparent;
-    background: $gray-50;
+    background: var(--surface-2);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     cursor: default;

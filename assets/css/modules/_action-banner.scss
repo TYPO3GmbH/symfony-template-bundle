@@ -52,14 +52,14 @@ a.action-banner {
     color: var(--bs-gray-800);
     text-wrap: balance;
     strong {
-        color: $body-color;
+        color: var(--text);
     }
 }
 .action-banner-action {
     display: inline-flex;
     gap: var(--space-1-5);
     align-items: center;
-    color: $body-color;
+    color: var(--text);
     font-weight: var(--weight-bold);
     white-space: nowrap;
 }

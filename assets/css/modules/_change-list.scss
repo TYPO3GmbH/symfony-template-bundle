@@ -8,9 +8,9 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
 }
 .change-list-item {
     display: flex;
@@ -19,7 +19,7 @@
     align-items: baseline;
     padding: var(--space-2-5) var(--space-4);
     & + & {
-        border-top: 1px solid $gray-50;
+        border-top: 1px solid var(--bs-gray-50);
     }
     > .tag-label {
         flex: none;
@@ -30,11 +30,11 @@
 .change-list-subject {
     flex: 1 1 20rem;
     min-width: 0;
-    color: $body-color;
+    color: var(--text);
 }
 .change-list-hash {
     flex: none;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     @at-root a#{&} {

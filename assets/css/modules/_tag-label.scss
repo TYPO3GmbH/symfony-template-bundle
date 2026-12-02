@@ -6,7 +6,7 @@
 .tag-label {
     display: inline-block;
     padding: 0 var(--space-2);
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
@@ -36,12 +36,12 @@
     // Filled, to tell it apart from the default, for example a backport branch
     &.is-backport {
         border-color: #d9dce1;
-        background: $gray-50;
+        background: var(--surface-2);
         color: var(--bs-gray-800);
     }
 }
 a.tag-label:hover,
 a.tag-label:focus-visible {
     border-color: var(--bs-gray-200);
-    color: var(--bs-gray-900);
+    color: var(--text);
 }

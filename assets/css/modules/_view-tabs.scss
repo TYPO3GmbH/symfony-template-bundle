@@ -16,7 +16,7 @@ $view-tab-accents: (
     display: flex;
     gap: var(--space-2);
     margin-bottom: var(--space-5);
-    border-bottom: 1px solid var(--bs-gray-100);
+    border-bottom: 1px solid var(--line);
 }
 .view-tab {
     --view-tab-accent: #{$primary};
@@ -27,20 +27,20 @@ $view-tab-accents: (
     margin-bottom: -1px;
     padding: var(--space-3) 1.1rem var(--space-3);
     border-bottom: 3px solid transparent;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
     text-decoration: none;
     transition: color .15s, border-color .15s;
     &:hover,
     &:focus-visible {
-        color: var(--bs-gray-900);
+        color: var(--text);
     }
     &.is-active,
     &[aria-current],
     &[aria-selected="true"] {
         border-bottom-color: var(--view-tab-accent);
-        color: var(--bs-gray-900);
+        color: var(--text);
         .view-tab-count {
             background: var(--view-tab-accent-strong);
             color: #ffffff;

@@ -14,7 +14,7 @@
 }
 .page-intro-title {
     margin: 0 0 var(--space-1-5);
-    color: $body-color;
+    color: var(--text);
     font-size: var(--text-3xl);
     font-weight: var(--weight-medium);
     line-height: 1.25;
@@ -22,10 +22,10 @@
 }
 .page-intro-summary {
     margin: 0;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     text-wrap: balance;
     strong {
-        color: $body-color;
+        color: var(--text);
         font-weight: var(--weight-semibold);
     }
 }
@@ -72,7 +72,7 @@
     gap: var(--space-4) var(--space-6);
     align-items: flex-start;
     justify-content: space-between;
-    color: var(--bs-gray-700);
+    color: var(--text-muted);
     .page-intro-summary {
         max-width: 70ch;
     }

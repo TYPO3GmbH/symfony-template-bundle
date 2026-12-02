@@ -19,9 +19,9 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-2);
 }
 .styleguide-example-preview {
@@ -29,8 +29,8 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     display: block;
     height: calc(900px * #{$styleguide-example-scale});
     overflow: hidden;
-    border-bottom: 1px solid var(--bs-gray-100);
-    background: var(--bs-gray-100);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-3);
     &:focus-visible {
         @include focus-ring(-2px);
     }
@@ -55,7 +55,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     font-size: var(--text-lg);
     font-weight: var(--weight-bold);
     a {
-        color: $body-color;
+        color: var(--text);
         text-decoration: none;
         &:hover,
         &:focus-visible {
@@ -65,7 +65,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
 }
 .styleguide-example-original {
     margin: 0;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
 }
 .styleguide-example-components {

@@ -31,9 +31,9 @@ $activity-change: map-get($chart-colors, 1);
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--bs-gray-100);
+    border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     box-shadow: var(--elev-1);
     list-style: none;
 }
@@ -46,7 +46,7 @@ $activity-change: map-get($chart-colors, 1);
     white-space: nowrap;
     transition: background-color 1.5s;
     & + & {
-        border-top: 1px solid $gray-50;
+        border-top: 1px solid var(--bs-gray-50);
     }
     // An event the list got just now, and one since the last visit: a
     // tint and a bar on the left, which takes no room from the line
@@ -56,10 +56,10 @@ $activity-change: map-get($chart-colors, 1);
     }
     &.is-unseen {
         background: tint-color($component-active-bg, 90%);
-        box-shadow: inset 3px 0 0 $component-active-bg;
+        box-shadow: inset 3px 0 0 var(--active);
     }
     &.is-bot {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
     }
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
@@ -123,12 +123,12 @@ $activity-change: map-get($chart-colors, 1);
     flex: 1 1 auto;
     min-width: 4rem;
     overflow: hidden;
-    color: var(--bs-gray-900);
+    color: var(--text);
     text-decoration: none;
     text-overflow: ellipsis;
     // The line sits under the words only, not under the tags and the space after them
     &:hover {
-        color: var(--bs-gray-900);
+        color: var(--text);
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -148,7 +148,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-event-details {
     min-width: 0;
     overflow: hidden;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     text-overflow: ellipsis;
 }
@@ -160,7 +160,7 @@ $activity-change: map-get($chart-colors, 1);
     max-width: 40%;
     min-width: 0;
     overflow: hidden;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     .tag-label {
         flex: none;
@@ -177,7 +177,7 @@ $activity-change: map-get($chart-colors, 1);
 }
 .activity-event-time {
     flex: none;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
 }
@@ -197,7 +197,7 @@ $activity-change: map-get($chart-colors, 1);
     font-size: var(--text-sm);
     transition: background-color 1.5s;
     & + & {
-        border-top: 1px solid $gray-50;
+        border-top: 1px solid var(--bs-gray-50);
     }
     &.is-new {
         background: $activity-new;
@@ -255,17 +255,17 @@ $activity-change: map-get($chart-colors, 1);
         }
     }
     .activity-event-who {
-        color: $body-color;
+        color: var(--text);
     }
 }
 .activity-row-title {
     overflow: hidden;
-    color: var(--bs-gray-900);
+    color: var(--text);
     text-decoration: none;
     text-overflow: ellipsis;
     white-space: nowrap;
     &:hover {
-        color: var(--bs-gray-900);
+        color: var(--text);
         text-decoration: none;
         .activity-event-subject {
             text-decoration: underline;
@@ -281,7 +281,7 @@ $activity-change: map-get($chart-colors, 1);
     flex-direction: column;
     gap: var(--space-1);
     align-items: flex-end;
-    color: var(--bs-gray-600);
+    color: var(--text-faint);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;

@@ -55,7 +55,7 @@ $trend-worse: #c5221f;
     }
     &.is-neutral {
         background: color-mix(in srgb, #{$gray-700} 12%, #ffffff);
-        color: var(--bs-gray-700);
+        color: var(--text-muted);
     }
 }
 svg.sparkline {

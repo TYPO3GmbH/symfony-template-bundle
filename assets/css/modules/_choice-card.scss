@@ -16,7 +16,7 @@
     :checked ~ .choice-card-tile,
     .is-active > .choice-card-tile {
         background: tint-color($color, 90%);
-        color: $body-color;
+        color: var(--text);
     }
     :checked ~ .choice-card-check,
     .is-active > .choice-card-check {
@@ -40,9 +40,9 @@
     align-items: center;
     margin: 0;
     padding: var(--space-3-5) var(--space-4);
-    border: 1px solid $input-border-color;
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-lg);
-    background: var(--bs-white);
+    background: var(--surface);
     cursor: pointer;
     transition: border-color .15s, background-color .15s;
     &:hover {
@@ -65,10 +65,10 @@
     &.is-disabled {
         border-style: dashed;
         background: var(--bs-lighter);
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         cursor: not-allowed;
         &:hover {
-            border-color: $input-border-color;
+            border-color: var(--line-strong);
         }
         .choice-card-tile {
             opacity: .5;
@@ -98,7 +98,7 @@ a.choice-card {
     min-width: 0;
     line-height: 1.35;
     small {
-        color: var(--bs-gray-600);
+        color: var(--text-faint);
         font-size: var(--text-sm);
     }
 }
