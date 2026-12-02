@@ -44,6 +44,7 @@ final class TokenDataProvider implements DemoDataProviderInterface
                 ['token' => '--panel-shadow-hover', 'use' => 'The shadow of a panel that is a link, under the pointer'],
             ],
             'focus' => [
+                ['token' => '--focus-default', 'use' => 'The color of the focus where nothing else is set: a darker shade of the blue of the states'],
                 ['token' => '--focus-color', 'use' => 'The color of the focus; a background or a button in a color sets its own'],
                 ['token' => '--focus-width', 'use' => 'How thick the ring is'],
                 ['token' => '--focus-offset', 'use' => 'Its distance from the element'],

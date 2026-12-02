@@ -136,6 +136,11 @@ $code-light-tokens: (
     (tag, property, selector, inserted): tone-text-color($green, $lighter),
     (deleted): shade-color($red, 30%),
 );
+// A highlighted <pre> is dark (Okaidia) or light (a box): its focus takes
+// the color of its text, which shows on both
+pre[class*="language-"] {
+    --focus-color: currentcolor;
+}
 // The box: Okaidia sets the colors, the font and the white space of each
 // highlighted <pre>, the box takes them back
 .code-box[class*="language-"],

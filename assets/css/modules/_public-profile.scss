@@ -48,6 +48,7 @@
 // Header
 //
 .public-profile__header {
+    @include focus-on-dark();
     padding: var(--public-profile-inset);
     color: var(--bs-white);
     background: linear-gradient(45deg, $secondary 0%, mix($white, $secondary, 18%) 100%);

@@ -167,10 +167,7 @@
     }
 }
 .styleguide-demo-frame {
-    border: var(--bs-border-width) solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--elev-1);
+    @include panel();
     // The frame doesn't clip, so an open dropdown or popover of a demo can
     // reach out of it; its parts take the rounded corners themselves.
     > :first-child {
@@ -215,7 +212,7 @@
         color: var(--text);
     }
     &:focus-visible {
-        @include focus-ring(var(--focus-offset-inset));
+        @include focus-ring-inset();
     }
 }
 .styleguide-demo-name {
@@ -232,7 +229,7 @@
     }
     pre {
         &:focus-visible {
-            @include focus-ring(var(--focus-offset-inset));
+            @include focus-ring-inset();
         }
         max-height: 32rem;
         margin: 0;
@@ -450,6 +447,7 @@
 // Where a component is used: one framed row per application, its files
 // below it
 .styleguide-usage {
+    --focus-inset-radius: calc(var(--radius-sm) - var(--#{$prefix}border-width));
     margin: 0;
     padding: 0;
     overflow: hidden;
@@ -483,7 +481,7 @@
         background: var(--bs-lighter);
     }
     &:focus-visible {
-        @include focus-ring(var(--focus-offset-inset));
+        @include focus-ring-inset();
     }
     .icon {
         flex: none;

@@ -7,4 +7,6 @@
     border-radius: var(--panel-radius);
     background: var(--panel-bg);
     box-shadow: var(--panel-shadow);
+    // What lies inside draws its focus ring as round as the panel
+    --focus-inset-radius: calc(var(--panel-radius) - var(--#{$prefix}border-width));
 }

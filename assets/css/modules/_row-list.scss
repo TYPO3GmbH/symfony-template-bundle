@@ -14,6 +14,7 @@
     padding: 0;
     overflow: hidden;
     border: var(--bs-border-width) solid var(--line);
+    --focus-inset-radius: calc(var(--radius-md) - var(--#{$prefix}border-width));
     border-radius: var(--radius-md);
     background: var(--surface);
     list-style: none;
@@ -48,7 +49,7 @@ a.row-list-item {
     }
     // The list clips its round corners, the ring goes inside the row
     &:focus-visible {
-        @include focus-ring(var(--focus-offset-inset));
+        @include focus-ring-inset();
     }
 }
 .row-list-main {
@@ -94,6 +95,7 @@ a.row-list-item {
     text-align: right;
 }
 .row-list-panel {
+    --focus-inset-radius: calc(var(--panel-radius) - var(--#{$prefix}border-width));
     margin-bottom: var(--space-6);
     border-radius: var(--panel-radius);
     box-shadow: var(--panel-shadow);
@@ -177,6 +179,7 @@ a.row-list-item {
 // Inside a card, for example an .info-card: no frame of its own, the rows
 // as wide as the card, a line between them and none around them
 .row-list.is-flush {
+    --focus-inset-radius: inherit;
     overflow: visible;
     border: 0;
     border-radius: 0;
@@ -489,6 +492,6 @@ a.row-list-path:hover {
         color: var(--text);
     }
     &:focus-visible {
-        @include focus-ring(var(--focus-offset-inset));
+        @include focus-ring-inset();
     }
 }

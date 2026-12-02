@@ -8,6 +8,15 @@
     outline: var(--focus-width) solid var(--focus-color);
     outline-offset: $offset;
 }
+// The ring inside an element that lies in a box which clips, such as a
+// row of a list with round corners: the ring is as round as the box
+// (--focus-inset-radius, set by the box, for example by panel()), so no
+// corner of the box cuts it off. The element takes that radius while it
+// has the focus.
+@mixin focus-ring-inset() {
+    @include focus-ring(var(--focus-offset-inset));
+    border-radius: var(--focus-inset-radius, var(--radius-sm));
+}
 // For a text link in a box that cuts off its overflow (an ellipsis, a
 // clamped title), where no ring fits: a thick underline in the color of
 // the focus.
@@ -17,4 +26,10 @@
     text-decoration-color: var(--focus-color);
     text-decoration-thickness: var(--focus-width);
     text-underline-offset: 3px;
+}
+// On a dark ground of its own, where the blue of the focus does not show:
+// the ring, also of the buttons, is white.
+@mixin focus-on-dark() {
+    --focus-color: var(--#{$prefix}white);
+    --frame-focus-color: var(--#{$prefix}white);
 }

@@ -19,6 +19,7 @@
     gap: 0;
     min-height: 100%;
     overflow: hidden;
+    @include focus-on-dark();
     color: var(--bs-white);
     background: var(--bs-secondary);
 }

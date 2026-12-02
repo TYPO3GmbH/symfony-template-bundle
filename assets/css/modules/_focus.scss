@@ -6,7 +6,9 @@
 // field instead, as they show it on a click as well. The tokens, named as
 // in bk2k-ui:
 //
-//   --focus-color         the color of the focus: the blue of the states,
+//   --focus-default       the color of the focus where nothing else is
+//                         set: a darker shade of the blue of the states
+//   --focus-color         the color of the focus here: --focus-default,
 //                         on a background where that does not show the
 //                         color of the text, on a button in a color the
 //                         color of the button
@@ -21,7 +23,8 @@
 // is worked out where it is set, so it would keep the color of :root.
 //
 :root {
-    --focus-color: var(--active);
+    --focus-default: #{$focus-color};
+    --focus-color: var(--focus-default);
     --focus-width: 2px;
     --focus-offset: 2px;
     --focus-offset-inset: calc(var(--focus-width) * -1);

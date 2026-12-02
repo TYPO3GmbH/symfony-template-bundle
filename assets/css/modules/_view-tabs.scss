@@ -41,6 +41,10 @@ $view-tab-accents: (
     &:focus-visible {
         color: var(--text);
     }
+    // The tabs scroll and clip what leaves them, the ring goes inside
+    &:focus-visible {
+        @include focus-ring(var(--focus-offset-inset));
+    }
     &.is-active,
     &[aria-current],
     &[aria-selected="true"] {
