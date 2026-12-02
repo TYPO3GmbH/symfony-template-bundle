@@ -11,6 +11,16 @@
         }
     }
     margin-bottom: var(--space-4);
+    // The legend of a group of radios or checkboxes, as `form_row()`
+    // renders it, is the label of that group: without the padding of
+    // `.col-form-label`, which is made for a label beside its field, and
+    // with the line and the margin of a `.form-label`
+    > legend.col-form-label {
+        margin-bottom: $form-label-margin-bottom;
+        padding-top: 0;
+        padding-bottom: 0;
+        line-height: inherit;
+    }
 }
 .form-headline {
     margin-bottom: var(--space-6);
