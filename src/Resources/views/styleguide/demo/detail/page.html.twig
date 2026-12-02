@@ -5,7 +5,7 @@
             <div class="detail-tags">
                 <span class="detail-kind row-accent-orange">{{ icon('actions-list') }}Issue</span>
                 <span class="tag-label tag-label-{{ item.tracker.tag }}">{{ item.tracker.label }}</span>
-                <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
+                <span class="status status-{{ item.status.tone }}">{{ item.status.label }}</span>
             </div>
             <h1 class="detail-title"><span class="detail-number">#{{ item.id }}</span>{{ item.title }}</h1>
             <p class="detail-meta">

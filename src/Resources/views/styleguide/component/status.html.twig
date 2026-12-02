@@ -1,10 +1,54 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Status{% endblock %}
-{% block page_summary %}The workflow status of a Forge issue, as a status pill in the tone of the state.{% endblock %}
+{% block page_summary %}The state of an item: a rounded pill with a dot, in the tint of a tone. The one element for a state in the bundle; a badge is for a short label or a count.{% endblock %}
 
 {% block content %}
-    {{ styleguide_demo('status/badges', {
-        title: 'Status',
-        description: '<code>.status.status-&lt;status&gt;</code> is a <a href="' ~ path('_template_styleguide_component_statuspill') ~ '">status pill</a> in the tone of the status: new is danger, accepted neutral, underreview success, onhold orange, needsfeedback warning, nextup purple, inprogress info and done dark. The classes are kept for what uses them; for anything new take <code>.status-pill.status-pill-&lt;tone&gt;</code>, which also has the variants <code>.is-plain</code> and <code>.is-solid</code>.',
+    {{ styleguide_demo('status/tones', {
+        title: 'Tones',
+        description: '<code>.status-&lt;tone&gt;</code> with a dot before the text: neutral, info, teal, success, warning, orange, danger, purple, dark.',
+    }) }}
+    {{ styleguide_demo('status/plain', {
+        title: 'Plain',
+        description: '<code>.is-plain</code> drops the dot.',
+    }) }}
+    {{ styleguide_demo('status/solid', {
+        title: 'Solid',
+        description: '<code>.is-solid</code> fills the pill with the tone.',
+    }) }}
+    {{ styleguide_demo('status/fixed', {
+        title: 'Fixed width',
+        description: '<code>.is-fixed</code> gives every pill the same minimum width, for example votes in a list.',
+    }) }}
+    {{ styleguide_demo('status/icon', {
+        title: 'With an icon',
+        description: 'An <code>.icon</code> as the first child replaces the dot and is sized to the text.',
+    }) }}
+    {{ styleguide_demo('status/vote', {
+        title: 'Votes',
+        description: '<code>.is-vote</code> for a vote like &quot;CR +2&quot;: no dot, figures of one width and the same width in every row. The tone gives the direction, <code>.is-solid</code> the strongest votes. <code>.status-votes</code> sets the votes of one item side by side.',
+    }) }}
+    {{ styleguide_demo('status/mark', {
+        title: 'Marks',
+        description: 'A mark of an item, such as a regression, is a plain pill in a tone.',
+    }) }}
+    {{ styleguide_demo('status/group', {
+        title: 'Group',
+        description: '<code>.status-pills</code> sets several pills side by side.',
+    }) }}
+    {{ styleguide_demo('status/wrap', {
+        title: 'Group that wraps',
+        description: '<code>.status-pills-wrap</code> lets the pills wrap and fill their line, for example with a button pushed to the right by <code>.ms-auto</code>.',
+    }) }}
+    {{ styleguide_demo('status/mapping', {
+        title: 'Typical states',
+        description: 'The tone of the states of Forge issues, Gerrit changes, votes, sizes, activity and runs.',
+    }) }}
+    {{ styleguide_demo('status/note', {
+        title: 'Note beside a pill',
+        description: '<code>.status-note</code> is a small muted note beside a pill, for example an exit code; <code>.is-block</code> puts it below, for example the reason a run stopped.',
+    }) }}
+    {{ styleguide_demo('status/states', {
+        title: 'Workflow states',
+        description: 'The workflow states of a Forge issue have classes of their own: <code>.status.status-&lt;state&gt;</code> shows each in its tone (<code>$status-tones</code>): new is danger, accepted teal, inprogress info, underreview warning, needsfeedback purple, onhold neutral, nextup orange and done success.',
     }) }}
 {% endblock %}

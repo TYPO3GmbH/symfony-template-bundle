@@ -194,10 +194,6 @@ _template_styleguide_component_viewtabs:
   path: /styleguide/component/viewtabs
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentViewTabs
 
-_template_styleguide_component_statuspill:
-  path: /styleguide/component/statuspill
-  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentStatusPill
-
 _template_styleguide_component_stattile:
   path: /styleguide/component/stattile
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentStatTile

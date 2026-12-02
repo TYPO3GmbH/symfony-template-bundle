@@ -13231,7 +13231,7 @@
                 }
             ]
         },
-        "statuspill": {
+        "status": {
             "Forger": [
                 {
                     "file": "assets/ts/activity/newcomers.ts",

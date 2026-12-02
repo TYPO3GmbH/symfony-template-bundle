@@ -34,9 +34,9 @@
                                 <p class="styleguide-example-original" title="The route of the original page in {{ application }}">Original: <code>{{ example.entry.original }}</code></p>
                             {% endif %}
                             {% if example.open is not empty %}
-                                <a class="status-pill status-pill-{{ example.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain" href="{{ url }}#example-open">{{ example.open|length }} open</a>
+                                <a class="status status-{{ example.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain" href="{{ url }}#example-open">{{ example.open|length }} open</a>
                             {% else %}
-                                <span class="status-pill status-pill-success is-plain">Nothing open</span>
+                                <span class="status status-success is-plain">Nothing open</span>
                             {% endif %}
                             {% if example.components is not empty %}
                                 <div class="styleguide-example-components">

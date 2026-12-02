@@ -14,7 +14,7 @@
                                     <span class="row-list-title">{{ row.title }}</span>
                                     <span class="row-list-meta">
                                         <span class="row-list-id row-accent-{{ row.kind == 'change' ? 'blue' : 'orange' }}">{{ icon(row.kind == 'change' ? 'actions-code-pull-request' : 'actions-debug') }}#{{ row.id }}</span>
-                                        <span class="status-pill status-pill-{{ row.status.tone }}">{{ row.status.label }}</span>
+                                        <span class="status status-{{ row.status.tone }}">{{ row.status.label }}</span>
                                     </span>
                                 </span>
                                 <span class="row-list-aside">{{ row.time }}</span>

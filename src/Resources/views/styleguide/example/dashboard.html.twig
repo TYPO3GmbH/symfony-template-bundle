@@ -24,7 +24,7 @@
  #}
 {% macro vote(vote) %}
     {% set tone = vote.value starts with '+' ? 'success' : (vote.value starts with '-' ? 'danger' : 'neutral') %}
-    <span class="status-pill status-pill-{{ tone }} is-vote{{ vote.value in ['+2', '-2'] ? ' is-solid' }}" title="{{ vote.label }}">{{ vote.abbreviation }} {{ vote.value }}</span>
+    <span class="status status-{{ tone }} is-vote{{ vote.value in ['+2', '-2'] ? ' is-solid' }}" title="{{ vote.label }}">{{ vote.abbreviation }} {{ vote.value }}</span>
 {% endmacro %}
 
 {#
@@ -43,8 +43,8 @@
                         {% if item.branch != 'main' %}<span class="tag-label is-backport">{{ item.branch }}</span>{% else %}main{% endif %}
                         {%- if item.releases %}, {{ item.releases|join(', ') }}{% endif %}</span>
                     {% for vote in item.votes %}{{ ui.vote(vote) }}{% endfor %}
-                    {% if item.conflict %}<span class="status-pill status-pill-danger" title="Gerrit cannot merge it, it needs a rebase">Merge conflict</span>{% endif %}
-                    {% if item.unresolved %}<span class="status-pill status-pill-warning">{{ item.unresolved }} unresolved</span>{% endif %}
+                    {% if item.conflict %}<span class="status status-danger" title="Gerrit cannot merge it, it needs a rebase">Merge conflict</span>{% endif %}
+                    {% if item.unresolved %}<span class="status status-warning">{{ item.unresolved }} unresolved</span>{% endif %}
                 </span>
             </span>
             <span class="row-list-aside"><time>{{ item.updated }}</time></span>
@@ -55,8 +55,8 @@
                 <span class="row-list-title"><span class="row-list-id" title="Issue">{{ icon('actions-list') }}#{{ item.id }}</span> {{ item.subject }}</span>
                 <span class="row-list-meta">
                     <span class="tag-label tag-label-{{ item.tracker.severity }}">{{ item.tracker.label }}</span>
-                    <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
-                    {% for mark in item.marks %}<span class="status-pill status-pill-orange is-plain">{{ mark }}</span>{% endfor %}
+                    <span class="status status-{{ item.status.tone }}">{{ item.status.label }}</span>
+                    {% for mark in item.marks %}<span class="status status-orange is-plain">{{ mark }}</span>{% endfor %}
                     {{ ui.person(item.author) }}
                     {% if item.category %}<span class="is-shrinkable" title="Category">{{ item.category }}</span>{% endif %}
                     {% if item.version %}<span title="TYPO3 version">v{{ item.version }}</span>{% endif %}
@@ -252,7 +252,7 @@
                                     </a>
                                 </div>
                                 <span class="activity-row-side">
-                                    <span class="status-pill status-pill-{{ person.waiting ? 'warning' : 'success' }}">{{ person.status }}</span>
+                                    <span class="status status-{{ person.waiting ? 'warning' : 'success' }}">{{ person.status }}</span>
                                     <span class="activity-row-note">{{ person.time }}</span>
                                 </span>
                             </div>

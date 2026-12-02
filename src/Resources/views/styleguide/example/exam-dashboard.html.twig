@@ -41,7 +41,7 @@
                                         {% if exam.action %}
                                             <a class="btn btn-sm btn-{{ exam.action.tone }}" href="#">{{ exam.action.label }}</a>
                                         {% else %}
-                                            <span class="status-pill status-pill-{{ exam.status.tone }}">{{ exam.status.label }}</span>
+                                            <span class="status status-{{ exam.status.tone }}">{{ exam.status.label }}</span>
                                         {% endif %}
                                     </div>
                                 </div>
@@ -72,7 +72,7 @@
                                     <li>Passed exam: <strong>{{ schedule.bundle.passed }}</strong></li>
                                 </ul>
                                 <div class="dashboard-actions-entry-meta">
-                                    <span class="status-pill status-pill-{{ schedule.bundle.validityTone }}">Valid until: {{ schedule.bundle.validUntil }}</span>
+                                    <span class="status status-{{ schedule.bundle.validityTone }}">Valid until: {{ schedule.bundle.validUntil }}</span>
                                 </div>
                                 <p class="dashboard-actions-entry-note">When scheduling, you can choose the certification type in the next step.</p>
                             </div>
@@ -89,7 +89,7 @@
                                     <h4 class="dashboard-actions-entry-title">{{ access.title }}</h4>
                                     <div class="dashboard-actions-entry-subtitle">Single certification purchase</div>
                                     <div class="dashboard-actions-entry-meta">
-                                        <span class="status-pill status-pill-{{ access.validityTone }}">Valid until: {{ access.validUntil }}</span>
+                                        <span class="status status-{{ access.validityTone }}">Valid until: {{ access.validUntil }}</span>
                                     </div>
                                     {% if access.blocked %}
                                         <p class="dashboard-actions-entry-note">Scheduling is currently unavailable because a certification process for this type is already in progress.</p>
@@ -129,7 +129,7 @@
                                     <div class="dashboard-actions-entry-subtitle">{{ event.date }}</div>
                                     <div class="dashboard-actions-entry-subtitle">{{ event.address|split("\n")|join(', ') }}</div>
                                     <div class="dashboard-actions-entry-meta">
-                                        <span class="status-pill status-pill-{{ event.badge.tone }}">{{ event.badge.label }}</span>
+                                        <span class="status status-{{ event.badge.tone }}">{{ event.badge.label }}</span>
                                     </div>
                                 </div>
                                 <div class="dashboard-actions-entry-actions">
@@ -155,12 +155,12 @@
                                     <span class="certification-tile-title">{{ certification.title }}</span>
                                     {% if certification.state == 'active' %}
                                         <span class="certification-tile-meta">Valid until {{ certification.date }}</span>
-                                        <span class="status-pill status-pill-success is-plain">Active</span>
+                                        <span class="status status-success is-plain">Active</span>
                                     {% elseif certification.state == 'expired' %}
                                         <span class="certification-tile-meta">Expired on {{ certification.date }}</span>
-                                        <span class="status-pill status-pill-neutral is-plain">Expired</span>
+                                        <span class="status status-neutral is-plain">Expired</span>
                                     {% else %}
-                                        <span class="status-pill status-pill-neutral is-plain">Not certified yet</span>
+                                        <span class="status status-neutral is-plain">Not certified yet</span>
                                     {% endif %}
                                 </div>
                             </li>

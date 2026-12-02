@@ -13,7 +13,7 @@
                             <span class="row-list-title"><span class="row-list-id">{{ icon('actions-list') }}{{ issue.id }}</span>{{ issue.subject }}</span>
                             <span class="row-list-meta">
                                 <span>{{ issue.tracker }}</span>
-                                <span class="status-pill status-pill-{{ issue.status.tone }}">{{ issue.status.label }}</span>
+                                <span class="status status-{{ issue.status.tone }}">{{ issue.status.label }}</span>
                             </span>
                         </span>
                         <span class="row-list-column"><span>{{ issue.updated }}</span></span>

@@ -1,0 +1,5 @@
+<div class="status-pills">
+    {% for mark in marks %}
+        <span class="status status-{{ mark.tone }} is-plain">{{ mark.label }}</span>
+    {% endfor %}
+</div>

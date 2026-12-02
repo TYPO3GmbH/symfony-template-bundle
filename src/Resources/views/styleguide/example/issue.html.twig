@@ -17,7 +17,7 @@
                     <div class="detail-tags">
                         <span class="detail-kind row-accent-orange">{{ icon('actions-list') }}Issue</span>
                         <span class="tag-label tag-label-{{ issue.tracker.tag }}">{{ issue.tracker.label }}</span>
-                        <span class="status-pill status-pill-{{ issue.status.tone }}" title="Forge status">{{ issue.status.label }}</span>
+                        <span class="status status-{{ issue.status.tone }}" title="Forge status">{{ issue.status.label }}</span>
                     </div>
                     <h1 class="detail-title"><span class="detail-number">#{{ issue.id }}</span>{{ issue.subject }}</h1>
                     <p class="detail-meta">
@@ -65,16 +65,16 @@
                                                 </span>
                                                 <span title="Branch and target releases">→ {{ change.target }}{{ change.releases ? ', ' ~ change.releases }}</span>
                                                 {% if change.size is defined %}
-                                                    <span class="status-pill status-pill-{{ change.size.tone }} is-plain{{ change.size.solid ? ' is-solid' }}">{{ change.size.label }}</span>
+                                                    <span class="status status-{{ change.size.tone }} is-plain{{ change.size.solid ? ' is-solid' }}">{{ change.size.label }}</span>
                                                     <span><span class="text-success">+{{ change.added }}</span> <span class="text-danger">&minus;{{ change.removed }}</span></span>
                                                 {% endif %}
                                             </span>
                                             <span class="row-list-meta">
                                                 {% for vote in change.votes %}
-                                                    <span class="status-pill status-pill-{{ vote.tone }} is-plain is-fixed{{ vote.solid ? ' is-solid' }}">{{ vote.label }}</span>
+                                                    <span class="status status-{{ vote.tone }} is-plain is-fixed{{ vote.solid ? ' is-solid' }}">{{ vote.label }}</span>
                                                 {% endfor %}
                                                 {% for state in change.states %}
-                                                    <span class="status-pill status-pill-{{ state.tone }}" title="Gerrit status">{{ state.label }}</span>
+                                                    <span class="status status-{{ state.tone }}" title="Gerrit status">{{ state.label }}</span>
                                                 {% endfor %}
                                             </span>
                                         </span>
@@ -104,7 +104,7 @@
                                             <span class="row-list-title"><span class="row-list-id" title="Issue">{{ icon('actions-list') }}#{{ item.id }}</span> {{ item.subject }}</span>
                                             <span class="row-list-meta">
                                                 <span class="tag-label tag-label-{{ item.tracker.tag }}">{{ item.tracker.label }}</span>
-                                                <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
+                                                <span class="status status-{{ item.status.tone }}">{{ item.status.label }}</span>
                                                 <span class="user">
                                                     <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
                                                     <span class="user-name">{{ item.author }}</span>
@@ -131,7 +131,7 @@
                                             <span class="row-list-meta">
                                                 <span>{{ item.relation }}</span>
                                                 <span class="tag-label tag-label-{{ item.tracker.tag }}">{{ item.tracker.label }}</span>
-                                                <span class="status-pill status-pill-{{ item.status.tone }}">{{ item.status.label }}</span>
+                                                <span class="status status-{{ item.status.tone }}">{{ item.status.label }}</span>
                                                 <span class="user">
                                                     <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
                                                     <span class="user-name">{{ item.author }}</span>

@@ -13,7 +13,7 @@
 
 {# The result of a check as a status pill #}
 {% macro result(result) %}
-    <span class="status-pill status-pill-{{ result.tone }}">{{ result.label }}</span>
+    <span class="status status-{{ result.tone }}">{{ result.label }}</span>
 {% endmacro %}
 
 {# What a status that is not OK means and what helps, folded below it #}

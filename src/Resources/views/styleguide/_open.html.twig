@@ -14,7 +14,7 @@
             <ul class="list-unstyled d-flex flex-column gap-2 mt-2 mb-0">
                 {% for item in items %}
                     <li>
-                        <span class="status-pill status-pill-{{ typeTones[item.type] ?? 'neutral' }} is-plain">{{ typeLabels[item.type] ?? item.type }}</span>
+                        <span class="status status-{{ typeTones[item.type] ?? 'neutral' }} is-plain">{{ typeLabels[item.type] ?? item.type }}</span>
                         <strong>{{ item.title }}</strong>
                         {% if item.note is defined %}<span class="d-block text-muted">{{ item.note }}</span>{% endif %}
                     </li>

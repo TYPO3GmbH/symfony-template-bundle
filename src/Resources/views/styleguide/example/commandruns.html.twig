@@ -52,7 +52,7 @@
     {%- elseif part == 'label' -%}
         {{ states[status][0] }}
     {%- else -%}
-        <span class="status-pill status-pill-{{ states[status][1] }}">{{ states[status][0] }}</span>
+        <span class="status status-{{ states[status][1] }}">{{ states[status][0] }}</span>
     {%- endif -%}
 {% endmacro %}
 
@@ -523,7 +523,7 @@ Caused by {{ _self.exception(exception.previous) }}{% endif %}
                                 <header class="record-card-head">
                                     <a class="code-name" href="#runs">{{ runs.job(overview.job, labels) }}</a>
                                     {% if overview.overdue %}
-                                        <span class="status-pill status-pill-danger">Overdue</span>
+                                        <span class="status status-danger">Overdue</span>
                                     {% else %}
                                         {{ runs.status(last.status) }}
                                     {% endif %}

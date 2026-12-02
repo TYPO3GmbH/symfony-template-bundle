@@ -14,9 +14,9 @@
                 <span class="fw-semibold text-muted">Backports</span>
                 {% for version in row.versions %}
                     {% if version.state is null %}
-                        <span class="status-pill status-pill-danger">{{ version.version }} missing</span>
+                        <span class="status status-danger">{{ version.version }} missing</span>
                     {% else %}
-                        <a class="status-pill status-pill-{{ version.state.tone }}" href="#">{{ version.version }} {{ version.state.label }}</a>
+                        <a class="status status-{{ version.state.tone }}" href="#">{{ version.version }} {{ version.state.label }}</a>
                     {% endif %}
                 {% endfor %}
             </div>

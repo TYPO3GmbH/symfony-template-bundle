@@ -65,28 +65,28 @@
                     {% for page in list %}
                         <tr>
                             <th scope="row"><a href="{{ path(page.entry.route, page.entry.parameters) }}">{{ page.entry.label }}</a></th>
-                            <td class="is-count">{% if page.entry.since %}<span class="status-pill is-plain {{ page.entry.isNew ? 'status-pill-success' : 'status-pill-neutral' }}">{{ page.entry.since }}</span>{% else %}<span class="count-table-none">–</span>{% endif %}</td>
+                            <td class="is-count">{% if page.entry.since %}<span class="status is-plain {{ page.entry.isNew ? 'status-success' : 'status-neutral' }}">{{ page.entry.since }}</span>{% else %}<span class="count-table-none">–</span>{% endif %}</td>
                             <td class="is-count"><span class="styleguide-check {{ page.demos ? 'is-yes' : 'is-no' }}" title="{{ page.demos ? 'Uses styleguide_demo()' : 'Old form' }}">{{ page.demos ? '✓' : '–' }}</span></td>
                             <td class="is-count"><span class="styleguide-check {{ page.provider ? 'is-yes' : 'is-no' }}" title="{{ page.provider ? 'Has a data provider' : 'No data provider' }}">{{ page.provider ? '✓' : '–' }}</span></td>
                             <td>
                                 {%- for application, files in page.usage -%}
-                                    <span class="status-pill {{ files|filter(file => file.via == 'bundle') is not empty ? 'status-pill-success' : 'status-pill-warning' }} is-plain" title="{{ files|length }} files">{{ application }}</span>
+                                    <span class="status {{ files|filter(file => file.via == 'bundle') is not empty ? 'status-success' : 'status-warning' }} is-plain" title="{{ files|length }} files">{{ application }}</span>
                                 {% else -%}<span class="count-table-none">–</span>{%- endfor -%}
                             </td>
                             <td class="is-count">
                                 {%- if page.open is not empty -%}
-                                    <a href="#open-{{ (page.entry.isExample ? 'example-' : '') ~ page.entry.key }}" class="status-pill status-pill-{{ page.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain">{{ page.open|length }}</a>
+                                    <a href="#open-{{ (page.entry.isExample ? 'example-' : '') ~ page.entry.key }}" class="status status-{{ page.open|filter(item => item.type == 'bug') is not empty ? 'danger' : 'warning' }} is-plain">{{ page.open|length }}</a>
                                 {%- else -%}<span class="count-table-none">–</span>{%- endif -%}
                             </td>
                             <td class="is-count">
                                 {% if not page.template %}
-                                    <span class="status-pill status-pill-danger">Missing</span>
+                                    <span class="status status-danger">Missing</span>
                                 {% elseif page.demos and page.provider %}
-                                    <span class="status-pill status-pill-success">Done</span>
+                                    <span class="status status-success">Done</span>
                                 {% elseif page.demos or page.provider %}
-                                    <span class="status-pill status-pill-warning">In progress</span>
+                                    <span class="status status-warning">In progress</span>
                                 {% else %}
-                                    <span class="status-pill status-pill-neutral">Open</span>
+                                    <span class="status status-neutral">Open</span>
                                 {% endif %}
                             </td>
                         </tr>

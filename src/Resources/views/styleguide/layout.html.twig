@@ -58,7 +58,7 @@
             {% endif %}
         </div>
         {% if styleguideCurrent and styleguideCurrent.since %}
-            <span class="status-pill {{ styleguideCurrent.isNew ? 'status-pill-success' : 'status-pill-neutral' }}">
+            <span class="status {{ styleguideCurrent.isNew ? 'status-success' : 'status-neutral' }}">
                 {{- styleguideCurrent.isNew ? 'New in ' : 'Since ' }}{{ styleguideCurrent.since -}}
             </span>
         {% endif %}

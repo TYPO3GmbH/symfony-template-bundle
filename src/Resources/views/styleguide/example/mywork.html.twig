@@ -72,8 +72,8 @@
                                 <span class="row-list-teaser">{{ issue.teaser }}</span>
                                 <span class="row-list-meta">
                                     <span class="tag-label tag-label-{{ issue.tracker.severity }}">{{ issue.tracker.label }}</span>
-                                    <span class="status-pill status-pill-{{ issue.status.tone }}">{{ issue.status.label }}</span>
-                                    {% for mark in issue.marks %}<span class="status-pill status-pill-orange is-plain">{{ mark }}</span>{% endfor %}
+                                    <span class="status status-{{ issue.status.tone }}">{{ issue.status.label }}</span>
+                                    {% for mark in issue.marks %}<span class="status status-orange is-plain">{{ mark }}</span>{% endfor %}
                                     <span title="Category">{{ issue.category }}</span>
                                     <span title="TYPO3 version">v{{ issue.version }}</span>
                                 </span>

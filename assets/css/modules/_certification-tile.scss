@@ -63,6 +63,6 @@ a.certification-tile {
     line-height: var(--leading-tight);
 }
 // The status sits at the foot, the tiles of a row line up
-.certification-tile > .status-pill {
+.certification-tile > .status {
     margin-top: auto;
 }

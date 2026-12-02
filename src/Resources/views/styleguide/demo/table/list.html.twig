@@ -16,7 +16,7 @@
                 <td class="text-nowrap">{{ run.started }}</td>
                 <td class="code-name"><span class="code-name-label">{{ run.label }}</span><code class="code-name-code">{{ run.job }}</code></td>
                 <td class="text-nowrap">
-                    <span class="status-pill status-pill-{{ run.tone }}">{{ run.status }}</span>
+                    <span class="status status-{{ run.tone }}">{{ run.status }}</span>
                     {% if run.exit is defined %}<span class="status-note">exit {{ run.exit }}</span>{% endif %}
                     {% if run.reason is defined %}<span class="status-note is-block">{{ run.reason }}</span>{% endif %}
                 </td>

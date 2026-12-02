@@ -68,7 +68,6 @@ final class Navigation
             'changesize' => ['label' => 'Change size', 'since' => '7.2'],
             'timer' => ['label' => 'Timer', 'since' => '7.2'],
             'status' => ['label' => 'Status'],
-            'statuspill' => ['label' => 'Status pill', 'since' => '7.2'],
             'taglabel' => ['label' => 'Tag label', 'since' => '7.2'],
             'progress' => ['label' => 'Progress'],
             'meter' => ['label' => 'Meter', 'since' => '7.2'],

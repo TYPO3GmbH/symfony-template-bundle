@@ -134,7 +134,7 @@ a.row-list-item {
         line-height: var(--row-line);
     }
     .tag-label,
-    .status-pill {
+    .status {
         line-height: var(--leading-snug);
     }
     @include media-breakpoint-down(md) {
@@ -357,7 +357,7 @@ a.row-list-item.is-current:focus-visible {
 // Sub row: a line that belongs to the row above it, for example the
 // versions of a change with their state. `.row-list-sub` goes after the row
 // in the `li`, starts where the row starts and takes small text, such as a
-// label and a few `.status-pill`s.
+// label and a few `.status`s.
 //
 .row-list-sub {
     display: flex;

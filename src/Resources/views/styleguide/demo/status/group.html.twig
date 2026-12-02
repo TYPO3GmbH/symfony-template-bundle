@@ -1,0 +1,6 @@
+<span class="status-pills">
+    {% for vote in votes|slice(0, 2) %}
+        <span class="status status-{{ vote.tone }} is-plain{{ vote.solid ? ' is-solid' }}">{{ vote.label }}</span>
+    {% endfor %}
+    <span class="status status-neutral is-plain">V 0</span>
+</span>

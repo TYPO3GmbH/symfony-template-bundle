@@ -16,7 +16,7 @@
                 <td>
                     <div class="d-flex flex-wrap gap-2">
                         {% for state in group %}
-                            <span class="status-pill status-pill-{{ state.tone }}{{ name in ['Votes', 'Size'] ? ' is-plain' }}{{ name == 'Votes' ? ' is-fixed' }}{{ state.solid ?? false ? ' is-solid' }}">{{ state.label }}</span>
+                            <span class="status status-{{ state.tone }}{{ name in ['Votes', 'Size'] ? ' is-plain' }}{{ name == 'Votes' ? ' is-fixed' }}{{ state.solid ?? false ? ' is-solid' }}">{{ state.label }}</span>
                         {% endfor %}
                     </div>
                 </td>

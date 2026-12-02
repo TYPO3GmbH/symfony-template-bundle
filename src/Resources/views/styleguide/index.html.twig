@@ -54,7 +54,7 @@
                             <span class="link-tile-body">
                                 <span class="link-tile-title">{{ entry.label }}</span>
                                 <span class="link-tile-text">
-                                    {%- if entry.isNew %}<span class="status-pill status-pill-success is-plain">New in {{ entry.since }}</span>
+                                    {%- if entry.isNew %}<span class="status status-success is-plain">New in {{ entry.since }}</span>
                                     {%- elseif entry.since %}Since {{ entry.since }}
                                     {%- else %}{{ entry.isExample ? 'Example page' : 'Component' }}{% endif -%}
                                 </span>

@@ -13,7 +13,7 @@
                             <span class="row-list-title">{{ row.title }}</span>
                             <span class="row-list-meta">
                                 <span class="row-list-id row-accent-{{ row.kind == 'change' ? 'blue' : 'orange' }}">{{ icon(row.kind == 'change' ? 'actions-code-pull-request' : 'actions-debug') }}#{{ row.id }}</span>
-                                <span class="status-pill status-pill-{{ row.status.tone }}">{{ row.status.label }}</span>
+                                <span class="status status-{{ row.status.tone }}">{{ row.status.label }}</span>
                                 <span class="user"><span class="user-avatar" aria-hidden="true"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" alt="" width="40" height="40"></span><span class="user-name">{{ row.user }}</span></span>
                             </span>
                         </span>

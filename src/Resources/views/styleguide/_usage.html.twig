@@ -17,8 +17,8 @@
                     <li class="styleguide-usage-item">
                         <button type="button" class="styleguide-usage-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#styleguide-usage-{{ loop.index }}" aria-expanded="false" aria-controls="styleguide-usage-{{ loop.index }}">
                             <span class="styleguide-usage-application">{{ application }}</span>
-                            {% if bundle is not empty %}<span class="status-pill status-pill-success is-plain" title="Files with the classes of the bundle">{{ bundle|length }} with the bundle</span>{% endif %}
-                            {% if own is not empty %}<span class="status-pill status-pill-warning is-plain" title="Files that build the same with classes of their own">{{ own|length }} with own classes</span>{% endif %}
+                            {% if bundle is not empty %}<span class="status status-success is-plain" title="Files with the classes of the bundle">{{ bundle|length }} with the bundle</span>{% endif %}
+                            {% if own is not empty %}<span class="status status-warning is-plain" title="Files that build the same with classes of their own">{{ own|length }} with own classes</span>{% endif %}
                             {{ icon('actions-chevron-down') }}
                         </button>
                         <div class="collapse" id="styleguide-usage-{{ loop.index }}">

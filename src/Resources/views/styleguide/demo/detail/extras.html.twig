@@ -19,7 +19,7 @@
             <div class="detail-tags">
                 <span class="detail-kind row-accent-blue">{{ icon('actions-code-pull-request') }}Review</span>
                 <span class="tag-label" title="Branch">{{ change.branch }}</span>
-                <span class="status-pill status-pill-{{ change.status.tone }}">{{ change.status.label }}</span>
+                <span class="status status-{{ change.status.tone }}">{{ change.status.label }}</span>
             </div>
             <h1 class="detail-title"><span class="detail-number">{{ change.id }}</span>{{ change.title }}</h1>
             <p class="detail-meta"><span>{{ change.owner }}</span><span>updated {{ change.updated }}</span></p>
@@ -41,7 +41,7 @@
                                     <span class="row-list-title">{{ link.title }}</span>
                                     <span class="row-list-meta">
                                         <span>{{ link.id }}</span>
-                                        <span class="status-pill status-pill-{{ link.status.tone }}">{{ link.status.label }}</span>
+                                        <span class="status status-{{ link.status.tone }}">{{ link.status.label }}</span>
                                     </span>
                                 </span>
                             </a>
@@ -67,7 +67,7 @@
                                     {% if comment.open %}
                                         <p class="d-flex flex-wrap align-items-center gap-1 mb-2">
                                             <code class="text-break">{{ comment.file }}</code>
-                                            <span class="status-pill status-pill-warning">Unresolved</span>
+                                            <span class="status status-warning">Unresolved</span>
                                         </p>
                                     {% endif %}
                                     <p class="text-pre-wrap">{{ comment.text }}</p>

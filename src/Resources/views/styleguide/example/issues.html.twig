@@ -122,7 +122,7 @@
                                     {% endif %}
                                     <span class="row-list-meta">
                                         <span class="tag-label tag-label-{{ issue.tracker.tag }}">{{ issue.tracker.label }}</span>
-                                        <span class="status-pill status-pill-{{ issue.status.tone }}" title="Forge status">{{ issue.status.label }}</span>
+                                        <span class="status status-{{ issue.status.tone }}" title="Forge status">{{ issue.status.label }}</span>
                                         <span class="user" title="Author: {{ issue.author }}">
                                             <span class="user-avatar" aria-hidden="true"><img src="{{ avatar }}" class="avatar" alt="" width="40" height="40"></span>
                                             <span class="user-name">{{ issue.author }}</span>

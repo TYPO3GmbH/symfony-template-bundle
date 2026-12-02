@@ -6,7 +6,7 @@
                     <span class="row-list-title is-wrapping">{{ row.title }}</span>
                     <span class="row-list-meta"><span>{{ row.meta }}</span></span>
                 </span>
-                <span class="row-list-aside"><span class="status-pill status-pill-{{ row.status.tone }}">{{ row.status.label }}</span></span>
+                <span class="row-list-aside"><span class="status status-{{ row.status.tone }}">{{ row.status.label }}</span></span>
             </a>
         </li>
     {% endfor %}

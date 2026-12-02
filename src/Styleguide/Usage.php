@@ -73,8 +73,8 @@ final class Usage
         'badge' => ['bundle' => ['badge'], 'own' => ['aggregation-title-badge']],
         'changesize' => ['bundle' => ['change-size'], 'own' => ['overview-list-size', 'overview-list-column-size']],
         'timer' => ['bundle' => ['timer'], 'own' => ['exam-timer']],
-        'status' => ['bundle' => ['status']],
-        'statuspill' => ['bundle' => ['status-pill', 'status-pills', 'status-votes']],
+        // `status-pill` is the name the applications still use, until they move to `.status`
+        'status' => ['bundle' => ['status', 'status-pill', 'status-pills', 'status-votes']],
         'taglabel' => ['bundle' => ['tag-label']],
         'progress' => ['bundle' => ['progress']],
         'meter' => ['bundle' => ['meter', 'segment-bar', 'share-meter', 'history-bars'], 'own' => ['runs-history', 'overview-segments', 'duplicates-score-meter', 'stream-meter', 'system-tile-meter', 'system-versions', 'year-bar', 'board-preview-columns']],

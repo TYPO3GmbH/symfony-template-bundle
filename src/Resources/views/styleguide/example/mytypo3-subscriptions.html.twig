@@ -35,7 +35,7 @@
                                             <small>{{ entry.note }}</small>
                                             {% if entry.usedFor %}<br><small>Used for: {{ entry.usedFor }}</small>{% endif %}
                                         </th>
-                                        <td><span class="status-pill status-pill-{{ entry.status[1] }}">{{ entry.status[2] }}</span></td>
+                                        <td><span class="status status-{{ entry.status[1] }}">{{ entry.status[2] }}</span></td>
                                         <td data-type="fill"></td>
                                         <td data-type="number">
                                             {% if entry.cents %}

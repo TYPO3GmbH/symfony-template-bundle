@@ -3,7 +3,7 @@
         <article class="record-card{{ card.state ? ' is-' ~ card.state }}">
             <header class="record-card-head">
                 <h3 class="record-card-title">{{ card.label }}</h3>
-                <span class="status-pill status-pill-{{ card.tone }}">{{ card.status }}</span>
+                <span class="status status-{{ card.tone }}">{{ card.status }}</span>
             </header>
             <dl class="fact-list is-small fact-list-columns">
                 {% for fact in card.facts %}

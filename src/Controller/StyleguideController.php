@@ -572,14 +572,6 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
-    public function componentStatusPill(): Response
-    {
-        return $this->render('@Template/styleguide/component/statuspill.html.twig');
-    }
-
-    /**
-     * @return Response
-     */
     public function componentStatTile(): Response
     {
         return $this->render('@Template/styleguide/component/stattile.html.twig');
