@@ -60,7 +60,7 @@
     margin: var(--space-1) 0 0;
     color: var(--frame-color-muted);
     font-size: var(--text-base);
-    font-weight: 300;
+    font-weight: var(--weight-regular);
     line-height: var(--leading);
     text-wrap: balance;
 }
@@ -90,7 +90,7 @@
     margin: var(--space-3) 0 var(--space-6);
     color: var(--frame-color-muted);
     font-size: var(--text-md);
-    font-weight: 300;
+    font-weight: var(--weight-regular);
     line-height: var(--leading);
     text-wrap: balance;
 }
