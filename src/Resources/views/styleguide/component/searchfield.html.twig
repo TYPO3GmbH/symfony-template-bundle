@@ -26,25 +26,25 @@
 <pre><code class="language-twig">{% verbatim %}{{ form_start(form, {attr: {class: 'search-field', role: 'search'}}) }}
     {{ form_label(form.query, 'Search orders', {label_attr: {class: 'visually-hidden'}}) }}
     {{ form_label(form.year, 'Year', {label_attr: {class: 'visually-hidden'}}) }}
-    <div class="input-group">
+    &lt;div class="input-group"&gt;
         {{ form_widget(form.query, {type: 'search', attr: {placeholder: 'Search orders'}}) }}
         {{ form_widget(form.year) }}
-        <button type="submit" class="btn btn-primary">{{ icon('actions-search') }} Search</button>
-    </div>
-    <details class="search-field-advanced"{{ advancedCount > 0 ? ' open' }}>
-        <summary class="search-field-advanced-toggle">
+        &lt;button type="submit" class="btn btn-primary"&gt;{{ icon('actions-search') }} Search&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;details class="search-field-advanced"{{ advancedCount &gt; 0 ? ' open' }}&gt;
+        &lt;summary class="search-field-advanced-toggle"&gt;
             Advanced options
-            {% if advancedCount > 0 %}<span class="search-field-count">{{ advancedCount }}</span>{% endif %}
-        </summary>
-        <div class="search-field-advanced-panel">
+            {% if advancedCount &gt; 0 %}&lt;span class="search-field-count"&gt;{{ advancedCount }}&lt;/span&gt;{% endif %}
+        &lt;/summary&gt;
+        &lt;div class="search-field-advanced-panel"&gt;
             {{ form_row(form.owner) }}
             {{ form_row(form.level) }}
             {{ form_row(form.countries) }}
-            <div class="search-field-advanced-foot">
-                <a href="{{ path('app_orders') }}">Reset filters</a>
-            </div>
-        </div>
-    </details>
+            &lt;div class="search-field-advanced-foot"&gt;
+                &lt;a href="{{ path('app_orders') }}"&gt;Reset filters&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/details&gt;
 {{ form_end(form) }}{% endverbatim %}</code></pre>
     <p>
         The labels of the row are <code>.visually-hidden</code> and stand before the
