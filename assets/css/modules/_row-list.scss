@@ -95,7 +95,7 @@ a.row-list-item {
     text-align: right;
 }
 .row-list-panel {
-    --focus-inset-radius: calc(var(--panel-radius) - var(--#{$prefix}border-width));
+    --focus-inset-radius: calc(var(--panel-radius) - var(--panel-border-width));
     margin-bottom: var(--space-6);
     border-radius: var(--panel-radius);
     box-shadow: var(--panel-shadow);

@@ -37,8 +37,8 @@ final class TokenDataProvider implements DemoDataProviderInterface
             ],
             'panel' => [
                 ['token' => '--panel-bg', 'use' => 'The ground'],
+                ['token' => '--panel-border-width', 'use' => 'The width of the border, one thin line'],
                 ['token' => '--panel-border-color', 'use' => 'The color of the border'],
-                ['token' => '--panel-border', 'use' => 'The border, one thin line'],
                 ['token' => '--panel-radius', 'use' => 'The radius'],
                 ['token' => '--panel-shadow', 'use' => 'The shadow'],
                 ['token' => '--panel-shadow-hover', 'use' => 'The shadow of a panel that is a link, under the pointer'],

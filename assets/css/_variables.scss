@@ -439,7 +439,7 @@ $pagination-active-border-color: $primary;
 //
 // Cards
 // --------------------------------------------------
-$card-border-width:         1px;
+$card-border-width:         var(--panel-border-width);
 $card-border-radius:        var(--panel-radius);
 $card-spacer-y:             1.25rem;
 $card-spacer-x:             1.25rem;
