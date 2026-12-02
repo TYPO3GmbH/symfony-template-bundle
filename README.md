@@ -113,6 +113,8 @@ template:
             enabled: false
             # The menus to look for the current item in, in this order
             menus: ['main-default', 'main-profile']
+            # On a page below a menu item, or without one, add its title as the last item
+            page_title: false
             # The label of the first item, which links to "routes.home"
             home_label: Home
         assets:
@@ -370,6 +372,33 @@ or `false` for none.
 With `template.application.breadcrumb.enabled: true`, pages without this block
 show the trail of their current menu item, see `template_breadcrumb`. The home
 page has none.
+
+A menu item can be current on further pages (`extras.routes`). With
+`breadcrumb.page_title: true` such a page follows as the last item, labeled
+with its `title` block, and the menu item links to its own page. A page
+without any menu item then shows its title after the first item.
+
+The first item can be what the request is about instead of the home page, for
+example the user or the organization a page belongs to. Implement
+`BreadcrumbContextProviderInterface` in a service of the application; it is
+found by autoconfiguration:
+
+```php
+use T3G\Bundle\TemplateBundle\Breadcrumb\BreadcrumbContextProviderInterface;
+
+final class OrganizationBreadcrumbContext implements BreadcrumbContextProviderInterface
+{
+    public function getBreadcrumbContext(): ?array
+    {
+        // null without a context: the trail starts with the home page
+        return ['label' => 'ACME Inc.', 'url' => '/acme/dashboard'];
+    }
+}
+```
+
+The context is the first item of every trail, also of one a page sets in its
+block `breadcrumb`. Its own page has no trail, like the home page, and menu
+items with the label of the context are left out.
 
 ### `page_title`, `page_actions`, `page_summary`
 
@@ -653,11 +682,23 @@ Every item has a `label`, all but the current one and items without a page
 of their own, like a dropdown, also a `url`. It is empty without a current
 item and on the home page.
 
+Pass the rendered title of the page as second argument for a page that is not
+the page of its menu item: the menu item links to its own page and the title
+follows as the last item. The layout does so with `breadcrumb.page_title`.
+
 ```twig
 {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
 {{ breadcrumb.trail(template_breadcrumb()) }}
 {{ breadcrumb.trail(template_breadcrumb(['main-default'])) }}
+{{ breadcrumb.trail(template_breadcrumb(null, block('title'))) }}
 ```
+
+### `template_breadcrumb_home`
+
+Twig function that returns the first item of a trail as `{label, url}`: the
+context of a `BreadcrumbContextProviderInterface` of the application, else the
+route `routes.home` labeled `breadcrumb.home_label`. The macro `trail` uses it
+when it gets no second argument.
 
 ## StyleguideExtension
 

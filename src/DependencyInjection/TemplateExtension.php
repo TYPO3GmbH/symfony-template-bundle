@@ -16,6 +16,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Extension\PrependExtensionInterface;
 use Symfony\Component\DependencyInjection\Loader;
+use T3G\Bundle\TemplateBundle\Breadcrumb\BreadcrumbContextProviderInterface;
 use T3G\Bundle\TemplateBundle\ConfigurationSet\AbstractConfigurationSet;
 
 class TemplateExtension extends Extension implements PrependExtensionInterface
@@ -41,6 +42,9 @@ class TemplateExtension extends Extension implements PrependExtensionInterface
         $container->setParameter('t3g.template.config', $config);
         $container->setParameter('t3g.template.config.menu.class', $config['application']['menu']['class']);
         $container->setParameter('t3g.template.config.security', $config['application']['security']);
+
+        $container->registerForAutoconfiguration(BreadcrumbContextProviderInterface::class)
+            ->addTag('template.breadcrumb_context');
 
         $loader = new Loader\YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');

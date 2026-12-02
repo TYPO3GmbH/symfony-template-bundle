@@ -5,22 +5,24 @@
  # Usage: {% import '@Template/breadcrumb/breadcrumb.html.twig' as breadcrumb %}
  #        {{ breadcrumb.trail([{label: 'Issues', url: path('app_issues')}, {label: '#91089'}]) }}
  #
- # home: the first item, {label, url}; the route "routes.home" by default, false for none
+ # home: the first item, {label, url}; by default the context of the request
+ #       if the application provides one (BreadcrumbContextProviderInterface),
+ #       else the route "routes.home"; false for none
  #}
 {% macro trail(items, home = null) %}
     {% if home is null %}
-        {% set home = {label: template.application.breadcrumb.home_label, url: path(template.application.routes.home)} %}
+        {% set home = template_breadcrumb_home() %}
     {% endif %}
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <ol class="breadcrumb breadcrumb-trail">
             {% if home and home.url %}
-                <li class="breadcrumb-item"><a href="{{ home.url }}">{{ home.label }}</a></li>
+                <li class="breadcrumb-item"><a href="{{ home.url }}" title="{{ home.label }}">{{ home.label }}</a></li>
             {% endif %}
             {% for item in items %}
                 {% if loop.last or item.url is not defined or item.url is empty %}
                     <li class="breadcrumb-item active"{% if loop.last %} aria-current="page"{% endif %}>{{ item.label }}</li>
                 {% else %}
-                    <li class="breadcrumb-item"><a href="{{ item.url }}">{{ item.label }}</a></li>
+                    <li class="breadcrumb-item"><a href="{{ item.url }}" title="{{ item.label }}">{{ item.label }}</a></li>
                 {% endif %}
             {% endfor %}
         </ol>

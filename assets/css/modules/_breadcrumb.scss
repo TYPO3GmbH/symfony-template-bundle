@@ -12,9 +12,17 @@
     @include media-breakpoint-up(md) {
         font-size: var(--text-base);
     }
+    // A long name, for example of an organization, is cut: the page itself,
+    // the last item, keeps its full text
     a {
+        display: inline-block;
+        overflow: hidden;
+        max-width: min(20rem, 60vw);
         color: var(--text-muted);
         text-decoration: none;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: bottom;
         &:hover,
         &:focus-visible {
             color: var(--bs-black);

@@ -11,6 +11,10 @@
         title: 'Custom home',
         description: 'The second argument replaces the first item with <code>{label, url}</code>.',
     }) }}
+    {{ styleguide_demo('breadcrumb/context', {
+        title: 'Context as first item',
+        description: 'A service of the application that implements <code>BreadcrumbContextProviderInterface</code> names what the request is about, for example the user or the organization of a page: its <code>{label, url}</code> takes the place of the home item in every trail, without a second argument. With <code>breadcrumb.page_title: true</code> a page below a menu item follows as the last item, labeled with its <code>title</code> block, and the menu item links to its own page. A long name in a link is cut at 20rem with an ellipsis and has its full text as <code>title</code>; the last item is never cut.',
+    }) }}
     {{ styleguide_demo('breadcrumb/no-home', {
         title: 'Without home',
         description: 'Pass <code>false</code> as second argument for no home item.',

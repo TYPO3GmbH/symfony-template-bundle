@@ -59,9 +59,10 @@
             {#
              # The trail of the page in a band of its own with a line below: the
              # block "breadcrumb" of a page, else, with "breadcrumb.enabled", the
-             # one of its item in the menu.
+             # one of its item in the menu, with "breadcrumb.page_title" followed
+             # by the title of a page below that item.
              #}
-            {% set breadcrumbTrail = block('breadcrumb') is defined or not template.application.breadcrumb.enabled ? [] : template_breadcrumb() %}
+            {% set breadcrumbTrail = block('breadcrumb') is defined or not template.application.breadcrumb.enabled ? [] : template_breadcrumb(null, template.application.breadcrumb.page_title ? block('title') : null) %}
             {% if block('breadcrumb') is defined or breadcrumbTrail is not empty %}
                 {% frame with { color: template.application.theme.background ?: 'lighter', size: 'small', rulerAfter: true } %}
                     {% if block('breadcrumb') is defined %}

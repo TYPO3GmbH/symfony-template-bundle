@@ -27,6 +27,8 @@ services:
     arguments:
       $helper: '@knp_menu.helper'
       $config: "%t3g.template.config%"
+      $requestStack: '@request_stack'
+      $contextProviders: !tagged_iterator template.breadcrumb_context
     tags:
       - name: twig.extension
 

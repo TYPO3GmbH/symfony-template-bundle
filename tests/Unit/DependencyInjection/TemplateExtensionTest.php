@@ -45,6 +45,7 @@ class TemplateExtensionTest extends TestCase
         $this->assertEquals(false, $config['breadcrumb']['enabled']);
         $this->assertEquals(['main-default', 'main-profile'], $config['breadcrumb']['menus']);
         $this->assertEquals('Home', $config['breadcrumb']['home_label']);
+        $this->assertEquals(false, $config['breadcrumb']['page_title']);
         $this->assertEquals([], $config['security']['headers']);
         $this->assertEquals(['report_only' => true, 'rules' => []], $config['security']['content_security_policy']);
         $this->assertEquals(false, $config['assets']['encore_entrypoint']);
@@ -93,6 +94,7 @@ class TemplateExtensionTest extends TestCase
         $this->assertEquals(true, $config['breadcrumb']['enabled']);
         $this->assertEquals(['main-default'], $config['breadcrumb']['menus']);
         $this->assertEquals('Dashboard', $config['breadcrumb']['home_label']);
+        $this->assertEquals(true, $config['breadcrumb']['page_title']);
     }
 
     public function testExceptionOnInvalidConfigurationSet()
@@ -136,6 +138,7 @@ class TemplateExtensionTest extends TestCase
                             'enabled' => true,
                             'menus' => ['main-default'],
                             'home_label' => 'Dashboard',
+                            'page_title' => true,
                         ],
                     ],
                 ],

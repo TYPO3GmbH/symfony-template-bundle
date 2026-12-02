@@ -31,6 +31,16 @@ final class BreadcrumbDataProvider implements DemoDataProviderInterface
                 ['label' => 'Issues by month'],
             ],
             'customHome' => ['label' => 'Dashboard', 'url' => '#'],
+            'contexts' => [
+                [
+                    'home' => ['label' => 'Jane Doe', 'url' => '#'],
+                    'trail' => [['label' => 'Certifications', 'url' => '#'], ['label' => 'Transfer exam access: TCCI']],
+                ],
+                [
+                    'home' => ['label' => 'Max-Planck-Institut für Innovation und Wettbewerb & Max-Planck-Institut für Steuerrecht und Öffentliche Finanzen', 'url' => '#'],
+                    'trail' => [['label' => 'Certifications', 'url' => '#'], ['label' => 'Buy Exam Access']],
+                ],
+            ],
             'page' => [
                 'title' => 'Issue #105432',
                 'summary' => 'DataHandler loses the sorting of translated records.',
