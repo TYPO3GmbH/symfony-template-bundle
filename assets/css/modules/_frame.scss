@@ -8,6 +8,7 @@ $frame-width-medium:            870px !default;
 $frame-width-small:             600px !default;
 $frame-inner-spacing:           1.75rem !default;
 $frame-inner-spacing-small:     .75rem !default;
+$frame-inner-spacing-large:     3rem !default;
 $frame-inner-spacing-scaling:   () !default;
 $frame-inner-spacing-scaling:   map-merge(
     (
@@ -314,9 +315,11 @@ $frame-background-tokens: (
     --frame-width-small: #{$frame-width-small};
     --frame-spacing: #{$frame-inner-spacing};
     --frame-spacing-small: #{$frame-inner-spacing-small};
+    --frame-spacing-large: #{$frame-inner-spacing-large};
     @each $breakpoint in map-keys($frame-inner-spacing-scaling) {
         --frame-spacing-#{$breakpoint}: #{$frame-inner-spacing * map-get($frame-inner-spacing-scaling, $breakpoint)};
         --frame-spacing-small-#{$breakpoint}: #{$frame-inner-spacing-small * map-get($frame-inner-spacing-scaling, $breakpoint)};
+        --frame-spacing-large-#{$breakpoint}: #{$frame-inner-spacing-large * map-get($frame-inner-spacing-scaling, $breakpoint)};
     }
     --frame-outer-spacing-before: 0;
     --frame-outer-spacing-after: 0;
@@ -480,6 +483,15 @@ $frame-background-tokens: (
     @each $breakpoint in map-keys($frame-inner-spacing-scaling) {
         @include media-breakpoint-up($breakpoint) {
             --frame-spacing: var(--frame-spacing-small-#{$breakpoint});
+        }
+    }
+}
+// More room above and below, for a band that holds a whole hero: the
+// small size is for a band with the title of a page alone
+.frame-size-large {
+    @each $breakpoint in map-keys($frame-inner-spacing-scaling) {
+        @include media-breakpoint-up($breakpoint) {
+            --frame-spacing: var(--frame-spacing-large-#{$breakpoint});
         }
     }
 }
