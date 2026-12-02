@@ -18,6 +18,36 @@
 //     </div>
 //   </form>
 //
+// The search of a page: one or two selects that filter go into the group,
+// between the words and a `.btn-primary` "Search". Everything else goes
+// into `details.search-field-advanced` below the group: its summary
+// `.search-field-advanced-toggle` names it and counts the filters that are
+// set in a `.search-field-count`, its `.search-field-advanced-panel` holds
+// the groups. A group is what `form_row()` renders, a `.form-group` with
+// its label or legend as a small title; checkboxes and radios stand side
+// by side, a `.check-grid` or `.is-wide` takes the whole width. The last
+// part is `.search-field-advanced-foot` with a link that resets. The
+// application sets `open` while a filter of the panel is set. On a phone
+// the selects and the button go below the words.
+//
+//   <form class="search-field" role="search">
+//     <label class="visually-hidden" for="q">Search</label>
+//     <div class="input-group">
+//       <input type="search" id="q" class="form-control">
+//       <select class="form-select">...</select>
+//       <button type="submit" class="btn btn-primary">Search</button>
+//     </div>
+//     <details class="search-field-advanced" open>
+//       <summary class="search-field-advanced-toggle">
+//         Advanced options <span class="search-field-count">2</span>
+//       </summary>
+//       <div class="search-field-advanced-panel">
+//         <fieldset class="form-group">...</fieldset>
+//         <div class="search-field-advanced-foot"><a href="?">Reset filters</a></div>
+//       </div>
+//     </details>
+//   </form>
+//
 // `.search-field-small` is the variant for the toolbar of a list: it is as
 // high as the controls beside it. `.search-field-closed` also works without a
 // text, as a plain label around the checkbox.
@@ -266,5 +296,135 @@
 @media (prefers-reduced-motion: reduce) {
     .search-field.is-loading .search-field-box:after {
         animation-duration: 2s;
+    }
+}
+
+//
+// With filters and advanced options
+//
+// On a phone the parts of a field with selects stand below each other,
+// each with its own round corners: the words, the selects side by side,
+// the button. The list of :not() is the one of Bootstrap, whose corners
+// and margins between the parts it takes back.
+@include media-breakpoint-down(sm) {
+    .search-field .input-group:has(> .form-select) {
+        gap: var(--space-2);
+        > :is(.form-control, .form-select, .input-group-text, .btn):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+            margin-left: 0;
+            border-radius: $input-border-radius;
+        }
+        > .form-control {
+            flex: 1 1 100%;
+        }
+        > .form-select {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+        // The option gets its own border back, see .search-field-closed
+        > .search-field-closed {
+            flex: 1 1 100%;
+            border: $input-border-width solid var(--line-strong);
+            box-shadow: none;
+        }
+        > .btn {
+            flex: 1 1 100%;
+            justify-content: center;
+        }
+    }
+}
+.search-field-advanced {
+    margin-top: var(--space-2);
+}
+.search-field-advanced-toggle {
+    display: inline-flex;
+    gap: var(--space-1-5);
+    align-items: center;
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-1);
+    border-radius: var(--radius-sm);
+    color: var(--bs-gray-800);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    list-style: none;
+    cursor: pointer;
+    &::-webkit-details-marker {
+        display: none;
+    }
+    // The arrow: to the right while closed, down while open
+    &:before {
+        content: '';
+        flex: none;
+        width: 1rem;
+        height: 1rem;
+        background-color: currentcolor;
+        mask: url(svg-inline('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707L9.586 8z"/></svg>')) center / 1rem 1rem no-repeat;
+        transition: transform var(--duration-fast);
+    }
+    [open] > &:before {
+        transform: rotate(90deg);
+    }
+    &:hover {
+        color: var(--text);
+    }
+    // A filter that is set shows in the blue of the states
+    .search-field-count {
+        background: var(--active-soft);
+        color: var(--active-strong);
+    }
+}
+.search-field-advanced-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-4) var(--space-6);
+    align-items: start;
+    margin-top: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    @include panel();
+    // A group: no margin of its own, the grid sets the distances, and its
+    // label or legend is a small title without the note "Optional", which
+    // every filter is
+    .form-group {
+        min-width: 0;
+        margin: 0;
+        > label,
+        > legend {
+            float: none;
+            width: auto;
+            margin: 0 0 var(--space-1-5);
+            padding: 0;
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            font-weight: var(--weight-semibold);
+            line-height: var(--leading-snug);
+            &:after {
+                display: none;
+            }
+        }
+    }
+    // Checkboxes and radios of a group side by side
+    :has(> .form-check):not(.check-grid) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-4);
+    }
+    .form-check {
+        min-height: 0;
+        margin: 0;
+    }
+    // What needs the whole width: many checkboxes to pick from, or any
+    // group with .is-wide
+    > .is-wide,
+    > :has(.check-grid) {
+        grid-column: 1 / -1;
+    }
+}
+.search-field-advanced-foot {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    font-size: var(--text-sm);
+}
+@media (prefers-reduced-motion: reduce) {
+    .search-field-advanced-toggle:before {
+        transition: none;
     }
 }

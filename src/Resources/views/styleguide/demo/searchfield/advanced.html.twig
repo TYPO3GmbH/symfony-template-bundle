@@ -1,0 +1,92 @@
+<form class="search-field" action="#" method="get" role="search">
+    <label class="visually-hidden" for="searchfield-advanced-query">Search memberships</label>
+    <label class="visually-hidden" for="searchfield-advanced-year">{{ filters[0].label }}</label>
+    <div class="input-group">
+        <input type="search" id="searchfield-advanced-query" name="query" class="form-control" placeholder="Search memberships">
+        <select id="searchfield-advanced-year" name="{{ filters[0].name }}" class="form-select form-control">
+            {% for option in filters[0].options %}
+                <option{{ loop.first ? ' selected' }}>{{ option }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">{{ icon('actions-search') }} Search</button>
+    </div>
+    <details class="search-field-advanced" open>
+        <summary class="search-field-advanced-toggle">Advanced options <span class="search-field-count"><span class="visually-hidden">Filters set: </span>4</span></summary>
+        <div class="search-field-advanced-panel">
+            {# What form_row() renders for a ChoiceType with expanded #}
+            <fieldset class="form-group">
+                <legend class="col-form-label">Owner</legend>
+                <div id="searchfield-advanced-owner">
+                    {% for owner in advanced.owners %}
+                        <div class="form-check">
+                            <input type="radio" id="searchfield-advanced-owner-{{ loop.index0 }}" name="owner" class="form-check-input" value="{{ owner.value }}"{{ owner.checked ? ' checked="checked"' }}>
+                            <label class="form-check-label" for="searchfield-advanced-owner-{{ loop.index0 }}">{{ owner.label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <fieldset class="form-group">
+                <legend class="col-form-label">Membership level</legend>
+                <div id="searchfield-advanced-level">
+                    {% for level in advanced.levels %}
+                        <div class="form-check">
+                            <input type="checkbox" id="searchfield-advanced-level-{{ loop.index0 }}" name="level[]" class="form-check-input" value="{{ level.value }}"{{ level.checked ? ' checked="checked"' }}>
+                            <label class="form-check-label" for="searchfield-advanced-level-{{ loop.index0 }}">{{ level.label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <fieldset class="form-group">
+                <legend class="col-form-label">Partner type</legend>
+                <div id="searchfield-advanced-partner">
+                    {% for type in advanced.partnerTypes %}
+                        <div class="form-check">
+                            <input type="checkbox" id="searchfield-advanced-partner-{{ loop.index0 }}" name="partner[]" class="form-check-input" value="{{ type.value }}"{{ type.checked ? ' checked="checked"' }}>
+                            <label class="form-check-label" for="searchfield-advanced-partner-{{ loop.index0 }}">{{ type.label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="form-group">
+                <label class="form-label" for="searchfield-advanced-status">Status</label>
+                <select id="searchfield-advanced-status" name="status" class="form-select form-control">
+                    {% for status in advanced.statuses %}
+                        <option{{ loop.first ? ' selected' }}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="searchfield-advanced-countries">Countries</label>
+                <select id="searchfield-advanced-countries" name="countries[]" class="form-select" multiple data-choicesjs="{&quot;removeItemButton&quot;:true}">
+                    {% for country in advanced.countries %}
+                        <option value="{{ country.value }}"{{ country.selected ? ' selected' }}>{{ country.label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="form-check">
+                    <input type="checkbox" id="searchfield-advanced-empty" name="withoutMembers" class="form-check-input" value="1">
+                    <label class="form-check-label" for="searchfield-advanced-empty">Only without members</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" id="searchfield-advanced-subscription" name="bySubscription" class="form-check-input" value="1" checked="checked">
+                    <label class="form-check-label" for="searchfield-advanced-subscription">Filter by subscription</label>
+                </div>
+            </div>
+            <fieldset class="form-group">
+                <legend class="col-form-label">Subscriptions</legend>
+                <div class="check-grid">
+                    {% for subscription in advanced.subscriptions %}
+                        <div class="form-check">
+                            <input type="checkbox" id="searchfield-advanced-subscriptions-{{ loop.index0 }}" name="subscriptions[]" class="form-check-input" value="{{ subscription.value }}"{{ subscription.checked ? ' checked="checked"' }}>
+                            <label class="form-check-label" for="searchfield-advanced-subscriptions-{{ loop.index0 }}">{{ subscription.label }}</label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </fieldset>
+            <div class="search-field-advanced-foot">
+                <a href="#">Reset filters</a>
+            </div>
+        </div>
+    </details>
+</form>

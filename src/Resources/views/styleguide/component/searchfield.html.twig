@@ -11,9 +11,65 @@
         title: 'Plain',
         description: 'Without the option: the words and the button.',
     }) }}
+    <h2>The search of a page</h2>
+    <p>
+        Use this pattern where the search is the main part of a page or a list: the user comes to find
+        something by words. All searches of an application then look the same.
+    </p>
+    <ul>
+        <li>The words are always in the row, with a <code>.btn.btn-primary</code> "Search" at its end.</li>
+        <li>At most two filters the user changes often go into the row as selects, and one option as a checkbox.</li>
+        <li>Every other filter goes into the advanced options below the row.</li>
+        <li>A filter without words, such as two selects above a list, is no search: it stays a <a href="{{ path('_template_styleguide_component_rowlist') }}"><code>.list-toolbar</code></a>, as does a small search among other controls above a list (<code>.search-field-small</code>).</li>
+    </ul>
+    <p>With a Symfony form, render the parts into the markup of the demos:</p>
+<pre><code class="language-twig">{% verbatim %}{{ form_start(form, {attr: {class: 'search-field', role: 'search'}}) }}
+    {{ form_label(form.query, 'Search orders', {label_attr: {class: 'visually-hidden'}}) }}
+    {{ form_label(form.year, 'Year', {label_attr: {class: 'visually-hidden'}}) }}
+    <div class="input-group">
+        {{ form_widget(form.query, {type: 'search', attr: {placeholder: 'Search orders'}}) }}
+        {{ form_widget(form.year) }}
+        <button type="submit" class="btn btn-primary">{{ icon('actions-search') }} Search</button>
+    </div>
+    <details class="search-field-advanced"{{ advancedCount > 0 ? ' open' }}>
+        <summary class="search-field-advanced-toggle">
+            Advanced options
+            {% if advancedCount > 0 %}<span class="search-field-count">{{ advancedCount }}</span>{% endif %}
+        </summary>
+        <div class="search-field-advanced-panel">
+            {{ form_row(form.owner) }}
+            {{ form_row(form.level) }}
+            {{ form_row(form.countries) }}
+            <div class="search-field-advanced-foot">
+                <a href="{{ path('app_orders') }}">Reset filters</a>
+            </div>
+        </div>
+    </details>
+{{ form_end(form) }}{% endverbatim %}</code></pre>
+    <p>
+        The labels of the row are <code>.visually-hidden</code> and stand before the
+        <code>.input-group</code>, so its first and last part keep their round corners; the first
+        option of a select names it ("All years").
+    </p>
+    {{ styleguide_demo('searchfield/page', {
+        title: 'Search of a page',
+        description: 'The search of a page is one pattern, whatever it filters: the words in the field and a <code>.btn.btn-primary</code> "Search" with its icon at the end. Up to two selects go into the group (next demo), everything else into the advanced options (below).',
+    }) }}
     {{ styleguide_demo('searchfield/filters', {
         title: 'With filters',
         description: 'The search of a page as one field: the words, one or two selects that filter, and the button that applies all of them, in one <code>.input-group</code>. A <code>.form-select</code> is as wide as its content, the words take the rest. The selects of a Symfony form fit as the theme renders them. Their labels are <code>.visually-hidden</code> and stand before the group, so its first and last part keep their round corners; the first option of a select names it.',
+    }) }}
+    {{ styleguide_demo('searchfield/filters-option', {
+        title: 'With a filter and an option',
+        description: 'A single option that belongs to the search, such as "Show inactive", stays in the row as <code>label.input-group-text.search-field-closed</code> after the selects. More than one option goes into the advanced options.',
+    }) }}
+    {{ styleguide_demo('searchfield/advanced-closed', {
+        title: 'With advanced options, closed',
+        description: '<code>details.search-field-advanced</code> below the group folds the filters that are used less. Its <code>summary.search-field-advanced-toggle</code> names them; without a filter set it shows no count.',
+    }) }}
+    {{ styleguide_demo('searchfield/advanced', {
+        title: 'With advanced options, open',
+        description: 'The application sets <code>open</code> while a filter of the panel is set and counts them in a <code>.search-field-count</code> in the summary. <code>.search-field-advanced-panel</code> lays out what <code>form_row()</code> renders: each <code>.form-group</code> is a group with its label or legend as a small title, radios and checkboxes stand side by side, a select or a multi-select with Choices fills its column, and a <code>.check-grid</code> or a group with <code>.is-wide</code> takes the whole width. <code>.search-field-advanced-foot</code> holds the link that resets.',
     }) }}
     {{ styleguide_demo('searchfield/small', {
         title: 'Small, in a toolbar',

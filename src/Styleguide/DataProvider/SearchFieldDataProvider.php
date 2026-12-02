@@ -36,6 +36,41 @@ final class SearchFieldDataProvider implements DemoDataProviderInterface
         return [
             'categoriesJson' => json_encode($categories, JSON_THROW_ON_ERROR),
             'placeholder' => 'Issue or change number, or search words',
+            'advanced' => [
+                'owners' => [
+                    ['value' => 'user', 'label' => 'User', 'checked' => false],
+                    ['value' => 'organization', 'label' => 'Organization', 'checked' => true],
+                ],
+                'levels' => [
+                    ['value' => 'platinum', 'label' => 'Platinum', 'checked' => false],
+                    ['value' => 'gold', 'label' => 'Gold', 'checked' => true],
+                    ['value' => 'silver', 'label' => 'Silver', 'checked' => false],
+                    ['value' => 'bronze', 'label' => 'Bronze', 'checked' => false],
+                    ['value' => 'community', 'label' => 'Community', 'checked' => false],
+                ],
+                'partnerTypes' => [
+                    ['value' => 'solution', 'label' => 'Solution partner', 'checked' => false],
+                    ['value' => 'technology', 'label' => 'Technology partner', 'checked' => false],
+                    ['value' => 'consultant', 'label' => 'Consultant partner', 'checked' => false],
+                ],
+                'countries' => [
+                    ['value' => 'AT', 'label' => 'Austria', 'selected' => true],
+                    ['value' => 'DK', 'label' => 'Denmark', 'selected' => false],
+                    ['value' => 'DE', 'label' => 'Germany', 'selected' => true],
+                    ['value' => 'NL', 'label' => 'Netherlands', 'selected' => false],
+                    ['value' => 'CH', 'label' => 'Switzerland', 'selected' => false],
+                ],
+                'statuses' => ['Any status', 'Active', 'Cancelled', 'Expired'],
+                'subscriptions' => [
+                    ['value' => 'elts-10', 'label' => 'ELTS v10', 'checked' => true],
+                    ['value' => 'elts-9', 'label' => 'ELTS v9', 'checked' => false],
+                    ['value' => 'elts-8', 'label' => 'ELTS v8', 'checked' => false],
+                    ['value' => 'sla', 'label' => 'SLA', 'checked' => false],
+                    ['value' => 'project-review', 'label' => 'Project review', 'checked' => false],
+                    ['value' => 'extension-review', 'label' => 'Extension review', 'checked' => false],
+                ],
+            ],
+            'versionFilter' => ['name' => 'version', 'label' => 'Version', 'options' => ['All versions', '10.4', '9.5', '8.7']],
             'filters' => [
                 ['name' => 'year', 'label' => 'Year', 'options' => ['All years', '2026', '2025', '2024']],
                 ['name' => 'orderBy', 'label' => 'Sort', 'options' => ['Newest first', 'Oldest first', 'Highest amount']],
