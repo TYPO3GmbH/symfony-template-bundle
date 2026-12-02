@@ -190,6 +190,18 @@
         background: var(--bs-lighter);
     }
 }
+// Several examples in one demo, each apart from the next and with a line
+// that says what it shows, for example bands that would run together
+.styleguide-variants {
+    display: grid;
+    gap: var(--space-8);
+}
+.styleguide-variant-label {
+    margin: 0 0 var(--space-2);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+}
 .styleguide-demo-code {
     overflow: hidden;
     border-top: var(--bs-border-width) solid var(--line);
