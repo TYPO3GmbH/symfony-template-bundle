@@ -34,6 +34,14 @@ final class NavigationDataProvider implements DemoDataProviderInterface
                     ['label' => 'Ready to merge', 'icon' => 'actions-code-merge'],
                 ]],
             ],
+            'notification' => [
+                'account' => 'Petra Example',
+                'text' => '2 unread system messages',
+                'items' => [
+                    ['label' => 'Manage profile', 'icon' => 'actions-cog'],
+                    ['label' => 'System Messages', 'icon' => 'actions-newspaper', 'notification' => true],
+                ],
+            ],
             'search' => [
                 'label' => 'Search reviews and issues',
                 'help' => 'Words find the open ones, a number the issue and the change with it.',

@@ -313,10 +313,30 @@
     }
 }
 .nav-item-image {
+    position: relative;
     margin-top: calc(-1 * var(--bs-navbar-toggler-padding-y));
     margin-bottom: calc(-1 * var(--bs-navbar-toggler-padding-y));
     img {
         display: block;
+    }
+}
+// A dot that marks an item with something new, for example unread
+// messages (the extra `notification` of a menu item). It sits on the
+// upper right of the image of the item, with a ring in the color of the
+// ground, or after the label of an item without an image.
+.nav-item-notification {
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--bs-danger);
+    .nav-item-image > & {
+        position: absolute;
+        top: -.125rem;
+        right: -.125rem;
+        width: .625rem;
+        height: .625rem;
+        box-shadow: 0 0 0 2px var(--surface);
     }
 }
 

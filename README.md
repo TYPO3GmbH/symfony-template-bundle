@@ -229,6 +229,23 @@ $reviews->addChild('ready', [
 $reviews->addChild($this->getHeader('Needs action'));
 ```
 
+### Notification
+
+The extra `notification` marks a menu item with something new, for example
+unread messages. It shows a dot on the image of the item, or after its label
+when it has no image. Pass `true` or the text screen readers get instead of
+the dot.
+
+```php
+$menu->addChild('account', [
+    'label' => $user->getName(),
+    'extras' => [
+        'image' => $avatarUrl,
+        'notification' => $unread > 0 ? sprintf('%d unread system messages', $unread) : false,
+    ],
+]);
+```
+
 ### Search
 
 `addSearchItem()` adds a search icon to a menu, best to `mainProfile`. It opens

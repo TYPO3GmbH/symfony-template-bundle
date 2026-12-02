@@ -25,6 +25,24 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders for a dropdown with headings and icons.',
     }) }}
 
+        <h2 class="mt-5">Notification</h2>
+        <p>
+            The extra <code>notification</code> marks a menu item with something new, for example unread
+            messages: a dot on the image of the item, or after its label when it has none. Pass
+            <code>true</code> or the text screen readers get instead of the dot.
+        </p>
+<pre><code class="language-php">{% verbatim %}$menu->addChild('account', [
+    'label' => $user->getName(),
+    'extras' => [
+        'image' => $avatarUrl,
+        'notification' => $unread > 0 ? sprintf('%d unread system messages', $unread) : false,
+    ],
+]);{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/notification', {
+        title: 'Notification dot',
+        description: 'The markup the navigation renders: <code>.nav-item-notification</code> in the <code>.nav-item-image</code>, or beside the <code>.nav-item-label</code> of a link or a dropdown item.',
+    }) }}
+
         <h2 class="mt-5">Search</h2>
         <p>
             <code>addSearchItem()</code> adds a search icon to a menu, best to

@@ -1,0 +1,23 @@
+<ul class="navbar-nav flex-row gap-4 mb-3">
+    <li class="nav-item">
+        <a class="nav-link" href="#">
+            <span class="nav-item-image"><img src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" class="avatar" width="32" height="32" alt=""><span class="nav-item-notification"><span class="visually-hidden">{{ notification.text }}</span></span></span>
+            <span class="nav-item-label">{{ notification.account }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="#">
+            <span class="nav-item-label">Messages</span>
+            <span class="nav-item-notification"><span class="visually-hidden">{{ notification.text }}</span></span>
+        </a>
+    </li>
+</ul>
+<div class="dropdown-menu show position-static d-inline-block">
+    {% for item in notification.items %}
+        <a class="dropdown-item" href="#">
+            {{ icon(item.icon) }}
+            <span class="nav-item-label">{{ item.label }}</span>
+            {% if item.notification ?? false %}<span class="nav-item-notification"><span class="visually-hidden">{{ notification.text }}</span></span>{% endif %}
+        </a>
+    {% endfor %}
+</div>
