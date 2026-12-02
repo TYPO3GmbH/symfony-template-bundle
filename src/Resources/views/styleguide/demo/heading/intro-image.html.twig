@@ -1,9 +1,9 @@
 <div class="styleguide-variants">
     {% for variant in band.images %}
         <div>
-            <p class="styleguide-variant-label">{{ variant.color }} · {{ variant.contained ? '.is-contained, a graphic' : 'a photo, cropped' }}{{ variant.first ? ' · the image before the text' }}</p>
+            <p class="styleguide-variant-label">{{ variant.color }} · {{ variant.contained ? '.is-contained, a graphic' : 'a photo, cropped' }}{{ variant.first ? ' · the image before the text' }}{{ variant.reversed ? ' · .is-reversed' }}</p>
             {% frame with { color: variant.color, size: 'small' } %}
-                <header class="page-intro has-image">
+                <header class="page-intro has-image{% if variant.reversed %} is-reversed{% endif %}">
                     {% if variant.first %}
                     <figure class="page-intro-image{% if variant.contained %} is-contained{% endif %}">
                         <img src="{{ asset('bundles/template/images/' ~ (variant.contained ? 'typo3-soul.svg' : 'placeholder.png'), 'template') }}" alt="">

@@ -52,14 +52,21 @@
 }
 // The row: the text on the left, eyebrow, title and summary below each
 // other, the actions on the right of all of it. The actions never stand
-// between the title and the summary: on a phone they go below the text.
+// between the title and the summary: where the intro itself is narrower
+// than 40rem they go below the text, whatever the width of the window is
+// (a container query on the intro).
 .page-intro-bar .page-intro,
 .page-intro.is-bar {
+    container: page-intro / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--space-6);
     align-items: center;
     margin-bottom: 0;
+    // Every line of the text in the first column, also without actions
+    // beside them
+    > * {
+        grid-column: 1;
+    }
     .page-intro-title {
         margin-bottom: 0;
     }
@@ -69,30 +76,33 @@
     .page-intro-actions {
         grid-row: 1 / span 3;
         grid-column: 2;
+        margin-left: var(--space-6);
     }
-    @include media-breakpoint-down(md) {
-        grid-template-columns: minmax(0, 1fr);
+    @container page-intro (max-width: 40rem) {
         .page-intro-actions {
             grid-row: auto;
             grid-column: 1;
             order: 1;
             margin-top: var(--space-4);
+            margin-left: 0;
         }
     }
 }
 // With an image on the right: the text, in a `<div>` with the actions
 // below it, on the left, in the middle of the height of the image. The
-// image takes a third of the intro and 20rem at most. It stands where it
-// is in the markup: after the text on the right, before it on the left.
-// When the intro is narrower than 36rem, whatever the width of the window
-// is, the two stand below each other in that order.
+// image is 20rem wide at most. It stands where it is in the markup: after
+// the text on the right, before it on the left. Where the intro itself is
+// narrower than 40rem, whatever the width of the window is, the two stand
+// below each other in that order (a container query on the intro).
+// `.is-reversed` swaps the sides only.
 .page-intro.has-image {
+    container: page-intro-image / inline-size;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-5) var(--space-8);
     align-items: center;
     > div {
-        flex: 2 1 22rem;
+        flex: 1 1 0;
         min-width: 0;
     }
     .page-intro-summary:last-child {
@@ -102,8 +112,21 @@
         margin-top: var(--space-4);
     }
     .page-intro-image {
-        flex: 1 1 12rem;
+        flex: 0 1 20rem;
         max-width: 20rem;
+    }
+    @container page-intro-image (max-width: 40rem) {
+        > div,
+        .page-intro-image {
+            flex-basis: 100%;
+        }
+    }
+    // The sides swapped, the order below each other kept: an image
+    // before the text stands on the right and, where the intro gets
+    // narrow, still above the text
+    &.is-reversed {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
     }
 }
 // The image of a page intro or a hero: a photo fills its place and is

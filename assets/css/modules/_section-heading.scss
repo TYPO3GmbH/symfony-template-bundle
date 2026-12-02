@@ -100,14 +100,29 @@
     gap: var(--space-3);
     margin: 0;
 }
-// The hero with a figure beside it, for example the people of a project: the
-// text on the left, the figure on the right; below lg the figure goes below
+// The hero with a figure beside it, for example the people of a project
+// or a `.hero-image`: the text on the left, the figure, 24rem wide, on the
+// right. Where the layout itself is narrower than 52rem the figure goes
+// above the text, whatever the width of the window is (a container query
+// on the layout): the lines wrap upwards.
 .hero-layout {
-    display: grid;
+    container: hero-layout / inline-size;
+    display: flex;
+    flex-wrap: wrap-reverse;
     gap: var(--space-8);
     align-items: center;
-    @include media-breakpoint-up(lg) {
-        grid-template-columns: minmax(0, 1fr) 24rem;
+    > * {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    > :nth-child(2) {
+        flex: 0 0 24rem;
+    }
+    @container hero-layout (max-width: 52rem) {
+        > *,
+        > :nth-child(2) {
+            flex: 1 1 100%;
+        }
     }
 }
 .hero-people {
