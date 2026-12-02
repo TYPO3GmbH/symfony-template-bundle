@@ -45,36 +45,33 @@
         font-weight: var(--weight-semibold);
     }
 }
-// The row: the title on the left, the actions on the right, the eyebrow
-// on a line above and the summary on a line below them
+// The row: the text on the left, eyebrow, title and summary below each
+// other, the actions on the right of all of it. The actions never stand
+// between the title and the summary: on a phone they go below the text.
 .page-intro-bar .page-intro,
 .page-intro.is-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-6);
     align-items: center;
-    justify-content: space-between;
     margin-bottom: 0;
-    .page-intro-eyebrow {
-        flex-basis: 100%;
-        order: -1;
-        margin-bottom: calc(var(--space-2) * -1);
-    }
     .page-intro-title {
         margin-bottom: 0;
     }
     .page-intro-summary {
-        flex-basis: 100%;
-        margin-top: calc(var(--space-1-5) * -1);
+        margin-top: var(--space-1-5);
     }
-    // On a phone the line about the page follows the title, the actions
-    // come below it
+    .page-intro-actions {
+        grid-row: 1 / span 3;
+        grid-column: 2;
+    }
     @include media-breakpoint-down(md) {
-        .page-intro-summary {
-            order: 1;
-        }
+        grid-template-columns: minmax(0, 1fr);
         .page-intro-actions {
-            order: 2;
+            grid-row: auto;
+            grid-column: 1;
+            order: 1;
+            margin-top: var(--space-4);
         }
     }
 }
