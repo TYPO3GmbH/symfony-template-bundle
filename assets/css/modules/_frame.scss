@@ -35,8 +35,9 @@ $frame-outer-spacing-scaling:  map-merge(
 // The backgrounds in the colors of typo3.com ($background-colors-strong
 // and -soft in _variables.scss). On a strong one the primary button is
 // its tint and the default button a ghost with a white border; on a soft
-// one links and the primary button take the accent, the default button a
-// darker border (3:1 on every soft color).
+// one links and the primary button take the accent, the focus the strong
+// color the soft one comes from, the default button a darker border (3:1
+// on every soft color).
 @function frame-background-strong($settings) {
     $tint: map-get($settings, 'tint');
     @return (
@@ -59,7 +60,18 @@ $frame-outer-spacing-scaling:  map-merge(
         'gradient-amount': map-get($settings, 'gradient-amount')
     );
 }
-@function frame-background-soft($settings) {
+// The focus on a soft background: the strong color it is the soft one
+// of, as long as that shows on it (3:1), else the color of its button
+// and at last its accent.
+@function frame-background-soft-focus($background, $candidates) {
+    @each $candidate in $candidates {
+        @if ($candidate and contrast-ratio($background, $candidate) >= 3) {
+            @return $candidate;
+        }
+    }
+    @return color-contrast($background);
+}
+@function frame-background-soft($settings, $strong: null) {
     $background: map-get($settings, 'color');
     $accent: map-get($settings, 'accent');
     $button: map-get($settings, 'button') or $accent;
@@ -78,6 +90,7 @@ $frame-outer-spacing-scaling:  map-merge(
         'primary-button-hover-border-color': map-get($settings, 'shade'),
         'secondary-button-border-color': $gray-600,
         'secondary-button-hover-border-color': $gray-600,
+        'focus-color':      frame-background-soft-focus($background, ($strong, $button, $accent)),
         'gradient-amount': map-get($settings, 'gradient-amount')
     );
 }
@@ -171,7 +184,10 @@ $frame-backgrounds: map-merge(
     $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-strong($settings)));
 }
 @each $name, $settings in $background-colors-soft {
-    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-soft($settings)));
+    // 'blue-soft' is the soft one of 'blue', 'orange-soft' of the brand
+    $base: str-slice($name, 1, str-length($name) - 5);
+    $strong: if(map-has-key($background-colors-strong, $base), map-get(map-get($background-colors-strong, $base), 'color'), $primary);
+    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-soft($settings, $strong)));
 }
 
 // The custom properties of a background, for a frame or a card. Buttons
@@ -249,7 +265,12 @@ $frame-background-tokens: (
         // background (3:1), else the color of the text. There the buttons
         // take it too (--frame-focus-color), instead of their own color.
         $background: map-get($settings, 'background');
-        @if (type-of($background) == 'color' and contrast-ratio($background, $focus-color) < 3) {
+        @if (map-get($settings, 'focus-color')) {
+            // A color of its own: on a soft background its strong color
+            --focus-color: #{map-get($settings, 'focus-color')};
+            --frame-focus-color: initial;
+        }
+        @else if (type-of($background) == 'color' and contrast-ratio($background, $focus-color) < 3) {
             --focus-color: var(--frame-color);
             --frame-focus-color: var(--frame-color);
         }
