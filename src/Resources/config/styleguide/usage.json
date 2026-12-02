@@ -13237,14 +13237,14 @@
                     "file": "assets/ts/activity/newcomers.ts",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/_macros/status.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill",
+                        "status",
                         "status-votes"
                     ]
                 },
@@ -13252,49 +13252,49 @@
                     "file": "templates/_partials/row/change.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/change/show.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/management/commands/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/management/system/index.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/sprint/_board_header.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/utility/backport.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 },
                 {
                     "file": "templates/utility/rst.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "status-pill"
+                        "status"
                     ]
                 }
             ]
