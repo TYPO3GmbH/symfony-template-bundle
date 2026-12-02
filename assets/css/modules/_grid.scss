@@ -1,0 +1,29 @@
+//
+// Grid
+//
+// The distances in a grid belong to the grid, not to what stands in it:
+// the last element of a column of a `.row` loses its margin below, as the
+// last element of a `.frame-inner` does. So a card, a banner or a
+// paragraph needs no spacing utility to sit in a column.
+//
+// The grid carries the distance instead: columns that wrap, or stack on a
+// small screen, keep `--space-6` between their lines. This is a `row-gap`
+// and not the vertical gutter of Bootstrap, whose negative margin a
+// `.mt-*` on the row would break. A row with a gutter class of its own
+// (`.g-*`, `.gy-*`) keeps the gutter it sets; `.gy-0` is for a dense row,
+// such as labels and values line by line.
+//
+$grid-row-gutter-classes: ();
+@each $breakpoint in map-keys($grid-breakpoints) {
+    $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+    @each $key, $value in $gutters {
+        $grid-row-gutter-classes: append($grid-row-gutter-classes, '.g#{$infix}-#{$key}', comma);
+        $grid-row-gutter-classes: append($grid-row-gutter-classes, '.gy#{$infix}-#{$key}', comma);
+    }
+}
+.row:not(#{$grid-row-gutter-classes}) {
+    row-gap: var(--space-6);
+}
+.row > * > :last-child {
+    margin-bottom: 0;
+}

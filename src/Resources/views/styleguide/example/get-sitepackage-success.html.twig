@@ -8,7 +8,7 @@
 
 {% macro group(title, rows) %}
     <h3>{{ title }}</h3>
-    <dl class="row">
+    <dl class="row gy-0">
         {% for label, value in rows %}
             <dt class="col-sm-3">{{ label }}</dt>
             <dd class="col-sm-9">{{ value }}</dd>
