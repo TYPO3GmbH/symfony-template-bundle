@@ -53,6 +53,39 @@
     {{- parent() -}}
 {%- endblock form_widget_simple %}
 
+{#
+ # A file field is a field like any other: "input.form-control" of the type
+ # file, not the "custom-file" of Bootstrap 4, which has no styles here.
+ #}
+{% block file_widget -%}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form-control' ~ (not valid ? ' is-invalid'))|trim}) -%}
+    <input type="file" {{ block('widget_attributes') }}>
+{%- endblock file_widget %}
+
+{#
+ # FileUploadType: the image the field holds beside the field, see the
+ # component "File upload". The script of the bundle shows a picked image
+ # and checks its type and size.
+ #}
+{% block file_upload_widget -%}
+    <div class="file-upload{% if variant == 'avatar' %} is-avatar{% endif %}" data-file-upload{% if max_size %} data-max-size="{{ max_size }}"{% endif %}>
+        <div class="file-upload-preview">
+            <img class="file-upload-image"{% if current_file %} src="{{ current_file }}"{% else %} hidden{% endif %} alt="">
+            <span class="file-upload-empty">{{ 'No image'|trans({}, 'messages') }}</span>
+        </div>
+        <div class="file-upload-body">
+            {%- set attr = attr|merge({class: (attr.class|default('') ~ ' file-upload-input')|trim}) -%}
+            {{ block('file_widget') }}
+            {% if hint %}<p class="file-upload-hint">{{ hint }}</p>{% endif %}
+            <p class="file-upload-error invalid-feedback" role="alert" hidden></p>
+            <p class="file-upload-status" hidden>
+                <span class="file-upload-status-text">{{ 'New image, not saved yet:'|trans({}, 'messages') }} <span class="file-upload-name"></span></span>
+                <button type="button" class="btn btn-default btn-sm" data-file-upload-reset>{{ 'Discard the new image'|trans({}, 'messages') }}</button>
+            </p>
+        </div>
+    </div>
+{%- endblock file_upload_widget %}
+
 {% block form_label -%}
     {%- set label_attr = label_attr|merge({class: (label_attr.class|default('') ~ ' form-label')|trim}) -%}
     {{- parent() -}}

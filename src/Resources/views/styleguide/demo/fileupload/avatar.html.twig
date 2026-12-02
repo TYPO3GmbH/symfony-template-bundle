@@ -1,0 +1,18 @@
+<div class="form-group mb-0">
+    <label for="fileupload-avatar" class="form-label">{{ avatar.label }}</label>
+    <div class="file-upload is-avatar" data-file-upload data-max-size="{{ maxSize }}">
+        <div class="file-upload-preview">
+            <img class="file-upload-image"{% if avatar.current %} src="{{ asset('bundles/template/images/' ~ avatar.current, 'template') }}"{% else %} hidden{% endif %} alt="">
+            <span class="file-upload-empty">No image</span>
+        </div>
+        <div class="file-upload-body">
+            <input type="file" class="form-control file-upload-input" id="fileupload-avatar" accept="{{ accept }}" aria-describedby="fileupload-avatar-hint">
+            <p class="file-upload-hint" id="fileupload-avatar-hint">{{ hint }}</p>
+            <p class="file-upload-error invalid-feedback" role="alert" hidden></p>
+            <p class="file-upload-status" hidden>
+                <span class="file-upload-status-text">New image, not saved yet: <span class="file-upload-name"></span></span>
+                <button type="button" class="btn btn-default btn-sm" data-file-upload-reset>Discard the new image</button>
+            </p>
+        </div>
+    </div>
+</div>

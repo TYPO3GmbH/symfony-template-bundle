@@ -57,6 +57,7 @@ This package is used across various TYPO3 Symfony Applications to ensure a strea
   - [Datepicker](#datepicker)
   - [Choices](#choices)
   - [Taginput](#taginput)
+  - [File upload](#file-upload)
 
 # Installation
 
@@ -1077,3 +1078,35 @@ $usernames = array_map(
 ```
 
 Source: https://github.com/yairEO/tagify
+
+## File upload
+
+A `FileType` renders as `input.form-control` of the type `file`. `FileUploadType`
+shows the image a field holds beside the field. The script of the bundle shows
+the image the user picks, checks its type against `accept` and its size
+against `max_size`, and offers to discard the pick; the check on the server
+stays the task of the application.
+
+**Example FormBuilder**
+
+```php
+use T3G\Bundle\TemplateBundle\Form\Extension\Type\FileUploadType;
+
+$builder->add('logo', FileUploadType::class, [
+    'required' => false,
+    // The url of the image the field holds now, null for none
+    'current_file' => $organization->getLogoUrl(),
+    // "logo" shows the whole image in a box, "avatar" fills a circle
+    'variant' => 'logo',
+    // Mime types, offered by the browser and checked by the script
+    'accept' => ['image/jpeg', 'image/png', 'image/svg+xml'],
+    // Bytes, checked by the script; null for no check
+    'max_size' => 2 * 1024 * 1024,
+    'hint' => 'JPG, PNG or SVG, 2 MB at most.',
+]);
+```
+
+The markup is `.file-upload` with `data-file-upload`, see the component "File
+upload" of the styleguide. `data-error-type` and `data-error-size` on it set the
+messages of the script (`%size%` and `%max%` stand for the sizes). It fires
+`fileupload:pick`, with the file in `detail.file`, and `fileupload:reset`.

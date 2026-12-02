@@ -1,0 +1,115 @@
+//
+// File upload
+//
+// A file field is `input.form-control` of the type file: its button stands
+// in the field as a gray part, the name of the file beside it. It takes
+// the border, the focus, the invalid and the disabled state of every
+// field.
+//
+// `.file-upload` shows the image a field holds beside the field: the
+// `.file-upload-preview` with the `img.file-upload-image`, or with
+// `.file-upload-empty` while there is none, and the `.file-upload-body`
+// with the `input.file-upload-input`, a `.file-upload-hint`, the
+// `.file-upload-error` and the `.file-upload-status`, which names a picked
+// file and offers to discard it. A logo is shown whole in a
+// box, `.is-avatar` fills a circle. With a picked file the component is
+// `.has-new`: the preview takes the color of a state that is on.
+// The script (assets/js/form/fileupload.js) works on `[data-file-upload]`.
+//
+.form-control[type="file"] {
+    &::file-selector-button {
+        border-color: var(--line-strong);
+        background-color: var(--surface-3);
+        color: var(--text);
+        font-weight: var(--weight-semibold);
+    }
+    &:hover:not(:disabled, [readonly])::file-selector-button {
+        background-color: var(--#{$prefix}gray-200);
+    }
+    &:disabled::file-selector-button {
+        color: var(--text-muted);
+    }
+}
+.file-upload {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    align-items: center;
+}
+.file-upload-preview {
+    display: grid;
+    flex: none;
+    width: 10rem;
+    height: 6rem;
+    overflow: hidden;
+    padding: var(--space-3);
+    border: var(--#{$prefix}border-width) solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    place-items: center;
+}
+.file-upload-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    &:not([hidden]) ~ .file-upload-empty {
+        display: none;
+    }
+}
+.file-upload-empty {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+}
+.file-upload.is-avatar {
+    .file-upload-preview {
+        width: 6rem;
+        padding: 0;
+        border-radius: 50%;
+    }
+    .file-upload-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+// A picked file: the preview shows it in the frame of a state that is on
+.file-upload.has-new .file-upload-preview {
+    border-color: var(--active);
+    box-shadow: 0 0 0 2px var(--active-line);
+}
+.file-upload-body {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+.file-upload-hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+.file-upload-error {
+    display: block;
+    margin: 0;
+    &[hidden] {
+        display: none;
+    }
+}
+.file-upload-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-sm);
+    &[hidden] {
+        display: none;
+    }
+}
+.file-upload-name {
+    font-weight: var(--weight-semibold);
+    overflow-wrap: anywhere;
+}

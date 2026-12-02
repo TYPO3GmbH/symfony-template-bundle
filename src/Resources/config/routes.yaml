@@ -332,6 +332,10 @@ _template_styleguide_component_iconpicker:
   path: /styleguide/component/iconpicker
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentIconPicker
 
+_template_styleguide_component_fileupload:
+  path: /styleguide/component/fileupload
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFileupload
+
 _template_styleguide_component_chipselect:
   path: /styleguide/component/chipselect
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChipSelect

@@ -24,6 +24,7 @@ import './form/collection';
 import './form/choices';
 import './form/local_datalist';
 import './form/remote_datalist';
+import './form/fileupload';
 
 // Syntax Highlighter
 import 'prismjs';

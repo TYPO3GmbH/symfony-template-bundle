@@ -52,6 +52,7 @@ final class Navigation
             'titlefield' => ['label' => 'Title field', 'since' => '7.2'],
             'chip' => ['label' => 'Chip', 'since' => '7.2'],
             'chipselect' => ['label' => 'Chip select', 'since' => '7.2'],
+            'fileupload' => ['label' => 'File upload', 'since' => '8.1'],
             'iconpicker' => ['label' => 'Icon picker', 'since' => '7.2'],
             'daypicker' => ['label' => 'Day picker', 'since' => '7.2'],
             'personsearch' => ['label' => 'Person search', 'since' => '7.2'],

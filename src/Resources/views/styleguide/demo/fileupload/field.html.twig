@@ -1,0 +1,8 @@
+{% for state in states %}
+    <div class="form-group{% if loop.last %} mb-0{% endif %}">
+        <label for="fileupload-field-{{ state.id }}" class="form-label">{{ state.label }}</label>
+        <input type="file" class="form-control{% if state.invalid is defined %} is-invalid{% endif %}" id="fileupload-field-{{ state.id }}"{% if state.disabled is defined %} disabled{% endif %}{% if state.help is defined %} aria-describedby="fileupload-field-{{ state.id }}-help"{% endif %}>
+        {% if state.invalid is defined %}<div class="invalid-feedback">{{ state.invalid }}</div>{% endif %}
+        {% if state.help is defined %}<div id="fileupload-field-{{ state.id }}-help" class="form-text">{{ state.help }}</div>{% endif %}
+    </div>
+{% endfor %}

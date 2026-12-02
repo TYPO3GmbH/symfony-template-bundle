@@ -276,6 +276,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentFileupload(): Response
+    {
+        return $this->render('@Template/styleguide/component/fileupload.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentDialog(): Response
     {
         return $this->render('@Template/styleguide/component/dialog.html.twig');

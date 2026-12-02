@@ -60,6 +60,7 @@ final class Usage
         'chip' => ['bundle' => ['chips', 'chip', 'chip-choices', 'chip-filter', 'chip-filter-head', 'chip-filter-label', 'chip-filter-summary', 'list-toolbar-actions'], 'own' => ['mywork-interests', 'effort-chip', 'rst-chips', 'task-card-chips', 'board-form-chips', 'board-form-trackers', 'board-form-trackers-head', 'board-form-label', 'board-form-trackers-summary']],
         'iconpicker' => ['bundle' => ['icon-picker', 'icon-picker-grid', 'icon-picker-option', 'icon-picker-preview', 'icon-picker-search']],
         'toc' => ['bundle' => ['toc-layout', 'toc', 'toc-title', 'toc-link'], 'own' => ['help-toc', 'help-toc-title']],
+        'fileupload' => ['bundle' => ['file-upload', 'file-upload-input'], 'own' => ['custom-file-container', 'custom-file-current', 'custom-file-preview'], 'patterns' => ['/FileUploadType|FileType::class|type="file"/']],
         'chipselect' => ['bundle' => ['chip-select', 'chip-select-chips', 'chip-select-chip', 'chip-select-field', 'chip-select-remove', 'chip-select-menu', 'chip-select-option']],
         'daypicker' => ['bundle' => ['daypicker'], 'own' => ['stream-daypicker', 'stream-calendar']],
         'personsearch' => ['bundle' => ['avatar-initials', 'person-picker', 'person-picked', 'person-picked-item', 'person-picked-remove', 'person-picked-title', 'person-picked-empty', 'person-picked-hint'], 'own' => ['mywork-following-add', 'board-members', 'board-members-list', 'board-members-item', 'board-members-remove', 'board-members-title', 'board-members-empty', 'board-members-hint', 'board-owners']],
