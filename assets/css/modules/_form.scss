@@ -127,6 +127,13 @@ input.form-control:not(.input-group .form-control) {
 //
 // Form Check
 //
+// A checkbox, radio or switch beside its label sits in the middle of the
+// line of the label, whatever the line height there is: Bootstrap counts
+// with the line height of the body, which puts the box too low where the
+// line is tighter, for example in a cell of a datatable.
+.form-check .form-check-input {
+    margin-top: calc((1lh - 1em) * .5);
+}
 .form-check-box {
     height: 100%;
     padding: var(--space-3);

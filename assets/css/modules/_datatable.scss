@@ -162,6 +162,15 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     [data-type="actions"] {
         text-align: right;
     }
+    // A check with its label in a cell: as high as its line and no margin
+    // below, and an inline block, so a centered cell centers it
+    .form-check {
+        display: inline-block;
+        min-height: 0;
+        margin-bottom: 0;
+        text-align: start;
+        vertical-align: middle;
+    }
     // Columns of one width, for example the columns of a matrix of members
     // and certifications: they share --datatable-equal-share of the table
     // evenly, the other columns take the rest. Their content is centered.
