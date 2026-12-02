@@ -31,7 +31,7 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'summary' => 'The issues and changes of the current sprint.',
             ],
             'band' => [
-                'eyebrow' => 'ELTS / Access',
+                'eyebrow' => 'ELTS',
                 'title' => 'Composer access tokens',
                 'summary' => 'The tokens your build servers use to install ELTS releases.',
                 'count' => '3 tokens are active.',
