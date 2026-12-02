@@ -40,9 +40,37 @@
             &.prevMonthDay,
             &.nextMonthDay {
                 font-weight: var(--weight-semibold);
-                color: var(--bs-white);
+                color: var(--on-active);
                 background: var(--active);
                 border-color: var(--active);
+            }
+        }
+        // The days between the two ends of a range, and the day under the
+        // pointer while one is picked: the tint of the states, not the
+        // blue of the flatpickr theme
+        &.inRange,
+        &.inRange:hover,
+        &.inRange:focus {
+            border-color: var(--active-soft);
+            background: var(--active-soft);
+            box-shadow: -5px 0 0 var(--active-soft), 5px 0 0 var(--active-soft);
+        }
+        // The join between the two ends of a range, and a picked week
+        &.selected.startRange + .endRange:not(:nth-child(7n+1)),
+        &.startRange.startRange + .endRange:not(:nth-child(7n+1)),
+        &.endRange.startRange + .endRange:not(:nth-child(7n+1)) {
+            box-shadow: -10px 0 0 var(--active);
+        }
+        &.week.selected {
+            box-shadow: -5px 0 0 var(--active), 5px 0 0 var(--active);
+        }
+        &.today {
+            border-color: var(--active);
+            &:hover,
+            &:focus {
+                border-color: var(--active);
+                background: var(--active);
+                color: var(--on-active);
             }
         }
         &:focus-visible {

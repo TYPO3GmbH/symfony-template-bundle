@@ -1,5 +1,9 @@
 // Dependency
 @import '../../../node_modules/@yaireo/tagify/src/tagify.scss';
+// The highlight of the suggestions is the color of the states
+:root {
+    --tagify-dd-color-primary: var(--active);
+}
 .tagify {
     --input-color: #{$input-color};
     --tag-pad: .125rem .125rem .125rem .5rem;

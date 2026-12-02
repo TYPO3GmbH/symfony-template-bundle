@@ -1,11 +1,12 @@
 //
 // Picked value
 //
-// A value picked in a field, as a small blue pill with a round button that
+// A value picked in a field, as a small pill in the tint of the states with a round button that
 // takes it away: the look of the chips in a `.chip-select`, a Choices
 // select and a tag input.
 //
-$picked-tone: map-get($tones, "info");
+// The tint of the state with its dark text: (text, background)
+$picked-tone: (var(--active-strong), var(--active-soft));
 @mixin picked-chip() {
     display: inline-flex;
     gap: .125rem;

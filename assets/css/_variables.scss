@@ -543,9 +543,11 @@ $accordion-icon-width:              1rem;
 // Open is a state: its header takes the blue tint of the active entry of
 // a dropdown, not the orange of the brand. The focus shows as the ring of
 // the bundle (modules/_focus.scss), so the shadow of Bootstrap goes.
-$accordion-button-active-color:     shade-color($blue, 45%);
-$accordion-button-active-bg:        tint-color($blue, 85%);
-$accordion-icon-active-color:       $accordion-button-active-color;
+$accordion-button-active-color:     var(--active-strong);
+$accordion-button-active-bg:        var(--active-soft);
+// The icon is an image, so it takes the color of --active-strong from Sass
+$accordion-icon-active-shade:       mix($black, $component-active-bg, 50%);
+$accordion-icon-active-color:       rgb(round(red($accordion-icon-active-shade)), round(green($accordion-icon-active-shade)), round(blue($accordion-icon-active-shade)));
 $accordion-button-focus-box-shadow: none;
 
 //
@@ -562,8 +564,16 @@ $dropdown-border-radius:            var(--radius-md);
 $dropdown-box-shadow:               var(--elev-1);
 $dropdown-divider-margin-y:         .25rem;
 $dropdown-link-hover-bg:            $gray-50;
-$dropdown-link-active-color:        shade-color($blue, 45%);
-$dropdown-link-active-bg:           tint-color($blue, 85%);
+$dropdown-link-active-color:        var(--active-strong);
+$dropdown-link-active-bg:           var(--active-soft);
+// What Bootstrap shows as active takes the token as well
+$nav-pills-link-active-bg:          var(--active);
+$nav-pills-link-active-color:       var(--on-active);
+$list-group-active-bg:              var(--active);
+$list-group-active-border-color:    var(--active);
+$list-group-active-color:           var(--on-active);
+$form-range-thumb-bg:               var(--active);
+$form-range-thumb-active-bg:        var(--active-line);
 $dropdown-item-padding-x:           .625rem;
 $dropdown-item-padding-y:           .5rem;
 $dropdown-item-border-radius:       var(--radius-sm);
