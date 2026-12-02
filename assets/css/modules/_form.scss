@@ -33,6 +33,16 @@ input.form-control:not(.input-group .form-control) {
         height: $input-height-sm;
     }
 }
+// The small size: Bootstrap sets its padding and its text, the line and
+// the height come from here, so all of them are 2rem high
+.form-control-sm,
+.form-select-sm,
+.input-group-sm > .form-control,
+.input-group-sm > .form-select,
+.input-group-sm > .input-group-text {
+    min-height: $input-height-sm;
+    line-height: $input-btn-line-height-sm;
+}
 .input-group-text {
     .form-check {
         display: flex;

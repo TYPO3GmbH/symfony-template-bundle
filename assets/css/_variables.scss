@@ -353,9 +353,11 @@ $input-btn-border-width: .0625rem;
 // small text, 14px, and 2rem high. Small fields, selects, input groups and
 // buttons share the height, so they line up in a row. The token --text-sm
 // is $font-size-sm; Sass calculates with the latter.
+// The line is 18px high (18 / 14), so the padding is a whole 6px: with
+// half pixels the text of a select sits off the middle.
 $input-btn-font-size-sm: var(--text-sm);
-$input-btn-line-height-sm: 1.2;
-$input-btn-padding-y-sm: (2rem - $font-size-sm * $input-btn-line-height-sm - $input-btn-border-width * 2) * .5;
+$input-btn-line-height-sm: 1.2857143;
+$input-btn-padding-y-sm: .375rem;
 $input-btn-padding-x-sm: .75rem;
 $input-btn-padding-y-lg: .625rem;
 $input-btn-padding-x-lg: 1.25rem;

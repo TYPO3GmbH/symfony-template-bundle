@@ -88,6 +88,21 @@ $btn-default-selector: ".btn";
         z-index: 5;
     }
 }
+// The small button, also any button of an `.input-group-sm`: as high as
+// a small field, and its text on the line of the text in the field beside
+// it, so without the pixel a normal button moves its text down
+.btn-sm,
+.input-group-sm > .btn {
+    --#{$prefix}btn-padding-y: #{$btn-padding-y-sm};
+    --#{$prefix}btn-padding-x: #{$btn-padding-x-sm};
+    --#{$prefix}btn-font-size: #{$btn-font-size-sm};
+    --#{$prefix}btn-line-height: #{$btn-line-height-sm};
+    min-height: $input-height-sm;
+    &:not(.btn-link) {
+        padding-top: var(--#{$prefix}btn-padding-y);
+        padding-bottom: var(--#{$prefix}btn-padding-y);
+    }
+}
 .btn-input-group-clear {
     background-color: var(--surface-3);
     border-color: var(--line-strong);
