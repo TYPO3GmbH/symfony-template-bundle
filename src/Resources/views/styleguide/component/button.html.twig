@@ -39,6 +39,10 @@
         title: 'On its way',
         description: '<code>aria-busy="true"</code> dims a button whose action is on its way. <code>.pending-note</code> says so where the buttons were, with a spinner icon and <code>role="status"</code>.',
     }) }}
+    {{ styleguide_demo('button/busy-swap', {
+        title: 'On its way, with a spinner',
+        description: 'Inside a button, <code>.btn-when-busy</code> shows only while <code>aria-busy="true"</code> is set and <code>.btn-when-idle</code> only while it is not: the spinner takes the place of the icon, and the button keeps its size. A script sets <code>aria-busy</code> and <code>disabled</code>, nothing else; disabled, the button is gray and not faded. <code>icon(\'spinner-circle\')</code> turns by itself.',
+    }) }}
     {{ styleguide_demo('button/context', {
         title: 'In context',
         description: 'Buttons and icon buttons as links, next to each other.',

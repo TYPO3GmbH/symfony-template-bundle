@@ -302,6 +302,24 @@ $btn-default-selector: ".btn";
     cursor: progress;
     opacity: .55;
 }
+// Disabled as well, it is gray already: fading it too would take the
+// contrast from its text.
+.btn[aria-busy="true"]:disabled {
+    opacity: 1;
+    pointer-events: auto;
+}
+// What a button shows only while it is busy, such as a spinner icon, and
+// what it shows only while it is not, such as its regular icon. The
+// wrappers make no box, so what they hold lies in the button as without
+// them, and a script sets nothing but aria-busy.
+.btn-when-busy,
+.btn-when-idle {
+    display: contents;
+}
+.btn:not([aria-busy="true"]) .btn-when-busy,
+.btn[aria-busy="true"] .btn-when-idle {
+    display: none;
+}
 .pending-note {
     display: inline-flex;
     gap: var(--space-1-5);

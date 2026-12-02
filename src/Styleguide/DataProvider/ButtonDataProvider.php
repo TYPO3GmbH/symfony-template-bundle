@@ -28,6 +28,7 @@ final class ButtonDataProvider implements DemoDataProviderInterface
             'busy' => [
                 'action' => 'Run now',
                 'pending' => 'Stopping within seconds: paused by mmuster',
+                'swap' => 'Refresh',
             ],
             'follow' => [
                 'name' => 'Jane Doe',

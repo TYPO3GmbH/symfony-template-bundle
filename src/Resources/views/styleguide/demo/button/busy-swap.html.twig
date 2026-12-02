@@ -1,0 +1,22 @@
+<div class="d-flex flex-wrap gap-3 align-items-center">
+    {% for state in [false, true] %}
+        <button type="button" class="btn btn-default"{% if state %} aria-busy="true" disabled{% endif %}>
+            <span class="btn-when-busy">{{ icon('spinner-circle') }}</span>
+            <span class="btn-when-idle">{{ icon('actions-refresh') }}</span>
+            <span>{{ busy.swap }}</span>
+        </button>
+    {% endfor %}
+    {% for state in [false, true] %}
+        <button type="button" class="btn btn-primary"{% if state %} aria-busy="true" disabled{% endif %}>
+            <span class="btn-when-busy">{{ icon('spinner-circle') }}</span>
+            <span class="btn-when-idle">{{ icon('actions-refresh') }}</span>
+            <span>{{ busy.swap }}</span>
+        </button>
+    {% endfor %}
+    {% for state in [false, true] %}
+        <button type="button" class="btn btn-light" title="{{ busy.swap }}"{% if state %} aria-busy="true" disabled{% endif %}>
+            <span class="btn-when-busy">{{ icon('spinner-circle') }}</span>
+            <span class="btn-when-idle">{{ icon('actions-refresh') }}</span>
+        </button>
+    {% endfor %}
+</div>
