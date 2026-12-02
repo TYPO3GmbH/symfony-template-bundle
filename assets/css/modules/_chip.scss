@@ -192,10 +192,15 @@ label.chip {
 //       <label class="chip"><input type="checkbox" name="tags[]" value="php"> PHP</label>
 //   </div>
 //
+// A line of 1.5 would leave half a pixel above and below the small text,
+// and the text would sit off the middle: the line is as high as the text,
+// the height comes from `min-height`.
 @mixin chip-sm() {
     gap: var(--space-1);
+    min-height: 1.75rem;
     padding: var(--space-0) var(--space-2-5);
     font-size: var(--text-sm);
+    line-height: var(--leading-solid);
     .chip-count {
         font-size: var(--text-xs);
     }
