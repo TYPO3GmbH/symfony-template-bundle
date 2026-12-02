@@ -54,7 +54,9 @@ $component-active-bg: $blue;
 // The color of the focus: a darker shade of the blue of the states, so
 // the ring also shows on the grays (5:1 on $light). --focus-default at
 // :root; a ground or a button may set --focus-color to another.
-$focus-color:           shade-color($blue, 20%);
+$focus-shade:           shade-color($blue, 20%);
+// With whole channels, so it is a hex color, also inside an image
+$focus-color:           rgb(round(red($focus-shade)), round(green($focus-shade)), round(blue($focus-shade)));
 // The focus: --focus-color, and around a field a soft ring in it
 // (modules/_focus.scss). The components of Bootstrap take them too.
 $focus-ring-width:      .25rem;
@@ -424,6 +426,14 @@ $form-select-padding-x-lg: $input-padding-x-lg;
 $form-select-font-size-lg: $input-font-size-lg;
 
 $form-check-input-border: var(--bs-border-width) solid $input-border-color;
+// Checked, a checkbox, a radio and a switch are neutral: the dark gray of
+// the text (--checked), not the blue of the states. The knob of a switch
+// in focus is part of an image, so it takes a color of Sass.
+$form-check-input-checked-bg-color: var(--checked);
+$form-check-input-checked-border-color: var(--checked);
+$form-check-input-indeterminate-bg-color: var(--checked);
+$form-check-input-indeterminate-border-color: var(--checked);
+$form-switch-focus-color: $focus-color;
 $form-check-input-border-radius: var(--radius-sm);
 
 //

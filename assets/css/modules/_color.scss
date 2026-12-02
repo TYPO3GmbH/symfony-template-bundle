@@ -21,8 +21,10 @@
 //   --line, --line-strong               the light line of cards and tables,
 //                                       and the border of a field (3:1)
 //   --line-overlay                      a line on any ground: translucent
-//   --active, --active-soft             a state: checked, selected, current,
-//                                       and the tint behind it
+//   --active, --active-soft             a state: selected, current, and
+//                                       the tint behind it
+//   --checked                           a checked checkbox, radio or
+//                                       switch: neutral, the dark gray
 //
 // The custom properties of Bootstrap for text and links follow them.
 //
@@ -40,6 +42,7 @@
     --line-overlay: #{rgba($black, .15)};
     --active: #{$component-active-bg};
     --active-soft: color-mix(in srgb, var(--#{$prefix}white) 90%, var(--active));
+    --checked: #{$gray-900};
     --#{$prefix}gray-50: #{$gray-50};
     --#{$prefix}body-color: var(--text);
     --#{$prefix}link-color: var(--link);

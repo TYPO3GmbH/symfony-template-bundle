@@ -128,8 +128,8 @@ input.form-control:not(.input-group .form-control) {
     }
     &:has(.form-check-input[type="radio"]:checked),
     &:has(.form-check-input[type="checkbox"]:checked) {
-        background-color: color-mix(in srgb, var(--bs-white) 95%, var(--active));
-        border-color: var(--active);
+        background-color: color-mix(in srgb, var(--bs-white) 95%, var(--checked));
+        border-color: var(--checked);
     }
     svg,
     .cert {

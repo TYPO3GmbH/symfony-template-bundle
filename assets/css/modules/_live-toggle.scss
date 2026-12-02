@@ -3,7 +3,8 @@
 //
 // A pill with a pulsing dot and a switch to turn an auto refresh on or off:
 // `label.live-toggle` > `.live-toggle-dot` + `.live-toggle-text` + `input.switch[role=switch]`.
-// The switch also works on its own. `.live-indicator` is a quiet "updated" line with a green dot.
+// The switch also works on its own, and is then the neutral dark gray of a checked
+// checkbox (--checked). `.live-indicator` is a quiet "updated" line with a green dot.
 // `.live-region` dims what a reload replaces while it or an element around it has aria-busy="true":
 // any part that loads anew while the old view stays in sight, like a `.widget-grid-container`
 // or the `.activity-days` of a feed.
@@ -26,6 +27,8 @@ $live-toggle-color: var(--active);
     cursor: pointer;
     user-select: none;
     transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+    // Its switch stays in the blue of the pill, on its own it is neutral
+    --checked: #{$live-toggle-color};
     &:has(.switch:checked) {
         border-color: $live-toggle-color;
         background: var(--active-soft);
@@ -87,14 +90,13 @@ $live-toggle-color: var(--active);
         transition: transform var(--duration-fast) ease;
     }
     &:checked {
-        background: $live-toggle-color;
+        background: var(--checked);
         &:before {
             transform: translateX(.875rem);
         }
     }
     &:focus-visible {
-        outline: var(--focus-width) solid $live-toggle-color;
-        outline-offset: var(--focus-offset);
+        @include focus-ring();
     }
     &:disabled {
         opacity: .5;
