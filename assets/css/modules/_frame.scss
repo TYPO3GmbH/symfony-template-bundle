@@ -70,6 +70,7 @@ $frame-outer-spacing-scaling:  map-merge(
         'link-hover-color': color-contrast($background),
         'link-decoration-color': $accent,
         'link-decoration-hover-color': color-contrast($background),
+        'border-color':     map-get($settings, 'border'),
         'primary-button-color': $white,
         'primary-button-background': $button,
         'primary-button-border-color': $button,

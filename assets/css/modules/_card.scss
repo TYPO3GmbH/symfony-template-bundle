@@ -497,7 +497,8 @@ $card-link-hover-color: $link-hover-color !default;
 // Background
 //
 // A card on one of the frame backgrounds: its text, links and buttons take
-// the colors that go with it.
+// the colors that go with it. A light background has a border in a tint
+// of its color.
 //
 @each $name, $settings in $frame-backgrounds {
     @if (length($settings) > 0) {
@@ -506,7 +507,7 @@ $card-link-hover-color: $link-hover-color !default;
             --#{$prefix}card-bg: var(--frame-background);
             --#{$prefix}card-color: var(--frame-color);
             --#{$prefix}card-cap-bg: transparent;
-            --#{$prefix}card-border-color: transparent;
+            --#{$prefix}card-border-color: #{map-get($settings, 'border-color') or transparent};
             color: var(--frame-color);
         }
     }
