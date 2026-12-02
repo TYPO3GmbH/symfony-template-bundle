@@ -15,8 +15,8 @@
         position: absolute;
         top: 50%;
         border-radius: 50%;
-        background-color: #313131;
-        color: #ffffff;
+        background-color: var(--bs-gray-800);
+        color: var(--bs-white);
         height: 3rem;
         width: 3rem;
         text-align: center;
@@ -36,7 +36,7 @@
         z-index: 0;
         position: absolute;
         top: 0;
-        border: 2px dashed #313131;
+        border: 2px dashed var(--bs-gray-800);
         height: 100%;
         width: 50%;
     }

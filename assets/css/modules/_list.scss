@@ -25,7 +25,7 @@ ul.list-bubble {
         height: 1.5em;
         width: 1.5em;
         border-radius: 50%;
-        background-color: #eaeaea;
+        background-color: var(--surface-3);
         content: counter(listStyle, decimal);
     }
     @each $color, $value in $theme-colors {

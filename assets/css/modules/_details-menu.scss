@@ -31,7 +31,7 @@
     padding: var(--space-2) var(--space-3-5);
     border: 0;
     border-radius: var(--radius-full);
-    background: #e4e6ea;
+    background: var(--surface-3);
     color: var(--bs-gray-800);
     font-size: var(--text-base);
     font-weight: var(--weight-semibold);
@@ -45,7 +45,7 @@
     }
     &.is-active {
         background: var(--bs-gray-900);
-        color: #ffffff;
+        color: var(--bs-white);
         &:hover {
             background: var(--bs-gray-800);
         }
@@ -132,7 +132,7 @@
     text-decoration: none;
     cursor: pointer;
     &:hover {
-        background: #f3f4f6;
+        background: var(--bs-lighter);
         color: var(--text);
         text-decoration: none;
     }

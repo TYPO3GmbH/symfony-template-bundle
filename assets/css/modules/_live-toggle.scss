@@ -39,7 +39,7 @@ $live-toggle-color: $component-active-bg;
     width: .5rem;
     height: .5rem;
     border-radius: 50%;
-    background: #c4c9d1;
+    background: var(--bs-gray-200);
     .live-toggle:has(.switch:checked) & {
         background: $live-toggle-color;
         &:after {

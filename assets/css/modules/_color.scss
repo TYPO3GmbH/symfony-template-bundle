@@ -20,6 +20,7 @@
 //                                       insets and of what lies in an inset
 //   --line, --line-strong               the light line of cards and tables,
 //                                       and the border of a field (3:1)
+//   --line-overlay                      a line on any ground: translucent
 //   --active                            a state: checked, selected, current
 //
 // The custom properties of Bootstrap for text and links follow them.
@@ -35,6 +36,7 @@
     --surface-3: #{$gray-100};
     --line: #{$card-border-color};
     --line-strong: #{$input-border-color};
+    --line-overlay: #{rgba($black, .15)};
     --active: #{$component-active-bg};
     --#{$prefix}gray-50: #{$gray-50};
     --#{$prefix}body-color: var(--text);

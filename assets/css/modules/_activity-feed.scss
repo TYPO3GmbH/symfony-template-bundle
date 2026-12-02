@@ -76,7 +76,7 @@ $activity-change: map-get($chart-colors, 1);
     height: 1.5rem;
     border-radius: 50%;
     background: var(--bs-gray-700);
-    color: #ffffff;
+    color: var(--bs-white);
     // In the color of the channel: where it happened shows first, the icon says what
     &.is-issue {
         background: $activity-issue;

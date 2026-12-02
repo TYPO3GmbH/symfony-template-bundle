@@ -60,7 +60,7 @@
     &.is-active {
         border-color: var(--bs-gray-900);
         background: var(--bs-gray-900);
-        color: #ffffff;
+        color: var(--bs-white);
         &:hover {
             border-color: var(--bs-gray-800);
             background: var(--bs-gray-800);

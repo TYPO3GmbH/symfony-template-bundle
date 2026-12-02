@@ -231,7 +231,7 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 .dashboard-item-row-bordered {
     > .dashboard-item-col {
-        outline: 1px solid rgba(0, 0, 0, .15);
+        outline: 1px solid var(--line-overlay);
         outline-offset: -1px;
     }
 }
@@ -367,7 +367,7 @@ $dashboard-grid-rowstart-fallbacks: (
     padding: calc(var(--dashboard-padding) / 2) var(--dashboard-padding);
     align-items: center;
     color: inherit;
-    border-top: 1px solid #e0e3e4;
+    border-top: 1px solid var(--line);
     line-height: 1.2;
     gap: var(--space-3);
     text-decoration: none !important;
@@ -391,7 +391,7 @@ $dashboard-grid-rowstart-fallbacks: (
         color: $dashboard-list-hover-color;
     }
     &:last-child {
-        border-bottom: 1px solid #e0e3e4;
+        border-bottom: 1px solid var(--line);
         &:hover {
             border-bottom: 1px solid darken($dashboard-list-hover-bg, 5%);
         }

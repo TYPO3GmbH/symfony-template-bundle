@@ -64,7 +64,7 @@ $aggregation-breakpoint: 'lg';
 .aggregation {
     padding: $aggregation-padding;
     & + .aggregation {
-        border-top: 1px dashed rgba(0, 0, 0, .15);
+        border-top: 1px dashed var(--line-overlay);
     }
 }
 .aggregation-title-link {
@@ -99,7 +99,7 @@ $aggregation-breakpoint: 'lg';
         transform: translate(0, -50%);
         width: 12px;
         height: 2px;
-        background-color: #313131;
+        background-color: var(--bs-gray-800);
     }
     &:after {
         opacity: 0;
@@ -108,7 +108,7 @@ $aggregation-breakpoint: 'lg';
         transform: translate(0, -50%);
         width: 2px;
         height: 2px;
-        background-color: #313131;
+        background-color: var(--bs-gray-800);
     }
 }
 .collapsed .aggregation-title-text:after {

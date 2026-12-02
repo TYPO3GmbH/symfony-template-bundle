@@ -44,7 +44,7 @@
         border: 2px solid var(--swatch, #{$component-active-bg});
     }
     &:hover:not(:disabled) {
-        background: #f3f4f6;
+        background: var(--bs-lighter);
     }
     &.is-off {
         color: var(--text-faint);

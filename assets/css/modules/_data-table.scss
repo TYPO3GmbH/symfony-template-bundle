@@ -54,14 +54,14 @@
         color: var(--text);
         text-align: right;
         &.is-empty {
-            color: #c4c9d0;
+            color: var(--bs-gray-200);
         }
     }
     tbody tr:last-child > * {
         border-bottom: 0;
     }
     tbody tr:hover > * {
-        background: #f7f8fa;
+        background: var(--bs-lighter);
     }
 }
 .data-table-scroll {
@@ -118,7 +118,7 @@
             border-bottom: 0;
         }
         &:hover > tr > * {
-            background: #f7f8fa;
+            background: var(--bs-lighter);
         }
         &:not(:has(.row-toggle[open])) > tr.is-folded {
             display: none;
@@ -158,7 +158,7 @@
     &:hover,
     &:focus-visible {
         border-color: var(--bs-gray-600);
-        background: #f7f8fa;
+        background: var(--bs-lighter);
     }
     .icon {
         transition: transform .15s ease;

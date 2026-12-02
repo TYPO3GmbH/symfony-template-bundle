@@ -13,7 +13,7 @@
 .switchto-user {
     background-color: var(--surface);
     padding: var(--space-4);
-    border: 1px solid rgba(0, 0, 0, .15);
+    border: 1px solid var(--line-overlay);
     width: 300px;
     border-radius: var(--radius-md);
     max-width: 100%;

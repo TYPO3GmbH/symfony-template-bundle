@@ -22,7 +22,7 @@
     .is-active > .choice-card-check {
         border-color: $color;
         background: $color;
-        color: #ffffff;
+        color: var(--bs-white);
     }
 }
 .choice-cards {
@@ -87,7 +87,7 @@ a.choice-card {
     width: 2.5rem;
     height: 2.5rem;
     border-radius: var(--radius-md);
-    background: #f3f4f6;
+    background: var(--bs-lighter);
     color: var(--bs-gray-800);
     font-size: var(--text-md);
 }

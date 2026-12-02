@@ -129,7 +129,7 @@
             border-color: inherit;
             color: inherit;
             &:hover {
-                border-color: #ffffff;
+                border-color: var(--bs-white);
                 background-color: var(--surface);
                 color: $value;
             }

@@ -65,7 +65,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-hover-border-color: var(--#{$prefix}btn-border-color);
 }
 .btn-light {
-    --#{$prefix}btn-bg: #f2f2f2;
+    --#{$prefix}btn-bg: var(--bs-gray-50);
 }
 .btn:not(.btn-link) {
     align-items: center;
@@ -89,7 +89,7 @@ $btn-default-selector: ".btn";
     }
 }
 .btn-input-group-clear {
-    background-color: #e9e9e9;
+    background-color: var(--surface-3);
     border-color: var(--line-strong);
     &:hover {
         background-color: darken(#e9e9e9, 5%);

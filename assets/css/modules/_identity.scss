@@ -112,11 +112,11 @@ a.identity-name {
 .count-table {
     th.is-sorted,
     td.is-sorted {
-        background: #f7f8fa;
+        background: var(--bs-lighter);
         font-weight: var(--weight-bold);
     }
     tbody tr:hover .is-sorted {
-        background: #f1f3f5;
+        background: var(--surface-2);
     }
     thead th.is-sorted a {
         color: var(--text);

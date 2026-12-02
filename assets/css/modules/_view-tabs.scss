@@ -43,7 +43,7 @@ $view-tab-accents: (
         color: var(--text);
         .view-tab-count {
             background: var(--view-tab-accent-strong);
-            color: #ffffff;
+            color: var(--bs-white);
         }
     }
     .icon {
@@ -63,7 +63,7 @@ $view-tab-accents: (
     min-width: 1.6em;
     padding: .05rem var(--space-2);
     border-radius: var(--radius-full);
-    background: #e5e7eb;
+    background: var(--surface-3);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;

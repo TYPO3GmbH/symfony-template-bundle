@@ -54,7 +54,7 @@
     .is-current & {
         border-color: var(--active);
         background: var(--active);
-        color: #ffffff;
+        color: var(--bs-white);
     }
     .is-done & {
         border-color: tint-color(map-get($tone-colors, "success"), 60%);

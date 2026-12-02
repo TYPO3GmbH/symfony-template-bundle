@@ -72,7 +72,7 @@ $log-view-levels: (
 .log-view-step {
     color: var(--text-muted);
     &:before {
-        content: "\00B7  ";
+        content: "\00B7 ";
     }
 }
 .log-view-exception {

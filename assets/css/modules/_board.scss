@@ -33,6 +33,6 @@
 .board-column-content {
     width: 100%;
     flex-grow: 1;
-    background-color: #f4f4f4;
+    background-color: var(--bs-lighter);
     padding: calc(#{$grid-gutter-width} / 2);
 }

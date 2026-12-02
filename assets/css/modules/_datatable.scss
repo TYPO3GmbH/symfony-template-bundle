@@ -68,7 +68,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     tbody {
         th,
         td {
-            border-top: 1px solid #e0e3e4;
+            border-top: 1px solid var(--line);
         }
         th {
             font-weight: var(--weight-regular);

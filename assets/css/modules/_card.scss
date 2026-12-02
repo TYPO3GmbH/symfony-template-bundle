@@ -86,7 +86,7 @@ $card-link-hover-color: $link-hover-color !default;
 .card-footer {
     padding: $spacer-responsive;
     .datatable + & {
-        border-top: 1px solid rgba(0, 0, 0, .15);
+        border-top: 1px solid var(--line-overlay);
     }
     .pagination {
         margin-bottom: 0;
@@ -105,12 +105,12 @@ $card-link-hover-color: $link-hover-color !default;
     padding: $spacer-responsive;
 }
 .card-body + .card-body {
-    border-top: 1px solid rgba(0, 0, 0, .15);
+    border-top: 1px solid var(--line-overlay);
 }
 .card-datatable {
     flex-grow: 1;
     & + .card-footer {
-        border-top: 1px solid rgba(0, 0, 0, .15);
+        border-top: 1px solid var(--line-overlay);
     }
 }
 
@@ -140,7 +140,7 @@ $card-link-hover-color: $link-hover-color !default;
     line-height: 1;
     padding: calc(#{$spacer-responsive} / 2) $spacer-responsive;
     text-transform: uppercase;
-    border-bottom: 1px solid rgba(0, 0, 0, .15);
+    border-bottom: 1px solid var(--line-overlay);
 }
 .card-badge-top {
     margin: 0 auto;
@@ -149,7 +149,7 @@ $card-link-hover-color: $link-hover-color !default;
 .card-badge-bottom {
     margin: 0 auto;
     border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    border-top: 1px solid rgba(0, 0, 0, .15);
+    border-top: 1px solid var(--line-overlay);
     border-bottom: 0;
 }
 @each $color, $value in $theme-colors {
@@ -166,8 +166,8 @@ $card-link-hover-color: $link-hover-color !default;
     position: relative;
     padding-left: 2em;
     .card-sidebar {
-        background-color: #fafafa;
-        border-right: 1px dotted #dadada;
+        background-color: var(--bs-lighter);
+        border-right: 1px dotted var(--line);
         position: absolute;
         border-top-left-radius: $card-border-radius;
         border-bottom-left-radius: $card-border-radius;
