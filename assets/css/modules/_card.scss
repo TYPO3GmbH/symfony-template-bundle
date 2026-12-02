@@ -158,7 +158,7 @@ $card-link-hover-color: $link-hover-color !default;
 // a flag that hangs over the upper edge of the card at its right, in the
 // orange of the brand, as on typo3.com. It is the first child of the
 // `.card-body` (or the `.card-header`) at the top of the card, and
-// `--card-ribbon-width` wide, 6.5rem. A text (`span.card-ribbon`) is the
+// `--card-ribbon-width` wide, 5.25rem. A text (`span.card-ribbon`) is the
 // flag itself: a few words in white, a point at its lower end, and the
 // two folds behind its upper end, where it goes around the edge. An image
 // (`img.card-ribbon`) hangs in the same place, drawn as it is. The ribbon
@@ -180,7 +180,7 @@ $card-link-hover-color: $link-hover-color !default;
 //   </article>
 //
 .card {
-    --card-ribbon-width: 6.5rem;
+    --card-ribbon-width: 5.25rem;
     // How far the ribbon stands above the card, and how high its point is
     --card-ribbon-rise: var(--space-3-5);
     --card-ribbon-point: var(--space-4);
@@ -196,13 +196,13 @@ $card-link-hover-color: $link-hover-color !default;
     z-index: 1;
     float: right;
     width: var(--card-ribbon-width);
-    margin: calc((#{$spacer-responsive} + var(--card-ribbon-rise)) * -1) 0 var(--space-2) var(--space-3);
+    margin: calc((#{$spacer-responsive} + var(--card-ribbon-rise)) * -1) 0 var(--space-2) var(--space-2);
 }
 img.card-ribbon {
     height: auto;
 }
 .card-ribbon:not(img) {
-    padding: calc(var(--card-ribbon-rise) + var(--space-2)) var(--space-4) calc(var(--card-ribbon-point) + var(--space-2));
+    padding: calc(var(--card-ribbon-rise) + var(--space-2)) var(--space-2) calc(var(--card-ribbon-point) + var(--space-2));
     color: var(--card-ribbon-color, #{color-contrast($primary)});
     font-size: var(--text-xs);
     line-height: var(--leading-tight);
