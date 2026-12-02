@@ -43,3 +43,12 @@
         display: none;
     }
 }
+
+//
+// Canvas
+//
+// A canvas, for example of a chart, is never wider than its box
+//
+canvas {
+    max-width: 100%;
+}

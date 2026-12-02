@@ -251,11 +251,17 @@ $card-link-hover-color: $link-hover-color !default;
     }
 }
 .card-header-actions {
-    flex-shrink: 0;
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-1-5);
-    min-width: max-content;
-    margin-left: auto;
+    // Beside the title they stay on one line; below it, on a phone, they
+    // wrap instead of leaving the card
+    @include media-breakpoint-up('sm') {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+        min-width: max-content;
+        margin-left: auto;
+    }
 }
 .card-header-form {
     flex-grow: 1;
@@ -364,7 +370,10 @@ $card-link-hover-color: $link-hover-color !default;
     display: flex;
     flex-wrap: wrap;
     margin: calc(-1 * var(--card-deck-gap)) 0 0 calc(-1 * var(--card-deck-gap));
+    // A card is never wider than the deck, whatever it holds: a chart or
+    // a wide table shrinks or scrolls inside it
     .card {
+        max-width: calc(100% - var(--card-deck-gap));
         margin: var(--card-deck-gap) 0 0 var(--card-deck-gap);
     }
     @each $breakpoint in map-keys($grid-breakpoints) {

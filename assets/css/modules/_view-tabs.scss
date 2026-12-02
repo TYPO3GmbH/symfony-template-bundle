@@ -2,8 +2,8 @@
 // View tabs
 //
 // Large tabs between the views of a page, each with an optional icon and
-// count, in an accent color of its own. On a phone they scroll and show
-// .view-tab-short instead of .view-tab-long.
+// count, in an accent color of its own. Tabs that don't fit scroll. On a
+// phone they show .view-tab-short instead of .view-tab-long.
 //
 $view-tab-accents: (
     "blue": (#2a78d6, #1d5fb8),
@@ -17,8 +17,13 @@ $view-tab-accents: (
     gap: var(--space-2);
     margin-bottom: var(--space-5);
     border-bottom: var(--bs-border-width) solid var(--line);
+    // Tabs that don't fit scroll, at any width
+    overflow-x: auto;
+    scrollbar-width: none;
 }
 .view-tab {
+    flex: none;
+    white-space: nowrap;
     --view-tab-accent: #{$primary};
     --view-tab-accent-strong: #{$primary};
     display: inline-flex;
@@ -73,11 +78,8 @@ $view-tab-accents: (
     .view-tabs {
         justify-content: space-between;
         gap: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
     }
     .view-tab {
-        flex: none;
         gap: var(--space-1-5);
         padding: var(--space-2-5) var(--space-1) var(--space-3);
         font-size: var(--text-sm);

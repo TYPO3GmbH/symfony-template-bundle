@@ -138,6 +138,8 @@
 .notice-body {
     flex: 1;
     min-width: 0;
+    // A long word, such as a class name or a path, breaks
+    overflow-wrap: break-word;
 }
 .notice-title {
     margin: 0;

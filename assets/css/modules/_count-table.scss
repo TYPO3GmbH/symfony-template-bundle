@@ -129,6 +129,38 @@
 }
 
 //
+// In a card
+//
+// .count-table-scroll holds a count table in a card: it scrolls within
+// itself on a phone, and its cells reach into the padding of the card and
+// are tighter. .is-bar is the column of a .meter-bar beside the counts.
+//
+.count-table-scroll {
+    overflow-x: auto;
+    margin: 0 calc(var(--space-2) * -1);
+    .count-table {
+        font-size: $font-size-base * .9375;
+        th,
+        td {
+            padding: var(--space-2);
+        }
+        .is-bar {
+            width: 35%;
+            min-width: 6rem;
+            padding-right: var(--space-3);
+        }
+        // A long text, like the title of an advisory, wraps
+        .is-text {
+            min-width: 16rem;
+            white-space: normal;
+        }
+    }
+    // Many counts beside the bar: the bar takes less room
+    &.has-many-counts .count-table .is-bar {
+        width: 20%;
+    }
+}
+//
 // Heat shades, dark text on the light ones, white on the dark ones
 //
 $heat-shades: (

@@ -120,8 +120,12 @@
     font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
 }
+.styleguide-header > div {
+    min-width: 0;
+}
 .styleguide-summary {
     max-width: 48rem;
+    overflow-wrap: anywhere;
     margin: 0;
     color: var(--text-muted);
     font-size: var(--text-base);
