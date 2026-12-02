@@ -4,13 +4,18 @@
 // A dashboard item with an intro (title, text, footer) and a grid of
 // `.certification-tile`s, one per certification. Below xl the tiles go under the
 // intro two in a row, from xl on they sit beside it four in a row.
-// `.dashboard-certification-widget` on the `.dashboard-item` gives it a
-// light gray background, so the white tiles stand out. The tiles keep
+// `.dashboard-certification-widget` on the `.dashboard-item` puts it on
+// the light blue of the frame backgrounds (`blue-soft`) with its
+// gradient, so the white tiles stand out. Its text, links, border and
+// focus take the colors that go with that background. The tiles keep
 // the padding of the dashboard to the edges and to the intro, and the
 // gutter of the dashboard between them.
 //
 .dashboard-certification-widget {
-    background: linear-gradient(180deg, $lighter 0%, $gray-50 100%);
+    @include frame-background-variables(map-get($frame-backgrounds, 'blue-soft'), 'blue-soft');
+    --panel-border-color: var(--frame-border-color);
+    background: frame-background-gradient(var(--frame-background));
+    color: var(--frame-color);
 }
 .dashboard-certification {
     display: grid;
