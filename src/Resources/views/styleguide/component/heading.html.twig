@@ -31,6 +31,14 @@
         title: 'Page intro text with actions',
         description: '<code>.page-intro.has-actions</code> for a page whose title the layout shows: the <code>.page-intro-summary</code> (70 characters wide at most, muted) on the left, the <code>.page-intro-actions</code> on the right, below it where they do not fit beside it.',
     }) }}
+    {{ styleguide_demo('heading/intro-gradient', {
+        title: 'Page intro on a gradient',
+        description: 'A frame with <code>gradient: true</code> shows the gradient of its background, from the color a small step towards the color of its text; white runs into stone. The page intro keeps the colors of the frame, with every part: eyebrow, summary, actions and image.',
+    }) }}
+    {{ styleguide_demo('heading/intro-image', {
+        title: 'Page intro with an image on the right',
+        description: '<code>.page-intro.has-image</code> puts a <code>figure.page-intro-image</code> on the right of the text, at most 20rem wide and 14rem high; the <code>.page-intro-actions</code> stand below the text. A photo is cropped to its place and has round corners, <code>.is-contained</code> shows a graphic uncut. On a phone the image goes below the text.',
+    }) }}
     {{ styleguide_demo('heading/section', {
         title: 'Section heading',
         description: '<code>.section-heading</code> with <code>.section-title</code> and <code>.section-lead</code>. <code>.has-action</code> puts a <code>.section-action</code> link on the right.',
@@ -50,6 +58,10 @@
     {{ styleguide_demo('heading/hero-centered', {
         title: 'Centered hero in a colored band',
         description: '<code>.hero.is-centered</code> centers the hero in its place, with its title, lead and actions; the frame needs no <code>center</code> and no <code>innerWidth</code>. <code>p.hero-eyebrow</code> stands above the title. On a frame background the hero takes the colors of the frame.',
+    }) }}
+    {{ styleguide_demo('heading/hero-image', {
+        title: 'Hero and page intro with an image',
+        description: 'Beside a hero: <code>figure.hero-image</code> in a <code>.hero-layout</code>, cropped like the image of a page intro, <code>.is-contained</code> for a graphic. As background: the option <code>backgroundImage</code> of the frame, with <code>backgroundImageFade</code> on by default; over an image the lead and the summary take the color of the text instead of the muted one.',
     }) }}
     {{ styleguide_demo('heading/hero-people', {
         title: 'Hero with people',

@@ -9,7 +9,11 @@
 // frame. .page-intro-bar places it between the breadcrumb and the first
 // section, with the actions on the right; .page-intro.is-bar is the same
 // row, title left and actions right, anywhere else, for example in a
-// band. .has-actions is the
+// band. .has-image puts a .page-intro-image on the right of the text, a
+// photo or a graphic: the text and its actions stand below each other on
+// the left; on a phone the image goes below them. The image is cropped
+// to its place, .is-contained shows a graphic uncut. A .hero takes the
+// same image as `.hero-image` in a `.hero-layout`. .has-actions is the
 // line about the page alone, for a page whose title the layout shows: the
 // text on the left, the actions on the right, below it where they do not
 // fit beside it. .has-avatar puts an .avatar of 3rem on the left, centred
@@ -73,6 +77,60 @@
             order: 1;
             margin-top: var(--space-4);
         }
+    }
+}
+// With an image on the right: the text, with the actions below it, on the
+// left. Its lines keep their distances and stand in the middle of the
+// height of the image: the first and the last row take what is left.
+.page-intro.has-image {
+    display: grid;
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    column-gap: var(--space-8);
+    .page-intro-eyebrow {
+        grid-row: 2;
+    }
+    .page-intro-title {
+        grid-row: 3;
+    }
+    .page-intro-summary {
+        grid-row: 4;
+    }
+    .page-intro-actions {
+        grid-row: 5;
+        margin-top: var(--space-4);
+    }
+    .page-intro-image {
+        grid-row: 1 / -1;
+        grid-column: 2;
+        align-self: center;
+    }
+    @include media-breakpoint-down(md) {
+        grid-template-rows: none;
+        grid-template-columns: minmax(0, 1fr);
+        .page-intro-image {
+            grid-row: 6;
+            grid-column: 1;
+            margin-top: var(--space-5);
+        }
+    }
+}
+// The image of a page intro or a hero: a photo fills its place and is
+// cropped to it, `.is-contained` keeps a graphic whole
+.page-intro-image,
+.hero-image {
+    margin: 0;
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 14rem;
+        border-radius: var(--radius-lg);
+        object-fit: cover;
+    }
+    &.is-contained img {
+        border-radius: 0;
+        object-fit: contain;
     }
 }
 .page-intro-bar {

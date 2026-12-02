@@ -1,0 +1,43 @@
+<div class="styleguide-variants">
+    <div>
+        <p class="styleguide-variant-label">dark · .hero-layout with .hero-image</p>
+        {% frame with { color: 'dark' } %}
+            <section class="hero-layout">
+                <div class="hero">
+                    <h1 class="hero-title">{{ hero.title }}</h1>
+                    <p class="hero-lead">{{ hero.lead }}</p>
+                    <p class="hero-actions">
+                        <a class="btn btn-primary" href="#">Find an issue</a>
+                        <a class="btn btn-default" href="#">Review a change</a>
+                    </p>
+                </div>
+                <figure class="hero-image">
+                    <img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt="">
+                </figure>
+            </section>
+        {% endframe %}
+    </div>
+    <div>
+        <p class="styleguide-variant-label">dark · the image as background of the frame, centered hero</p>
+        {% frame with { color: 'dark', backgroundImage: asset('bundles/template/images/placeholder.png', 'template') } %}
+            <div class="hero is-centered">
+                <h1 class="hero-title">{{ hero.title }}</h1>
+                <p class="hero-lead">{{ hero.lead }}</p>
+                <p class="hero-actions">
+                    <a class="btn btn-primary" href="#">Find an issue</a>
+                    <a class="btn btn-default" href="#">Review a change</a>
+                </p>
+            </div>
+        {% endframe %}
+    </div>
+    <div>
+        <p class="styleguide-variant-label">dark · the image as background of the frame, page intro</p>
+        {% frame with { color: 'dark', size: 'small', backgroundImage: asset('bundles/template/images/placeholder.png', 'template') } %}
+            <header class="page-intro">
+                <p class="page-intro-eyebrow">{{ band.eyebrow }}</p>
+                <h1 class="page-intro-title">{{ band.title }}</h1>
+                <p class="page-intro-summary">{{ band.summary }}</p>
+            </header>
+        {% endframe %}
+    </div>
+</div>

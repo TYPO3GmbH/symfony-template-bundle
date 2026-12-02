@@ -38,6 +38,11 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'colors' => ['dark', 'dark', 'primary', 'green', 'blue-soft', 'lighter'],
                 'heroColors' => ['dark', 'orange-soft'],
                 'heroEyebrow' => 'Contribute',
+                'gradients' => ['white', 'dark', 'blue', 'green-soft', 'orange-soft'],
+                'images' => [
+                    ['color' => 'dark', 'contained' => false, 'actions' => true],
+                    ['color' => 'blue-soft', 'contained' => true, 'actions' => false],
+                ],
             ],
             'sections' => [
                 ['title' => 'Recently merged', 'lead' => 'The changes merged in the last seven days.', 'action' => null],
