@@ -52,6 +52,12 @@
 //
 .search-field {
     margin: 0 0 var(--space-4);
+    // A select in the field, a filter of the search: as wide as its
+    // content, the words take the rest
+    .input-group > .form-select {
+        flex: 0 0 auto;
+        width: auto;
+    }
 }
 .search-field-small {
     flex: 1 1 18rem;

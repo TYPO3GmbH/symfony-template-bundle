@@ -36,6 +36,10 @@ final class SearchFieldDataProvider implements DemoDataProviderInterface
         return [
             'categoriesJson' => json_encode($categories, JSON_THROW_ON_ERROR),
             'placeholder' => 'Issue or change number, or search words',
+            'filters' => [
+                ['name' => 'year', 'label' => 'Year', 'options' => ['All years', '2026', '2025', '2024']],
+                ['name' => 'orderBy', 'label' => 'Sort', 'options' => ['Newest first', 'Oldest first', 'Highest amount']],
+            ],
             'query' => 'indexed search',
             'option' => 'Include closed',
             'optionTitle' => 'Also merged and abandoned changes, and resolved, closed and rejected issues',
