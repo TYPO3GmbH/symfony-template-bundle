@@ -10,8 +10,11 @@ $card-link-hover-color: $link-hover-color !default;
 // Card
 //
 // A light frame and a shadow. What lies at a corner of the card takes the
-// radius inside the frame.
+// radius inside the frame. `--card-inset-x` is the distance of its content
+// to its sides: header, body, footer, the alerts and the first and last
+// column of a datatable in it share it, so they start on one line.
 .card {
+    --card-inset-x: #{$spacer-responsive};
     // A card is a ground of its own: its links and buttons don't take the
     // colors of a frame background around it
     --frame-link-color: #{$card-link-color};
@@ -31,6 +34,10 @@ $card-link-hover-color: $link-hover-color !default;
         &:hover {
             color: var(--frame-link-hover-color);
         }
+    }
+    > .datatable,
+    > .card-datatable {
+        --datatable-inset-x: var(--card-inset-x);
     }
     > .datatable {
         margin-bottom: 0;
@@ -60,7 +67,7 @@ $card-link-hover-color: $link-hover-color !default;
     }
 }
 .card-body {
-    padding: $spacer-responsive;
+    padding: $spacer-responsive var(--card-inset-x);
 }
 .card-header {
     h1,
@@ -78,7 +85,7 @@ $card-link-hover-color: $link-hover-color !default;
             color: var(--bs-primary);
         }
     }
-    padding: $spacer-responsive;
+    padding: $spacer-responsive var(--card-inset-x);
 }
 .card-img-top {
     overflow: hidden;
@@ -89,7 +96,7 @@ $card-link-hover-color: $link-hover-color !default;
     }
 }
 .card-footer {
-    padding: $spacer-responsive;
+    padding: $spacer-responsive var(--card-inset-x);
     .datatable + & {
         border-top: var(--bs-border-width) solid var(--line-overlay);
     }
@@ -107,7 +114,7 @@ $card-link-hover-color: $link-hover-color !default;
 }
 .card-button {
     border: none;
-    padding: $spacer-responsive;
+    padding: $spacer-responsive var(--card-inset-x);
 }
 
 //
@@ -203,8 +210,8 @@ $card-link-hover-color: $link-hover-color !default;
 //
 .card-alerts {
     .alert {
-        // In line with the card body around them
-        padding: $card-spacer-y $card-spacer-x;
+        // In line with the header and the body of the card
+        padding: $card-spacer-y var(--card-inset-x);
         border: none;
         border-radius: 0;
         margin-bottom: 0;
@@ -378,7 +385,7 @@ $card-link-hover-color: $link-hover-color !default;
     }
     .card-footer {
         border-top: 0;
-        padding: $spacer-responsive;
+        padding: $spacer-responsive var(--card-inset-x);
         background-color: transparent;
     }
     .card-body + .card-footer {

@@ -36,11 +36,12 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     border-collapse: collapse;
     th,
     td {
+        // The distance to the sides of the table: a card sets it to its own
         &:first-child {
-            padding-left: var(--space-5);
+            padding-left: var(--datatable-inset-x, var(--space-5));
         }
         &:last-child {
-            padding-right: var(--space-5);
+            padding-right: var(--datatable-inset-x, var(--space-5));
         }
         padding: $table-cell-padding;
         white-space: nowrap;
