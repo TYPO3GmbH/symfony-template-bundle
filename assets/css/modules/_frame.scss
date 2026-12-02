@@ -56,7 +56,8 @@ $frame-outer-spacing-scaling:  map-merge(
         'secondary-button-background': transparent,
         'secondary-button-border-color': $white,
         'secondary-button-hover-background': rgba($white, .15),
-        'secondary-button-hover-border-color': $white
+        'secondary-button-hover-border-color': $white,
+        'gradient-amount': map-get($settings, 'gradient-amount')
     );
 }
 @function frame-background-light($settings) {
@@ -77,7 +78,8 @@ $frame-outer-spacing-scaling:  map-merge(
         'primary-button-hover-background': $accent,
         'primary-button-hover-border-color': map-get($settings, 'shade'),
         'secondary-button-border-color': $gray-600,
-        'secondary-button-hover-border-color': $gray-600
+        'secondary-button-hover-border-color': $gray-600,
+        'gradient-amount': map-get($settings, 'gradient-amount')
     );
 }
 $frame-background-gradient-amount: 6% !default;
@@ -209,6 +211,7 @@ $frame-background-button-properties: (
         }
     }
     @if (length($settings) > 0) {
+        --frame-background-gradient-amount: #{map-get($settings, 'gradient-amount') or $frame-background-gradient-amount};
         @each $property in $frame-background-button-properties {
             --frame-#{$property}: #{map-get($settings, $property) or initial};
         }
@@ -225,6 +228,7 @@ $frame-background-button-properties: (
     --frame-link-decoration-color: #{$primary};
     --frame-link-decoration-hover-color: #{$link-hover-color};
     --frame-background: #{$frame-background};
+    --frame-background-gradient-amount: #{$frame-background-gradient-amount};
     --frame-width-large: #{$frame-width-large};
     --frame-width-medium: #{$frame-width-medium};
     --frame-width-small: #{$frame-width-small};
@@ -460,9 +464,12 @@ $frame-background-button-properties: (
 }
 // A gradient instead of the plain background: from its color a small
 // step towards the color of the text, mixed in the browser. White runs
-// into stone, as on typo3.com.
+// into stone, as on typo3.com. --frame-background-gradient-amount is the
+// share of the text color: each background sets its own ('gradient-amount'
+// in $frame-backgrounds, else $frame-background-gradient-amount), and a
+// frame can set it itself.
 .frame.frame-gradient {
-    --frame-background-gradient: linear-gradient(180deg, var(--frame-background) 0%, color-mix(in srgb, currentcolor #{$frame-background-gradient-amount}, var(--frame-background)) 100%);
+    --frame-background-gradient: linear-gradient(180deg, var(--frame-background) 0%, color-mix(in srgb, currentcolor var(--frame-background-gradient-amount), var(--frame-background)) 100%);
     &:not(.frame-layout-embedded),
     &.frame-layout-embedded > .frame-group-container > .frame-group-inner {
         background: var(--frame-background-gradient);

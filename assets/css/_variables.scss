@@ -93,15 +93,17 @@ $darker:            $gray-900;
 // (.frame-background-<name>, .card-background-<name>, .btn-<name>). They
 // come in pairs. A strong color carries white text: with it a tint, for
 // the primary button on it, and a dark shade for the states of buttons.
+// 'gradient-amount' is the share of the text color in the gradient of a
+// frame where the default would cost the text its contrast.
 // A light color (<name>-light) carries dark text: with it the border that
 // frames it, a dark accent for links and buttons on it, and the shade;
 // the orange has a button color of its own.
-// Orange is $primary, the dark neutral $secondary. Not theme colors: alerts, badges and utilities
-// don't take them.
+// Orange is $primary, the dark neutral $secondary. Not theme colors:
+// alerts, badges and utilities don't take them.
 $background-colors-strong: (
     'blue':   ('color': #006792, 'tint': #cce4f2, 'shade': #00384f),
-    'red':    ('color': #db2b39, 'tint': #f9c5c9, 'shade': #7f1620),
-    'green':  ('color': #417a60, 'tint': #aed6c4, 'shade': #244d3b),
+    'red':    ('color': #db2b39, 'tint': #f9c5c9, 'shade': #7f1620, 'gradient-amount': 4%),
+    'green':  ('color': #417a60, 'tint': #aed6c4, 'shade': #244d3b, 'gradient-amount': 4%),
     'violet': ('color': #674873, 'tint': #cabfd0, 'shade': #25182b)
 );
 $background-colors-light: (
