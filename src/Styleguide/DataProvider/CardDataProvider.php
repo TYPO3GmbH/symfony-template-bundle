@@ -51,6 +51,12 @@ final class CardDataProvider implements DemoDataProviderInterface
             'ribbon' => [
                 'image' => 'Certified Integrator',
                 'text' => 'Exclusively for TYPO3 Partners',
+                'colors' => [
+                    ['name' => 'blue', 'text' => 'New in this version'],
+                    ['name' => 'red', 'text' => 'Ends on 30 April'],
+                    ['name' => 'green', 'text' => 'Included in your plan'],
+                    ['name' => 'violet', 'text' => 'For members'],
+                ],
             ],
             'teaser' => [
                 'eyebrow' => 'Certification Bundle',

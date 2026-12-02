@@ -165,6 +165,12 @@ $card-link-hover-color: $link-hover-color !default;
 // floats, so the eyebrow, the title and whatever else stands beside it
 // end before it, however long its text and however narrow the card is.
 //
+// The flag takes any text. `.card-ribbon-<color>` gives it one of the
+// strong colors of typo3.com instead of the orange: blue, red, green or
+// violet. Any other color goes into `--card-ribbon-background`, the
+// darker one of its folds into `--card-ribbon-fold` and the color of its
+// text into `--card-ribbon-color`.
+//
 //   <article class="card">
 //       <div class="card-body">
 //           <span class="card-ribbon">Exclusively for partners</span>
@@ -197,7 +203,7 @@ img.card-ribbon {
 }
 .card-ribbon:not(img) {
     padding: calc(var(--card-ribbon-rise) + var(--space-2)) var(--space-4) calc(var(--card-ribbon-point) + var(--space-2));
-    color: color-contrast($primary);
+    color: var(--card-ribbon-color, #{color-contrast($primary)});
     font-size: var(--text-xs);
     line-height: var(--leading-tight);
     text-align: center;
@@ -208,7 +214,7 @@ img.card-ribbon {
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: $primary;
+        background: var(--card-ribbon-background, #{$primary});
         clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--card-ribbon-point)), 50% 100%, 0 calc(100% - var(--card-ribbon-point)));
     }
     // The folds: behind the flag, as high as it stands above the card
@@ -221,7 +227,14 @@ img.card-ribbon {
         z-index: -2;
         height: var(--card-ribbon-rise);
         border-radius: var(--space-1-5) var(--space-1-5) 0 0;
-        background: $primary-dark;
+        background: var(--card-ribbon-fold, #{$primary-dark});
+    }
+}
+@each $name, $color in $background-colors-strong {
+    .card-ribbon-#{$name} {
+        --card-ribbon-background: #{map-get($color, 'color')};
+        --card-ribbon-fold: #{map-get($color, 'shade')};
+        --card-ribbon-color: #{color-contrast(map-get($color, 'color'))};
     }
 }
 
