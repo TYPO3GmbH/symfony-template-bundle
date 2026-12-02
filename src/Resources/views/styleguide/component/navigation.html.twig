@@ -76,6 +76,21 @@ $reviews->addChild($this->getHeader('Needs action'));
         description: 'The markup the navigation renders: <code>.tag-label.nav-item-tag</code> after the <code>.nav-item-label</code>, on items with an image and without, also on the active one.',
     }) }}
 
+        <h2 class="mt-5">Buttons</h2>
+        <p>
+            A menu item becomes a button with the classes of a button on its link, for example the
+            entries for visitors who are not signed in. Buttons side by side stand closer than links,
+            as close as the actions of a hero.
+        </p>
+<pre><code class="language-php">{% verbatim %}$menu->addChild('login', ['label' => 'Login', 'route' => 'login'])
+    ->setLinkAttribute('class', 'btn btn-lighter');
+$menu->addChild('register', ['label' => 'Register', 'route' => 'register'])
+    ->setLinkAttribute('class', 'btn btn-primary');{% endverbatim %}</code></pre>
+    {{ styleguide_demo('navigation/buttons', {
+        title: 'Buttons in the navigation',
+        description: 'The markup the navigation renders: <code>li.nav-item &gt; a.btn</code>. Above the breakpoint two buttons in a row are <code>--space-3</code> apart; a button keeps the distance of the links to a link before it.',
+    }) }}
+
         <h2 class="mt-5">Long names</h2>
         <p>
             A long label, such as the name of a user or an organisation, does not widen the navigation:

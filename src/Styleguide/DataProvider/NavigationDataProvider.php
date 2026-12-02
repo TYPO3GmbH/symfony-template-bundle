@@ -34,6 +34,13 @@ final class NavigationDataProvider implements DemoDataProviderInterface
                     ['label' => 'Ready to merge', 'icon' => 'actions-code-merge'],
                 ]],
             ],
+            'buttons' => [
+                'link' => 'Documentation',
+                'items' => [
+                    ['label' => 'Login', 'icon' => 'actions-unlock', 'class' => 'btn-lighter'],
+                    ['label' => 'Register', 'icon' => 'actions-user', 'class' => 'btn-primary'],
+                ],
+            ],
             'sidebar' => [
                 'items' => [
                     ['label' => 'Manage profile', 'icon' => 'actions-id-badge'],

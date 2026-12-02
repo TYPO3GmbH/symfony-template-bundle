@@ -52,6 +52,15 @@
         .btn {
             margin-left: var(--space-2);
         }
+        // Buttons side by side, such as Login and Register, stand as
+        // close as the actions of a hero, --space-3: the gap of the links
+        // is too wide between them. The margin takes that gap back.
+        &:has(> .btn) + .nav-item:has(> .btn) {
+            margin-left: calc(var(--space-3) - #{$spacer-responsive});
+            > .btn {
+                margin-left: 0;
+            }
+        }
         .dropdown-toggle:after {
             display: none;
         }
