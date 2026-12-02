@@ -50,7 +50,7 @@ final class CardDataProvider implements DemoDataProviderInterface
             ],
             'ribbon' => [
                 'image' => 'Certified Integrator',
-                'text' => 'Partners only',
+                'text' => 'Exclusively for TYPO3 Partners',
             ],
             'teaser' => [
                 'eyebrow' => 'Certification Bundle',
