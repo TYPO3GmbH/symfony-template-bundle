@@ -214,14 +214,17 @@ $btn-default-selector: ".btn";
     @include btn-disabled-gray();
 }
 
-// A pill-shaped button for a toolbar, in the shape and height of a .live-toggle or
-// .toggle-group beside it: white, the border of a field, normal weight
+// A pill-shaped button for a toolbar, in the shape and height of a
+// .live-toggle beside it, 2.25rem: white, the border of a field, normal
+// weight. Its line is 18px and its padding the same above and below, so
+// its icon sits in the middle; the pixel a normal button moves its text
+// down would move the icon with it.
 .btn-pill {
-    --#{$prefix}btn-padding-y: .45rem;
+    --#{$prefix}btn-padding-y: .5rem;
     --#{$prefix}btn-padding-x: .85rem;
     --#{$prefix}btn-font-size: #{$font-size-sm};
     --#{$prefix}btn-font-weight: 400;
-    --#{$prefix}btn-line-height: 1.4;
+    --#{$prefix}btn-line-height: #{$btn-line-height-sm};
     --#{$prefix}btn-border-width: 1px;
     --#{$prefix}btn-border-radius: var(--radius-full);
     --#{$prefix}btn-color: var(--text);
@@ -234,7 +237,12 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-active-bg: #{$gray-100};
     --#{$prefix}btn-active-border-color: #{$gray-600};
     gap: .35em;
+    min-height: 2.25rem;
     box-shadow: var(--elev-1);
+    &:not(.btn-link) {
+        padding-top: var(--#{$prefix}btn-padding-y);
+        padding-bottom: var(--#{$prefix}btn-padding-y);
+    }
     .icon {
         width: 1em;
         height: 1em;
