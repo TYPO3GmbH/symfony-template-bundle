@@ -126,10 +126,6 @@ _template_styleguide_component_badgeimage:
   path: /styleguide/component/badgeimage
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentBadgeImage
 
-_template_styleguide_component_promocard:
-  path: /styleguide/component/promocard
-  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentPromoCard
-
 _template_styleguide_component_accountsummary:
   path: /styleguide/component/accountsummary
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentAccountSummary

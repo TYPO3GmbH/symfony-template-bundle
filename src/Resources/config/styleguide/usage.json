@@ -71,23 +71,23 @@
             "my.typo3.org": [
                 {
                     "file": "templates/admin/organization/view.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "profile-header-item--user"
+                        "account-summary"
                     ]
                 },
                 {
                     "file": "templates/admin/user/view.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "profile-header-item--user"
+                        "account-summary"
                     ]
                 },
                 {
                     "file": "templates/widget/dashboard/general-profile.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "profile-dashboard-account"
+                        "account-summary"
                     ]
                 }
             ]
@@ -1051,13 +1051,6 @@
                     ]
                 },
                 {
-                    "file": "templates/address/list.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "badge"
-                    ]
-                },
-                {
                     "file": "templates/admin/membership/search/organization.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -1838,6 +1831,15 @@
                     ]
                 },
                 {
+                    "file": "assets/js/rst.js",
+                    "via": "bundle",
+                    "matches": [
+                        "btn",
+                        "btn-default",
+                        "btn-xs"
+                    ]
+                },
+                {
                     "file": "assets/ts/activity/activity.ts",
                     "via": "bundle",
                     "matches": [
@@ -2490,7 +2492,7 @@
                     "via": "bundle",
                     "matches": [
                         "btn",
-                        "btn-secondary"
+                        "btn-primary"
                     ]
                 },
                 {
@@ -2694,7 +2696,7 @@
                     "matches": [
                         "btn",
                         "btn-primary",
-                        "btn-secondary"
+                        "btn-light"
                     ]
                 },
                 {
@@ -3251,7 +3253,7 @@
                     "via": "bundle",
                     "matches": [
                         "btn",
-                        "btn-primary",
+                        "btn-default",
                         "btn-light"
                     ]
                 },
@@ -4508,14 +4510,6 @@
                     ]
                 },
                 {
-                    "file": "templates/address/list.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "card",
-                        "card-body"
-                    ]
-                },
-                {
                     "file": "templates/admin/gdpr/form.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -4775,14 +4769,6 @@
                 },
                 {
                     "file": "templates/certifications/_purchase_context_selection.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "card",
-                        "card-body"
-                    ]
-                },
-                {
-                    "file": "templates/certifications/_subscription_teaser.html.twig",
                     "via": "bundle",
                     "matches": [
                         "card",
@@ -5240,6 +5226,14 @@
                 },
                 {
                     "file": "templates/simple_product/_purchase_context_selection.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "card",
+                        "card-body"
+                    ]
+                },
+                {
+                    "file": "templates/simple_product/show.html.twig",
                     "via": "bundle",
                     "matches": [
                         "card",
@@ -5752,6 +5746,13 @@
                     ]
                 },
                 {
+                    "file": "templates/mock_exam/_certification_bundle_offer.twig",
+                    "via": "own",
+                    "matches": [
+                        "certification-bundle-widget"
+                    ]
+                },
+                {
                     "file": "templates/mock_exam/index.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -6240,54 +6241,24 @@
         "certificationtile": {
             "my.typo3.org": [
                 {
-                    "file": "templates/admin/organization/view.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/certifications/_organization_certification_listing.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
                     "file": "templates/certifications/_user_certifications.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "certification"
+                        "certification-tile"
                     ]
                 },
                 {
                     "file": "templates/organization/member/buy_certificates.html.twig",
                     "via": "own",
                     "matches": [
-                        "cert-item",
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/organization/member/list.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-mini"
-                    ]
-                },
-                {
-                    "file": "templates/public_profile/user.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification"
+                        "cert-item"
                     ]
                 },
                 {
                     "file": "templates/widget/dashboard/user-certification.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "certification",
-                        "dashboard-certification-card"
+                        "certification-tile"
                     ]
                 }
             ],
@@ -6370,8 +6341,7 @@
                     "file": "assets/js/rst.js",
                     "via": "bundle",
                     "matches": [
-                        "chips",
-                        "chip"
+                        "chips"
                     ]
                 },
                 {
@@ -6524,10 +6494,10 @@
             "my.typo3.org": [
                 {
                     "file": "templates/membership/start.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "membership-type-grid",
-                        "form-check-box"
+                        "choice-cards",
+                        "choice-card"
                     ]
                 }
             ],
@@ -8082,22 +8052,6 @@
                         "detail-section-title"
                     ]
                 }
-            ],
-            "my.typo3.org": [
-                {
-                    "file": "templates/admin/organization/view.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "profile-header"
-                    ]
-                },
-                {
-                    "file": "templates/admin/user/view.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "profile-header"
-                    ]
-                }
             ]
         },
         "detailsmenu": {
@@ -8493,6 +8447,15 @@
                     "via": "bundle",
                     "matches": [
                         "fact-tiles"
+                    ]
+                }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/elts/index.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "fact-list"
                     ]
                 }
             ]
@@ -12059,7 +12022,6 @@
                     "file": "templates/sprint/overview.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "icon-toolbar",
                         "icon-tool"
                     ]
                 },
@@ -12077,6 +12039,16 @@
                         "icon-toolbar",
                         "icon-tool",
                         "icon-toolbar-group"
+                    ]
+                }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/address/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "icon-toolbar",
+                        "icon-tool"
                     ]
                 }
             ]
@@ -12209,15 +12181,6 @@
                     "via": "bundle",
                     "matches": [
                         "info-card"
-                    ]
-                }
-            ],
-            "my.typo3.org": [
-                {
-                    "file": "templates/suite/_overview.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "suite-card"
                     ]
                 }
             ]
@@ -12519,9 +12482,9 @@
             "my.typo3.org": [
                 {
                     "file": "templates/certifications/_user_certifications.html.twig",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "certification-status-note"
+                        "notice"
                     ]
                 }
             ]
@@ -12724,8 +12687,7 @@
                         "pricing",
                         "pricing-grid",
                         "pricing-items",
-                        "pricing-item",
-                        "simple-product-grid"
+                        "pricing-item"
                     ]
                 },
                 {
@@ -12734,13 +12696,6 @@
                     "matches": [
                         "pricing-items",
                         "pricing-item"
-                    ]
-                },
-                {
-                    "file": "templates/suite/_overview.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "suite-price"
                     ]
                 },
                 {
@@ -12754,6 +12709,13 @@
         },
         "progress": {
             "my.typo3.org": [
+                {
+                    "file": "assets/js/form/maxlength.js",
+                    "via": "bundle",
+                    "matches": [
+                        "progress"
+                    ]
+                },
                 {
                     "file": "templates/public_profile/user.html.twig",
                     "via": "bundle",
@@ -12802,54 +12764,6 @@
                 }
             ]
         },
-        "promocard": {
-            "my.typo3.org": [
-                {
-                    "file": "templates/certifications/_subscription_teaser.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-subscription-teaser"
-                    ]
-                },
-                {
-                    "file": "templates/suite/_hero.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "suite-hero"
-                    ]
-                },
-                {
-                    "file": "templates/widget/dashboard/dashboard-analytics.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "dashboard-promotion"
-                    ]
-                },
-                {
-                    "file": "templates/widget/dashboard/suite-promotion.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "dashboard-promotion"
-                    ]
-                },
-                {
-                    "file": "templates/widget/dashboard/user-certification-bundle.html.twig",
-                    "via": "own",
-                    "matches": [
-                        "dashboard-promotion"
-                    ]
-                }
-            ],
-            "Exam": [
-                {
-                    "file": "templates/mock_exam/_certification_bundle_offer.twig",
-                    "via": "own",
-                    "matches": [
-                        "certification-bundle-widget"
-                    ]
-                }
-            ]
-        },
         "recordcard": {
             "Forger": [
                 {
@@ -12858,6 +12772,15 @@
                     "matches": [
                         "record-card",
                         "record-cards"
+                    ]
+                }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/address/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "record-card"
                     ]
                 }
             ]
@@ -13500,6 +13423,15 @@
                         "tag-label"
                     ]
                 }
+            ],
+            "my.typo3.org": [
+                {
+                    "file": "templates/address/list.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "tag-label"
+                    ]
+                }
             ]
         },
         "text": {
@@ -13671,9 +13603,10 @@
             "my.typo3.org": [
                 {
                     "file": "assets/js/clipboard/copy-link.js",
-                    "via": "own",
+                    "via": "bundle",
                     "matches": [
-                        "copy-tooltip"
+                        "toast-stack",
+                        "toast-note"
                     ]
                 }
             ]

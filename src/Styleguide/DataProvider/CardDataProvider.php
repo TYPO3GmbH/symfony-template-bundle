@@ -39,6 +39,24 @@ final class CardDataProvider implements DemoDataProviderInterface
                 ['color' => 'secondary', 'label' => 'Secondary', 'title' => 'Spotlight', 'text' => '<strong>TYPO3</strong> is trusted by leading organizations <a href="#">worldwide</a>.', 'action' => 'Explore references'],
                 ['color' => 'white', 'gradient' => true, 'label' => 'Gradient', 'title' => 'TYPO3 in Action', 'text' => 'Create <a href="#">seamless digital experiences</a> with <strong>TYPO3</strong> across industries.', 'action' => 'See use cases'],
             ],
+            'teaser' => [
+                'eyebrow' => 'Certification Bundle',
+                'title' => 'Get certified at your own pace',
+                'price' => '€ 499 per year',
+                'text' => 'Take the exams online whenever you are ready, and retake one if you need to.',
+                'points' => ['Integrator, developer and editor exam', 'One retake per exam', 'Valid for a year'],
+                'note' => 'All prices plus VAT.',
+                'action' => 'See the bundle',
+                'secondary' => 'Compare exams',
+            ],
+            'teaserBackgrounds' => [
+                ['color' => 'secondary', 'eyebrow' => 'Analytics', 'title' => 'See how your site is used', 'secondary' => 'btn-light'],
+                ['color' => 'blue', 'eyebrow' => 'TYPO3 Suite', 'title' => 'Everything for your projects', 'secondary' => 'btn-light'],
+                ['color' => 'orange', 'eyebrow' => 'Membership', 'title' => 'Shape the future of TYPO3', 'secondary' => 'btn-default'],
+                ['color' => 'blue-soft', 'eyebrow' => 'Training', 'title' => 'Learn from the experts', 'secondary' => 'btn-default'],
+                ['color' => 'orange-soft', 'eyebrow' => 'Events', 'title' => 'Meet the community', 'secondary' => 'btn-default'],
+                ['color' => 'stone', 'eyebrow' => 'Partners', 'title' => 'Find an agency near you', 'secondary' => 'btn-default'],
+            ],
             'cards' => [
                 [
                     'title' => 'Extension compatibility for TYPO3 14.0',

@@ -1,0 +1,19 @@
+<div class="card card-media">
+    <div class="card-body">
+        <p class="card-eyebrow">{{ teaser.eyebrow }}</p>
+        <h3 class="card-title">{{ teaser.title }}</h3>
+        <p class="card-price">{{ teaser.price }}</p>
+        <p>{{ teaser.text }}</p>
+        <ul>
+            {% for point in teaser.points %}
+                <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+        <p class="card-note">{{ teaser.note }}</p>
+        <div class="card-actions">
+            <a class="btn btn-primary" href="#">{{ teaser.action }}</a>
+            <a class="btn btn-default" href="#">{{ teaser.secondary }}</a>
+        </div>
+    </div>
+    <div class="card-media-image is-contained"><img src="{{ asset('bundles/template/images/typo3-soul.svg', 'template') }}" alt=""></div>
+</div>

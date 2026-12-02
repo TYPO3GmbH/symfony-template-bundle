@@ -1,0 +1,16 @@
+<div class="card-grid" data-grid-columns="3">
+    {% for item in teaserBackgrounds %}
+        <div class="card card-media card-background-{{ item.color }}">
+            <div class="card-body">
+                <p class="card-eyebrow">{{ item.eyebrow }}</p>
+                <h3 class="card-title">{{ item.title }}</h3>
+                <p class="card-note">{{ teaser.note }}</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary btn-sm" href="#">Learn more</a>
+                    <a class="btn {{ item.secondary }} btn-sm" href="#">Compare</a>
+                </div>
+            </div>
+            <div class="card-media-image"><img src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" alt=""></div>
+        </div>
+    {% endfor %}
+</div>

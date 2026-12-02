@@ -85,7 +85,6 @@ final class Navigation
             'actionbanner' => ['label' => 'Action banner', 'since' => '7.2'],
             'certificationtile' => ['label' => 'Certification tile', 'since' => '7.2'],
             'badgeimage' => ['label' => 'Certification & membership badges', 'since' => '7.2'],
-            'promocard' => ['label' => 'Promo card', 'since' => '7.2'],
             'accountsummary' => ['label' => 'Account summary', 'since' => '7.2'],
             'stattile' => ['label' => 'Stat tile', 'since' => '7.2'],
             'pricing' => ['label' => 'Pricing'],

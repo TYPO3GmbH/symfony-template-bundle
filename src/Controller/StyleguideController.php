@@ -436,14 +436,6 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
-    public function componentPromoCard(): Response
-    {
-        return $this->render('@Template/styleguide/component/promocard.html.twig');
-    }
-
-    /**
-     * @return Response
-     */
     public function componentLinkTile(): Response
     {
         return $this->render('@Template/styleguide/component/linktile.html.twig');

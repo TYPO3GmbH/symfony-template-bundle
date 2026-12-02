@@ -47,7 +47,9 @@ $card-link-hover-color: $link-hover-color !default;
 }
 .card-header,
 .card-body {
-    > *:first-child {
+    // A row with a vertical gutter keeps its negative margin: without it
+    // the gutter of its columns would add to the padding of the card
+    > *:first-child:where(:not(.row)) {
         margin-top: 0;
     }
     > *:last-child {
@@ -106,6 +108,83 @@ $card-link-hover-color: $link-hover-color !default;
 .card-button {
     border: none;
     padding: $spacer-responsive;
+}
+
+//
+// Teaser
+//
+// The parts of a card that promotes something, an offer or a product: a
+// `.card-eyebrow` above the `.card-title`, a `.card-price`, a quiet
+// `.card-note` and `.card-actions` with its buttons, which sit at the
+// bottom of the body. They keep the color of the text of the card, not a
+// faded one, so they stay readable on every `.card-background-<color>`.
+//
+.card-eyebrow {
+    margin: 0 0 var(--space-1);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.card-price {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
+}
+.card-note {
+    font-size: var(--text-sm);
+}
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+}
+
+//
+// Media
+//
+// `.card-media` puts an image beside the body of a card:
+// `.card-media-image` after the `.card-body`. The image takes a third of
+// the card and moves below the body when the card is narrower than
+// 34rem. It fills its part and is cropped to it; `.is-contained` shows an
+// image with content up to its edges, like a graphic, uncut.
+//
+//   <div class="card card-media card-background-blue">
+//       <div class="card-body">
+//           <p class="card-eyebrow">...</p>
+//           <h3 class="card-title">...</h3>
+//           <div class="card-actions"><a class="btn btn-primary" href="#">...</a></div>
+//       </div>
+//       <div class="card-media-image"><img src="..." alt=""></div>
+//   </div>
+//
+.card-media {
+    flex-flow: row wrap;
+    > .card-body {
+        display: flex;
+        flex: 2 1 22rem;
+        flex-direction: column;
+        min-width: 0;
+    }
+}
+.card-media-image {
+    position: relative;
+    flex: 1 1 12rem;
+    min-height: 12rem;
+    img {
+        position: absolute;
+        top: var(--space-4);
+        left: var(--space-4);
+        width: calc(100% - 2 * var(--space-4));
+        height: calc(100% - 2 * var(--space-4));
+        border-radius: var(--radius-md);
+        object-fit: cover;
+    }
+    &.is-contained img {
+        object-fit: contain;
+    }
 }
 .card-body + .card-body {
     border-top: var(--bs-border-width) solid var(--line-overlay);
