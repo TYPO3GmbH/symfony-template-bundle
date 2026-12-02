@@ -34,6 +34,8 @@
     --elev-2: #{$box-shadow-sm};
     --elev-3: #{$box-shadow};
     --elev-4: #{$box-shadow-lg};
+    --#{$prefix}body-font-size: var(--text-base);
+    --#{$prefix}body-font-weight: var(--weight-regular);
     --#{$prefix}font-sans-serif: var(--font);
     --#{$prefix}font-monospace: var(--font-mono);
     --#{$prefix}border-radius-sm: var(--radius-sm);

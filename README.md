@@ -790,8 +790,9 @@ The font, the radii and the shadows have tokens too, named as in bk2k-ui:
 headlines, `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
 `--font` and `--font-mono`, `--radius-<step>` (`sm`, `md`, `lg`, `full`)
 and `--elev-1` (a card) to `--elev-4` (a dialog). The components take
-their values from these tokens, and the custom properties of Bootstrap
-follow them; the page "Tokens" shows them.
+their values from these tokens, and so do the components of Bootstrap:
+its custom properties and the variables of its components are set to
+them; the page "Tokens" shows them.
 
 ### Usage
 

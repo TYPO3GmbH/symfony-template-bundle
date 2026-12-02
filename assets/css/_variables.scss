@@ -193,7 +193,8 @@ $container-max-widths: (
 // --------------------------------------------------
 $font-family-sans-serif: 'Source Sans 3', 'Source Sans Pro', sans-serif;
 $font-family-monospace: 'Source Code Pro', monospace;
-$font-weight-bold: 600;
+// Bold is 600 here, the token --weight-semibold
+$font-weight-bold: var(--weight-semibold);
 
 $h1-font-size: 1.625rem;
 $h2-font-size: 1.5rem;
@@ -246,7 +247,28 @@ $font-weight-steps: (
     'bold':     700
 );
 
-$headings-font-weight: $font-weight-bold;
+// The components of Bootstrap take the tokens of modules/_token.scss too:
+// their variables for font sizes, weights, radii and shadows are set to
+// the custom properties, here and at each component below. Only the
+// variables Sass calculates with keep a value ($font-size-base,
+// $border-radius, $box-shadow and their steps).
+$headings-font-weight: var(--weight-semibold);
+$font-weight-normal: var(--weight-regular);
+$font-weight-medium: var(--weight-medium);
+$font-weight-semibold: var(--weight-semibold);
+$font-weight-base: var(--weight-regular);
+$kbd-border-radius: var(--radius-sm);
+$blockquote-font-size: var(--text-lg);
+$badge-font-weight: var(--weight-semibold);
+$dt-font-weight: var(--weight-semibold);
+$alert-link-font-weight: var(--weight-semibold);
+$dropdown-font-size: var(--text-base);
+$tooltip-font-size: var(--text-sm);
+$popover-font-size: var(--text-sm);
+$toast-font-size: var(--text-sm);
+$pagination-font-size: var(--text-base);
+$form-feedback-tooltip-font-size: var(--text-sm);
+$lead-font-size: var(--text-lg);
 $headings-margin-bottom: .5em;
 
 //
@@ -287,7 +309,7 @@ $input-btn-line-height: 1.2;
 $input-btn-border-width: .0625rem;
 $input-btn-padding-y-sm: .4375rem;
 $input-btn-padding-x-sm: .75rem;
-$input-btn-font-size-sm: 1rem;
+$input-btn-font-size-sm: var(--text-base);
 $input-btn-line-height-sm: 1.2;
 $input-btn-padding-y-lg: .625rem;
 $input-btn-padding-x-lg: 1.25rem;
@@ -307,9 +329,9 @@ $btn-padding-y-lg: $input-btn-padding-y-lg;
 $btn-padding-x-lg: $input-btn-padding-x-lg;
 $btn-font-size-lg: $input-btn-font-size-lg;
 $btn-line-height-lg: $input-btn-line-height-lg;
-$btn-font-weight: 700;
+$btn-font-weight: var(--weight-bold);
 $btn-box-shadow: unset;
-$btn-border-radius: $border-radius;
+$btn-border-radius: var(--radius-md);
 $btn-border-radius-sm: $btn-border-radius;
 $btn-border-radius-lg: $btn-border-radius;
 $btn-hover-bg-shade-amount: 0%;
@@ -324,8 +346,9 @@ $btn-hover-shadow:
 
 // Fields take the size of the body text, 16px, and stay as high as the
 // buttons beside them: the padding takes the difference of the line.
-$input-font-size: $font-size-base;
-$input-padding-y: $input-btn-padding-y + ($input-btn-font-size - $input-font-size) * $input-btn-line-height * .5;
+$input-font-size: var(--text-base);
+// The token --text-base is $font-size-base; Sass calculates with the latter.
+$input-padding-y: $input-btn-padding-y + ($input-btn-font-size - $font-size-base) * $input-btn-line-height * .5;
 $input-padding-x: $input-btn-padding-x;
 // The height of a normal button, for fields and buttons alike, in rem: the
 // default of Bootstrap counts in the em of the element.
@@ -346,7 +369,7 @@ $input-focus-border-color: $component-active-bg;
 // A disabled field stands on a light gray, its value stays readable.
 $input-disabled-bg: $gray-50;
 $input-disabled-color: $gray-700;
-$input-border-radius: $border-radius;
+$input-border-radius: var(--radius-md);
 $input-border-radius-sm: $btn-border-radius-sm;
 $input-border-radius-lg: $btn-border-radius-lg;
 
@@ -363,7 +386,7 @@ $form-select-padding-x-lg: $input-padding-x-lg;
 $form-select-font-size-lg: $input-font-size-lg;
 
 $form-check-input-border: var(--bs-border-width) solid $input-border-color;
-$form-check-input-border-radius: $border-radius-sm;
+$form-check-input-border-radius: var(--radius-sm);
 
 //
 // Pagination
@@ -379,20 +402,20 @@ $pagination-active-border-color: $primary;
 // Cards
 // --------------------------------------------------
 $card-border-width:         1px;
-$card-border-radius:        $border-radius-lg;
+$card-border-radius:        var(--radius-lg);
 $card-spacer-y:             1.25rem;
 $card-spacer-x:             1.25rem;
 $card-cap-bg:               rgba(0, 0, 0, .025);
 // The frame of a card, the light line of the panels and tables
 $card-border-color:         $gray-100;
-$card-box-shadow:           $box-shadow-card;
+$card-box-shadow:           var(--elev-1);
 
 //
 // Alerts
 // --------------------------------------------------
 $alert-padding-y:           .875rem;
 $alert-padding-x:           1rem;
-$alert-border-radius:       $border-radius-lg;
+$alert-border-radius:       var(--radius-lg);
 
 //
 // Close Button
@@ -407,14 +430,14 @@ $btn-close-padding-x:       .375em;
 //
 // Accordion
 // --------------------------------------------------
-$accordion-border-radius:        $border-radius-lg;
+$accordion-border-radius:        var(--radius-lg);
 $accordion-inner-border-radius:  $accordion-border-radius;
 $accordion-button-border-radius: $accordion-border-radius;
 
 //
 // List Group
 // --------------------------------------------------
-$list-group-border-radius:  $border-radius-lg;
+$list-group-border-radius:  var(--radius-lg);
 $list-group-border-color:   $gray-50;
 $list-group-hover-bg:       $gray-50;
 
@@ -432,14 +455,14 @@ $grid-gutter-width: 40px;
 // Progress
 // --------------------------------------------------
 $progress-height:           2rem;
-$progress-border-radius:    $border-radius-lg;
-$progress-font-size:        $font-size-sm;
+$progress-border-radius:    var(--radius-lg);
+$progress-font-size:        var(--text-sm);
 
 //
 // Modal
 // --------------------------------------------------
 $modal-inner-padding:               1.5rem;
-$modal-content-border-radius:       $border-radius-lg;
+$modal-content-border-radius:       var(--radius-lg);
 
 //
 // Select
@@ -452,14 +475,14 @@ $form-select-indicator:             url("data:image/svg+xml,<svg xmlns='http://w
 //
 // Choices
 // --------------------------------------------------
-$choices-font-size-lg: $font-size-base;
-$choices-font-size-md: $font-size-base;
-$choices-font-size-sm: $font-size-sm;
+$choices-font-size-lg: var(--text-base);
+$choices-font-size-md: var(--text-base);
+$choices-font-size-sm: var(--text-sm);
 $choices-bg-color: #ffffff;
 $choices-text-color: #494949;
 $choices-keyline-color: #cecece;
 $choices-primary-color: $primary;
-$choices-border-radius: $border-radius;
+$choices-border-radius: var(--radius-md);
 
 //
 // Accordion
@@ -484,15 +507,15 @@ $dropdown-min-width:                11rem;
 $dropdown-padding-x:                .25rem;
 $dropdown-padding-y:                .25rem;
 $dropdown-spacer:                   .25rem;
-$dropdown-border-radius:            $border-radius;
-$dropdown-box-shadow:               $box-shadow-card;
+$dropdown-border-radius:            var(--radius-md);
+$dropdown-box-shadow:               var(--elev-1);
 $dropdown-divider-margin-y:         .25rem;
 $dropdown-link-hover-bg:            $gray-50;
 $dropdown-link-active-color:        shade-color($blue, 45%);
 $dropdown-link-active-bg:           tint-color($blue, 85%);
 $dropdown-item-padding-x:           .625rem;
 $dropdown-item-padding-y:           .5rem;
-$dropdown-item-border-radius:       $border-radius-sm;
+$dropdown-item-border-radius:       var(--radius-sm);
 $dropdown-header-padding-x:         $dropdown-item-padding-x;
 $dropdown-header-padding-y:         .375rem;
 

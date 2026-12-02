@@ -6,7 +6,7 @@
     --tag-bg: #{nth($picked-tone, 2)};
     --tag-hover: #{tint-color($component-active-bg, 80%)};
     --tag-text-color: #{nth($picked-tone, 1)};
-    --tag-border-radius: #{$border-radius-pill};
+    --tag-border-radius: var(--radius-full);
     --tag-inset-shadow-size: 2rem;
     --tag-remove-bg: #{nth($picked-tone, 2)};
     --tag-remove-btn-color: #{nth($picked-tone, 1)};

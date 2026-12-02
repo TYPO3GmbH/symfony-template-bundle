@@ -188,7 +188,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-font-weight: 400;
     --#{$prefix}btn-line-height: 1.4;
     --#{$prefix}btn-border-width: 1px;
-    --#{$prefix}btn-border-radius: #{$border-radius-pill};
+    --#{$prefix}btn-border-radius: var(--radius-full);
     --#{$prefix}btn-color: #{$body-color};
     --#{$prefix}btn-bg: #{$white};
     --#{$prefix}btn-border-color: #{$input-border-color};
