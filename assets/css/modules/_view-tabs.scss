@@ -68,6 +68,12 @@ $view-tab-accents: (
 .view-tab-short {
     display: none;
 }
+// The font leaves more room above its figures than below them, so in a
+// line the number sits too high in its bubble. Trimmed to the height of
+// the figures (.66em in Source Sans), the padding alone sets where it
+// stands: in the middle. The padding fills the bubble up to 23px, a whole
+// pixel as before rounded, so the number does not land between two
+// pixels. Browsers without text-box keep the line.
 .view-tab-count {
     min-width: 1.6em;
     padding: .05rem var(--space-2);
@@ -77,6 +83,10 @@ $view-tab-accents: (
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
     text-align: center;
+    @supports (text-box: trim-both cap alphabetic) {
+        padding-block: calc((1.4375rem - .66em) / 2);
+        text-box: trim-both cap alphabetic;
+    }
 }
 @include media-breakpoint-down(sm) {
     .view-tabs {
