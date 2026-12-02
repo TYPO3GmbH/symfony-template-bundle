@@ -33,10 +33,10 @@ $frame-outer-spacing-scaling:  map-merge(
     $frame-outer-spacing-scaling
 );
 // The backgrounds in the colors of typo3.com ($background-colors-strong
-// and -light in _variables.scss). On a strong one the primary button is
-// its tint and the default button a ghost with a white border; on a light
+// and -soft in _variables.scss). On a strong one the primary button is
+// its tint and the default button a ghost with a white border; on a soft
 // one links and the primary button take the accent, the default button a
-// darker border (3:1 on every light color).
+// darker border (3:1 on every soft color).
 @function frame-background-strong($settings) {
     $tint: map-get($settings, 'tint');
     @return (
@@ -59,7 +59,7 @@ $frame-outer-spacing-scaling:  map-merge(
         'gradient-amount': map-get($settings, 'gradient-amount')
     );
 }
-@function frame-background-light($settings) {
+@function frame-background-soft($settings) {
     $background: map-get($settings, 'color');
     $accent: map-get($settings, 'accent');
     $button: map-get($settings, 'button') or $accent;
@@ -170,8 +170,8 @@ $frame-backgrounds: map-merge(
 @each $name, $settings in $background-colors-strong {
     $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-strong($settings)));
 }
-@each $name, $settings in $background-colors-light {
-    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-light($settings)));
+@each $name, $settings in $background-colors-soft {
+    $frame-backgrounds: map-merge($frame-backgrounds, ($name: frame-background-soft($settings)));
 }
 
 // The custom properties of a background, for a frame or a card. Buttons
@@ -213,7 +213,7 @@ $frame-background-button-properties: (
     }
 }
 // The border of a card on a background (--frame-border-color): its own
-// ('border-color', the tint of a light color), else a background with
+// ('border-color', the tint of a soft color), else a background with
 // dark text takes a tenth of the text color, which on white is the gray
 // border of a card, and one with light text has none.
 @function frame-background-border-color($settings) {

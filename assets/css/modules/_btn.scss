@@ -30,7 +30,7 @@ $btn-default-excludes:
     ".btn-outline-lighter",
     ".btn-outline-dark",
     ".btn-outline-darker";
-@each $name in join(join(map-keys($background-colors-strong), map-keys($background-colors-light)), ('stone',)) {
+@each $name in join(join(map-keys($background-colors-strong), map-keys($background-colors-soft)), ('stone',)) {
     $btn-default-excludes: join($btn-default-excludes, (".btn-#{$name}", ".btn-outline-#{$name}"), comma);
 }
 $btn-default-selector: ".btn";
@@ -149,7 +149,7 @@ $btn-default-selector: ".btn";
 
 // Buttons in the colors of typo3.com, the ones of the frame backgrounds
 // (see _variables.scss): solid in every color, outlined in the strong
-// ones. A light color takes the border of its accent, stone the border of
+// ones. A soft color takes the border of its accent, stone the border of
 // a field, so the button stands out from white. Disabled they are gray
 // like the primary button.
 @mixin btn-disabled-gray() {
@@ -168,7 +168,7 @@ $btn-default-selector: ".btn";
         @include btn-disabled-gray();
     }
 }
-@each $name, $color in $background-colors-light {
+@each $name, $color in $background-colors-soft {
     .btn-#{$name} {
         @include button-variant(map-get($color, 'color'), map-get($color, 'accent'));
         @include btn-disabled-gray();

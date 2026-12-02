@@ -56,9 +56,9 @@ final class ColorDataProvider implements DemoDataProviderInterface
                     'colors' => ['blue', 'red', 'green', 'violet'],
                 ],
                 [
-                    'title' => 'Light colors',
+                    'title' => 'Soft colors',
                     'description' => 'The same colors as a tint, with dark text and links in a dark accent of the color.',
-                    'colors' => ['orange-light', 'blue-light', 'red-light', 'green-light', 'violet-light'],
+                    'colors' => ['orange-soft', 'blue-soft', 'red-soft', 'green-soft', 'violet-soft'],
                 ],
             ],
         ];

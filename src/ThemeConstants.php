@@ -51,15 +51,15 @@ class ThemeConstants
     {
         return [
             'orange',
-            'orange-light',
+            'orange-soft',
             'blue',
-            'blue-light',
+            'blue-soft',
             'red',
-            'red-light',
+            'red-soft',
             'green',
-            'green-light',
+            'green-soft',
             'violet',
-            'violet-light',
+            'violet-soft',
             'stone',
         ];
     }
