@@ -27,6 +27,12 @@
         scroll-margin-top: 1.5rem;
     }
 }
+// One distance between what stands in the column, the gap: a part that
+// brings a margin of its own, such as a `.card`, leaves it out here
+.toc-layout > .toc-layout-main > * {
+    margin-top: 0;
+    margin-bottom: 0;
+}
 .toc {
     padding: var(--space-3);
     @include panel();
