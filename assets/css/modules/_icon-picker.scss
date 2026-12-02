@@ -51,7 +51,7 @@
     width: 2.5rem;
     height: 2.5rem;
     border-radius: var(--radius-md);
-    background: tint-color($component-active-bg, 90%);
+    background: var(--active-soft);
     color: var(--text);
     font-size: var(--text-lg);
 }
@@ -62,7 +62,7 @@
     max-height: 18rem;
     padding: var(--space-2);
     overflow-y: auto;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-md);
     background: var(--surface);
 }
@@ -72,7 +72,7 @@
     align-items: center;
     justify-content: center;
     height: 2.75rem;
-    border: 1px solid transparent;
+    border: var(--bs-border-width) solid transparent;
     border-radius: var(--radius-md);
     color: var(--bs-gray-800);
     font-size: var(--text-md);
@@ -94,7 +94,7 @@
     }
     &:has(input:checked) {
         border-color: var(--active);
-        background: tint-color($component-active-bg, 90%);
+        background: var(--active-soft);
         color: var(--text);
     }
 }

@@ -1,8 +1,9 @@
 //
 // Dashboard
 //
-$dashboard-bg: #ffffff;
-$dashboard-color: #2d2d2d;
+$dashboard-bg: var(--surface);
+// A Sass value: the icons below are drawn with it
+$dashboard-color: $gray-800;
 $dashboard-padding: $spacer-responsive;
 $dashboard-gutter: $spacer-responsive;
 $dashboard-container-max-width: 2000px;
@@ -65,11 +66,11 @@ $dashboard-grid-rowstart-fallbacks: (
     flex-direction: column;
     height: 100%;
     border-radius: $card-border-radius;
-    color: $dashboard-color;
+    color: var(--bs-gray-800);
     background-color: $dashboard-bg;
     overflow: hidden;
     // The frame and the shadow of a card
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     box-shadow: $card-box-shadow;
     @each $name, $value in $theme-colors {
         &.dashboard-item-severity-#{$name} {
@@ -367,7 +368,7 @@ $dashboard-grid-rowstart-fallbacks: (
     padding: calc(var(--dashboard-padding) / 2) var(--dashboard-padding);
     align-items: center;
     color: inherit;
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     line-height: var(--leading-tight);
     gap: var(--space-3);
     text-decoration: none !important;
@@ -386,14 +387,14 @@ $dashboard-grid-rowstart-fallbacks: (
     }
     &:hover {
         text-decoration: none;
-        border-top: 1px solid darken($dashboard-list-hover-bg, 5%);
+        border-top: var(--bs-border-width) solid darken($dashboard-list-hover-bg, 5%);
         background-color: $dashboard-list-hover-bg;
         color: $dashboard-list-hover-color;
     }
     &:last-child {
-        border-bottom: 1px solid var(--line);
+        border-bottom: var(--bs-border-width) solid var(--line);
         &:hover {
-            border-bottom: 1px solid darken($dashboard-list-hover-bg, 5%);
+            border-bottom: var(--bs-border-width) solid darken($dashboard-list-hover-bg, 5%);
         }
     }
     // The item clips its round corners, the ring goes inside the entry
@@ -502,9 +503,9 @@ $dashboard-grid-rowstart-fallbacks: (
     color: inherit;
     line-height: var(--dashboard-entry-line);
     gap: var(--space-3);
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     &:last-child {
-        border-bottom: 1px solid var(--line);
+        border-bottom: var(--bs-border-width) solid var(--line);
     }
     &:hover {
         text-decoration: none;

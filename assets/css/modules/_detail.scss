@@ -41,7 +41,7 @@
 .detail {
     --detail-inset: 1.75rem;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -60,7 +60,7 @@
     align-items: flex-start;
     justify-content: space-between;
     padding: var(--space-6) var(--detail-inset) var(--space-5);
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bs-border-width) solid var(--line);
 }
 .detail-header-main {
     flex: 1 1 30rem;
@@ -83,7 +83,7 @@
     color: var(--row-accent, #{$primary});
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     .icon {
         width: 1em;
@@ -163,7 +163,7 @@
 .detail-section {
     padding: var(--space-5) var(--detail-inset) var(--space-6);
     & + & {
-        border-top: 1px solid var(--line);
+        border-top: var(--bs-border-width) solid var(--line);
     }
     // The content from edge to edge, only the title keeps the inset; a
     // framed content loses its frame at the edges of the panel
@@ -235,12 +235,12 @@
 // column with its own, smaller inset
 .detail-aside {
     padding: var(--space-5) var(--detail-inset) var(--space-6);
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     background: var(--bs-lighter);
     @media (min-width: 992px) {
         padding-inline: var(--space-6);
         border-top: 0;
-        border-left: 1px solid var(--line);
+        border-left: var(--bs-border-width) solid var(--line);
     }
 }
 .detail-facts {

@@ -6,7 +6,7 @@
 //
 $aggregation-padding: .75rem $card-spacer-x;
 $aggregation-margin: $spacer;
-$aggregation-bg: #ffffff;
+$aggregation-bg: var(--surface);
 $aggregation-breakpoint: 'lg';
 
 // Toggle
@@ -64,7 +64,7 @@ $aggregation-breakpoint: 'lg';
 .aggregation {
     padding: $aggregation-padding;
     & + .aggregation {
-        border-top: 1px dashed var(--line-overlay);
+        border-top: var(--bs-border-width) dashed var(--line-overlay);
     }
 }
 .aggregation-title-link {

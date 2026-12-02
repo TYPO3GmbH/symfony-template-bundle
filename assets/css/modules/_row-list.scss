@@ -13,12 +13,12 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-md);
     background: var(--surface);
     list-style: none;
     > li + li {
-        border-top: 1px solid var(--bs-gray-50);
+        border-top: var(--bs-border-width) solid var(--bs-gray-50);
     }
 }
 // Several lists in one frame, such as the rows behind a `.show-more`: a
@@ -29,7 +29,7 @@
     padding: 0;
     list-style: none;
     > li + li {
-        border-top: 1px solid var(--bs-gray-50);
+        border-top: var(--bs-border-width) solid var(--bs-gray-50);
     }
 }
 .row-list-item {
@@ -254,7 +254,7 @@ a.row-list-item {
     color: var(--row-accent, #{$primary});
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
 }
 @each $name, $accent in $view-tab-accents {
@@ -270,11 +270,11 @@ a.row-list-item {
 //
 .row-list > li.is-current,
 .row-list-item.is-current {
-    background: tint-color($component-active-bg, 90%);
+    background: var(--active-soft);
 }
 a.row-list-item.is-current:hover,
 a.row-list-item.is-current:focus-visible {
-    background: tint-color($component-active-bg, 85%);
+    background: color-mix(in srgb, var(--bs-white) 85%, var(--active));
 }
 
 //
@@ -285,7 +285,7 @@ a.row-list-item.is-current:focus-visible {
 .row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible):not(:has(> .row-list-tool)) {
     background: var(--bs-lighter);
     &.is-current {
-        background: tint-color($component-active-bg, 85%);
+        background: color-mix(in srgb, var(--bs-white) 85%, var(--active));
     }
     > a.row-list-item {
         background: none;
@@ -383,7 +383,7 @@ a.row-list-item.is-current:focus-visible {
 .row-list-nested {
     min-width: 0;
     > .row-list-item + .row-list-item {
-        border-top: 1px dashed var(--line);
+        border-top: var(--bs-border-width) dashed var(--line);
     }
 }
 
@@ -481,7 +481,7 @@ a.row-list-path:hover {
     flex: none;
     align-items: center;
     padding: var(--space-2) var(--space-3);
-    border-left: 1px solid var(--bs-gray-50);
+    border-left: var(--bs-border-width) solid var(--bs-gray-50);
     color: var(--text-faint);
     &:hover,
     &:focus-visible {

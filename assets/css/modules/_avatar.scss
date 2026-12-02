@@ -6,7 +6,7 @@
     background-color: var(--surface);
     display: block;
     border-radius: 50%;
-    border: 1px solid rgba(20, 30, 40, .15);
+    border: var(--bs-border-width) solid rgba(20, 30, 40, .15);
 }
 // In the place of an avatar without an image: the initials in a round
 // bubble, 28px by default, `--avatar-size` sets another size. It also fits
@@ -19,7 +19,7 @@
     width: var(--avatar-size, 1.75rem);
     height: var(--avatar-size, 1.75rem);
     border-radius: 50%;
-    background: tint-color($primary, 90%);
+    background: color-mix(in srgb, var(--bs-white) 90%, var(--bs-primary));
     color: var(--text);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);

@@ -57,7 +57,7 @@
 //     </div>
 //   </li>
 //
-$timeline-line: $gray-50;
+$timeline-line: var(--bs-gray-50);
 .timeline-header {
     display: flex;
     flex-wrap: wrap;
@@ -162,7 +162,7 @@ a.timeline-time {
     gap: var(--space-1);
     align-items: center;
     padding: .0625rem var(--space-2);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-full);
     color: var(--text-muted);
     font-size: var(--text-sm);
@@ -177,7 +177,7 @@ a.timeline-time {
 .timeline-comment {
     margin-top: var(--space-2);
     padding: var(--space-2-5) var(--space-3-5);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--bs-gray-800);
@@ -275,7 +275,7 @@ a.timeline-time {
 }
 .timeline-earlier-label {
     padding: var(--space-0) var(--space-2-5);
-    border: 1px solid var(--line-strong);
+    border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-full);
     background: var(--surface);
     color: var(--text-muted);

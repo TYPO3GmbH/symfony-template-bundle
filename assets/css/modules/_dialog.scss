@@ -5,7 +5,7 @@
 // a confirmation before something is deleted.
 //
 %dialog-base {
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     box-shadow: var(--elev-4);
     &::backdrop {
         background-color: rgba($modal-backdrop-bg, $modal-backdrop-opacity);
@@ -58,7 +58,7 @@
 }
 .search-dialog-hint {
     padding: var(--space-0) var(--space-2);
-    border: 1px solid #d1d5db;
+    border: var(--bs-border-width) solid #d1d5db;
     border-radius: var(--radius-sm);
     background-color: var(--bs-lighter);
     color: var(--bs-gray-800);
@@ -69,7 +69,7 @@
 .search-dialog-help {
     margin: 0;
     padding: var(--space-2-5) var(--space-5);
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     background: var(--bs-lighter);
     color: var(--text-muted);
     font-size: var(--text-sm);

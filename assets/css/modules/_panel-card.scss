@@ -61,7 +61,7 @@ $panel-card-tones: (
     grid-template-rows: subgrid;
     row-gap: 0;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -82,7 +82,7 @@ $panel-card-tones: (
     align-items: baseline;
     justify-content: space-between;
     padding: var(--space-4) var(--panel-space);
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bs-border-width) solid var(--line);
 }
 .panel-card-title {
     margin: 0;
@@ -120,7 +120,7 @@ $panel-card-tones: (
 .panel-card-intro {
     margin: 0;
     padding: var(--space-3) var(--panel-space);
-    border-bottom: 1px solid var(--bs-gray-50);
+    border-bottom: var(--bs-border-width) solid var(--bs-gray-50);
     color: var(--text-muted);
     font-size: var(--text-sm);
     a {
@@ -195,7 +195,7 @@ $panel-card-tones: (
 }
 .panel-card-foot {
     padding: var(--space-2-5) var(--panel-space);
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);

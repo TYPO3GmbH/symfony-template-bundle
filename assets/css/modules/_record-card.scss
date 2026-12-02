@@ -30,7 +30,7 @@
     gap: var(--space-4);
     min-width: 0;
     padding: 1.125rem var(--space-5);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -39,7 +39,7 @@
         border-color: tint-color(map-get($tone-colors, "danger"), 60%);
     }
     &.is-running {
-        border-color: tint-color($component-active-bg, 70%);
+        border-color: color-mix(in srgb, var(--bs-white) 70%, var(--active));
     }
     // Only the border says which card is selected: the blue itself, 4.4:1
     &.is-selected {
@@ -77,6 +77,6 @@
     justify-content: flex-end;
     margin-top: auto;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     font-size: var(--text-xs);
 }

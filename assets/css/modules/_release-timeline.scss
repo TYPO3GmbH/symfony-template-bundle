@@ -12,7 +12,7 @@
 $release-timeline-sprint: map-get($chart-sequential, 1);
 $release-timeline-patch: map-get($chart-sequential, 2);
 $release-timeline-security: map-get($chart-colors, 2);
-$release-timeline-line: #eef0f2;
+$release-timeline-line: var(--bs-gray-50);
 .release-timeline-row {
     display: grid;
     grid-template-columns: 3.75rem minmax(0, 1fr);
@@ -37,7 +37,7 @@ $release-timeline-line: #eef0f2;
     height: 1.75rem;
     margin: 0;
     padding: 0;
-    border-bottom: 1px solid $release-timeline-line;
+    border-bottom: var(--bs-border-width) solid $release-timeline-line;
     background-image: linear-gradient(to right, $release-timeline-line 1px, transparent 1px);
     background-size: calc(100% / 12) 100%;
     list-style: none;
@@ -65,7 +65,7 @@ $release-timeline-line: #eef0f2;
         border-radius: 50%;
         &:hover,
         &:focus-visible {
-            background: rgba(0, 0, 0, .08);
+            background: rgba(var(--bs-black-rgb), .08);
         }
         &:before {
             display: block;
@@ -136,7 +136,7 @@ $release-timeline-line: #eef0f2;
         color: $release-timeline-sprint;
     }
     &.is-elts {
-        border: 1px dashed var(--bs-gray-400);
+        border: var(--bs-border-width) dashed var(--bs-gray-400);
         color: var(--text-muted);
     }
 }

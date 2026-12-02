@@ -385,11 +385,11 @@ $frame-background-tokens: (
 // Frame Styles
 // --------------------------------------------------
 .frame-ruler-before {
-    border-top: 1px solid var(--line-overlay);
+    border-top: var(--bs-border-width) solid var(--line-overlay);
     margin-top: 0;
 }
 .frame-ruler-after {
-    border-bottom: 1px solid var(--line-overlay);
+    border-bottom: var(--bs-border-width) solid var(--line-overlay);
 }
 .frame-indent {
     .frame-inner {

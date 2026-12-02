@@ -11,11 +11,11 @@
 // count on the right. `.step-progress-total` is the line above the segments of
 // the whole run, when it ends; `.step-list-eta` the speed below a current step.
 //
-$step-list-accent: $component-active-bg;
+$step-list-accent: var(--active);
 // Done and stopped take the text colors of the success and danger tones,
 // dark enough for a white icon on them
-$step-list-green: nth(map-get($tones, "success"), 1);
-$step-list-red: nth(map-get($tones, "danger"), 1);
+$step-list-green: var(--tone-success-text);
+$step-list-red: var(--tone-danger-text);
 .progress-segments {
     display: flex;
     gap: var(--space-1);
@@ -26,7 +26,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     flex: 1 1 0;
     overflow: hidden;
     border-radius: var(--radius-full);
-    background: tint-color($component-active-bg, 90%);
+    background: var(--active-soft);
     &.is-skipped {
         background: repeating-linear-gradient(135deg, $gray-50 0 4px, $gray-100 4px 8px);
     }
@@ -95,7 +95,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: 50%;
     background: var(--surface);
     color: var(--text-faint);
@@ -201,7 +201,7 @@ $step-list-red: nth(map-get($tones, "danger"), 1);
     color: var(--text-muted);
     font-size: var(--text-3xs);
     font-weight: var(--weight-semibold);
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
 }
 // When the whole run ends, above its segments

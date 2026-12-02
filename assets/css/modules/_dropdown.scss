@@ -42,7 +42,7 @@
     // Hovering the active entry deepens its tint a little.
     &.active:hover,
     &.active:focus {
-        background-color: tint-color($component-active-bg, 75%);
+        background-color: color-mix(in srgb, var(--bs-white) 75%, var(--active));
     }
 }
 // Dividers bleed to the panel edges.

@@ -36,8 +36,8 @@
     align-items: flex-end;
     height: 10rem;
     padding-bottom: var(--space-6);
-    border-top: 1px solid #e1e0d9;
-    border-bottom: 1px solid var(--bs-gray-200);
+    border-top: var(--bs-border-width) solid #e1e0d9;
+    border-bottom: var(--bs-border-width) solid var(--bs-gray-200);
 }
 // A column per bar of time: it holds the title and the tick of its point
 .line-chart-point {
@@ -46,7 +46,7 @@
     height: 100%;
     min-width: 0;
     &:hover {
-        background: rgba($black, .04);
+        background: rgba(var(--bs-black-rgb), .04);
     }
 }
 .line-chart-tick {

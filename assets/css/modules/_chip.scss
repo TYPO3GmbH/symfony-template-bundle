@@ -14,7 +14,7 @@
     gap: var(--space-1-5);
     align-items: center;
     padding: var(--space-1) var(--space-3);
-    border: 1px solid var(--line-strong);
+    border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-full);
     background: var(--surface);
     color: var(--bs-gray-800);
@@ -31,11 +31,11 @@
 // A checked chip: the blue of the states
 @mixin chip-checked() {
     border-color: var(--active);
-    background: tint-color($component-active-bg, 90%);
+    background: var(--active-soft);
     color: var(--text);
     &:hover {
         border-color: var(--active);
-        background: tint-color($component-active-bg, 80%);
+        background: color-mix(in srgb, var(--bs-white) 80%, var(--active));
     }
 }
 // A checked chip that leaves a value out: red and struck through
@@ -119,8 +119,8 @@ label.chip {
     font-size: var(--text-sm);
     cursor: default;
     &.is-time {
-        background: tint-color($component-active-bg, 90%);
-        color: shade-color($component-active-bg, 45%);
+        background: var(--active-soft);
+        color: color-mix(in srgb, var(--bs-black) 45%, var(--active));
     }
 }
 

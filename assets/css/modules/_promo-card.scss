@@ -41,7 +41,7 @@
 }
 .promo-card-eyebrow {
     margin: 0 0 var(--space-1);
-    color: rgba($white, .75);
+    color: rgba(var(--bs-white-rgb), .75);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
     letter-spacing: .06em;
@@ -60,7 +60,7 @@
 }
 .promo-card-text {
     margin: 0 0 var(--space-4);
-    color: rgba($white, .9);
+    color: rgba(var(--bs-white-rgb), .9);
 }
 .promo-card-actions {
     display: flex;

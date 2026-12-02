@@ -52,7 +52,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
 // summary inherits nothing from the frame: the ring then follows the
 // corners instead of being cut off by them.
 .show-more.is-row {
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     &:last-child {
         border-bottom-right-radius: inherit;
         border-bottom-left-radius: inherit;
@@ -75,7 +75,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
     }
 }
 .show-more-rows {
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     &:not(:has(~ .show-more[open])) {
         display: none;
     }

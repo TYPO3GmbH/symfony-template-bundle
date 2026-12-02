@@ -45,7 +45,7 @@
     justify-content: center;
     width: 1.75rem;
     height: 1.75rem;
-    border: 1px solid #d1d5db;
+    border: var(--bs-border-width) solid #d1d5db;
     border-radius: 50%;
     background: var(--surface);
     font-size: var(--text-sm);

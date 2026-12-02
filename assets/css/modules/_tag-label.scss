@@ -6,7 +6,7 @@
 .tag-label {
     display: inline-block;
     padding: 0 var(--space-2);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-sm);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);

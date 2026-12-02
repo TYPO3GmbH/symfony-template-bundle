@@ -1,8 +1,9 @@
 //
 // Datatable
 //
+// Sass values: the sorting icons below are drawn with them
 $table-highlight: $primary;
-$table-text: #333333;
+$table-text: $gray-800;
 $table-link-highlight: $link-color;
 $table-row-hover-bg: #efefef;
 $table-row-hover-color: color-contrast($table-row-hover-bg);
@@ -19,7 +20,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     // Contains absolutely positioned content, e.g. visually hidden action labels, so it scrolls with the table
     position: relative;
     overflow-x: auto;
-    color: $table-text;
+    color: var(--bs-gray-800);
     max-width: 100%;
     border-radius: $card-border-radius;
     background: linear-gradient(to right, white 30%, rgba(255, 255, 255, 0)), linear-gradient(to right, rgba(255, 255, 255, 0), white 70%) 0 100%, radial-gradient(farthest-side at 0% 50%, rgba(0, 0, 0, .2), rgba(0, 0, 0, 0)), radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .2), rgba(0, 0, 0, 0)) 0 100%;
@@ -68,11 +69,11 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     tbody {
         th,
         td {
-            border-top: 1px solid var(--line);
+            border-top: var(--bs-border-width) solid var(--line);
         }
         th {
             font-weight: var(--weight-regular);
-            background-color: rgba(0, 0, 0, .025);
+            background-color: rgba(var(--bs-black-rgb), .025);
         }
         tr {
             &:nth-child(odd) {
@@ -83,7 +84,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
                 color: $table-row-hover-color;
                 th,
                 td {
-                    border-top: 1px solid darken($table-row-hover-bg, 5%);
+                    border-top: var(--bs-border-width) solid darken($table-row-hover-bg, 5%);
                 }
             }
             @each $name, $value in $theme-colors {
@@ -92,14 +93,14 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
                     color: color-contrast(tint-color($value, 90%));
                     th,
                     td {
-                        border-top: 1px solid darken(tint-color($value, 90%), 5%);
+                        border-top: var(--bs-border-width) solid darken(tint-color($value, 90%), 5%);
                     }
                     &:nth-child(odd) {
                         background-color: tint-color($value, 80%);
                         color: color-contrast(tint-color($value, 80%));
                         th,
                         td {
-                            border-top: 1px solid darken(tint-color($value, 80%), 5%);
+                            border-top: var(--bs-border-width) solid darken(tint-color($value, 80%), 5%);
                         }
                     }
                     &:hover {
@@ -107,7 +108,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
                         color: color-contrast(tint-color($value, 70%));
                         th,
                         td {
-                            border-top: 1px solid darken(tint-color($value, 70%), 5%) !important;
+                            border-top: var(--bs-border-width) solid darken(tint-color($value, 70%), 5%) !important;
                         }
                     }
                 }

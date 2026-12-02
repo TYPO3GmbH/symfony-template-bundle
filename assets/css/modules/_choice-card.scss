@@ -40,7 +40,7 @@
     align-items: center;
     margin: 0;
     padding: var(--space-3-5) var(--space-4);
-    border: 1px solid var(--line-strong);
+    border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-lg);
     background: var(--surface);
     cursor: pointer;
@@ -110,7 +110,7 @@ a.choice-card {
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 1px solid #d1d5db;
+    border: var(--bs-border-width) solid #d1d5db;
     border-radius: 50%;
     color: transparent;
     font-size: var(--text-sm);

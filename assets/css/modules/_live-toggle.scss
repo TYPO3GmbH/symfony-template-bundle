@@ -8,7 +8,7 @@
 // any part that loads anew while the old view stays in sight, like a `.widget-grid-container`
 // or the `.activity-days` of a feed.
 //
-$live-toggle-color: $component-active-bg;
+$live-toggle-color: var(--active);
 .live-toggle {
     display: inline-flex;
     flex-shrink: 0;
@@ -16,7 +16,7 @@ $live-toggle-color: $component-active-bg;
     align-items: center;
     margin: 0;
     padding: var(--space-1) var(--space-1-5) var(--space-1) var(--space-3);
-    border: 1px solid var(--line-strong);
+    border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-full);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -28,7 +28,7 @@ $live-toggle-color: $component-active-bg;
     transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
     &:has(.switch:checked) {
         border-color: $live-toggle-color;
-        background: tint-color($live-toggle-color, 90%);
+        background: var(--active-soft);
     }
     .text-muted {
         font-weight: var(--weight-regular);

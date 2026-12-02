@@ -8,15 +8,15 @@
 //
 .action-banner {
     --action-banner-color: #{$primary};
-    --action-banner-border: #{tint-color($primary, 75%)};
-    --action-banner-background: #{tint-color($primary, 90%)};
+    --action-banner-border: color-mix(in srgb, var(--bs-white) 75%, var(--bs-primary));
+    --action-banner-background: color-mix(in srgb, var(--bs-white) 90%, var(--bs-primary));
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2) var(--space-4);
     align-items: center;
     margin-top: var(--space-6);
     padding: var(--space-4) var(--space-6);
-    border: 1px solid var(--action-banner-border);
+    border: var(--bs-border-width) solid var(--action-banner-border);
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--action-banner-background) 0%, $white 70%);
     box-shadow: var(--elev-1);

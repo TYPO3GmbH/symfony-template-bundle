@@ -24,7 +24,7 @@
     color: var(--text-faint);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
 }
 .styleguide-nav-list {
@@ -54,7 +54,7 @@
         color: #ffffff;
         font-weight: var(--weight-semibold);
         .styleguide-nav-new {
-            background: rgba(255, 255, 255, .18);
+            background: rgba(var(--bs-white-rgb), .18);
             color: #ffffff;
         }
     }
@@ -163,7 +163,7 @@
     }
 }
 .styleguide-demo-frame {
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -191,7 +191,7 @@
 }
 .styleguide-demo-code {
     overflow: hidden;
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     background: var(--bs-lighter);
 }
 .styleguide-demo-code-toggle {
@@ -222,7 +222,7 @@
     font-weight: var(--weight-regular);
 }
 .styleguide-demo-code-body {
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     .tab-pane {
         position: relative;
     }
@@ -243,12 +243,12 @@
     display: flex;
     gap: var(--space-1);
     padding: var(--space-1-5) var(--space-2) 0;
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bs-border-width) solid var(--line);
 }
 .styleguide-demo-tab {
     margin-bottom: -1px;
     padding: var(--space-1-5) var(--space-3);
-    border: 1px solid transparent;
+    border: var(--bs-border-width) solid transparent;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     background: none;
     color: var(--text-muted);
@@ -274,15 +274,15 @@
     gap: var(--space-1);
     align-items: center;
     padding: var(--space-1) var(--space-2);
-    border: 1px solid rgba(255, 255, 255, .2);
+    border: var(--bs-border-width) solid rgba(255, 255, 255, .2);
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, .08);
+    background: rgba(var(--bs-white-rgb), .08);
     color: #ffffff;
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     &:hover,
     &:focus-visible {
-        background: rgba(255, 255, 255, .18);
+        background: rgba(var(--bs-white-rgb), .18);
     }
     .icon {
         --icon-color-primary: currentcolor;
@@ -355,7 +355,7 @@
 // Example bar
 //
 .styleguide-example-bar {
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     .frame-container {
@@ -390,7 +390,7 @@
     gap: var(--space-3);
     align-items: center;
     padding-left: var(--space-4);
-    border-left: 1px solid var(--line);
+    border-left: var(--bs-border-width) solid var(--line);
     a {
         max-width: 12rem;
     }
@@ -449,7 +449,7 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-sm);
     list-style: none;
 }
@@ -461,7 +461,7 @@
     font-weight: var(--weight-bold);
 }
 .styleguide-usage-item + .styleguide-usage-item {
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
 }
 .styleguide-usage-toggle {
     display: flex;
@@ -495,7 +495,7 @@
 .styleguide-usage-files {
     margin: 0;
     padding: var(--space-2-5) var(--space-4);
-    border-top: 1px solid var(--line);
+    border-top: var(--bs-border-width) solid var(--line);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     list-style: none;

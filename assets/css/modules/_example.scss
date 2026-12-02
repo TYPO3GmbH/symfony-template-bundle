@@ -2,7 +2,7 @@
 // Example
 //
 .example {
-    border: 1px solid var(--line-overlay);
+    border: var(--bs-border-width) solid var(--line-overlay);
     border-radius: var(--radius-sm);
 }
 .example-render {

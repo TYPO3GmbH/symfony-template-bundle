@@ -47,7 +47,7 @@
     gap: var(--space-1-5);
     align-items: center;
     padding: var(--space-1) var(--space-1) var(--space-1) var(--space-1-5);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-full);
     background: var(--surface);
     font-size: var(--text-sm);

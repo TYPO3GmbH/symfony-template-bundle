@@ -20,7 +20,7 @@
     padding: var(--space-3-5) var(--space-4);
     // White like a card; the border, the tone color lightened like the one
     // of an alert, shows the kind of message without colouring the page
-    border: 1px solid var(--notice-border);
+    border: var(--bs-border-width) solid var(--notice-border);
     // Round like a card, as it stands among them
     border-radius: $card-border-radius;
     background: var(--surface);

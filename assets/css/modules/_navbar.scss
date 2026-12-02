@@ -83,7 +83,7 @@
 @mixin make-navbar-breakpoint-down() {
     .nav-link {
         height: 2.5rem;
-        border-top: 1px solid rgba(0, 0, 0, .1);
+        border-top: var(--bs-border-width) solid rgba(0, 0, 0, .1);
         .avatar {
             height: 1.25rem;
             width: 1.25rem;
@@ -178,7 +178,7 @@
         width: 100%;
         padding: calc(#{$spacer-responsive} * 2);
         background: var(--surface);
-        border-top: 1px solid var(--bs-gray-400);
+        border-top: var(--bs-border-width) solid var(--bs-gray-400);
         box-shadow:
             43px 82px 37px rgba(0, 0, 0, .01),
             24px 46px 31px rgba(0, 0, 0, .05),
@@ -283,7 +283,7 @@
         border: none;
         margin: 0;
         padding: var(--space-2) 0;
-        color: rgba(0, 0, 0, .9);
+        color: rgba(var(--bs-black-rgb), .9);
         text-transform: none;
         box-shadow: none;
         letter-spacing: initial;
@@ -309,7 +309,7 @@
         display: block;
         height: 1px;
         width: 100%;
-        background-color: rgba(0, 0, 0, .15);
+        background-color: rgba(var(--bs-black-rgb), .15);
     }
 }
 .nav-item-image {

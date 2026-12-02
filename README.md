@@ -785,14 +785,15 @@ a class does not fit: `--color-<name>` is the background,
 that text. The tones of tinted elements are `--tone-<name>` and
 `--tone-<name>-text`. A color by what it is for: `--text`, `--text-muted`
 and `--text-faint`, `--link`, `--surface` to `--surface-3`, `--line`,
-`--line-strong` and `--line-overlay`, and `--active` for a state. The
+`--line-strong` and `--line-overlay`, and `--active` with `--active-soft`
+for a state. The
 styleguide page "Colors" shows them all.
 
 The font, the spacing, the radii and the shadows have tokens too, named as in bk2k-ui:
 `--text-<step>` from `3xs` to `5xl` and `--text-h1` to `--text-h6` for the
 headlines, `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
 `--font` and `--font-mono`, `--leading` with `-snug`, `-tight` and
-`-solid` for line heights, `--duration` with `-fast` and `-slow`,
+`-solid` for line heights, `--tracking-label`, `--duration` with `-fast` and `-slow`,
 `--space-<step>` (`0` to `16`, a step is four
 pixels), `--radius-<step>` (`sm`, `md`, `lg`, `full`)
 and `--elev-1` (a card) to `--elev-4` (a dialog). The components take

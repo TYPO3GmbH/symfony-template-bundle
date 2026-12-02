@@ -10,7 +10,7 @@
     flex-direction: column;
     gap: var(--space-2);
     padding: var(--space-5) var(--space-6);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -71,7 +71,7 @@ a.info-card {
     align-items: center;
     margin-top: auto;
     padding-top: var(--space-3-5);
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     color: var(--text);
     font-weight: var(--weight-semibold);
     text-decoration: none;
@@ -171,7 +171,7 @@ a.info-card:focus-visible .info-card-clamp {
     justify-content: space-between;
     margin-top: auto;
     padding-top: var(--space-3);
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     color: var(--text-faint);
     font-size: var(--text-sm);
 }

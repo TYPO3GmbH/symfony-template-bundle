@@ -34,7 +34,7 @@
 }
 .dashboard-promotion-eyebrow {
     margin: 0 0 var(--space-0);
-    color: rgba($white, .72);
+    color: rgba(var(--bs-white-rgb), .72);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
     letter-spacing: .06em;
@@ -51,7 +51,7 @@
 }
 .dashboard-promotion-copy {
     margin: 0 0 var(--space-4);
-    color: rgba($white, .9);
+    color: rgba(var(--bs-white-rgb), .9);
 }
 .dashboard-promotion-actions {
     margin-top: auto;

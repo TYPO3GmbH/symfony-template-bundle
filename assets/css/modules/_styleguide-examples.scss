@@ -19,7 +19,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-2);
@@ -29,7 +29,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     display: block;
     height: calc(900px * #{$styleguide-example-scale});
     overflow: hidden;
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--bs-border-width) solid var(--line);
     background: var(--surface-3);
     &:focus-visible {
         @include focus-ring(-2px);

@@ -15,7 +15,7 @@
 .count-table-frame {
     position: relative;
     overflow-x: auto;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -27,7 +27,7 @@
     th,
     td {
         padding: var(--space-3) var(--space-5);
-        border-bottom: 1px solid var(--bs-gray-50);
+        border-bottom: var(--bs-border-width) solid var(--bs-gray-50);
         text-align: left;
         white-space: nowrap;
     }
@@ -36,7 +36,7 @@
         color: var(--text-muted);
         font-size: var(--text-sm);
         font-weight: var(--weight-semibold);
-        letter-spacing: .03em;
+        letter-spacing: var(--tracking-label);
         text-transform: uppercase;
     }
     tbody th {
@@ -59,7 +59,7 @@
             transition: background-color var(--duration-fast);
             &:hover,
             &:focus-visible {
-                background: tint-color($component-active-bg, 90%);
+                background: var(--active-soft);
             }
             &:focus-visible {
                 @include focus-ring(-2px);
@@ -67,12 +67,12 @@
         }
     }
     .is-total {
-        border-left: 1px solid var(--line);
+        border-left: var(--bs-border-width) solid var(--line);
         font-weight: var(--weight-bold);
     }
     .is-group-start,
     thead th.is-group {
-        border-left: 1px solid var(--line);
+        border-left: var(--bs-border-width) solid var(--line);
     }
     thead th.is-group {
         border-bottom: 2px solid var(--group-color, #{$gray-600});
@@ -97,7 +97,7 @@
     }
     tfoot th,
     tfoot td {
-        border-top: 1px solid var(--line);
+        border-top: var(--bs-border-width) solid var(--line);
         border-bottom: 0;
         background: var(--bs-lighter);
         font-weight: var(--weight-bold);
@@ -105,11 +105,11 @@
     // A white line sets a shaded cell off from the one before it, as the
     // line of the row does from the one above it
     tbody td[class*="heat-"]:not(.is-group-start) {
-        border-left: 1px solid var(--bs-white);
+        border-left: var(--bs-border-width) solid var(--bs-white);
     }
     tbody td.is-count[class*="heat-"]:has(> a) > a:hover,
     tbody td.is-count[class*="heat-"]:has(> a) > a:focus-visible {
-        background: rgba(0, 0, 0, .08);
+        background: rgba(var(--bs-black-rgb), .08);
     }
     &.is-compact {
         font-size: var(--text-sm);

@@ -90,7 +90,7 @@
     max-height: min(34rem, 80vh);
     padding: var(--space-1-5);
     overflow-y: auto;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-md);
     background: var(--surface);
     box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
@@ -192,7 +192,7 @@
     width: 100%;
     margin: var(--space-1) 0;
     border: 0;
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     opacity: 1;
 }
 .details-menu-label {

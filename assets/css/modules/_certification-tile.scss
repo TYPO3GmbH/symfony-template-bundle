@@ -21,7 +21,7 @@
     align-items: center;
     height: 100%;
     padding: var(--space-4) var(--space-3);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-lg);
     background: var(--surface);
     color: inherit;

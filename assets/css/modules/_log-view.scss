@@ -13,7 +13,7 @@
 .log-view {
     margin: var(--space-1-5) 0;
     padding: var(--space-1-5) 0;
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: var(--radius-md);
     background: var(--bs-lighter);
     font-size: var(--text-xs);
@@ -30,7 +30,7 @@
     align-items: baseline;
     padding: var(--space-1) var(--space-3-5);
     & + & {
-        border-top: 1px solid var(--bs-gray-50);
+        border-top: var(--bs-border-width) solid var(--bs-gray-50);
     }
 }
 .log-view-time,
@@ -102,7 +102,7 @@ $log-view-levels: (
 .log-view-truncated {
     margin: 0;
     padding: var(--space-1-5) var(--space-3-5) 0;
-    border-top: 1px solid var(--bs-gray-50);
+    border-top: var(--bs-border-width) solid var(--bs-gray-50);
     color: var(--text-muted);
     font-size: var(--text-2xs);
 }

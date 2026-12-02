@@ -90,7 +90,7 @@ input.form-control:not(.input-group .form-control) {
 //
 [data-formtype="collection"] {
     > .form-group {
-        border: 1px solid var(--line-overlay);
+        border: var(--bs-border-width) solid var(--line-overlay);
         padding: 1.5em;
         legend {
             width: auto;
@@ -128,7 +128,7 @@ input.form-control:not(.input-group .form-control) {
     }
     &:has(.form-check-input[type="radio"]:checked),
     &:has(.form-check-input[type="checkbox"]:checked) {
-        background-color: tint-color($component-active-bg, 95%);
+        background-color: color-mix(in srgb, var(--bs-white) 95%, var(--active));
         border-color: var(--active);
     }
     svg,

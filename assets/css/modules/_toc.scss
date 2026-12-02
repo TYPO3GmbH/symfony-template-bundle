@@ -29,7 +29,7 @@
 }
 .toc {
     padding: var(--space-3);
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     border-radius: $card-border-radius;
     background: var(--surface);
     box-shadow: var(--elev-1);
@@ -47,7 +47,7 @@
     color: var(--text-faint);
     font-size: var(--text-2xs);
     font-weight: var(--weight-bold);
-    letter-spacing: .04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
 }
 // A pixel between the links: the current one and the one under the pointer
@@ -82,7 +82,7 @@
         @include focus-ring(-2px);
     }
     &[aria-current]:not([aria-current="false"]) {
-        background: tint-color($component-active-bg, 90%);
+        background: var(--active-soft);
         color: var(--text);
         font-weight: var(--weight-semibold);
         .icon {

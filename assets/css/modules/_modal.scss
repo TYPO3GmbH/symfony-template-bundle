@@ -2,7 +2,7 @@
 // Messages
 //
 .modal-content {
-    border: 1px solid var(--line);
+    border: var(--bs-border-width) solid var(--line);
     box-shadow: $card-box-shadow;
 }
 .modal-header,
