@@ -1,0 +1,47 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{% block title %}Tokens{% endblock %}
+{% block page_summary %}The tokens of the font, the radii and the shadows: custom properties the components take their values from.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('token/font-size', {
+        title: 'Font sizes',
+        description: '<code>--font-size-&lt;step&gt;</code>: eleven steps from <code>3xs</code> to <code>4xl</code>, <code>base</code> is the text of a page. Every font size of a component is one of them; <code>$font-size-sm</code>, <code>$font-size-base</code> and <code>$font-size-lg</code> are the steps <code>sm</code>, <code>base</code> and <code>lg</code>.',
+    }) }}
+    {{ styleguide_demo('token/heading', {
+        title: 'Headlines',
+        description: '<code>--font-size-h1</code> to <code>--font-size-h6</code> are the sizes of the headlines. They grow with the width of the viewport; the value beside each is its size right now.',
+    }) }}
+    {{ styleguide_demo('token/font-weight', {
+        title: 'Font weights',
+        description: '<code>--font-weight-&lt;name&gt;</code>: <code>normal</code> for text, <code>medium</code> for links, <code>semibold</code> for headlines and labels, <code>bold</code> for buttons and what has to stand out.',
+    }) }}
+    {{ styleguide_demo('token/font-family', {
+        title: 'Font families',
+        description: 'The custom properties of Bootstrap: <code>--bs-font-sans-serif</code> for text, <code>--bs-font-monospace</code> for code.',
+    }) }}
+    {{ styleguide_demo('token/radius', {
+        title: 'Radii',
+        description: 'The custom properties of Bootstrap: <code>--bs-border-radius-sm</code> for small parts such as a badge, <code>--bs-border-radius</code> for buttons and fields, <code>--bs-border-radius-lg</code> for cards and <code>--bs-border-radius-pill</code> for pills.',
+    }) }}
+    {{ styleguide_demo('token/shadow', {
+        title: 'Shadows',
+        description: '<code>--box-shadow-card</code> is the light shadow of every card; <code>--bs-box-shadow-sm</code>, <code>--bs-box-shadow</code> and <code>--bs-box-shadow-lg</code> are the ones of Bootstrap for what lies above the page.',
+    }) }}
+    {{ styleguide_demo('token/list', {
+        title: 'Token list and boxes',
+        description: '<code>.token-list</code> shows tokens in rows: a <code>dt</code> with the <code>.token-list-name</code> and a <code>.token-list-value</code>, a <code>dd</code> with a sample. <code>.token-boxes</code> shows each as a <code>.token-box</code> with a <code>.token-box-sample</code>, which takes <code>--token-box-radius</code> and <code>--token-box-shadow</code>.',
+    }) }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.querySelectorAll('[data-token-value]').forEach((output) => {
+            const sample = output.closest('dt')?.nextElementSibling;
+            const value = output.dataset.tokenComputed && sample
+                ? `${parseFloat(getComputedStyle(sample)[output.dataset.tokenComputed === 'font-size' ? 'fontSize' : output.dataset.tokenComputed]).toFixed(1)}px now`
+                : getComputedStyle(document.documentElement).getPropertyValue(output.dataset.tokenValue).trim();
+            output.textContent = value;
+        });
+    </script>
+{% endblock %}

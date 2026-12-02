@@ -32,7 +32,7 @@
     align-items: center;
     min-width: 0;
     color: inherit;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     span:not(.user-avatar) {
         overflow: hidden;
         text-overflow: ellipsis;
@@ -46,7 +46,7 @@
 .bar-row-track {
     display: block;
     height: .5rem;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: color-mix(in srgb, var(--bar-color) 15%, #ffffff);
     span {
         display: block;
@@ -56,7 +56,7 @@
     }
 }
 .bar-row-count {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
 }
 // Bands: a label, a bar (split into segments if needed) and a count
@@ -74,7 +74,7 @@
 }
 .bar-band-label {
     color: $gray-800;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     white-space: nowrap;
 }
 .bar-band-track {
@@ -88,7 +88,7 @@
     min-width: 2px;
     height: 100%;
     overflow: hidden;
-    border-radius: 0 $border-radius-sm $border-radius-sm 0;
+    border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
     // A single bar, or segments with their own color
     > span {
         background: var(--segment-color, var(--bar-color));
@@ -96,8 +96,8 @@
 }
 .bar-band-count {
     color: $body-color;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
     text-align: right;
 }

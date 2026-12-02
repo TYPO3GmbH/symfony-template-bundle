@@ -24,24 +24,24 @@
     // Round like a card, as it stands among them
     border-radius: $card-border-radius;
     background: $white;
-    box-shadow: $box-shadow-card;
-    font-size: $font-size-base;
+    box-shadow: var(--box-shadow-card);
+    font-size: var(--font-size-base);
     // Without weight, so `.notice-title` and `.help-hint-text` keep their margins
     :where(p) {
         margin: 0;
     }
     .text-muted {
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
     }
     &.is-compact {
         gap: .5rem;
         margin-bottom: 0;
         padding: .375rem .625rem;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: var(--notice-background);
         box-shadow: none;
-        font-size: $font-size-base;
-        font-weight: 600;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-semibold);
         .icon {
             flex: none;
             margin-top: .125rem;
@@ -69,10 +69,10 @@
     padding: .6rem .85rem;
     border-color: var(--notice-strong, var(--notice-border));
     // A message inside a row, not a card
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: var(--notice-background);
     box-shadow: none;
-    font-size: $font-size-base * .8125;
+    font-size: var(--font-size-xs);
     .notice-title {
         font-size: inherit;
         line-height: inherit;
@@ -94,10 +94,10 @@
 .notice-code {
     margin-right: .35rem;
     padding: .05rem .35rem;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     background: color-mix(in srgb, var(--notice-border) 40%, var(--notice-background));
     color: var(--notice-color);
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
 }
 // The text of an error below the title; as `details` its first line, the
 // whole text in a `pre` on a click
@@ -111,9 +111,9 @@
     pre {
         margin: .5rem 0 0;
         padding: .6rem .8rem;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: $white;
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
         white-space: pre-wrap;
     }
 }
@@ -142,12 +142,12 @@
 .notice-title {
     margin: 0;
     color: $gray-900;
-    font-size: $font-size-base;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.5rem;
     .text-muted {
         margin-left: .35rem;
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
     }
 }
 // The thing left, its details in one column beside it
@@ -157,7 +157,7 @@
     gap: .5rem 1.5rem;
     margin: 0;
     padding: 0;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     list-style: none;
     .notice-title + & {
         margin-top: .5rem;
@@ -203,11 +203,11 @@
         gap: .4rem;
         align-items: center;
         padding: .3rem .6rem .3rem .45rem;
-        border-radius: $border-radius-pill;
+        border-radius: var(--bs-border-radius-pill);
         background: #eef4fc;
         color: #1d5fae;
-        font-size: $font-size-sm;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
         list-style: none;
         cursor: pointer;
         transition: background-color .15s;
@@ -229,10 +229,10 @@
 .help-hint-text {
     margin: .5rem 0 0;
     padding: .65rem .85rem;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: #f6f8fb;
     color: $gray-800;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 @media (prefers-reduced-motion: reduce) {

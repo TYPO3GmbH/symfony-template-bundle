@@ -15,12 +15,12 @@
 }
 .timer-label {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .timer-time {
     color: $body-color;
-    font-size: 1.375rem;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
 }
 .timer.is-ending .timer-time {
@@ -42,9 +42,9 @@
     gap: .5rem;
     align-items: baseline;
     padding: .5rem 1rem;
-    border-radius: 0 0 $border-radius $border-radius;
+    border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
     background: $primary;
-    box-shadow: $box-shadow;
+    box-shadow: var(--bs-box-shadow);
     transform: translateX(-50%);
     .timer-label,
     .timer-time {

@@ -199,7 +199,7 @@ $btn-default-selector: ".btn";
     --#{$prefix}btn-active-bg: #{$gray-100};
     --#{$prefix}btn-active-border-color: #{$gray-600};
     gap: .35em;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
     .icon {
         width: 1em;
         height: 1em;

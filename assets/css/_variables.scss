@@ -213,6 +213,39 @@ $font-size-base:  1rem;
 $font-size-lg:    $font-size-base * 1.25 !default;
 $font-size-sm:    $font-size-base * .875 !default;
 
+// The steps of the font size, as custom properties --font-size-<step>
+// (modules/_token.scss): every size of the components is one of them.
+$font-size-steps: (
+    '3xs':  $font-size-base * .6875,
+    '2xs':  $font-size-base * .75,
+    'xs':   $font-size-base * .8125,
+    'sm':   $font-size-sm,
+    'base': $font-size-base,
+    'md':   $font-size-base * 1.125,
+    'lg':   $font-size-lg,
+    'xl':   $font-size-base * 1.375,
+    '2xl':  $font-size-base * 1.5,
+    '3xl':  $font-size-base * 1.75,
+    '4xl':  $font-size-base * 2
+);
+// The sizes of the headlines h1 to h6, which grow with the viewport:
+// --font-size-h1 to --font-size-h6
+$font-size-headings: (
+    'h1': $h1-font-size-responsive,
+    'h2': $h2-font-size-responsive,
+    'h3': $h3-font-size-responsive,
+    'h4': $h4-font-size-responsive,
+    'h5': $h5-font-size-responsive,
+    'h6': $h6-font-size-responsive
+);
+// The weights of the font: --font-weight-<name>
+$font-weight-steps: (
+    'normal':   400,
+    'medium':   500,
+    'semibold': 600,
+    'bold':     700
+);
+
 $headings-font-weight: $font-weight-bold;
 $headings-margin-bottom: .5em;
 

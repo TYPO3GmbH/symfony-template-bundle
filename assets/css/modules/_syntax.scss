@@ -14,7 +14,7 @@ pre[class*="language-"] {
     font-size: $code-font-size;
 }
 pre {
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
 }
 .modal-content {
     pre[class*="language-"] {

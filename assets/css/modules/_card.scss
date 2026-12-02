@@ -63,8 +63,8 @@ $card-link-hover-color: $link-hover-color !default;
     h3,
     h4,
     h5 {
-        font-size: 1.125rem;
-        font-weight: bold;
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-bold);
         line-height: 1;
         display: flex;
         gap: .5rem;
@@ -136,7 +136,7 @@ $card-link-hover-color: $link-hover-color !default;
 // Badge
 //
 .card-badge {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     line-height: 1;
     padding: calc(#{$spacer-responsive} / 2) $spacer-responsive;
     text-transform: uppercase;
@@ -144,11 +144,11 @@ $card-link-hover-color: $link-hover-color !default;
 }
 .card-badge-top {
     margin: 0 auto;
-    border-radius: 0 0 $border-radius-sm $border-radius-sm;
+    border-radius: 0 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm);
 }
 .card-badge-bottom {
     margin: 0 auto;
-    border-radius: $border-radius-sm $border-radius-sm 0 0;
+    border-radius: var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0 0;
     border-top: 1px solid rgba(0, 0, 0, .15);
     border-bottom: 0;
 }
@@ -222,7 +222,7 @@ $card-link-hover-color: $link-hover-color !default;
     flex-shrink: 0;
     width: 2rem;
     height: 2rem;
-    font-size: 2rem;
+    font-size: var(--font-size-4xl);
     line-height: 1;
     opacity: .75;
     @include media-breakpoint-up('sm') {
@@ -243,7 +243,7 @@ $card-link-hover-color: $link-hover-color !default;
     gap: .25rem;
     align-items: flex-end;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     text-align: right;
     @include media-breakpoint-down('sm') {
         align-items: flex-start;

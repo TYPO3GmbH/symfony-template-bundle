@@ -17,8 +17,8 @@
     a {
         display: block;
         color: $body-color;
-        font-size: $font-size-sm;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
         line-height: 1.35;
         text-decoration: none;
         &:hover,
@@ -30,15 +30,15 @@
 .link-list-id {
     color: $gray-600;
     font-variant-numeric: tabular-nums;
-    font-weight: 400;
+    font-weight: var(--font-weight-normal);
 }
 .link-list-meta {
     display: block;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .link-list-more {
     margin: .75rem 0 0;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }

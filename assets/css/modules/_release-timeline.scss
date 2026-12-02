@@ -22,14 +22,14 @@ $release-timeline-line: #eef0f2;
 }
 .release-timeline-version {
     color: $gray-800;
-    font-size: $font-size-base * .8125;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     text-align: right;
     small {
         margin-left: .25rem;
         color: $gray-600;
-        font-size: $font-size-base * .6875;
-        font-weight: 600;
+        font-size: var(--font-size-3xs);
+        font-weight: var(--font-weight-semibold);
     }
 }
 .release-timeline-track {
@@ -49,7 +49,7 @@ $release-timeline-line: #eef0f2;
     border-bottom: 0;
     background: none;
     color: $gray-600;
-    font-size: $font-size-base * .6875;
+    font-size: var(--font-size-3xs);
     span {
         padding-left: .25rem;
     }
@@ -127,9 +127,9 @@ $release-timeline-line: #eef0f2;
 }
 .release-timeline-badge {
     padding: .1rem .55rem;
-    border-radius: $border-radius-pill;
-    font-size: $font-size-base * .75;
-    font-weight: 700;
+    border-radius: var(--bs-border-radius-pill);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-bold);
     white-space: nowrap;
     &.is-lts {
         background: #e8f0fb;
@@ -147,23 +147,23 @@ $release-timeline-line: #eef0f2;
     margin: 0 0 1rem;
     dt {
         color: $gray-600;
-        font-size: $font-size-base * .8125;
-        font-weight: 600;
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
     }
     dd {
         margin: .25rem 0 0;
         color: $body-color;
-        font-size: $font-size-base * 1.75;
-        font-weight: 700;
+        font-size: var(--font-size-3xl);
+        font-weight: var(--font-weight-bold);
         line-height: 1.1;
     }
 }
 .release-timeline-latest {
     margin: 1rem 0 0;
     color: $gray-600;
-    font-size: $font-size-base * .8125;
+    font-size: var(--font-size-xs);
     a {
         color: $body-color;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
 }

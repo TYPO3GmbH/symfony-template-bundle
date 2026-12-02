@@ -34,7 +34,7 @@ $pricing-spacer: $card-spacer-y;
     gap: $pricing-spacer;
     &:hover,
     &[data-active="true"] {
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
     }
 }
 // The image fills the top of the card inside its border, so the border of
@@ -50,19 +50,19 @@ $pricing-spacer: $card-spacer-y;
     text-align: center;
 }
 .pricing-header-title {
-    font-size: $h4-font-size;
-    font-weight: $headings-font-weight;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.25;
 }
 .pricing-header-subtitle {
-    font-size: $h5-font-size;
-    font-weight: normal;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
     line-height: 1.25;
     opacity: .75;
     margin-bottom: 0;
 }
 .pricing-content {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     text-align: center;
     flex-grow: 1;
     > *:first-child {
@@ -82,7 +82,7 @@ $pricing-spacer: $card-spacer-y;
 .pricing-item {
     line-height: 1;
     .pricing-item-price {
-        font-weight: $font-weight-bold;
+        font-weight: var(--font-weight-semibold);
         &[data-currency]:before {
             margin-right: .2em;
             font-size: .75em;
@@ -94,7 +94,7 @@ $pricing-spacer: $card-spacer-y;
     small {
         display: block;
         margin-top: .25rem;
-        font-size: .75rem;
+        font-size: var(--font-size-2xs);
         opacity: .75;
     }
     + .pricing-item {
@@ -137,7 +137,7 @@ $pricing-spacer: $card-spacer-y;
     border-radius: $btn-border-radius;
     background: nth(map-get($tones, "success"), 2);
     color: nth(map-get($tones, "success"), 1);
-    font-weight: $font-weight-bold;
+    font-weight: var(--font-weight-semibold);
     line-height: 1.25;
 }
 .pricing-option {
@@ -166,24 +166,24 @@ $pricing-spacer: $card-spacer-y;
     gap: $spacer * .125;
 }
 .pricing-option-setup .pricing-option-amount {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .pricing-option-amount {
-    font-size: $h2-font-size;
-    font-weight: $font-weight-bold;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.1;
     color: $body-color;
 }
 .pricing-option-label,
 .pricing-option-interval {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     color: $text-muted;
 }
 .pricing-option-current {
     display: inline-block;
     margin-top: $spacer * .25;
-    font-size: $font-size-sm;
-    font-weight: $font-weight-bold;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     color: $primary;
     text-transform: uppercase;
 }

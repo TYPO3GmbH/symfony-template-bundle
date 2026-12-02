@@ -28,7 +28,7 @@
 }
 .kanban-column {
     padding: .75rem;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: #f4f5f7;
     scroll-snap-align: start;
 }
@@ -42,10 +42,10 @@
     align-items: center;
     margin: -.75rem -.75rem .75rem;
     padding: .75rem 1rem;
-    border-radius: $border-radius-lg $border-radius-lg 0 0;
+    border-radius: var(--bs-border-radius-lg) var(--bs-border-radius-lg) 0 0;
     background: #f4f5f7;
-    font-size: $font-size-base;
-    font-weight: 700;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
     transition: box-shadow .15s, border-radius .15s;
     // Set by the script of the bundle (libs/kanban.js) while the head sticks
     // to the top
@@ -57,19 +57,19 @@
 .kanban-column-count {
     margin-left: auto;
     padding: .0625rem .5rem;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: $gray-100;
     color: $gray-800;
-    font-size: $font-size-sm;
-    font-weight: 400;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
 }
 .kanban-column-empty {
     margin: 0;
     padding: 1.5rem .5rem;
     border: 1px dashed #d1d5db;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     text-align: center;
 }
 .kanban-cards {
@@ -86,12 +86,12 @@
     gap: .375rem;
     padding: .75rem .875rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $white;
     box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
     transition: box-shadow .15s;
     &:hover {
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
     }
     p {
         margin: 0;
@@ -103,7 +103,7 @@
     align-items: center;
     min-width: 0;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     white-space: nowrap;
     > * {
         flex: none;
@@ -111,7 +111,7 @@
 }
 .kanban-card-id {
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
+    font-weight: var(--font-weight-semibold);
 }
 // The category is cut first when the card is narrow
 .kanban-card-category {
@@ -130,8 +130,8 @@
     display: -webkit-box;
     margin: 0;
     overflow: hidden;
-    font-size: $font-size-base;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -168,7 +168,7 @@
     justify-content: space-between;
     min-width: 0;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 // The change of an issue as the end of its card: what it still needs and its votes
 .kanban-card-strip {
@@ -179,10 +179,10 @@
     margin: .125rem -.875rem -.75rem;
     padding: .5rem .875rem;
     border-top: 1px solid $gray-100;
-    border-radius: 0 0 $border-radius $border-radius;
+    border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
     background: #f7f8fa;
     color: $gray-800;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     text-decoration: none;
     &:hover,
     &:focus-visible {
@@ -195,7 +195,7 @@
     gap: .375rem;
     align-items: center;
     color: $body-color;
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
 }
 .kanban-card-strip-id {
     flex-basis: 100%;

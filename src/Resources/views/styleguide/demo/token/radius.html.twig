@@ -1,0 +1,11 @@
+<ul class="token-boxes">
+    {% for radius in radii %}
+        <li class="token-box">
+            <span class="token-box-sample" style="--token-box-radius: var({{ radius }});" aria-hidden="true"></span>
+            <span>
+                <code class="token-list-name">{{ radius }}</code>
+                <span class="token-list-value" data-token-value="{{ radius }}"></span>
+            </span>
+        </li>
+    {% endfor %}
+</ul>

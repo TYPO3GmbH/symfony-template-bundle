@@ -19,7 +19,7 @@
 .person-picker {
     margin-top: .75rem;
     padding: 1rem;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $gray-50;
     .search-field {
         margin: 0;
@@ -28,8 +28,8 @@
 .person-picked-title {
     display: block;
     margin: 0 0 .5rem;
-    font-size: $font-size-sm;
-    font-weight: 700;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
 }
 .person-picked {
     display: flex;
@@ -48,9 +48,9 @@
     align-items: center;
     padding: .25rem .25rem .25rem .375rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: $white;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .person-picked-remove {
     display: inline-flex;
@@ -75,7 +75,7 @@
 .person-picked-hint {
     margin: 0 0 .625rem;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .person-picked-hint {
     margin: .5rem 0 0;

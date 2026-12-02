@@ -41,7 +41,7 @@
     margin: 0;
     padding: .875rem 1rem;
     border: 1px solid $input-border-color;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
     cursor: pointer;
     transition: border-color .15s, background-color .15s;
@@ -86,10 +86,10 @@ a.choice-card {
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: #f3f4f6;
     color: $gray-800;
-    font-size: $font-size-base * 1.125;
+    font-size: var(--font-size-md);
 }
 .choice-card-text {
     display: flex;
@@ -99,7 +99,7 @@ a.choice-card {
     line-height: 1.35;
     small {
         color: $gray-600;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
 }
 // A check in a circle on the card that is chosen
@@ -113,7 +113,7 @@ a.choice-card {
     border: 1px solid #d1d5db;
     border-radius: 50%;
     color: transparent;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 @include choice-card-chosen($component-active-bg);
 .choice-cards-primary {

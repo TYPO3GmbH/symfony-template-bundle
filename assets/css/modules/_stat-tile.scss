@@ -41,9 +41,9 @@
     gap: .35rem;
     padding: 1.25rem 1.5rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
     color: inherit;
     text-decoration: none;
 }
@@ -52,7 +52,7 @@ a.stat-tile {
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
         color: inherit;
     }
 }
@@ -69,8 +69,8 @@ a.stat-tile {
     align-items: center;
     min-width: 0;
     color: $gray-600;
-    font-size: $font-size-base * .8125;
-    font-weight: 600;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
     .chart-legend-swatch {
         flex-shrink: 0;
         width: .5rem;
@@ -80,14 +80,14 @@ a.stat-tile {
 .stat-tile-value {
     align-self: flex-start;
     color: $body-color;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
 }
 .stat-tile-note {
     color: $gray-600;
-    font-size: $font-size-base * .8125;
+    font-size: var(--font-size-xs);
 }
 // A bar below the value, a segment bar or a meter, keeps a little distance
 // from its line and parts it from what follows, for example a fact list
@@ -125,26 +125,26 @@ a.stat-tile {
 }
 .stat-figure-value {
     color: $body-color;
-    font-size: 1.375rem;
-    font-weight: 700;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1.2;
 }
 .stat-figure-label {
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 // A large figure with its label beside it, for example the total of a
 // preview: `.stat-figure.is-large`
 .stat-figure.is-large {
     margin: 0 0 .625rem;
     .stat-figure-value {
-        font-size: $font-size-base * 2;
+        font-size: var(--font-size-4xl);
         line-height: 1;
     }
     .stat-figure-label {
         color: $gray-700;
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
     }
 }
 
@@ -162,19 +162,19 @@ a.stat-tile {
         padding: .9rem 1rem;
     }
     .stat-tile-label {
-        font-size: $font-size-base * .8125;
+        font-size: var(--font-size-xs);
     }
     .stat-tile-value {
-        font-size: $font-size-base * 1.75;
+        font-size: var(--font-size-3xl);
         font-variant-numeric: normal;
         white-space: nowrap;
     }
     .stat-tile-note {
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
         line-height: 1.35;
     }
     .stat-tile-delta {
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
     }
     @container widget-grid (min-width: 56rem) and (max-width: 63.99rem) {
         gap: .75rem;
@@ -182,7 +182,7 @@ a.stat-tile {
             padding: .75rem;
         }
         .stat-tile-value {
-            font-size: $font-size-base * 1.375;
+            font-size: var(--font-size-xl);
         }
     }
 }

@@ -8,9 +8,9 @@
 .breadcrumb.breadcrumb-trail {
     --bs-breadcrumb-margin-bottom: 0;
     --bs-breadcrumb-divider: "\203A";
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     @include media-breakpoint-up(md) {
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
     }
     a {
         color: $gray-700;
@@ -23,6 +23,6 @@
     }
     .breadcrumb-item.active {
         color: $black;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
 }

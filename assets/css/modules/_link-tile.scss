@@ -15,9 +15,9 @@
     height: 100%;
     padding: 1.25rem 1.5rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
     color: inherit;
     text-decoration: none;
     transition: border-color .15s, box-shadow .15s, transform .15s;
@@ -25,7 +25,7 @@
     &:is(a):focus-visible {
         transform: translateY(-1px);
         border-color: $primary;
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
         color: inherit;
     }
 }
@@ -40,12 +40,12 @@
     gap: .2rem;
 }
 .link-tile-title {
-    font-size: $font-size-base * 1.125;
-    font-weight: 500;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
     text-wrap: balance;
 }
 .link-tile-text {
     color: $gray-600;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     line-height: 1.45;
 }

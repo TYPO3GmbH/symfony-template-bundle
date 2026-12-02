@@ -14,9 +14,9 @@
     margin: .35rem 0;
     padding: .35rem 0;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $lighter;
-    font-size: $font-size-base * .8125;
+    font-size: var(--font-size-xs);
 }
 .log-view-entries {
     margin: 0;
@@ -35,8 +35,8 @@
 }
 .log-view-time,
 .log-view-level {
-    font-family: $font-family-monospace;
-    font-size: $font-size-base * .75;
+    font-family: var(--bs-font-monospace);
+    font-size: var(--font-size-2xs);
     white-space: nowrap;
 }
 .log-view-time {
@@ -51,7 +51,7 @@ $log-view-levels: (
 );
 .log-view-level {
     color: nth(map-get($tones, "neutral"), 1);
-    font-weight: 700;
+    font-weight: var(--font-weight-bold);
     letter-spacing: .02em;
     @each $level, $tone in $log-view-levels {
         .is-#{$level} > & {
@@ -67,7 +67,7 @@ $log-view-levels: (
 .log-view-ref,
 .log-view-step {
     margin-left: .5rem;
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
 }
 .log-view-step {
     color: $gray-700;
@@ -79,7 +79,7 @@ $log-view-levels: (
     margin-top: .2rem;
     summary {
         color: $gray-700;
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
         cursor: pointer;
     }
     code {
@@ -91,10 +91,10 @@ $log-view-levels: (
         margin: .35rem 0 0;
         padding: .6rem .75rem;
         overflow: auto;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: $gray-900;
         color: $gray-100;
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
         line-height: 1.5;
         white-space: pre;
     }
@@ -104,5 +104,5 @@ $log-view-levels: (
     padding: .35rem .85rem 0;
     border-top: 1px solid $gray-50;
     color: $gray-700;
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
 }

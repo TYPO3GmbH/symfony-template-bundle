@@ -39,9 +39,9 @@ $board-state-colors: (
     gap: .625rem;
     padding: 1.125rem 1.25rem 1rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
     color: inherit;
     text-decoration: none;
     // Nothing shrinks when a card is taller than its content, like the
@@ -61,7 +61,7 @@ a.board-card {
     &:hover,
     &:focus-visible {
         transform: translateY(-1px);
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
         color: inherit;
     }
 }
@@ -74,22 +74,22 @@ a.board-card {
 .board-card-name {
     min-width: 0;
     color: $body-color;
-    font-size: $font-size-base * 1.125;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     line-height: 1.25;
 }
 .board-card-percent {
     flex: none;
     color: $body-color;
-    font-size: $font-size-base * 1.5;
-    font-weight: 700;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1;
 }
 .board-card-note {
     margin-top: -.375rem;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .board-card-legend {
     display: grid;
@@ -100,7 +100,7 @@ a.board-card {
     padding-top: .625rem;
     border-top: 1px solid $gray-50;
     color: $gray-600;
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
 }
 .board-card-state {
     display: flex;

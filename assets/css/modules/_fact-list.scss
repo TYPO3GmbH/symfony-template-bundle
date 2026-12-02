@@ -16,18 +16,18 @@
     dt {
         margin-bottom: .25rem;
         color: $gray-700;
-        font-size: $font-size-base;
-        font-weight: 600;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-semibold);
     }
     dd {
         margin: 0;
         color: #1f2937;
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
         overflow-wrap: anywhere;
     }
     dd .tag-label {
         padding: .25em .7em;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
     dd a.tag-label:hover,
     dd a.tag-label:focus-visible {
@@ -65,12 +65,12 @@
     gap: .75rem;
     dt {
         margin-bottom: 0;
-        font-size: $font-size-base * .75;
+        font-size: var(--font-size-2xs);
     }
     dd {
         margin-top: .1rem;
         color: $body-color;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
 }
 // The labels in a column of their own, the values beside them; on phones
@@ -111,7 +111,7 @@
     margin: 0;
     > div {
         padding: .9rem 1rem;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: #f7f8fa;
     }
     dt {
@@ -120,6 +120,6 @@
     dd {
         margin: 0;
         color: $gray-600;
-        font-size: $font-size-base;
+        font-size: var(--font-size-base);
     }
 }

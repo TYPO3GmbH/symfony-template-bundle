@@ -30,6 +30,7 @@ final class Navigation
             'text' => ['label' => 'Text'],
             'heading' => ['label' => 'Heading', 'since' => '7.2'],
             'color' => ['label' => 'Colors', 'since' => '7.2'],
+            'token' => ['label' => 'Tokens', 'since' => '7.2'],
             'frame' => ['label' => 'Frame'],
             'contentsection' => ['label' => 'Content section', 'since' => '7.2'],
         ],

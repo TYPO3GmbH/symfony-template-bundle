@@ -39,7 +39,7 @@
             &.inRange,
             &.prevMonthDay,
             &.nextMonthDay {
-                font-weight: 600;
+                font-weight: var(--font-weight-semibold);
                 color: $white;
                 background: nth(map-get($tones, "info"), 1);
                 border-color: nth(map-get($tones, "info"), 1);

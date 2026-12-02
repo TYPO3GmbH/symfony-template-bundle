@@ -25,11 +25,11 @@
     display: block;
     padding: .75rem 1rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $lighter;
     color: $body-color;
-    font-family: $font-family-monospace;
-    font-size: $font-size-sm;
+    font-family: var(--bs-font-monospace);
+    font-size: var(--font-size-sm);
     line-height: 1.6;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -39,7 +39,7 @@
     margin: 0;
     a {
         color: inherit;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
         text-decoration: underline;
         text-decoration-color: $primary;
         text-decoration-thickness: 2px;
@@ -82,11 +82,11 @@
     min-height: 1.75rem;
     padding: .125rem .5rem;
     border: 1px solid $input-border-color;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     background: $white;
     color: $gray-800;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.5;
     &:hover {
         border-color: $gray-700;
@@ -168,11 +168,11 @@ $code-light-tokens: (
     // Code in a line of text
     :not(pre) > code[class*="language-"] {
         padding: .1em .3em;
-        border-radius: $border-radius-sm;
+        border-radius: var(--bs-border-radius-sm);
         background: $lighter;
         color: $body-color;
-        font-family: $font-family-monospace;
-        font-size: $font-size-sm;
+        font-family: var(--bs-font-monospace);
+        font-size: var(--font-size-sm);
     }
     @each $tokens, $color in $code-light-tokens {
         @each $token in $tokens {

@@ -28,8 +28,8 @@ $view-tab-accents: (
     padding: .7rem 1.1rem .8rem;
     border-bottom: 3px solid transparent;
     color: $gray-700;
-    font-size: $font-size-base * 1.125;
-    font-weight: 600;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
     text-decoration: none;
     transition: color .15s, border-color .15s;
     &:hover,
@@ -62,10 +62,10 @@ $view-tab-accents: (
 .view-tab-count {
     min-width: 1.6em;
     padding: .05rem .5rem;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: #e5e7eb;
     color: $gray-800;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     text-align: center;
 }
@@ -80,7 +80,7 @@ $view-tab-accents: (
         flex: none;
         gap: .4rem;
         padding: .6rem .25rem .7rem;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
         .icon,
         .view-tab-count,
         .view-tab-long {

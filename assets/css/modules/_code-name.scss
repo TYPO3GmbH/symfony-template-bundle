@@ -13,14 +13,14 @@
 }
 .code-name-label {
     display: block;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
 }
 .code-name-code {
     display: block;
     color: $gray-700;
-    font-size: $font-size-base * .75;
-    font-weight: 400;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-normal);
 }
 a.code-name {
     text-decoration: none;

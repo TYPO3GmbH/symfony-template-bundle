@@ -21,7 +21,7 @@
     padding: .75rem 1.25rem;
     background-color: transparent;
     user-select: none;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     line-height: 1.25;
     border: 1px solid $input-border-color;
     transition: all .3s ease-in-out;
@@ -48,11 +48,11 @@
     }
 }
 .optionswitch-button-title {
-    font-weight: bold;
-    font-size: 1.125rem;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-md);
 }
 .optionswitch-button-subline {
-    font-size: .75rem;
+    font-size: var(--font-size-2xs);
     opacity: .75;
 }
 .optionswitch-check {
@@ -61,7 +61,7 @@
         + .optionswitch-button {
             border: 1px solid $form-feedback-icon-valid-color;
             background-color: #ffffff;
-            box-shadow: $box-shadow-sm;
+            box-shadow: var(--bs-box-shadow-sm);
             &:after {
                 opacity: 1;
             }

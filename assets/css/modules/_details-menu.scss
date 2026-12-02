@@ -30,11 +30,11 @@
     align-items: center;
     padding: .5rem .9rem;
     border: 0;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: #e4e6ea;
     color: $gray-800;
-    font-size: $font-size-base;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.4;
     white-space: nowrap;
     cursor: pointer;
@@ -69,7 +69,7 @@
 .details-menu-button-sm {
     padding: .4rem .8rem;
     background: $gray-50;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     &:hover {
         background: $gray-100;
     }
@@ -91,7 +91,7 @@
     padding: .4rem;
     overflow-y: auto;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $white;
     box-shadow: 0 8px 24px rgba(17, 24, 39, .12);
     .details-menu-end > & {
@@ -124,10 +124,10 @@
     align-items: center;
     padding: .4rem .5rem;
     border: 0;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     background: transparent;
     color: $gray-800;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -141,7 +141,7 @@
     }
     &.is-active {
         color: $gray-900;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
 }
 // The icon of a choice: plain, so only the check box looks like a control.
@@ -166,8 +166,8 @@
     flex-direction: column;
     small {
         color: $gray-600;
-        font-size: $font-size-sm;
-        font-weight: 400;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
     }
 }
 // Looks like the checkbox of the forms (.form-check-input)
@@ -200,8 +200,8 @@
     margin-bottom: .2rem;
     padding: 0 .5rem;
     color: $gray-600;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
 }
 // Short choices such as years, four in a row
 .details-menu-picks {
@@ -211,9 +211,9 @@
 }
 .details-menu-pick {
     padding: .4rem .25rem;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     color: $gray-900;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     text-align: center;
     text-decoration: none;
@@ -227,7 +227,7 @@
     &.is-active:hover {
         background: $gray-900;
         color: $white;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
     &:focus-visible {
         @include focus-ring(1px);

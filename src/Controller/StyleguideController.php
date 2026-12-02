@@ -180,6 +180,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentToken(): Response
+    {
+        return $this->render('@Template/styleguide/component/token.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentFrame(): Response
     {
         return $this->render('@Template/styleguide/component/frame.html.twig');

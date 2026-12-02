@@ -55,20 +55,20 @@
 .form-section {
     padding: 1.25rem 1.5rem;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
 }
 .form-section-title {
     margin: 0 0 1rem;
-    font-size: $font-size-lg;
-    font-weight: 700;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
 }
 // A line about the part, close below its title
 .form-hint {
     margin: -.5rem 0 1rem;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 
 // A small title over a group, for example of the fields that include and
@@ -80,8 +80,8 @@
     padding-top: 1rem;
     border-top: 1px solid $gray-50;
     color: $gray-600;
-    font-size: $font-size-base * .75;
-    font-weight: 700;
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-bold);
     letter-spacing: .04em;
     text-transform: uppercase;
     &.is-tight {
@@ -120,11 +120,11 @@
     legend.col-form-label {
         margin-bottom: .375rem;
         padding: 0;
-        font-size: $font-size-sm;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
     }
     .form-text {
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
         line-height: 1.4;
     }
 }

@@ -67,7 +67,7 @@
     }
     .form-control,
     .search-field-closed {
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
 }
 .search-field-closed {
@@ -151,9 +151,9 @@
     padding: .25rem;
     overflow-y: auto;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $white;
-    box-shadow: $box-shadow;
+    box-shadow: var(--bs-box-shadow);
     list-style: none;
 }
 .search-field-option {
@@ -162,7 +162,7 @@
     align-items: center;
     min-height: 2.5rem;
     padding: .375rem .5rem;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     cursor: pointer;
     transition: background-color .15s ease-in-out;
     &.is-active {
@@ -194,31 +194,31 @@
     flex: 1 1 auto;
     min-width: 0;
     overflow: hidden;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
     mark {
         padding: 0;
         background: none;
         color: inherit;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
 }
 .search-field-count {
     flex: 0 0 auto;
     min-width: 1.5rem;
     padding: .05rem .4rem;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
     background: $gray-50;
     color: $gray-700;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     text-align: center;
 }
 .search-field-message {
     margin: .5rem .125rem 0;
     color: $gray-700;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 // The suggestions over what follows the field
 .search-field.is-overlay {
@@ -235,9 +235,9 @@
         margin: .375rem 0 0;
         padding: .5rem .75rem;
         border: 1px solid $gray-100;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: $white;
-        box-shadow: $box-shadow;
+        box-shadow: var(--bs-box-shadow);
     }
 }
 // Part of the panel around it: no frame of its own, as long as it needs

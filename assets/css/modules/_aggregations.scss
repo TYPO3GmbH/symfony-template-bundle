@@ -53,7 +53,7 @@ $aggregation-breakpoint: 'lg';
     overflow: hidden;
     background-color: $aggregation-bg;
     border-radius: $card-border-radius;
-    box-shadow: $box-shadow-sm;
+    box-shadow: var(--bs-box-shadow-sm);
     > *:first-child {
         margin-top: 0;
     }
@@ -80,8 +80,8 @@ $aggregation-breakpoint: 'lg';
 .aggregation-title-text {
     position: relative;
     flex-grow: 1;
-    font-size: $font-size-base;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.5rem;
     min-height: 1.5rem;
     padding-left: 1.5rem;
@@ -124,7 +124,7 @@ $aggregation-breakpoint: 'lg';
 // The values as large as the titles, only lighter, a row each
 .aggregation-body {
     margin-top: .5rem;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     .form-check {
         min-height: 1.75rem;
         margin-bottom: 0;
@@ -144,7 +144,7 @@ $aggregation-breakpoint: 'lg';
     > .show-more > summary {
         padding-top: .25rem;
         padding-bottom: 0;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
 }
 
@@ -209,14 +209,14 @@ $aggregation-breakpoint: 'lg';
     gap: .25rem;
     align-items: flex-start;
     padding: .25rem .25rem .25rem .5rem;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: nth($picked-tone, 2);
     color: nth($picked-tone, 1);
 }
 .aggregation-value-text {
     flex: 1;
     min-width: 0;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     line-height: 1.5rem;
     overflow-wrap: anywhere;
 }
@@ -249,6 +249,6 @@ $aggregation-breakpoint: 'lg';
     float: none;
     width: auto;
     margin: 0;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
 }

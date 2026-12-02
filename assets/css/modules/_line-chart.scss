@@ -24,7 +24,7 @@
     justify-content: space-between;
     height: calc(10rem - 1.5rem);
     color: $gray-600;
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     text-align: right;
@@ -55,7 +55,7 @@
     left: 0;
     padding-top: .35rem;
     color: $gray-600;
-    font-size: $font-size-base * .6875;
+    font-size: var(--font-size-3xs);
     white-space: nowrap;
 }
 svg.line-chart-line {
@@ -90,7 +90,7 @@ svg.line-chart-line {
     align-items: center;
     margin: .25rem 0 0;
     color: $gray-600;
-    font-size: $font-size-base * .8125;
+    font-size: var(--font-size-xs);
     &:before {
         width: 1rem;
         border-top: 2px dashed var(--line-color, #{$component-active-bg});

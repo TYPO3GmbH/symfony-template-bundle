@@ -7,16 +7,16 @@
     --listbox-header-color: var(--#{$prefix}card-color);
     --listbox-header-bg: color-mix(in srgb, var(--listbox-bg), black 2.5);
     --listbox-padding: 1rem;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     color: var(--listbox-color);
     background: var(--listbox-bg);
     overflow: hidden;
-    box-shadow: $box-shadow-sm;
+    box-shadow: var(--bs-box-shadow-sm);
     display: flex;
     flex-direction: column;
 }
 .listbox-small {
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     line-height: 1.25;
 }
 .listbox-header {
@@ -27,7 +27,7 @@
     background: var(--listbox-header-bg);
     a,
     a:hover {
-        font-weight: bold;
+        font-weight: var(--font-weight-bold);
         color: inherit;
     }
     a:hover {

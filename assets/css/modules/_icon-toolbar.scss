@@ -36,7 +36,7 @@
     align-items: center;
     padding: .125rem;
     border: 1px solid $input-border-color;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $white;
 }
 .icon-tool {
@@ -52,7 +52,7 @@
     border-radius: calc(#{$border-radius} - .125rem);
     background: none;
     color: $gray-700;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     text-decoration: none;
     cursor: pointer;
     transition: background-color .15s, color .15s;
@@ -77,7 +77,7 @@
         width: auto;
         min-width: 2rem;
         padding: 0 .5rem;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
         line-height: 1;
         white-space: nowrap;
     }
@@ -103,7 +103,7 @@
     background-position: right .5rem center;
     box-shadow: none;
     color: $gray-700;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     cursor: pointer;
     &:hover {
         background-color: $gray-50;

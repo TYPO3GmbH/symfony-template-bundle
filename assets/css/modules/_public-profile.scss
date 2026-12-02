@@ -19,18 +19,18 @@
     --public-profile-inset: 1.75rem;
     overflow: hidden;
     color: $body-color;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     background-color: $white;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
-    box-shadow: $box-shadow-card;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--box-shadow-card);
     h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
-        font-weight: 500;
+        font-weight: var(--font-weight-medium);
     }
     a:not([class]) {
         color: inherit;
@@ -84,7 +84,7 @@
 .public-profile__title {
     margin: 0;
     font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     line-height: 1.3;
     overflow-wrap: anywhere;
 }
@@ -121,7 +121,7 @@
     align-self: start;
     column-gap: .5rem;
     color: rgba($white, .72);
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 .public-profile__header-meta-icon {
     display: inline-flex;
@@ -145,7 +145,7 @@
 .public-profile__header-meta-text {
     min-width: 0;
     color: rgba($white, .72);
-    font-weight: $font-weight-normal;
+    font-weight: var(--font-weight-normal);
     line-height: 1.25;
 }
 .public-profile__header-meta-link {
@@ -196,14 +196,14 @@
         text-wrap: balance;
         background: $white;
         border: 1px solid $gray-200;
-        border-radius: $border-radius;
-        box-shadow: $box-shadow-card;
+        border-radius: var(--bs-border-radius);
+        box-shadow: var(--box-shadow-card);
         transform: translateX(-50%);
     }
     p {
         margin: 0;
         color: $gray-900;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
 }
 
@@ -248,8 +248,8 @@
     align-items: center;
     gap: .5rem;
     margin: 0;
-    font-size: $font-size-base * 1.125;
-    font-weight: 500;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
     line-height: 1.3;
     .icon {
         display: block;
@@ -297,7 +297,7 @@
     text-align: left;
     background: $white;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
 }
 .public-profile__certification-icon {
     align-self: end;
@@ -323,8 +323,8 @@
 }
 .public-profile__certification-title {
     margin: 0;
-    font-size: $font-size-base;
-    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.3;
     text-align: left;
     text-wrap: balance;
@@ -332,15 +332,15 @@
 .public-profile__certification-footer {
     margin-top: .25rem;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     line-height: 1.2;
     text-align: left;
 }
 .public-profile__certification-years {
     margin-top: .25rem;
     color: $gray-700;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.2;
 }
 
@@ -362,7 +362,7 @@
     height: .5rem;
     overflow: visible;
     background: $gray-100;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
 }
 .certification-timeline-bar {
     position: absolute;
@@ -370,7 +370,7 @@
     height: 100%;
     min-width: 0;
     cursor: default;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
 }
 .certification-timeline-bar-certified {
     z-index: 1;
@@ -387,14 +387,14 @@
     width: 2px;
     height: calc(100% + .5rem);
     background: $gray-500;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
 }
 .certification-timeline-scale {
     display: flex;
     justify-content: space-between;
     margin-top: .25rem;
     color: $gray-700;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     line-height: 1.2;
 }
 .certification-timeline-legend {
@@ -407,7 +407,7 @@
 .certification-timeline-legend-item {
     display: inline-block;
     color: $gray-700;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     line-height: 1.2;
     &:before {
         content: "";
@@ -416,7 +416,7 @@
         vertical-align: middle;
         width: .875rem;
         height: .5rem;
-        border-radius: $border-radius-sm;
+        border-radius: var(--bs-border-radius-sm);
     }
 }
 .certification-timeline-legend-item--current:before {
@@ -430,7 +430,7 @@
     width: 2px;
     height: 1rem;
     background: $gray-500;
-    border-radius: $border-radius-pill;
+    border-radius: var(--bs-border-radius-pill);
 }
 
 //
@@ -458,7 +458,7 @@
     text-decoration: none;
     background: $white;
     border: 1px solid $gray-100;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     transition: border-color .15s ease, background-color .15s ease;
     .icon,
     svg {
@@ -469,7 +469,7 @@
         padding: .5rem;
         color: $gray-700;
         background: $lighter;
-        border-radius: $border-radius-sm;
+        border-radius: var(--bs-border-radius-sm);
         transition: background-color .15s ease, color .15s ease;
     }
     &:hover,
@@ -485,7 +485,7 @@
 }
 .public-profile__link-label {
     min-width: 0;
-    font-weight: 500;
+    font-weight: var(--font-weight-medium);
     line-height: 1.3;
     overflow-wrap: anywhere;
 }

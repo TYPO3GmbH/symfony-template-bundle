@@ -22,7 +22,7 @@ $net-chart-fewer: #137333;
     flex-direction: column;
     height: 12rem;
     color: $gray-600;
-    font-size: $font-size-base * .75;
+    font-size: var(--font-size-2xs);
     font-variant-numeric: tabular-nums;
     text-align: right;
     .net-chart-up {
@@ -54,7 +54,7 @@ $net-chart-fewer: #137333;
         opacity: .45;
     }
     .column-chart-tick {
-        font-size: $font-size-base * .6875;
+        font-size: var(--font-size-3xs);
     }
 }
 .net-chart-up,
@@ -74,14 +74,14 @@ $net-chart-fewer: #137333;
     justify-content: flex-end;
     border-bottom: 1px solid $gray-200;
     > span {
-        border-radius: $border-radius-sm $border-radius-sm 0 0;
+        border-radius: var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0 0;
         background: $net-chart-more;
     }
 }
 .net-chart-down {
     flex: var(--net-down) 1 0;
     > span {
-        border-radius: 0 0 $border-radius-sm $border-radius-sm;
+        border-radius: 0 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm);
         background: $net-chart-fewer;
     }
 }

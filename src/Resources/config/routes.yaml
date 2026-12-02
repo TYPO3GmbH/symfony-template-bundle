@@ -46,6 +46,10 @@ _template_styleguide_component_color:
   path: /styleguide/component/color
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentColor
 
+_template_styleguide_component_token:
+  path: /styleguide/component/token
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentToken
+
 _template_styleguide_component_frame:
   path: /styleguide/component/frame
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFrame

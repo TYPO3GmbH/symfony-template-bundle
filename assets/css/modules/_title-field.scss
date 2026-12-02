@@ -47,7 +47,7 @@
 .title-field-edit {
     flex: none;
     color: $gray-600;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     vertical-align: middle;
 }
 // As large as the title and where its text was

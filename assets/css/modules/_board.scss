@@ -27,7 +27,7 @@
     padding-bottom: calc(#{$grid-gutter-width} / 2);
 }
 .board-colum-header-headline {
-    font-size: 1.25rem;
+    font-size: var(--font-size-lg);
     margin: 0;
 }
 .board-column-content {

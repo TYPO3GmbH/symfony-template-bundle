@@ -50,8 +50,8 @@
 .account-summary-name {
     margin: 0;
     color: $body-color;
-    font-size: $font-size-base * 1.125;
-    font-weight: 700;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     overflow-wrap: anywhere;
 }
 .account-summary-meta {

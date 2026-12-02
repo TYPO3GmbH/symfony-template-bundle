@@ -16,14 +16,14 @@
     position: relative;
     overflow-x: auto;
     border: 1px solid $gray-100;
-    border-radius: $border-radius-lg;
+    border-radius: var(--bs-border-radius-lg);
     background: $white;
-    box-shadow: $box-shadow-card;
+    box-shadow: var(--box-shadow-card);
 }
 .count-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: $font-size-base;
+    font-size: var(--font-size-base);
     th,
     td {
         padding: .75rem 1.25rem;
@@ -34,13 +34,13 @@
     thead th {
         border-bottom-color: $gray-100;
         color: $gray-700;
-        font-size: $font-size-sm;
-        font-weight: 600;
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-semibold);
         letter-spacing: .03em;
         text-transform: uppercase;
     }
     tbody th {
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
         white-space: normal;
     }
     tbody tr:hover {
@@ -68,7 +68,7 @@
     }
     .is-total {
         border-left: 1px solid $gray-100;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
     .is-group-start,
     thead th.is-group {
@@ -82,7 +82,7 @@
     .is-muted th a {
         color: $gray-700;
         font-style: italic;
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
     }
     a {
         color: $body-color;
@@ -100,7 +100,7 @@
         border-top: 1px solid $gray-100;
         border-bottom: 0;
         background: $lighter;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
     // A white line sets a shaded cell off from the one before it, as the
     // line of the row does from the one above it
@@ -112,14 +112,14 @@
         background: rgba(0, 0, 0, .08);
     }
     &.is-compact {
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
         th,
         td,
         tbody td.is-count:has(> a) > a {
             padding: .375rem .625rem;
         }
         thead th {
-            font-size: $font-size-base * .75;
+            font-size: var(--font-size-2xs);
             vertical-align: bottom;
         }
     }
@@ -155,13 +155,13 @@ $heat-shades: (
     align-items: center;
     margin: .75rem 0 0;
     color: $gray-700;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
 }
 %heat-legend-step {
     display: inline-block;
     width: 1rem;
     height: 1rem;
-    border-radius: $border-radius-sm;
+    border-radius: var(--bs-border-radius-sm);
     &:first-of-type {
         margin-left: .25rem;
     }

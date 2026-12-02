@@ -56,7 +56,7 @@
     background-color: $input-bg;
     border-color: $input-border-color;
     border-radius: $input-border-radius !important;
-    box-shadow: $box-shadow-sm;
+    box-shadow: var(--bs-box-shadow-sm);
 
     .#{$choices-selector}__list {
         max-height: 200px;

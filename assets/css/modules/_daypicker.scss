@@ -42,7 +42,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-end {
     position: relative;
     border: 1px solid $input-border-color;
-    border-radius: $border-radius;
+    border-radius: var(--bs-border-radius);
     background: $white;
     &:hover {
         border-color: $gray-600;
@@ -60,8 +60,8 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border-radius: inherit;
     background: transparent;
     color: $gray-900;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
     text-align: left;
     white-space: nowrap;
@@ -72,13 +72,13 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     span {
         display: block;
         color: $gray-700;
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
     }
     // An end left open
     em {
         color: $gray-700;
         font-style: normal;
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
     }
 }
 // The cross that empties an end, in its upper corner
@@ -96,7 +96,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border-radius: 50%;
     background: transparent;
     color: $gray-600;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     cursor: pointer;
     &:hover {
         background: $gray-50;
@@ -118,7 +118,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         justify-content: center;
         height: var(--day);
         border: 0;
-        border-radius: $border-radius-pill;
+        border-radius: var(--bs-border-radius-pill);
         background: transparent;
         color: $gray-800;
         cursor: pointer;
@@ -143,8 +143,8 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-title {
     padding: 0 .75rem;
     color: $body-color;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
 }
 // An icon the script draws: the cross and the chevrons of @typo3/icons
 .daypicker-icon {
@@ -163,8 +163,8 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-weekday {
     padding-bottom: .25rem;
     color: $gray-700;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     text-align: center;
 }
 .daypicker-day {
@@ -175,7 +175,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     border-radius: 50%;
     background: transparent;
     color: $gray-900;
-    font-size: $font-size-sm;
+    font-size: var(--font-size-sm);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
     &.is-outside {
@@ -198,7 +198,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         background: $daypicker-picked;
         box-shadow: none;
         color: #ffffff;
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
     }
     // The band of the days between runs on behind an end, up to its middle:
     // to the right of the first day, to the left of the last
@@ -243,10 +243,10 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     }
     button {
         border: 0;
-        border-radius: $border-radius;
+        border-radius: var(--bs-border-radius);
         background: transparent;
         color: $gray-900;
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
         font-variant-numeric: tabular-nums;
         cursor: pointer;
         &:hover:not(:disabled) {
@@ -257,7 +257,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
         &.is-shown:hover {
             background: $daypicker-picked;
             color: #ffffff;
-            font-weight: 600;
+            font-weight: var(--font-weight-semibold);
         }
         &:disabled {
             color: $gray-200;
@@ -280,9 +280,9 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-submit {
     padding: .45rem .6rem;
     border: 1px solid $gray-900;
-    border-radius: $border-radius;
-    font-size: $font-size-sm;
-    font-weight: 600;
+    border-radius: var(--bs-border-radius);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
     white-space: nowrap;
     cursor: pointer;
     &:focus-visible {

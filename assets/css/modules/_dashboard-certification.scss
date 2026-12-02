@@ -37,17 +37,17 @@
     .certification-tile {
         padding: .75rem;
         border: 0;
-        box-shadow: $box-shadow-card;
+        box-shadow: var(--box-shadow-card);
     }
     .certification-tile-image {
         width: 3rem;
         height: 3rem;
     }
     .certification-tile-title {
-        font-size: $font-size-sm;
+        font-size: var(--font-size-sm);
     }
     .certification-tile-meta {
-        font-size: .75rem;
+        font-size: var(--font-size-2xs);
     }
 }
 @include media-breakpoint-up('xl') {

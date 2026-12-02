@@ -1,0 +1,6 @@
+<dl class="token-list">
+    {% for step in fontSizes %}
+        <dt><code class="token-list-name">--font-size-{{ step }}</code><span class="token-list-value" data-token-value="--font-size-{{ step }}"></span></dt>
+        <dd style="font-size: var(--font-size-{{ step }});">{{ sample }}</dd>
+    {% endfor %}
+</dl>
