@@ -779,6 +779,12 @@ is the share of the text color (`6%` unless the color sets its own). A
 card takes the same backgrounds with `.card-background-<color>` and the
 gradient with `.card-gradient`, a button the colors with `.btn-<color>`.
 
+Every color is also a set of color tokens at `:root`, for the places where
+a class does not fit: `--color-<name>` is the background,
+`--color-<name>-text` the text on it and `--color-<name>-link` a link in
+that text. The tones of tinted elements are `--tone-<name>` and
+`--tone-<name>-text`. The styleguide page "Colors" shows them all.
+
 ### Usage
 
 ```twig

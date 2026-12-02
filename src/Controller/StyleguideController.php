@@ -172,6 +172,14 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentColor(): Response
+    {
+        return $this->render('@Template/styleguide/component/color.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentFrame(): Response
     {
         return $this->render('@Template/styleguide/component/frame.html.twig');

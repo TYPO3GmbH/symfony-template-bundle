@@ -502,7 +502,7 @@ $card-link-hover-color: $link-hover-color !default;
 @each $name, $settings in $frame-backgrounds {
     @if (length($settings) > 0) {
         .card.card-background-#{$name} {
-            @include frame-background-variables($settings);
+            @include frame-background-variables($settings, $name);
             --#{$prefix}card-bg: var(--frame-background);
             --#{$prefix}card-color: var(--frame-color);
             --#{$prefix}card-cap-bg: transparent;

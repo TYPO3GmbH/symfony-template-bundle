@@ -1,0 +1,93 @@
+//
+// Color tokens
+//
+// Every combination of a background with its text, as custom properties
+// at :root: --color-<name> is the background, --color-<name>-text the
+// text on it and --color-<name>-link a link in that text. They come from
+// $frame-backgrounds, and the frame backgrounds, the cards on them and
+// the swatches take their colors from them. Use them where a class does
+// not fit; always the three of one name together.
+//
+// The tones of the tinted elements ($tones, for example a status pill) are
+// --tone-<name>, the background, and --tone-<name>-text, the text on it.
+//
+:root {
+    @each $name, $tone in $tones {
+        --tone-#{$name}: #{nth($tone, 2)};
+        --tone-#{$name}-text: #{nth($tone, 1)};
+    }
+    @each $name, $settings in $frame-backgrounds {
+        @if (length($settings) > 0) {
+            --color-#{$name}: #{map-get($settings, 'background')};
+            --color-#{$name}-text: #{map-get($settings, 'color')};
+            --color-#{$name}-link: #{map-get($settings, 'link-color')};
+        }
+    }
+}
+
+//
+// Color swatch
+//
+// One token to look at: a small square with rounded corners in its color
+// (--color-swatch-background), beside it its name. The square of a
+// background says "Aa" in the color of the text on it
+// (--color-swatch-text). .color-swatches lists the swatches in columns.
+// In .color-swatches-sets each row is a .color-swatch-set, the tokens that
+// belong together, such as a background, its text and its links: side by
+// side where they fit, else below each other, never torn apart.
+//
+.color-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: calc(#{$spacer} * .75) $spacer;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.color-swatches-sets {
+    grid-template-columns: minmax(0, 1fr);
+    container-type: inline-size;
+}
+.color-swatch-set {
+    display: grid;
+    gap: calc(#{$spacer} * .75) $spacer;
+    @container (min-width: 48rem) {
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+    }
+}
+.color-swatch {
+    display: flex;
+    gap: calc(#{$spacer} * .75);
+    align-items: center;
+    min-width: 0;
+}
+.color-swatch-sample {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, #{$black} 10%, var(--color-swatch-background));
+    border-radius: $border-radius-lg;
+    color: var(--color-swatch-text);
+    background: var(--color-swatch-background);
+    font-size: $font-size-sm;
+    font-weight: 700;
+    line-height: 1;
+}
+.color-swatch-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.color-swatch-token {
+    font-size: $font-size-sm;
+    overflow-wrap: anywhere;
+}
+.color-swatch-contrast {
+    color: $gray-700;
+    font-size: $font-size-sm;
+    font-variant-numeric: tabular-nums;
+}

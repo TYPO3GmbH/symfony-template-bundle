@@ -225,10 +225,21 @@ $frame-background-button-properties: (
     }
     @return color-mix(in srgb, var(--frame-color) 10%, var(--frame-background));
 }
-@mixin frame-background-variables($settings) {
+// With the name of the background its color, text and links come from the
+// color tokens (--color-<name>, see _color.scss).
+$frame-background-tokens: (
+    'background': '',
+    'color': '-text',
+    'link-color': '-link'
+);
+@mixin frame-background-variables($settings, $name: null) {
     @each $property in $frame-background-properties {
         @if (map-get($settings, $property)) {
-            --frame-#{$property}: #{map-get($settings, $property)};
+            $value: map-get($settings, $property);
+            @if ($name and map-has-key($frame-background-tokens, $property)) {
+                $value: var(--color-#{$name}#{map-get($frame-background-tokens, $property)});
+            }
+            --frame-#{$property}: #{$value};
         }
     }
     @if (length($settings) > 0) {
@@ -477,7 +488,7 @@ $frame-background-button-properties: (
 @each $name, $settings in $frame-backgrounds {
     .frame-background-#{$name} {
         @extend %frame-has-backgroundimage;
-        @include frame-background-variables($settings);
+        @include frame-background-variables($settings, $name);
     }
     .frame-size-default.frame-background-#{$name}.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage):not(.frame-layout-embedded) +
     .frame-size-default.frame-background-#{$name}.frame-space-before-none:not(.frame-ruler-before):not(.frame-has-backgroundimage):not(.frame-layout-embedded) {

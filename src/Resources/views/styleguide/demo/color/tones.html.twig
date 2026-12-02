@@ -1,0 +1,19 @@
+<ul class="color-swatches color-swatches-sets">
+    {% for tone in tones %}
+        <li class="color-swatch-set">
+            <div class="color-swatch">
+                <span class="color-swatch-sample" style="--color-swatch-background: var(--tone-{{ tone }}); --color-swatch-text: var(--tone-{{ tone }}-text);" aria-hidden="true">Aa</span>
+                <span class="color-swatch-body">
+                    <code class="color-swatch-token">--tone-{{ tone }}</code>
+                    <span class="color-swatch-contrast"></span>
+                </span>
+            </div>
+            <div class="color-swatch">
+                <span class="color-swatch-sample" style="--color-swatch-background: var(--tone-{{ tone }}-text);" aria-hidden="true"></span>
+                <span class="color-swatch-body">
+                    <code class="color-swatch-token">--tone-{{ tone }}-text</code>
+                </span>
+            </div>
+        </li>
+    {% endfor %}
+</ul>

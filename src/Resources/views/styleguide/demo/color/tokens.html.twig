@@ -1,0 +1,25 @@
+{% for group in groups %}
+    <h3 class="h5{{ loop.first ? '' : ' mt-4' }} mb-1">{{ group.title }}</h3>
+    <p class="text-muted">{{ group.description }}</p>
+    <ul class="color-swatches color-swatches-sets">
+        {% for color in group.colors %}
+            <li class="color-swatch-set">
+                <div class="color-swatch">
+                    <span class="color-swatch-sample" style="--color-swatch-background: var(--color-{{ color }}); --color-swatch-text: var(--color-{{ color }}-text); --color-swatch-link: var(--color-{{ color }}-link);" aria-hidden="true">Aa</span>
+                    <span class="color-swatch-body">
+                        <code class="color-swatch-token">--color-{{ color }}</code>
+                        <span class="color-swatch-contrast"></span>
+                    </span>
+                </div>
+                {% for part in ['text', 'link'] %}
+                    <div class="color-swatch">
+                        <span class="color-swatch-sample" style="--color-swatch-background: var(--color-{{ color }}-{{ part }});" aria-hidden="true"></span>
+                        <span class="color-swatch-body">
+                            <code class="color-swatch-token">--color-{{ color }}-{{ part }}</code>
+                        </span>
+                    </div>
+                {% endfor %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endfor %}
