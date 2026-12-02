@@ -798,7 +798,9 @@ headlines (smaller steps below the breakpoint `md`), `--weight-<name>` (`regular
 pixels), `--radius-<step>` (`sm`, `md`, `lg`, `full`)
 and `--elev-1` (a card) to `--elev-4` (a dialog). Every panel (cards, tiles,
 the filters beside a list) takes `--panel-bg`, `--panel-border-width`, `--panel-border-color`,
-`--panel-radius` and `--panel-shadow`. The focus has
+`--panel-radius` and `--panel-shadow`. A status pill and a badge share
+`--pill-radius`, `--pill-weight` and `--pill-padding-x`; a badge takes its
+colors from `--badge-<color>` and `--badge-<color>-text`. The focus has
 `--focus-default` (a darker blue), `--focus-color`, `--focus-width`, `--focus-offset`, `--focus-offset-inset`
 and `--focus-field-width` (the soft ring of a field); the color follows the
 background and, on a button in a color, the button. Selected text takes `--selection-bg`. The components take

@@ -43,6 +43,13 @@ final class TokenDataProvider implements DemoDataProviderInterface
                 ['token' => '--panel-shadow', 'use' => 'The shadow'],
                 ['token' => '--panel-shadow-hover', 'use' => 'The shadow of a panel that is a link, under the pointer'],
             ],
+            'pill' => [
+                ['token' => '--pill-radius', 'use' => 'The radius of a status pill and a badge: round ends'],
+                ['token' => '--pill-weight', 'use' => 'The weight of their text'],
+                ['token' => '--pill-padding-x', 'use' => 'The room left and right of the text'],
+                ['token' => '--badge-primary', 'use' => 'The ground of a badge in a color; there is one for every theme color'],
+                ['token' => '--badge-primary-text', 'use' => 'The text on it'],
+            ],
             'focus' => [
                 ['token' => '--focus-default', 'use' => 'The color of the focus where nothing else is set: a darker shade of the blue of the states'],
                 ['token' => '--focus-color', 'use' => 'The color of the focus; a background or a button in a color sets its own'],

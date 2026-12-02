@@ -1,35 +1,44 @@
 //
 // Badge
 //
-// A small filled label. The text must stay readable at its small size, so
-// colors keep white text and are darkened until they reach a contrast of
-// 4.5:1. Light colors such as warning keep dark text. The orange of the
-// brand is the exception: it stays as it is set (see AGENTS.md).
+// A small label that stands out, for example a state or a number. It looks
+// like a status pill without its dot: round ends and a tint with dark text
+// in a tone of $tones, so a state has one look in the bundle. Each theme
+// color takes the tone that stands for it ($badge-tones). `.is-solid`
+// fills a badge with the color of its text, for a count that has to be
+// seen. A badge follows the font size of what is around it.
+// `.badge.bg-<color>` with the utility of Bootstrap looks the same.
 //
-$badge-min-contrast-ratio: 4.5;
-$badge-light-luminance: .42;
-@function badge-background($color) {
-    @if $color == $primary or luminance($color) > $badge-light-luminance {
-        @return $color;
+// Its shape comes from the tokens of the pill (--pill-radius,
+// --pill-weight, --pill-padding-x, see _status-pill.scss), its colors from
+// --badge-<color> and --badge-<color>-text at :root, each set to a tone:
+// set them to give a badge another color.
+//
+$badge-tones: (
+    primary: "orange",
+    secondary: "dark",
+    success: "success",
+    info: "info",
+    warning: "warning",
+    danger: "danger",
+    notice: "neutral",
+    default: "neutral",
+    light: "neutral",
+    lighter: "neutral",
+    dark: "dark",
+    darker: "dark"
+);
+:root {
+    @each $color, $value in $theme-colors {
+        $tone: map-get($badge-tones, $color) or "neutral";
+        --badge-#{$color}: var(--tone-#{$tone});
+        --badge-#{$color}-text: var(--tone-#{$tone}-text);
     }
-    $background: $color;
-    $step: 0;
-    @while contrast-ratio($background, $white) < $badge-min-contrast-ratio and $step < 20 {
-        $step: $step + 1;
-        $background: shade-color($color, $step * 5%);
-    }
-    @return $background;
-}
-@function badge-color($background) {
-    @if luminance($background) > $badge-light-luminance {
-        @return $gray-900;
-    }
-    @return $white;
 }
 .badge {
     --bs-badge-padding-y: .35em;
-    --bs-badge-padding-x: .6em;
-    --bs-badge-border-radius: #{$border-radius-sm};
+    --bs-badge-padding-x: var(--pill-padding-x);
+    --bs-badge-border-radius: var(--pill-radius);
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
     // Trim the text to the cap height, so it sits in the middle
@@ -39,9 +48,21 @@ $badge-light-luminance: .42;
     }
 }
 @each $color, $value in $theme-colors {
-    $background: badge-background($value);
     .badge-#{$color} {
-        background-color: $background;
-        color: badge-color($background);
+        --badge-color: var(--badge-#{$color}-text);
+        --badge-background: var(--badge-#{$color});
+        background-color: var(--badge-background);
+        color: var(--badge-color);
+        &.is-solid {
+            background-color: var(--badge-color);
+            color: var(--#{$prefix}white);
+        }
+    }
+    // With the background utility of Bootstrap a badge is the same tint:
+    // white text does not read on its green or yellow
+    .badge.bg-#{$color} {
+        // stylelint-disable-next-line declaration-no-important -- the utility sets its background with !important
+        background-color: var(--badge-#{$color}) !important;
+        color: var(--badge-#{$color}-text);
     }
 }

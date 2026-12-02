@@ -12,16 +12,27 @@
 // the capitals than below them, so the text would sit too high. Browsers
 // without text-box keep the line height.
 //
+// The shape a status pill and a badge share, as tokens:
+//
+//   --pill-radius     the radius, round ends
+//   --pill-weight     the weight of the text
+//   --pill-padding-x  the room left and right of the text
+//
+:root {
+    --pill-radius: var(--radius-full);
+    --pill-weight: var(--weight-semibold);
+    --pill-padding-x: .7em;
+}
 .status-pill {
     --status-color: var(--tone-neutral-text);
     --status-background: var(--tone-neutral);
     display: inline-block;
-    padding: .2em .7em .2em .6em;
-    border-radius: var(--radius-full);
+    padding: .2em var(--pill-padding-x) .2em calc(var(--pill-padding-x) - .1em);
+    border-radius: var(--pill-radius);
     background: var(--status-background);
     color: var(--status-color);
     font-size: var(--text-sm);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--pill-weight);
     line-height: var(--leading-snug);
     white-space: nowrap;
     vertical-align: middle;
