@@ -51,9 +51,13 @@
         title: 'Input group',
         description: '<code>.input-group</code> joins an input, a checkbox and a button. The checkbox goes into a <code>label.input-group-text.search-field-closed</code>: white like the field and apart from the words by a line only, see the search field.',
     }) }}
+    {{ styleguide_demo('form/collection', {
+        title: 'Collection',
+        description: 'A <code>CollectionType</code> renders with <code>data-formtype="collection"</code>, each entry a box. With <code>allow_delete</code> the script of the bundle adds "Remove" to every entry: at the right below its fields, or, when the entry is a single field, beside it on one row (see the next demo).',
+    }) }}
     {{ styleguide_demo('form/typed-field', {
         title: 'Field with a type to choose and a fixed prefix',
-        description: 'One <code>.input-group</code> per entry of a collection: a <code>.btn.btn-default.dropdown-toggle</code> with the icon of the chosen type, its <code>.dropdown-menu.dropdown-menu-scroll</code>, the fixed start of the value in an <code>.input-group-text</code>, the field, and a checkbox as <code>.form-check</code> in an <code>.input-group-text</code>. All parts are as high as the field; the buttons of the entry, such as "Remove", stand below it. The application swaps icon and prefix when a type is chosen.',
+        description: 'One <code>.input-group</code> per entry of a collection: a <code>.btn.btn-default.dropdown-toggle</code> with the icon of the chosen type, its <code>.dropdown-menu.dropdown-menu-scroll</code>, the fixed start of the value in an <code>.input-group-text</code>, the field, and a checkbox as <code>.form-check</code> in an <code>.input-group-text</code>. All parts are as high as the field. The entry is this one group, so "Remove" stands beside it at the right and the entry is one row; where both do not fit, the button goes below. The application swaps icon and prefix when a type is chosen.',
     }) }}
     {{ styleguide_demo('form/small', {
         title: 'Small fields',

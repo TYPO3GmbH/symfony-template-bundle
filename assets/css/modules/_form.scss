@@ -129,8 +129,36 @@ input.form-control:not(.input-group .form-control) {
         // The buttons of an entry, such as "Remove", below its fields. A
         // button that is part of a field, in an `.input-group`, stays on
         // the line of that field
-        .btn:not(.input-group .btn) {
+        .btn {
             margin-top: var(--space-4);
+        }
+        .input-group .btn {
+            margin-top: 0;
+        }
+        // "Remove" stands at the right, below the fields of the entry
+        > [data-entry-action="remove"] {
+            display: flex;
+            width: fit-content;
+            margin-left: auto;
+        }
+        // An entry that is one field is one row: the field, and "Remove"
+        // beside it at the right, as high as a field. Where both do not
+        // fit, the button goes below the field.
+        &:has(> :first-child + [data-entry-action]:last-child) {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2) var(--space-3);
+            align-items: flex-start;
+            > :first-child {
+                flex: 1 1 16rem;
+                min-width: 0;
+                margin-bottom: 0;
+            }
+            > [data-entry-action] {
+                flex: none;
+                min-height: $input-height;
+                margin-top: 0;
+            }
         }
     }
     > .btn {

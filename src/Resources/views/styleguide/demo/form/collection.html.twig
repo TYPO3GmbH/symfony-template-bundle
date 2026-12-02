@@ -1,0 +1,14 @@
+<div data-formtype="collection" data-allow-remove="1">
+    {% for contact in contacts %}
+        <div class="form-group">
+            <div class="mb-3">
+                <label class="form-label" for="form-contacts-{{ loop.index0 }}-name">Name</label>
+                <input type="text" class="form-control" id="form-contacts-{{ loop.index0 }}-name" name="contacts[{{ loop.index0 }}][name]" value="{{ contact.name }}">
+            </div>
+            <div>
+                <label class="form-label" for="form-contacts-{{ loop.index0 }}-email">Email</label>
+                <input type="email" class="form-control" id="form-contacts-{{ loop.index0 }}-email" name="contacts[{{ loop.index0 }}][email]" value="{{ contact.email }}">
+            </div>
+        </div>
+    {% endfor %}
+</div>
