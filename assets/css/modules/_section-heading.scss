@@ -5,7 +5,10 @@
 // optional link on the right. `.is-small` is the smaller, bold head of a
 // part of an admin page; `.page-section` keeps such parts apart. The hero
 // is the larger head of a landing page, `.hero-layout` puts a figure beside
-// it, like the faces of `.hero-people`.
+// it, like the faces of `.hero-people`. A `.hero-eyebrow` above its title
+// says where the page belongs; `.hero.is-centered` centers the hero and
+// what is in it. The heads stand on the page or on a frame background:
+// their texts take the colors of the ground (--frame-color-muted).
 //
 .section-heading {
     max-width: 48rem;
@@ -46,7 +49,7 @@
 }
 .section-title {
     margin: 0;
-    color: var(--text);
+    color: var(--frame-color-strong);
     font-size: var(--text-2xl);
     font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
@@ -55,7 +58,7 @@
 }
 .section-lead {
     margin: var(--space-1) 0 0;
-    color: var(--text-muted);
+    color: var(--frame-color-muted);
     font-size: var(--text-base);
     font-weight: 300;
     line-height: var(--leading);
@@ -63,10 +66,21 @@
 }
 .hero {
     max-width: 48rem;
+    &.is-centered {
+        margin-right: auto;
+        margin-left: auto;
+        text-align: center;
+        .hero-actions {
+            justify-content: center;
+        }
+    }
+    > :last-child {
+        margin-bottom: 0;
+    }
 }
 .hero-title {
     margin: 0;
-    color: var(--text);
+    color: var(--frame-color-strong);
     font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
     font-weight: var(--weight-medium);
     line-height: var(--leading-tight);
@@ -74,7 +88,7 @@
 }
 .hero-lead {
     margin: var(--space-3) 0 var(--space-6);
-    color: var(--bs-gray-800);
+    color: var(--frame-color-muted);
     font-size: var(--text-md);
     font-weight: 300;
     line-height: var(--leading);

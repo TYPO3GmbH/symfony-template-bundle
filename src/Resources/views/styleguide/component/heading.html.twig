@@ -17,7 +17,15 @@
     }) }}
     {{ styleguide_demo('heading/intro-bar', {
         title: 'Page intro bar with actions',
-        description: '<code>.page-intro-bar</code> places the intro between the breadcrumb and the first section; <code>.page-intro-actions</code> sit on the right. The layout builds it from the blocks <code>page_title</code>, <code>page_actions</code> and <code>page_summary</code>.',
+        description: '<code>.page-intro.is-bar</code> is a row: the title on the left, the <code>.page-intro-actions</code> on the right, the summary on a line below. <code>.page-intro-bar</code> around it places the intro between the breadcrumb and the first section, with the same row; the layout builds that from the blocks <code>page_title</code>, <code>page_actions</code> and <code>page_summary</code>.',
+    }) }}
+    {{ styleguide_demo('heading/intro-eyebrow', {
+        title: 'Page intro with an eyebrow',
+        description: '<code>p.page-intro-eyebrow</code> above the title says where the page belongs.',
+    }) }}
+    {{ styleguide_demo('heading/intro-band', {
+        title: 'Page intro in a colored band',
+        description: 'In a frame with a background the page intro takes the colors of the frame: the title its text color, eyebrow and summary a muted step of it where that still reads (<code>--frame-color-muted</code>), the buttons those of the frame. With <code>.is-bar</code> the actions sit on the right of the title, the eyebrow above and the summary below them.',
     }) }}
     {{ styleguide_demo('heading/intro-actions', {
         title: 'Page intro text with actions',
@@ -38,6 +46,10 @@
     {{ styleguide_demo('heading/hero', {
         title: 'Hero',
         description: 'The larger head of a landing page: <code>.hero-title</code>, <code>.hero-lead</code> and <code>.hero-actions</code> for the buttons.',
+    }) }}
+    {{ styleguide_demo('heading/hero-centered', {
+        title: 'Centered hero in a colored band',
+        description: '<code>.hero.is-centered</code> centers the hero in its place, with its title, lead and actions; the frame needs no <code>center</code> and no <code>innerWidth</code>. <code>p.hero-eyebrow</code> stands above the title. On a frame background the hero takes the colors of the frame.',
     }) }}
     {{ styleguide_demo('heading/hero-people', {
         title: 'Hero with people',

@@ -30,6 +30,15 @@ final class HeadingDataProvider implements DemoDataProviderInterface
                 'title' => 'Sprint board',
                 'summary' => 'The issues and changes of the current sprint.',
             ],
+            'band' => [
+                'eyebrow' => 'ELTS / Access',
+                'title' => 'Composer access tokens',
+                'summary' => 'The tokens your build servers use to install ELTS releases.',
+                'count' => '3 tokens are active.',
+                'colors' => ['dark', 'dark', 'primary', 'green', 'blue-soft', 'lighter'],
+                'heroColors' => ['dark', 'orange-soft'],
+                'heroEyebrow' => 'Contribute',
+            ],
             'sections' => [
                 ['title' => 'Recently merged', 'lead' => 'The changes merged in the last seven days.', 'action' => null],
                 ['title' => 'Open reviews', 'lead' => 'Changes for 13.4 that wait for a review.', 'action' => 'Show all'],

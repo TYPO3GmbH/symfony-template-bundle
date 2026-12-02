@@ -259,6 +259,18 @@ $frame-background-tokens: (
         }
     }
     @if (length($settings) > 0) {
+        // The muted text of a head on the background, for example the
+        // line below a title: a step towards the background where that
+        // still reads (4.5:1), else the color of the text. The strong
+        // text in it is the color of the text.
+        $text: map-get($settings, 'color');
+        $ground: map-get($settings, 'background');
+        $muted: $text;
+        @if (type-of($text) == 'color' and type-of($ground) == 'color' and contrast-ratio($ground, mix($text, $ground, 75%)) >= 4.5) {
+            $muted: mix($text, $ground, 75%);
+        }
+        --frame-color-muted: #{$muted};
+        --frame-color-strong: var(--frame-color);
         --frame-border-color: #{frame-background-border-color($settings)};
         --frame-background-gradient-amount: #{map-get($settings, 'gradient-amount') or $frame-background-gradient-amount};
         // The focus: its default blue where that shows on the
@@ -289,6 +301,8 @@ $frame-background-tokens: (
 // --------------------------------------------------
 :root {
     --frame-color: #{$frame-color};
+    --frame-color-muted: var(--text-muted);
+    --frame-color-strong: var(--text);
     --frame-link-color: var(--link);
     --frame-link-hover-color: var(--link-hover);
     --frame-link-decoration-color: #{$primary};

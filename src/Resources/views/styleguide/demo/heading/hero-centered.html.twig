@@ -1,0 +1,13 @@
+{% for color in band.heroColors %}
+    {% frame with { color: color } %}
+        <div class="hero is-centered">
+            <p class="hero-eyebrow">{{ band.heroEyebrow }}</p>
+            <h1 class="hero-title">{{ hero.title }}</h1>
+            <p class="hero-lead">{{ hero.lead }}</p>
+            <p class="hero-actions">
+                <a class="btn btn-primary" href="#">Find an issue</a>
+                <a class="btn btn-default" href="#">Review a change</a>
+            </p>
+        </div>
+    {% endframe %}
+{% endfor %}
