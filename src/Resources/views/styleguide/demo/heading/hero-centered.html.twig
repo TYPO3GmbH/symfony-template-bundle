@@ -2,7 +2,7 @@
     {% for color in band.heroColors %}
         <div>
             <p class="styleguide-variant-label">{{ color }}</p>
-            {% frame with { color: color } %}
+            {% frame with { color: color, size: 'large' } %}
                 <div class="hero is-centered">
                     <p class="hero-eyebrow">{{ band.heroEyebrow }}</p>
                     <h1 class="hero-title">{{ hero.title }}</h1>

@@ -843,7 +843,7 @@ Returns a string representing the difference between a date and now() such as "1
 | ------------------------- | --------------------------------------------------------------- | ------- |
 | id                        | string                                                          |         |
 | layout                    | embedded/default                                                | default |
-| size                      | small/default                                                   | default |
+| size                      | small/default/large                                             | default |
 | color                     | see below                                                       | default |
 | gradient                  | bool                                                            | false   |
 | indent                    | bool/left/right                                                 | false   |
