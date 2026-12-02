@@ -93,7 +93,7 @@ svg.line-chart-line {
     font-size: var(--text-xs);
     &:before {
         width: 1rem;
-        border-top: 2px dashed var(--line-color, #{$component-active-bg});
+        border-top: 2px dashed var(--line-color, var(--active));
         content: "";
     }
 }

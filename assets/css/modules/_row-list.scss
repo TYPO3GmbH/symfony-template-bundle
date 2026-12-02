@@ -277,7 +277,7 @@ a.row-list-item {
 }
 a.row-list-item.is-current:hover,
 a.row-list-item.is-current:focus-visible {
-    background: color-mix(in srgb, var(--bs-white) 85%, var(--active));
+    background: var(--active-soft-hover);
 }
 
 //
@@ -288,7 +288,7 @@ a.row-list-item.is-current:focus-visible {
 .row-list:not(.is-flush) > li:has(> a.row-list-item:hover, > a.row-list-item:focus-visible):not(:has(> .row-list-tool)) {
     background: var(--bs-lighter);
     &.is-current {
-        background: color-mix(in srgb, var(--bs-white) 85%, var(--active));
+        background: var(--active-soft-hover);
     }
     > a.row-list-item {
         background: none;

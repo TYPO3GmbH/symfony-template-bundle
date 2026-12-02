@@ -785,8 +785,9 @@ a class does not fit: `--color-<name>` is the background,
 that text. The tones of tinted elements are `--tone-<name>` and
 `--tone-<name>-text`. A color by what it is for: `--text`, `--text-muted`
 and `--text-faint`, `--link`, `--surface` to `--surface-3`, `--line`,
-`--line-strong` and `--line-overlay`, and `--active` with `--active-soft`
-for a state; a checked checkbox, radio or switch is neutral, `--checked`. The
+`--line-strong` and `--line-overlay`, and `--active` for a state that is on, with its shades `--on-active`,
+`--active-hover`, `--active-strong`, `--active-line`, `--active-soft` and
+`--active-soft-hover`: set `--active` to change every highlight; a checked checkbox, radio or switch is neutral, `--checked`. The
 styleguide page "Colors" shows them all.
 
 The font, the spacing, the radii and the shadows have tokens too, named as in bk2k-ui:

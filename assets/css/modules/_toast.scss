@@ -56,7 +56,7 @@
     }
 }
 .toast-note-info {
-    --toast-color: color-mix(in srgb, var(--bs-black) 20%, var(--active));
+    --toast-color: var(--active-hover);
     --toast-background: var(--active-soft);
 }
 .toast-note-success {

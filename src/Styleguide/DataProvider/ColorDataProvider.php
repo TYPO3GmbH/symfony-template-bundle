@@ -26,7 +26,7 @@ final class ColorDataProvider implements DemoDataProviderInterface
                 [
                     'title' => 'Roles',
                     'description' => 'What a color is for: text from the strongest to the lightest, links, grounds, lines and the color of a state.',
-                    'tokens' => ['--text', '--text-muted', '--text-faint', '--link', '--link-hover', '--surface', '--surface-2', '--surface-3', '--line', '--line-strong', '--line-overlay', '--active', '--active-soft', '--checked'],
+                    'tokens' => ['--text', '--text-muted', '--text-faint', '--link', '--link-hover', '--surface', '--surface-2', '--surface-3', '--line', '--line-strong', '--line-overlay', '--active', '--on-active', '--active-hover', '--active-strong', '--active-line', '--active-soft', '--active-soft-hover', '--checked'],
                 ],
                 [
                     'title' => 'Theme colors',

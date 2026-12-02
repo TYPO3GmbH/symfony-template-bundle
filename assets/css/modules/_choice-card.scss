@@ -11,11 +11,11 @@
     .choice-card:has(input:checked),
     .choice-card.is-active {
         border-color: $color;
-        background: tint-color($color, 95%);
+        background: color-mix(in srgb, var(--#{$prefix}white) 95%, #{$color});
     }
     :checked ~ .choice-card-tile,
     .is-active > .choice-card-tile {
-        background: tint-color($color, 90%);
+        background: color-mix(in srgb, var(--#{$prefix}white) 90%, #{$color});
         color: var(--text);
     }
     :checked ~ .choice-card-check,
@@ -115,7 +115,7 @@ a.choice-card {
     color: transparent;
     font-size: var(--text-sm);
 }
-@include choice-card-chosen($component-active-bg);
+@include choice-card-chosen(var(--active));
 .choice-cards-primary {
     @include choice-card-chosen($primary);
 }

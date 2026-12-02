@@ -21,8 +21,17 @@
 //   --line, --line-strong               the light line of cards and tables,
 //                                       and the border of a field (3:1)
 //   --line-overlay                      a line on any ground: translucent
-//   --active, --active-soft             a state: selected, current, and
-//                                       the tint behind it
+//   --active                            a state that is on: selected,
+//                                       current, the highlight of the
+//                                       bundle. All its shades come from
+//                                       it, so setting --active at :root
+//                                       changes every highlight:
+//   --on-active                         text on --active
+//   --active-hover                      --active under the pointer, pressed
+//   --active-strong                     dark, for text on a tint of it
+//   --active-line                       the border of a highlighted part
+//   --active-soft, --active-soft-hover  the tint behind a highlighted row
+//                                       or item, and under the pointer
 //   --checked                           a checked checkbox, radio or
 //                                       switch: neutral, the dark gray
 //
@@ -41,7 +50,12 @@
     --line-strong: #{$input-border-color};
     --line-overlay: #{rgba($black, .15)};
     --active: #{$component-active-bg};
+    --on-active: #{color-contrast($component-active-bg)};
+    --active-hover: color-mix(in srgb, var(--#{$prefix}black) 20%, var(--active));
+    --active-strong: color-mix(in srgb, var(--#{$prefix}black) 50%, var(--active));
+    --active-line: color-mix(in srgb, var(--#{$prefix}white) 70%, var(--active));
     --active-soft: color-mix(in srgb, var(--#{$prefix}white) 90%, var(--active));
+    --active-soft-hover: color-mix(in srgb, var(--#{$prefix}white) 80%, var(--active));
     --checked: #{$gray-900};
     --#{$prefix}gray-50: #{$gray-50};
     --#{$prefix}body-color: var(--text);

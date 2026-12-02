@@ -35,7 +35,7 @@
     color: var(--text);
     &:hover {
         border-color: var(--active);
-        background: color-mix(in srgb, var(--bs-white) 80%, var(--active));
+        background: var(--active-soft-hover);
     }
 }
 // A checked chip that leaves a value out: red and struck through
@@ -120,7 +120,7 @@ label.chip {
     cursor: default;
     &.is-time {
         background: var(--active-soft);
-        color: color-mix(in srgb, var(--bs-black) 45%, var(--active));
+        color: var(--active-strong);
     }
 }
 

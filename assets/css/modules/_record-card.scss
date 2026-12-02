@@ -36,7 +36,7 @@
         border-color: tint-color(map-get($tone-colors, "danger"), 60%);
     }
     &.is-running {
-        border-color: color-mix(in srgb, var(--bs-white) 70%, var(--active));
+        border-color: var(--active-line);
     }
     // Only the border says which card is selected: the blue itself, 4.4:1
     &.is-selected {

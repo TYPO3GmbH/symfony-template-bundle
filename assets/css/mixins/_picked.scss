@@ -35,7 +35,7 @@ $picked-tone: map-get($tones, "info");
     cursor: pointer;
     &:hover,
     &:focus-visible {
-        background: tint-color($component-active-bg, 70%);
-        color: shade-color($component-active-bg, 60%);
+        background: var(--active-line);
+        color: var(--active-strong);
     }
 }

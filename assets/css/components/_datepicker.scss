@@ -41,8 +41,8 @@
             &.nextMonthDay {
                 font-weight: var(--weight-semibold);
                 color: var(--bs-white);
-                background: var(--tone-info-text);
-                border-color: var(--tone-info-text);
+                background: var(--active);
+                border-color: var(--active);
             }
         }
         &:focus-visible {

@@ -116,7 +116,7 @@ $step-list-red: var(--tone-danger-text);
         border-color: $step-list-accent;
         background: $step-list-accent;
         color: var(--bs-white);
-        box-shadow: 0 0 0 4px tint-color($component-active-bg, 90%);
+        box-shadow: 0 0 0 4px var(--active-soft);
     }
     .is-stopped > & {
         border-color: $step-list-red;

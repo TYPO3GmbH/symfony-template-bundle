@@ -89,7 +89,7 @@
         box-shadow: 0 0 0 .1875rem var(--active);
     }
     100% {
-        box-shadow: 0 0 0 .1875rem rgba($component-active-bg, 0);
+        box-shadow: 0 0 0 .1875rem transparent;
     }
 }
 // Without motion the ring stays for the same time and then goes at once

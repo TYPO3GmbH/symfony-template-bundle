@@ -23,10 +23,10 @@
 //
 // `--day` sets the size of a day (2.25rem); the picker is seven of them wide.
 //
-// The text and background color of the info tone: white on its text color
-// reaches 4.5:1, on $component-active-bg it does not
-$daypicker-picked: var(--tone-info-text);
-$daypicker-between: var(--tone-info);
+// A picked day is the color of the states, with white text (6:1), the
+// days between two picked ones its tint
+$daypicker-picked: var(--active);
+$daypicker-between: var(--active-soft);
 .daypicker {
     --day: 2.25rem;
     width: calc(7 * var(--day));
