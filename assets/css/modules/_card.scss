@@ -207,6 +207,8 @@ img.card-ribbon {
     font-size: var(--text-xs);
     line-height: var(--leading-tight);
     text-align: center;
+    // Lines of about the same length, not a full one and a single word
+    text-wrap: balance;
     filter: drop-shadow(0 2px 3px rgba($black, .2));
     // The flag, with its point
     &:before {
