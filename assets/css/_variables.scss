@@ -95,9 +95,9 @@ $darker:            $gray-900;
 // the primary button on it, and a dark shade for the states of buttons.
 // 'gradient-amount' is the share of the text color in the gradient of a
 // frame where the default would cost the text its contrast.
-// A light color (<name>-light) carries dark text: with it the border that
-// frames it, a dark accent for links and buttons on it, and the shade;
-// the orange has a button color of its own.
+// A light color (<name>-light) carries dark text: with it a dark accent
+// for links and buttons on it, and the shade; the orange has a button
+// color of its own.
 // Orange is $primary, the dark neutral $secondary. Not theme colors:
 // alerts, badges and utilities don't take them.
 $background-colors-strong: (
@@ -107,11 +107,11 @@ $background-colors-strong: (
     'violet': ('color': #674873, 'tint': #cabfd0, 'shade': #25182b)
 );
 $background-colors-light: (
-    'orange-light': ('color': #ffd8a3, 'border': #ffb84d, 'accent': #a34700, 'shade': #763300, 'button': #c65400),
-    'blue-light':   ('color': #e8f3f8, 'border': #cce4f2, 'accent': #005171, 'shade': #00384f),
-    'red-light':    ('color': #fff0f1, 'border': #f9c5c9, 'accent': #b51f2b, 'shade': #7f1620),
-    'green-light':  ('color': #edf6f2, 'border': #d4e9e1, 'accent': #417a60, 'shade': #244d3b),
-    'violet-light': ('color': #f1edf4, 'border': #cabfd0, 'accent': #32213a, 'shade': #25182b)
+    'orange-light': ('color': #ffd8a3, 'accent': #a34700, 'shade': #763300, 'button': #c65400),
+    'blue-light':   ('color': #e8f3f8, 'accent': #005171, 'shade': #00384f),
+    'red-light':    ('color': #fff0f1, 'accent': #b51f2b, 'shade': #7f1620),
+    'green-light':  ('color': #edf6f2, 'accent': #417a60, 'shade': #244d3b),
+    'violet-light': ('color': #f1edf4, 'accent': #32213a, 'shade': #25182b)
 );
 
 $theme-colors: (

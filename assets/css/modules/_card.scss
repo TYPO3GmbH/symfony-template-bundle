@@ -5,7 +5,6 @@ $card-title-size:  1.35rem !default;
 $card-subtitle-size: 1.25rem !default;
 $card-link-color: $link-color !default;
 $card-link-hover-color: $link-hover-color !default;
-$card-background-border-width: .375rem !default;
 
 //
 // Card
@@ -498,8 +497,7 @@ $card-background-border-width: .375rem !default;
 // Background
 //
 // A card on one of the frame backgrounds: its text, links and buttons take
-// the colors that go with it. A light background frames the card with its
-// border.
+// the colors that go with it.
 //
 @each $name, $settings in $frame-backgrounds {
     @if (length($settings) > 0) {
@@ -509,11 +507,6 @@ $card-background-border-width: .375rem !default;
             --#{$prefix}card-color: var(--frame-color);
             --#{$prefix}card-cap-bg: transparent;
             --#{$prefix}card-border-color: transparent;
-            @if (map-get($settings, 'border-color')) {
-                --#{$prefix}card-border-color: #{map-get($settings, 'border-color')};
-                --#{$prefix}card-border-width: #{$card-background-border-width};
-                --#{$prefix}card-inner-border-radius: #{subtract($card-border-radius, $card-background-border-width)};
-            }
             color: var(--frame-color);
         }
     }
