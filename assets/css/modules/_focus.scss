@@ -7,7 +7,7 @@
 // in bk2k-ui:
 //
 //   --focus-default       the color of the focus where nothing else is
-//                         set: a darker shade of the blue of the states
+//                         set: the blue of the states
 //   --focus-color         the color of the focus here: --focus-default,
 //                         on a background where that does not show the
 //                         color of the text, on a button in a color the
@@ -23,7 +23,7 @@
 // is worked out where it is set, so it would keep the color of :root.
 //
 :root {
-    --focus-default: #{$focus-color};
+    --focus-default: var(--active);
     --focus-color: var(--focus-default);
     --focus-width: 2px;
     --focus-offset: 2px;

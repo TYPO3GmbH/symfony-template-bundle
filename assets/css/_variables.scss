@@ -47,16 +47,16 @@ $primary:           #ed6d05;
 $primary-dark:      shade-color($primary, 20%);
 $primary-light:     tint-color($primary, 20%);
 
-// The orange is for the brand and the main action of a page. States
-// (checked, selected, current, in focus) and the data of charts take the
-// blue of the charts.
-$component-active-bg: $blue;
-// The color of the focus: a darker shade of the blue of the states, so
-// the ring also shows on the grays (5:1 on $light). --focus-default at
+// The orange is for the brand and the main action of a page. The data of
+// charts take the blue of the charts ($blue). States (selected, current,
+// in focus) take a darker shade of it, so they also show on the grays (5:1
+// on $light) and carry white text (6:1). With whole channels, so it is a
+// hex color, also inside an image.
+$active-shade:          shade-color($blue, 20%);
+$component-active-bg:   rgb(round(red($active-shade)), round(green($active-shade)), round(blue($active-shade)));
+// The color of the focus is the one of the states. --focus-default at
 // :root; a ground or a button may set --focus-color to another.
-$focus-shade:           shade-color($blue, 20%);
-// With whole channels, so it is a hex color, also inside an image
-$focus-color:           rgb(round(red($focus-shade)), round(green($focus-shade)), round(blue($focus-shade)));
+$focus-color:           $component-active-bg;
 // The focus: --focus-color, and around a field a soft ring in it
 // (modules/_focus.scss). The components of Bootstrap take them too.
 $focus-ring-width:      .25rem;

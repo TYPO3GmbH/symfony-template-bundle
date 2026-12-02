@@ -114,9 +114,11 @@ npm run stylelint                 # lint SCSS
   variables set in `assets/css/_variables.scss` (`$gray-*`, `$primary`,
   `$font-size-sm`, `$border-radius-*`, `$box-shadow-*`). Tinted elements
   take their text and background colour from `$tones`. The orange
-  (`$primary`) is for the brand and the main action of a page; states
-  (checked, selected, current, focus) and the data of charts take the
-  blue of the charts (`$component-active-bg`, `$blue`). The goal is less
+  (`$primary`) is for the brand and the main action of a page; the data
+  of charts take the blue of the charts (`$blue`), states (selected,
+  current, focus) a darker shade of it (`$component-active-bg`,
+  `--active`), and a checked checkbox, radio or switch is neutral
+  (`--checked`). The goal is less
   orange, not none: a few states keep it on purpose, such as the current
   page of the pagination. Keep those, and add a new one only when asked.
   Don't add a parallel
