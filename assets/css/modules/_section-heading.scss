@@ -9,11 +9,11 @@
 //
 .section-heading {
     max-width: 48rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-6);
     &.has-action {
         display: flex;
         flex-wrap: wrap;
-        gap: .5rem 1.5rem;
+        gap: var(--space-2) var(--space-6);
         align-items: baseline;
         justify-content: space-between;
         max-width: none;
@@ -22,9 +22,9 @@
 // The smaller head, bold, closer to what it heads; with `.has-action` the
 // action, for example `.chips`, stands on its line
 .section-heading.is-small {
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     &.has-action {
-        row-gap: .75rem;
+        row-gap: var(--space-3);
     }
     .section-title {
         font-size: var(--text-md);
@@ -34,11 +34,11 @@
 }
 // A part of a page with its head, at a distance from the next one
 .page-section {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-10);
 }
 .section-action {
     display: inline-flex;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
     color: $body-color;
     font-weight: var(--weight-semibold);
@@ -54,7 +54,7 @@
     text-wrap: balance;
 }
 .section-lead {
-    margin: .25rem 0 0;
+    margin: var(--space-1) 0 0;
     color: var(--bs-gray-700);
     font-size: var(--text-base);
     font-weight: 300;
@@ -73,7 +73,7 @@
     text-wrap: balance;
 }
 .hero-lead {
-    margin: .75rem 0 1.5rem;
+    margin: var(--space-3) 0 var(--space-6);
     color: var(--bs-gray-800);
     font-size: var(--text-md);
     font-weight: 300;
@@ -83,14 +83,14 @@
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem;
+    gap: var(--space-3);
     margin: 0;
 }
 // The hero with a figure beside it, for example the people of a project: the
 // text on the left, the figure on the right; below lg the figure goes below
 .hero-layout {
     display: grid;
-    gap: 2rem;
+    gap: var(--space-8);
     align-items: center;
     @include media-breakpoint-up(lg) {
         grid-template-columns: minmax(0, 1fr) 24rem;
@@ -99,7 +99,7 @@
 .hero-people {
     margin: 0;
     figcaption {
-        margin-top: .25rem;
+        margin-top: var(--space-1);
         color: var(--bs-gray-700);
         font-size: var(--text-sm);
         text-align: center;

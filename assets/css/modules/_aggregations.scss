@@ -37,7 +37,7 @@ $aggregation-breakpoint: 'lg';
     width: 100%;
     cursor: pointer;
     justify-content: center;
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
 }
 @include media-breakpoint-up($aggregation-breakpoint) {
     .aggregations-toggle {
@@ -84,7 +84,7 @@ $aggregation-breakpoint: 'lg';
     font-weight: var(--weight-semibold);
     line-height: 1.5rem;
     min-height: 1.5rem;
-    padding-left: 1.5rem;
+    padding-left: var(--space-6);
     &:before,
     &:after {
         position: absolute;
@@ -116,14 +116,14 @@ $aggregation-breakpoint: 'lg';
     opacity: 1;
 }
 .aggregation-title-badge {
-    margin-left: .5rem;
+    margin-left: var(--space-2);
     .badge {
         display: block;
     }
 }
 // The values as large as the titles, only lighter, a row each
 .aggregation-body {
-    margin-top: .5rem;
+    margin-top: var(--space-2);
     font-size: var(--text-base);
     .form-check {
         min-height: 1.75rem;
@@ -131,7 +131,7 @@ $aggregation-breakpoint: 'lg';
         line-height: 1.75rem;
     }
     .form-check-input {
-        margin-top: .375rem;
+        margin-top: var(--space-1-5);
     }
 }
 
@@ -142,7 +142,7 @@ $aggregation-breakpoint: 'lg';
         border-top: 0;
     }
     > .show-more > summary {
-        padding-top: .25rem;
+        padding-top: var(--space-1);
         padding-bottom: 0;
         font-size: var(--text-sm);
     }
@@ -154,7 +154,7 @@ $aggregation-breakpoint: 'lg';
 .aggregation-range {
     display: flex;
     flex-direction: column;
-    gap: .625rem;
+    gap: var(--space-2-5);
     container-type: inline-size;
     .daypicker {
         --day: min(2.25rem, calc(100cqw / 7));
@@ -162,12 +162,12 @@ $aggregation-breakpoint: 'lg';
 }
 .aggregation-range-actions {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
 }
 // A search of people at the top of a facet, then the people with most results
 .aggregation-body > .search-field {
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
 }
 // The values of a filter typed in, such as paths. `.aggregation-typed`
 // holds them and the field that adds more, in the rhythm of the other
@@ -192,12 +192,12 @@ $aggregation-breakpoint: 'lg';
 .aggregation-typed {
     display: flex;
     flex-direction: column;
-    gap: .625rem;
+    gap: var(--space-2-5);
 }
 .aggregation-values {
     display: flex;
     flex-direction: column;
-    gap: .25rem;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -206,9 +206,9 @@ $aggregation-breakpoint: 'lg';
 // high and wider than the cross by the padding it lacks on the right
 .aggregation-value {
     display: flex;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: flex-start;
-    padding: .25rem .25rem .25rem .5rem;
+    padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
     border-radius: var(--radius-md);
     background: nth($picked-tone, 2);
     color: nth($picked-tone, 1);
@@ -236,7 +236,7 @@ $aggregation-breakpoint: 'lg';
 .aggregation-match {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem 1rem;
+    gap: var(--space-1) var(--space-4);
     align-items: center;
     margin: 0;
     padding: 0;

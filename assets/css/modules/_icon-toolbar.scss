@@ -34,7 +34,7 @@
     // the tools then wrap
     max-width: 100%;
     align-items: center;
-    padding: .125rem;
+    padding: var(--space-0);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-md);
     background: var(--bs-white);
@@ -76,7 +76,7 @@
     &.is-text {
         width: auto;
         min-width: 2rem;
-        padding: 0 .5rem;
+        padding: 0 var(--space-2);
         font-size: var(--text-sm);
         line-height: 1;
         white-space: nowrap;
@@ -85,10 +85,10 @@
 .icon-toolbar-group {
     display: flex;
     align-items: center;
-    gap: .125rem;
+    gap: var(--space-0);
     & + & {
-        margin-left: .125rem;
-        padding-left: .125rem;
+        margin-left: var(--space-0);
+        padding-left: var(--space-0);
         border-left: 1px solid var(--bs-gray-100);
     }
 }
@@ -96,7 +96,7 @@
     width: auto;
     height: 2rem;
     min-height: 0;
-    padding: 0 1.75rem 0 .5rem;
+    padding: 0 1.75rem 0 var(--space-2);
     border: 0;
     border-radius: calc(#{$border-radius} - .125rem);
     background-color: transparent;

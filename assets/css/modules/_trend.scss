@@ -12,7 +12,7 @@ $trend-worse: #c5221f;
 .stat-tile.has-sparkline {
     display: grid;
     grid-template-rows: auto auto 2rem;
-    gap: .5rem;
+    gap: var(--space-2);
     align-content: start;
 }
 // A note below the value line takes a row of its own, above the sparkline
@@ -24,7 +24,7 @@ $trend-worse: #c5221f;
 .stat-tile-line {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .5rem;
+    gap: var(--space-1) var(--space-2);
     align-items: center;
     justify-content: space-between;
     min-width: 0;

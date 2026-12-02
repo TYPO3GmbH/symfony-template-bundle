@@ -5,7 +5,7 @@
 //
 .user {
     display: inline-flex;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
 }
 .user-avatar .avatar {
@@ -17,7 +17,7 @@
     background: #f3f4f6;
 }
 .user-large {
-    gap: .5rem;
+    gap: var(--space-2);
     .user-avatar .avatar {
         width: 1.5rem;
         height: 1.5rem;

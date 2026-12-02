@@ -5,7 +5,7 @@ $pricing-spacer: $card-spacer-y;
 .pricing-grid {
     position: relative;
     display: flex;
-    gap: $spacer;
+    gap: var(--space-4);
     flex-wrap: wrap;
     justify-content: center;
 }
@@ -77,7 +77,7 @@ $pricing-spacer: $card-spacer-y;
 }
 .pricing-product-wrapper + .pricing-product-wrapper,
 .pricing-option-wrapper + .pricing-option-wrapper {
-    margin-top: $spacer * .5;
+    margin-top: var(--space-2);
 }
 .pricing-item {
     line-height: 1;
@@ -93,12 +93,12 @@ $pricing-spacer: $card-spacer-y;
     .pricing-item-addition,
     small {
         display: block;
-        margin-top: .25rem;
+        margin-top: var(--space-1);
         font-size: var(--text-2xs);
         opacity: .75;
     }
     + .pricing-item {
-        margin-top: .5rem;
+        margin-top: var(--space-2);
     }
 }
 .pricing-item-main {
@@ -115,7 +115,7 @@ $pricing-spacer: $card-spacer-y;
 .pricing-select {
     display: flex;
     flex-direction: column;
-    gap: $spacer * .5;
+    gap: var(--space-2);
     text-align: center;
     align-items: stretch;
     justify-content: center;
@@ -149,7 +149,7 @@ $pricing-spacer: $card-spacer-y;
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: $spacer * .5;
+    gap: var(--space-2);
 }
 .pricing-option-setup {
     display: flex;
@@ -158,12 +158,12 @@ $pricing-spacer: $card-spacer-y;
 .pricing-option-main {
     display: flex;
     flex-direction: column;
-    gap: $spacer * .25;
+    gap: var(--space-1);
 }
 .pricing-option-price {
     display: flex;
     flex-direction: column;
-    gap: $spacer * .125;
+    gap: var(--space-0);
 }
 .pricing-option-setup .pricing-option-amount {
     font-size: var(--text-sm);
@@ -181,7 +181,7 @@ $pricing-spacer: $card-spacer-y;
 }
 .pricing-option-current {
     display: inline-block;
-    margin-top: $spacer * .25;
+    margin-top: var(--space-1);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     color: var(--bs-primary);

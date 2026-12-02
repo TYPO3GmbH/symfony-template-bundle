@@ -22,5 +22,5 @@ pre {
     }
 }
 pre[class*="language-"] {
-    padding: 1.5rem;
+    padding: var(--space-6);
 }

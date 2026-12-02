@@ -50,7 +50,7 @@
 }
 .expander-toggle {
     order: 2;
-    margin-top: .5rem;
+    margin-top: var(--space-2);
     margin-bottom: 0;
     text-decoration: underline;
     cursor: pointer;

@@ -16,7 +16,7 @@
 .record-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--space-4);
     @include media-breakpoint-down(md) {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -27,9 +27,9 @@
 .record-card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-4);
     min-width: 0;
-    padding: 1.125rem 1.25rem;
+    padding: 1.125rem var(--space-5);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-lg);
     background: var(--bs-white);
@@ -48,7 +48,7 @@
 }
 .record-card-head {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-4);
     align-items: flex-start;
     justify-content: space-between;
     > .status-pill {
@@ -76,7 +76,7 @@
     align-items: center;
     justify-content: flex-end;
     margin-top: auto;
-    padding-top: .75rem;
+    padding-top: var(--space-3);
     border-top: 1px solid var(--bs-gray-100);
     font-size: var(--text-xs);
 }

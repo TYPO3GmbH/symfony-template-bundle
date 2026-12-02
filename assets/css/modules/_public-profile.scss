@@ -58,7 +58,7 @@
 .public-profile__header-panel {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 1.5rem;
+    gap: var(--space-6);
     align-items: center;
 }
 .public-profile__avatar {
@@ -89,7 +89,7 @@
     overflow-wrap: anywhere;
 }
 .public-profile__subtitle {
-    margin: .125rem 0 0;
+    margin: var(--space-0) 0 0;
     color: var(--bs-primary);
 }
 .public-profile__header-membership {
@@ -110,16 +110,16 @@
 .public-profile__header-meta {
     display: grid;
     align-content: start;
-    gap: .25rem;
+    gap: var(--space-1);
     min-width: min(320px, 100%);
-    margin-top: .625rem;
+    margin-top: var(--space-2-5);
 }
 .public-profile__header-meta-item {
     display: grid;
     grid-template-columns: 1rem minmax(0, 1fr);
     align-items: center;
     align-self: start;
-    column-gap: .5rem;
+    column-gap: var(--space-2);
     color: rgba($white, .72);
     font-size: var(--text-sm);
 }
@@ -154,7 +154,7 @@
     grid-template-columns: 1rem minmax(0, auto);
     align-items: center;
     justify-self: start;
-    column-gap: .5rem;
+    column-gap: var(--space-2);
     width: fit-content;
     max-width: 100%;
     text-decoration: none;
@@ -187,11 +187,11 @@
         top: 1rem;
         left: 50%;
         display: grid;
-        gap: .625rem;
+        gap: var(--space-2-5);
         justify-items: center;
         width: min(100% - 2rem, 24rem);
         max-width: 260px;
-        padding: .875rem 1rem;
+        padding: var(--space-3-5) var(--space-4);
         text-align: center;
         text-wrap: balance;
         background: var(--bs-white);
@@ -241,12 +241,12 @@
     }
 }
 .public-profile__section-header {
-    margin-bottom: .875rem;
+    margin-bottom: var(--space-3-5);
 }
 .public-profile__section-title {
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
+    gap: var(--space-2);
     margin: 0;
     font-size: var(--text-md);
     font-weight: var(--weight-medium);
@@ -276,8 +276,8 @@
 .public-profile__certificates-list,
 .public-profile__certificates-list .public-profile__protected-group {
     display: grid;
-    gap: 1.5rem;
-    padding-top: .75rem;
+    gap: var(--space-6);
+    padding-top: var(--space-3);
 }
 .public-profile__section--certificates-grid {
     grid-column: 1 / -1;
@@ -285,15 +285,15 @@
     border-left: 0;
     .public-profile__certificates-list {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.5rem .875rem;
+        gap: var(--space-6) var(--space-3-5);
     }
 }
 .public-profile__certification {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: .625rem;
+    gap: var(--space-2-5);
     align-items: center;
-    padding: .25rem .75rem .75rem .25rem;
+    padding: var(--space-1) var(--space-3) var(--space-3) var(--space-1);
     text-align: left;
     background: var(--bs-white);
     border: 1px solid var(--bs-gray-100);
@@ -330,14 +330,14 @@
     text-wrap: balance;
 }
 .public-profile__certification-footer {
-    margin-top: .25rem;
+    margin-top: var(--space-1);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
     line-height: 1.2;
     text-align: left;
 }
 .public-profile__certification-years {
-    margin-top: .25rem;
+    margin-top: var(--space-1);
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
@@ -354,7 +354,7 @@
     display: block;
     grid-column: 1 / -1;
     width: 100%;
-    padding: .5rem 0 0 .5rem;
+    padding: var(--space-2) 0 0 var(--space-2);
 }
 .certification-timeline-progress {
     position: relative;
@@ -392,7 +392,7 @@
 .certification-timeline-scale {
     display: flex;
     justify-content: space-between;
-    margin-top: .25rem;
+    margin-top: var(--space-1);
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
     line-height: 1.2;
@@ -400,9 +400,9 @@
 .certification-timeline-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: .625rem .875rem;
+    gap: var(--space-2-5) var(--space-3-5);
     align-items: center;
-    padding: 0 .25rem;
+    padding: 0 var(--space-1);
 }
 .certification-timeline-legend-item {
     display: inline-block;
@@ -412,7 +412,7 @@
     &:before {
         content: "";
         display: inline-block;
-        margin-right: .5rem;
+        margin-right: var(--space-2);
         vertical-align: middle;
         width: .875rem;
         height: .5rem;
@@ -437,7 +437,7 @@
 // Links
 //
 .public-profile__links {
-    gap: .5rem;
+    gap: var(--space-2);
 }
 .public-profile__section--links-grid {
     grid-column: 1 / -1;
@@ -447,13 +447,13 @@
 }
 .public-profile-link {
     display: flex;
-    gap: .875rem;
+    gap: var(--space-3-5);
     align-items: center;
 }
 .public-profile__section--links .public-profile-link {
     width: 100%;
-    gap: .75rem;
-    padding: .5rem .75rem .5rem .5rem;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
     color: $body-color;
     text-decoration: none;
     background: var(--bs-white);
@@ -466,7 +466,7 @@
         flex-shrink: 0;
         width: 2rem;
         height: 2rem;
-        padding: .5rem;
+        padding: var(--space-2);
         color: var(--bs-gray-700);
         background: var(--bs-lighter);
         border-radius: var(--radius-sm);

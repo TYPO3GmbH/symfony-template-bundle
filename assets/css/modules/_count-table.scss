@@ -26,7 +26,7 @@
     font-size: var(--text-base);
     th,
     td {
-        padding: .75rem 1.25rem;
+        padding: var(--space-3) var(--space-5);
         border-bottom: 1px solid $gray-50;
         text-align: left;
         white-space: nowrap;
@@ -55,7 +55,7 @@
         padding: 0;
         > a {
             display: block;
-            padding: .75rem 1.25rem;
+            padding: var(--space-3) var(--space-5);
             transition: background-color .15s;
             &:hover,
             &:focus-visible {
@@ -116,7 +116,7 @@
         th,
         td,
         tbody td.is-count:has(> a) > a {
-            padding: .375rem .625rem;
+            padding: var(--space-1-5) var(--space-2-5);
         }
         thead th {
             font-size: var(--text-2xs);
@@ -151,9 +151,9 @@ $heat-shades: (
 // shades as squares between "Fewer" and "More"
 %heat-legend {
     display: flex;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: center;
-    margin: .75rem 0 0;
+    margin: var(--space-3) 0 0;
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
 }
@@ -163,10 +163,10 @@ $heat-shades: (
     height: 1rem;
     border-radius: var(--radius-sm);
     &:first-of-type {
-        margin-left: .25rem;
+        margin-left: var(--space-1);
     }
     &:last-of-type {
-        margin-right: .25rem;
+        margin-right: var(--space-1);
     }
 }
 .heat-legend {

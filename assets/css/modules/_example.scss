@@ -6,7 +6,7 @@
     border-radius: var(--radius-sm);
 }
 .example-render {
-    padding: 2rem;
+    padding: var(--space-8);
     > *:last-child {
         margin-bottom: 0;
     }

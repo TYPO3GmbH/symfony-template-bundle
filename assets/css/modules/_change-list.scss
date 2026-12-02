@@ -15,9 +15,9 @@
 .change-list-item {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .75rem;
+    gap: var(--space-1) var(--space-3);
     align-items: baseline;
-    padding: .625rem 1rem;
+    padding: var(--space-2-5) var(--space-4);
     & + & {
         border-top: 1px solid $gray-50;
     }

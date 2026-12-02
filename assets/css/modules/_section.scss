@@ -9,7 +9,7 @@
 .section-filter,
 .section-sidebar {
     @include make-col-ready();
-    margin-bottom: $spacer;
+    margin-bottom: var(--space-4);
     @include media-breakpoint-up(lg) {
         width: 300px;
         margin-bottom: 0;

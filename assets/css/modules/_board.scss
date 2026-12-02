@@ -5,8 +5,8 @@
     display: flex;
     overflow-x: auto;
     background-color: #ffffff;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
 }
 .board-container {
     min-width: 100%;

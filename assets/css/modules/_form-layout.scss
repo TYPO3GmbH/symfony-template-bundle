@@ -19,7 +19,7 @@
 .form-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 20rem;
-    gap: 1.25rem;
+    gap: var(--space-5);
     align-items: start;
     > .alert,
     > .invalid-feedback {
@@ -31,14 +31,14 @@
 }
 .form-layout-main {
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-5);
     min-width: 0;
 }
 .form-layout-side {
     position: sticky;
     top: 1rem;
     display: grid;
-    gap: 1rem;
+    gap: var(--space-4);
     min-width: 0;
     @include media-breakpoint-down(lg) {
         position: static;
@@ -48,25 +48,25 @@
 .form-layout-actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: .5rem;
+    gap: var(--space-2);
 }
 
 // A part of a form as a card
 .form-section {
-    padding: 1.25rem 1.5rem;
+    padding: var(--space-5) var(--space-6);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-lg);
     background: var(--bs-white);
     box-shadow: var(--elev-1);
 }
 .form-section-title {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     font-size: var(--text-lg);
     font-weight: var(--weight-bold);
 }
 // A line about the part, close below its title
 .form-hint {
-    margin: -.5rem 0 1rem;
+    margin: -.5rem 0 var(--space-4);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
 }
@@ -76,8 +76,8 @@
 // except for the first. `.is-tight` keeps less room around it, in a narrow
 // column.
 .group-title {
-    margin: 1.25rem 0 .75rem;
-    padding-top: 1rem;
+    margin: var(--space-5) 0 var(--space-3);
+    padding-top: var(--space-4);
     border-top: 1px solid $gray-50;
     color: var(--bs-gray-600);
     font-size: var(--text-2xs);
@@ -85,7 +85,7 @@
     letter-spacing: .04em;
     text-transform: uppercase;
     &.is-tight {
-        margin: 1rem 0 .5rem;
+        margin: var(--space-4) 0 var(--space-2);
     }
     &:first-child {
         margin-top: 0;
@@ -98,7 +98,7 @@
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.25rem;
+    gap: 0 var(--space-5);
     @include media-breakpoint-down(sm) {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -109,8 +109,8 @@
     .form-control,
     .form-select {
         min-height: 2.5rem;
-        padding-top: .375rem;
-        padding-bottom: .375rem;
+        padding-top: var(--space-1-5);
+        padding-bottom: var(--space-1-5);
     }
     // A chip select keeps its own field
     input.form-control:not(.input-group .form-control, .chip-select-field) {
@@ -118,7 +118,7 @@
     }
     .form-label,
     legend.col-form-label {
-        margin-bottom: .375rem;
+        margin-bottom: var(--space-1-5);
         padding: 0;
         font-size: var(--text-sm);
         font-weight: var(--weight-semibold);

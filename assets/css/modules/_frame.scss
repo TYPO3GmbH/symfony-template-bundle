@@ -562,7 +562,7 @@ $frame-background-tokens: (
 // Frame Header
 // --------------------------------------------------
 .frame-header {
-    margin-bottom: $spacer;
+    margin-bottom: var(--space-4);
     > *:last-child {
         margin-bottom: 0;
     }

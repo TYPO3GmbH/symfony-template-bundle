@@ -89,7 +89,7 @@ $dashboard-grid-rowstart-fallbacks: (
     white-space: nowrap;
     .icon {
         --icon-color-primary: var(--dashboard-item-title-icon-color);
-        margin-right: .5rem;
+        margin-right: var(--space-2);
         vertical-align: middle;
     }
 }
@@ -103,7 +103,7 @@ $dashboard-grid-rowstart-fallbacks: (
 }
 .dashboard-item-footer {
     display: flex;
-    gap: .625rem;
+    gap: var(--space-2-5);
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
@@ -261,7 +261,7 @@ $dashboard-grid-rowstart-fallbacks: (
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
-    padding: 1rem;
+    padding: var(--space-4);
     overflow: hidden;
     @include media-breakpoint-up(sm) {
         width: 340px;
@@ -301,7 +301,7 @@ $dashboard-grid-rowstart-fallbacks: (
     }
     .pricing-item .pricing-item-addition {
         display: inline;
-        margin: 0 0 0 .25rem;
+        margin: 0 0 0 var(--space-1);
         color: var(--bs-gray-600);
         font-size: $small-font-size;
         font-weight: var(--weight-regular);
@@ -309,7 +309,7 @@ $dashboard-grid-rowstart-fallbacks: (
     }
 }
 .simple-product-widget-footer {
-    margin-top: .25rem;
+    margin-top: var(--space-1);
 }
 .simple-product-widget-image-wrap {
     flex: none;
@@ -351,7 +351,7 @@ $dashboard-grid-rowstart-fallbacks: (
 .dashboard-list {
     margin-left: calc(var(--dashboard-padding) * -1);
     margin-right: calc(var(--dashboard-padding) * -1);
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
 }
 .dashboard-item-body:last-child {
     .dashboard-list:last-child {
@@ -369,7 +369,7 @@ $dashboard-grid-rowstart-fallbacks: (
     color: inherit;
     border-top: 1px solid #e0e3e4;
     line-height: 1.2;
-    gap: .75rem;
+    gap: var(--space-3);
     text-decoration: none !important;
     &:after {
         content: '';
@@ -468,7 +468,7 @@ $dashboard-grid-rowstart-fallbacks: (
     text-wrap: balance;
 }
 .dashboard-list-entry-badge {
-    margin-left: .5rem;
+    margin-left: var(--space-2);
     .badge {
         vertical-align: middle;
     }
@@ -480,7 +480,7 @@ $dashboard-grid-rowstart-fallbacks: (
 .dashboard-actions {
     margin-left: calc(var(--dashboard-padding) * -1);
     margin-right: calc(var(--dashboard-padding) * -1);
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
 }
 .dashboard-item-body:last-child {
     .dashboard-actions:last-child {
@@ -501,7 +501,7 @@ $dashboard-grid-rowstart-fallbacks: (
     align-items: flex-start;
     color: inherit;
     line-height: var(--dashboard-entry-line);
-    gap: .75rem;
+    gap: var(--space-3);
     border-top: 1px solid var(--bs-gray-100);
     &:last-child {
         border-bottom: 1px solid var(--bs-gray-100);
@@ -526,17 +526,17 @@ $dashboard-grid-rowstart-fallbacks: (
     }
 }
 .dashboard-actions-entry-content-section {
-    margin: .75rem 0;
+    margin: var(--space-3) 0;
 }
 // The buttons keep their distance when they wrap
 .dashboard-actions-entry-content-section--footer {
     display: flex;
     flex-wrap: wrap;
-    row-gap: .5rem;
+    row-gap: var(--space-2);
 }
 // The connected account: an avatar beside the name
 .dashboard-actions-entry-content-section--body .d-flex {
-    gap: .25rem;
+    gap: var(--space-1);
     line-height: 1.25;
 }
 .dashboard-actions-entry-title {
@@ -546,7 +546,7 @@ $dashboard-grid-rowstart-fallbacks: (
     line-height: inherit;
 }
 .dashboard-actions-entry-subtitle {
-    margin-top: .125rem;
+    margin-top: var(--space-0);
     margin-bottom: 0;
     color: var(--bs-gray-600);
     font-size: $small-font-size;
@@ -556,17 +556,17 @@ $dashboard-grid-rowstart-fallbacks: (
 .dashboard-actions-entry-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
-    margin: .5rem 0 0;
+    margin: var(--space-2) 0 0;
 }
 .dashboard-actions-entry-facts {
-    margin: .375rem 0 0;
+    margin: var(--space-1-5) 0 0;
     padding-left: 1.125rem;
     font-size: $small-font-size;
 }
 .dashboard-actions-entry-note {
-    margin: .5rem 0 0;
+    margin: var(--space-2) 0 0;
     color: var(--bs-gray-600);
     font-size: $small-font-size;
     text-wrap: pretty;

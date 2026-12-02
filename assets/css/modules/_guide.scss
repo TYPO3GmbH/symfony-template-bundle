@@ -3,9 +3,9 @@
 //
 .guide-item {
     position: relative;
-    padding: 2rem;
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
+    padding: var(--space-8);
+    margin-left: var(--space-6);
+    margin-right: var(--space-6);
     + .guide-item {
         margin-top: -2px;
     }
@@ -77,14 +77,14 @@
     }
 }
 .guide-item-content {
-    padding: 0 1rem;
+    padding: 0 var(--space-4);
     width: 50%;
     min-width: 200px;
     flex-grow: 1;
     > *:first-child {
-        margin-top: 1rem;
+        margin-top: var(--space-4);
     }
     > *:last-child {
-        margin-bottom: 1rem;
+        margin-bottom: var(--space-4);
     }
 }

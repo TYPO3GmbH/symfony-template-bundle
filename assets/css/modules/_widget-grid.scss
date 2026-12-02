@@ -15,7 +15,7 @@
     --dashboard-columns: 2;
     display: grid;
     grid-template-columns: repeat(var(--dashboard-columns), minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--space-4);
     @container widget-grid (min-width: 51rem) {
         --dashboard-columns: 4;
     }
@@ -53,5 +53,5 @@
 }
 // The next part of a page starts below a grid with room between them
 .widget-grid-container + .section-heading {
-    margin-top: 2.5rem;
+    margin-top: var(--space-10);
 }

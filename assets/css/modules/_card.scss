@@ -20,7 +20,7 @@ $card-link-hover-color: $link-hover-color !default;
     --frame-link-decoration-hover-color: #{$card-link-hover-color};
     @include frame-background-reset-buttons();
     box-shadow: $card-box-shadow;
-    margin-bottom: $spacer * 2;
+    margin-bottom: var(--space-8);
     border-radius: $card-border-radius;
     a[class=""],
     a:not([class]) {
@@ -67,7 +67,7 @@ $card-link-hover-color: $link-hover-color !default;
         font-weight: var(--weight-bold);
         line-height: 1;
         display: flex;
-        gap: .5rem;
+        gap: var(--space-2);
         align-items: center;
         .icon {
             color: var(--bs-primary);
@@ -240,7 +240,7 @@ $card-link-hover-color: $link-hover-color !default;
 .card-header-info {
     display: flex;
     flex-direction: column;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: flex-end;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
@@ -263,7 +263,7 @@ $card-link-hover-color: $link-hover-color !default;
     > form > div {
         display: flex;
         flex-wrap: wrap;
-        gap: .5rem;
+        gap: var(--space-2);
         @include media-breakpoint-up('md') {
             flex-wrap: nowrap;
         }

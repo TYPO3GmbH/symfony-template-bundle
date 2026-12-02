@@ -28,7 +28,7 @@
     flex-shrink: 0;
     gap: .35rem;
     align-items: center;
-    padding: .5rem .9rem;
+    padding: var(--space-2) .9rem;
     border: 0;
     border-radius: var(--radius-full);
     background: #e4e6ea;
@@ -108,7 +108,7 @@
     // As high as what it holds, for example a daypicker: no scrolling
     &.is-fit {
         max-height: none;
-        padding: .75rem;
+        padding: var(--space-3);
         overflow: visible;
     }
     // A sheet at the bottom of the screen
@@ -120,9 +120,9 @@
 }
 .details-menu-item {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
-    padding: .4rem .5rem;
+    padding: .4rem var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
     background: transparent;
@@ -190,7 +190,7 @@
 }
 .details-menu-divider {
     width: 100%;
-    margin: .25rem 0;
+    margin: var(--space-1) 0;
     border: 0;
     border-top: 1px solid $gray-50;
     opacity: 1;
@@ -198,7 +198,7 @@
 .details-menu-label {
     display: block;
     margin-bottom: .2rem;
-    padding: 0 .5rem;
+    padding: 0 var(--space-2);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
@@ -207,10 +207,10 @@
 .details-menu-picks {
     display: grid;
     grid-template-columns: repeat(4, 3.25rem);
-    gap: .25rem;
+    gap: var(--space-1);
 }
 .details-menu-pick {
-    padding: .4rem .25rem;
+    padding: .4rem var(--space-1);
     border-radius: var(--radius-sm);
     color: var(--bs-gray-900);
     font-size: var(--text-sm);

@@ -8,10 +8,10 @@
 .pagination-section {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1.5rem;
+    gap: var(--space-2) var(--space-6);
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     .pagination {
         --bs-pagination-disabled-bg: var(--bs-pagination-bg);
         margin: 0;
@@ -29,7 +29,7 @@
     }
     .page-gap .page-link {
         min-width: 0;
-        padding-inline: .5rem;
+        padding-inline: var(--space-2);
         color: var(--bs-pagination-disabled-color);
     }
     @include media-breakpoint-down(sm) {
@@ -40,7 +40,7 @@
     }
     &:not(:has(.pagination-count)) {
         justify-content: flex-end;
-        margin-top: 1rem;
+        margin-top: var(--space-4);
     }
     &:empty {
         display: none;
@@ -64,5 +64,5 @@
 //
 .pagination {
     flex-wrap: wrap;
-    row-gap: .25rem;
+    row-gap: var(--space-1);
 }

@@ -61,17 +61,17 @@ $timeline-line: $gray-50;
 .timeline-header {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1rem;
+    gap: var(--space-2) var(--space-4);
     align-items: baseline;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     .detail-section-title {
         margin-bottom: 0;
     }
 }
 .timeline-toggle {
     display: inline-flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
@@ -112,8 +112,8 @@ $timeline-line: $gray-50;
 .timeline-entry {
     position: relative;
     display: flex;
-    gap: .75rem;
-    padding: .375rem 0;
+    gap: var(--space-3);
+    padding: var(--space-1-5) 0;
     &.is-minor {
         color: var(--bs-gray-700);
     }
@@ -131,12 +131,12 @@ $timeline-line: $gray-50;
 }
 .timeline-body {
     min-width: 0;
-    padding-top: .25rem;
+    padding-top: var(--space-1);
 }
 .timeline-line {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .5rem;
+    gap: var(--space-1) var(--space-2);
     align-items: center;
     margin: 0;
     font-size: var(--text-base);
@@ -159,9 +159,9 @@ a.timeline-time {
 .timeline-change {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: center;
-    padding: .0625rem .5rem;
+    padding: .0625rem var(--space-2);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-full);
     color: var(--bs-gray-700);
@@ -175,8 +175,8 @@ a.timeline-time {
     font-weight: var(--weight-semibold);
 }
 .timeline-comment {
-    margin-top: .5rem;
-    padding: .625rem .875rem;
+    margin-top: var(--space-2);
+    padding: var(--space-2-5) var(--space-3-5);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-md);
     background: var(--bs-white);
@@ -188,7 +188,7 @@ a.timeline-time {
     // line with the name above it in view
     scroll-margin-top: 5rem;
     & + & {
-        margin-top: .375rem;
+        margin-top: var(--space-1-5);
     }
     > :last-child {
         margin-bottom: 0;
@@ -268,13 +268,13 @@ a.timeline-time {
 }
 // A sentence about the entry, below its line
 .timeline-text {
-    margin: .125rem 0 0;
+    margin: var(--space-0) 0 0;
     color: var(--bs-gray-800);
     font-size: var(--text-base);
     overflow-wrap: anywhere;
 }
 .timeline-earlier-label {
-    padding: .125rem .625rem;
+    padding: var(--space-0) var(--space-2-5);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: var(--bs-white);

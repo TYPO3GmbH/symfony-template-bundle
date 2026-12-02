@@ -88,7 +88,7 @@
 .#{$choices-selector}__list--multiple {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: .25rem;
+    gap: var(--space-1);
     .#{$choices-selector}__item,
     .#{$choices-selector}__item.is-highlighted,
     .#{$choices-selector}__item[data-deletable] {

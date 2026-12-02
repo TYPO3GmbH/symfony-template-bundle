@@ -1,7 +1,7 @@
 // Dependency
 .flatpickr-calendar {
     .flatpickr-months {
-        padding: .5rem;
+        padding: var(--space-2);
         background: #eceef1;
         .flatpickr-next-month,
         .flatpickr-prev-month {
@@ -12,7 +12,7 @@
         padding: 0;
         width: auto;
         display: flex;
-        gap: 1rem;
+        gap: var(--space-4);
         .flatpickr-monthDropdown-months {
             padding: 0;
         }
@@ -25,7 +25,7 @@
     }
     .flatpickr-weekdays,
     .flatpickr-days .dayContainer {
-        padding: .5rem;
+        padding: var(--space-2);
     }
     // The picked day as in the day picker of the bundle: the blue of the
     // states, not the red of the flatpickr theme

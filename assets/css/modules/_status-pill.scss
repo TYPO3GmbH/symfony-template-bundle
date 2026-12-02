@@ -91,7 +91,7 @@
 .status-votes {
     display: inline-flex;
     flex-wrap: nowrap;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: center;
 }
 // A row of pills that wraps and fills its line, for example with a

@@ -785,10 +785,11 @@ a class does not fit: `--color-<name>` is the background,
 that text. The tones of tinted elements are `--tone-<name>` and
 `--tone-<name>-text`. The styleguide page "Colors" shows them all.
 
-The font, the radii and the shadows have tokens too, named as in bk2k-ui:
+The font, the spacing, the radii and the shadows have tokens too, named as in bk2k-ui:
 `--text-<step>` from `3xs` to `4xl` and `--text-h1` to `--text-h6` for the
 headlines, `--weight-<name>` (`regular`, `medium`, `semibold`, `bold`),
-`--font` and `--font-mono`, `--radius-<step>` (`sm`, `md`, `lg`, `full`)
+`--font` and `--font-mono`, `--space-<step>` (`0` to `16`, a step is four
+pixels), `--radius-<step>` (`sm`, `md`, `lg`, `full`)
 and `--elev-1` (a card) to `--elev-4` (a dialog). The components take
 their values from these tokens, and so do the components of Bootstrap:
 its custom properties and the variables of its components are set to

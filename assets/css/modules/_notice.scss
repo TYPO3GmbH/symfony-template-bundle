@@ -14,10 +14,10 @@
     --notice-background: var(--tone-neutral);
     --notice-border: #{tint-color(map-get($tone-colors, "neutral"), 60%)};
     display: flex;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: flex-start;
-    margin-bottom: 1rem;
-    padding: .875rem 1rem;
+    margin-bottom: var(--space-4);
+    padding: var(--space-3-5) var(--space-4);
     // White like a card; the border, the tone color lightened like the one
     // of an alert, shows the kind of message without colouring the page
     border: 1px solid var(--notice-border);
@@ -34,9 +34,9 @@
         font-weight: var(--weight-regular);
     }
     &.is-compact {
-        gap: .5rem;
+        gap: var(--space-2);
         margin-bottom: 0;
-        padding: .375rem .625rem;
+        padding: var(--space-1-5) var(--space-2-5);
         border-radius: var(--radius-md);
         background: var(--notice-background);
         box-shadow: none;
@@ -44,10 +44,10 @@
         font-weight: var(--weight-semibold);
         .icon {
             flex: none;
-            margin-top: .125rem;
+            margin-top: var(--space-0);
         }
         a {
-            margin-left: .25rem;
+            margin-left: var(--space-1);
             color: inherit;
         }
     }
@@ -65,7 +65,7 @@
 // The box is as wide as its place, like a log beside it; its text keeps a
 // width that reads well.
 .notice.is-tinted {
-    margin: .25rem 0 .35rem;
+    margin: var(--space-1) 0 .35rem;
     padding: .6rem .85rem;
     border-color: var(--notice-strong, var(--notice-border));
     // A message inside a row, not a card
@@ -109,7 +109,7 @@
         cursor: pointer;
     }
     pre {
-        margin: .5rem 0 0;
+        margin: var(--space-2) 0 0;
         padding: .6rem .8rem;
         border-radius: var(--radius-md);
         background: var(--bs-white);
@@ -154,13 +154,13 @@
 .notice-list {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
-    gap: .5rem 1.5rem;
+    gap: var(--space-2) var(--space-6);
     margin: 0;
     padding: 0;
     font-size: var(--text-base);
     list-style: none;
     .notice-title + & {
-        margin-top: .5rem;
+        margin-top: var(--space-2);
     }
     li {
         display: contents;
@@ -169,7 +169,7 @@
         grid-template-columns: minmax(0, 1fr);
         gap: .15rem;
         .text-muted {
-            margin-bottom: .5rem;
+            margin-bottom: var(--space-2);
         }
     }
 }
@@ -197,7 +197,7 @@
 }
 // A longer explanation folded below a status
 .help-hint {
-    margin-top: .75rem;
+    margin-top: var(--space-3);
     > summary {
         display: inline-flex;
         gap: .4rem;
@@ -227,7 +227,7 @@
     }
 }
 .help-hint-text {
-    margin: .5rem 0 0;
+    margin: var(--space-2) 0 0;
     padding: .65rem .85rem;
     border-radius: var(--radius-md);
     background: #f6f8fb;

@@ -51,7 +51,7 @@
 // panel that is a frame of its own, such as a `.details-menu-panel`.
 //
 .search-field {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
 }
 .search-field-small {
     flex: 1 1 18rem;
@@ -72,7 +72,7 @@
 }
 .search-field-closed {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     margin: 0;
     border-right: 0;
@@ -139,16 +139,16 @@
 }
 .search-field-input {
     // Room for the icon and the spinner, otherwise a .form-control
-    padding-right: 2rem;
-    padding-left: 2rem;
+    padding-right: var(--space-8);
+    padding-left: var(--space-8);
     &::-webkit-search-cancel-button {
         display: none;
     }
 }
 .search-field-results {
     max-height: 18rem;
-    margin: .375rem 0 0;
-    padding: .25rem;
+    margin: var(--space-1-5) 0 0;
+    padding: var(--space-1);
     overflow-y: auto;
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-md);
@@ -158,10 +158,10 @@
 }
 .search-field-option {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     min-height: 2.5rem;
-    padding: .375rem .5rem;
+    padding: var(--space-1-5) var(--space-2);
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: background-color .15s ease-in-out;
@@ -216,7 +216,7 @@
     text-align: center;
 }
 .search-field-message {
-    margin: .5rem .125rem 0;
+    margin: var(--space-2) var(--space-0) 0;
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
 }
@@ -232,8 +232,8 @@
         left: 0;
     }
     .search-field-message {
-        margin: .375rem 0 0;
-        padding: .5rem .75rem;
+        margin: var(--space-1-5) 0 0;
+        padding: var(--space-2) var(--space-3);
         border: 1px solid var(--bs-gray-100);
         border-radius: var(--radius-md);
         background: var(--bs-white);
@@ -242,7 +242,7 @@
 }
 // Part of the panel around it: no frame of its own, as long as it needs
 .search-field.is-embedded {
-    margin-bottom: .25rem;
+    margin-bottom: var(--space-1);
     .search-field-results {
         max-height: none;
         padding: 0;

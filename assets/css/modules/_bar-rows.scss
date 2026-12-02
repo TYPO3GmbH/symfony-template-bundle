@@ -17,7 +17,7 @@
     --bar-color: #{$component-active-bg};
     display: grid;
     grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: center;
     @include media-breakpoint-down(sm) {
         grid-template-columns: minmax(0, 1fr) auto;
@@ -28,7 +28,7 @@
 }
 .bar-row-name {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     min-width: 0;
     color: inherit;
@@ -63,7 +63,7 @@
 .bar-bands {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: .4rem .75rem;
+    gap: .4rem var(--space-3);
     align-items: center;
 }
 .bar-band {

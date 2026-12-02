@@ -5,7 +5,7 @@
 // @Template/styleguide/layout.html.twig and _demo.html.twig.
 //
 .styleguide-nav {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-8);
     font-size: var(--text-base);
 }
 .styleguide-nav-count {
@@ -15,12 +15,12 @@
     font-weight: var(--weight-regular);
 }
 .styleguide-nav-group + .styleguide-nav-group {
-    margin-top: 2rem;
+    margin-top: var(--space-8);
 }
 // A small label in capitals, so it does not read as one of the links
 .styleguide-nav-heading {
-    margin: 0 0 .5rem;
-    padding: 0 .75rem;
+    margin: 0 0 var(--space-2);
+    padding: 0 var(--space-3);
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
@@ -34,10 +34,10 @@
 }
 .styleguide-nav-link {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     justify-content: space-between;
-    padding: .3rem .75rem;
+    padding: .3rem var(--space-3);
     border-radius: var(--radius-md);
     color: var(--bs-gray-800);
     line-height: 1.4;
@@ -75,23 +75,23 @@
 //
 // The content beside the navigation, at the height of the navigation
 .page-main-container:has(> .page-main-sidebar .styleguide-nav) {
-    padding-top: 2rem;
+    padding-top: var(--space-8);
 }
 // Space below the navigation; the sidebar takes the margin of its last child away
 .page-main-sidebar:has(.styleguide-nav) {
-    padding-bottom: 2rem;
+    padding-bottom: var(--space-8);
 }
 // Frames in a demo keep the inner spacing the page container takes away
 .styleguide-demo-preview .frame-container {
-    padding-right: 1rem;
-    padding-left: 1rem;
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
 }
 .page-main-content:has(~ .page-main-sidebar .styleguide-nav),
 .page-main-sidebar:has(.styleguide-nav) + .page-main-content {
     font-size: var(--text-base);
     > h2,
     > .frame h2:not([class]) {
-        margin: 2.5rem 0 .75rem;
+        margin: var(--space-10) 0 var(--space-3);
         color: $body-color;
         font-size: var(--text-xl);
         font-weight: var(--weight-semibold);
@@ -108,13 +108,13 @@
 //
 .styleguide-header {
     display: flex;
-    gap: .5rem 1.5rem;
+    gap: var(--space-2) var(--space-6);
     align-items: flex-start;
     justify-content: space-between;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-8);
 }
 .styleguide-title {
-    margin: 0 0 .375rem;
+    margin: 0 0 var(--space-1-5);
     color: $body-color;
     font-size: var(--text-3xl);
     font-weight: var(--weight-medium);
@@ -132,15 +132,15 @@
 // Demo
 //
 .styleguide-demo {
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-10);
     scroll-margin-top: 1rem;
 }
 .styleguide-demo-header {
     max-width: 48rem;
-    margin-bottom: .75rem;
+    margin-bottom: var(--space-3);
 }
 .styleguide-demo-title {
-    margin: 0 0 .25rem;
+    margin: 0 0 var(--space-1);
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
     line-height: 1.3;
@@ -179,7 +179,7 @@
     }
 }
 .styleguide-demo-preview {
-    padding: 1.5rem;
+    padding: var(--space-6);
     font-size: var(--text-base);
     > :last-child {
         margin-bottom: 0;
@@ -199,7 +199,7 @@
     width: 100%;
     gap: .4rem;
     align-items: center;
-    padding: .5rem 1rem;
+    padding: var(--space-2) var(--space-4);
     border: 0;
     background: none;
     color: var(--bs-gray-800);
@@ -232,7 +232,7 @@
         }
         max-height: 32rem;
         margin: 0;
-        padding: 1rem 1.25rem;
+        padding: var(--space-4) var(--space-5);
         border-radius: 0;
         font-size: var(--text-sm);
         line-height: 1.55;
@@ -241,13 +241,13 @@
 }
 .styleguide-demo-tabs {
     display: flex;
-    gap: .25rem;
-    padding: .375rem .5rem 0;
+    gap: var(--space-1);
+    padding: var(--space-1-5) var(--space-2) 0;
     border-bottom: 1px solid var(--bs-gray-100);
 }
 .styleguide-demo-tab {
     margin-bottom: -1px;
-    padding: .375rem .75rem;
+    padding: var(--space-1-5) var(--space-3);
     border: 1px solid transparent;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     background: none;
@@ -298,7 +298,7 @@
 .styleguide-assets {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-    gap: 1.5rem 1rem;
+    gap: var(--space-6) var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -306,7 +306,7 @@
 .styleguide-asset {
     display: flex;
     flex-direction: column;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: center;
     margin: 0;
     text-align: center;
@@ -314,7 +314,7 @@
 .styleguide-asset-image {
     width: 5rem;
     height: 5rem;
-    margin-bottom: .25rem;
+    margin-bottom: var(--space-1);
     object-fit: contain;
 }
 .styleguide-asset-name {
@@ -361,10 +361,10 @@
     .frame-container {
         display: flex;
         flex-wrap: wrap;
-        gap: .5rem 1rem;
+        gap: var(--space-2) var(--space-4);
         align-items: center;
-        padding-top: .5rem;
-        padding-bottom: .5rem;
+        padding-top: var(--space-2);
+        padding-bottom: var(--space-2);
     }
     a {
         display: inline-flex;
@@ -387,9 +387,9 @@
 // Previous and next example, with the position among all of them
 .styleguide-example-pager {
     display: inline-flex;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: center;
-    padding-left: 1rem;
+    padding-left: var(--space-4);
     border-left: 1px solid var(--bs-gray-100);
     a {
         max-width: 12rem;
@@ -418,7 +418,7 @@
     display: inline-flex;
     gap: .35rem;
     align-items: center;
-    padding: .25rem 0;
+    padding: var(--space-1) 0;
     border: 0;
     background: none;
     color: var(--bs-gray-800);
@@ -455,9 +455,9 @@
 }
 .styleguide-usage-title {
     display: flex;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
     font-weight: var(--weight-bold);
 }
 .styleguide-usage-item + .styleguide-usage-item {
@@ -466,9 +466,9 @@
 .styleguide-usage-toggle {
     display: flex;
     width: 100%;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
-    padding: .625rem 1rem;
+    padding: var(--space-2-5) var(--space-4);
     border: 0;
     background: none;
     color: $body-color;
@@ -494,13 +494,13 @@
 }
 .styleguide-usage-files {
     margin: 0;
-    padding: .625rem 1rem;
+    padding: var(--space-2-5) var(--space-4);
     border-top: 1px solid var(--bs-gray-100);
     background: var(--bs-lighter);
     font-size: var(--text-sm);
     list-style: none;
     li + li {
-        margin-top: .25rem;
+        margin-top: var(--space-1);
     }
     code {
         color: $body-color;

@@ -7,13 +7,13 @@
 .link-tiles {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-    gap: .75rem;
+    gap: var(--space-3);
 }
 .link-tile {
     display: flex;
-    gap: .75rem;
+    gap: var(--space-3);
     height: 100%;
-    padding: 1.25rem 1.5rem;
+    padding: var(--space-5) var(--space-6);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-lg);
     background: var(--bs-white);

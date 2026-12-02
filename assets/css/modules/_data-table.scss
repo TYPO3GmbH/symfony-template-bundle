@@ -67,7 +67,7 @@
 .data-table-scroll {
     position: relative;
     max-height: 24rem;
-    margin-top: .5rem;
+    margin-top: var(--space-2);
     overflow: auto;
     &:focus-visible {
         @include focus-ring;
@@ -79,11 +79,11 @@
     font-variant-numeric: normal;
     th,
     td {
-        padding: .65rem 1rem;
+        padding: .65rem var(--space-4);
         border-bottom: 0;
     }
     thead th {
-        padding: .7rem 1rem;
+        padding: .7rem var(--space-4);
         border-bottom: 1px solid var(--bs-gray-100);
         background: var(--bs-white);
         color: var(--bs-gray-700);
@@ -141,9 +141,9 @@
 // The toggle of the folded detail of a row: a small pill with a chevron
 .row-toggle > summary {
     display: inline-flex;
-    gap: .25rem;
+    gap: var(--space-1);
     align-items: center;
-    padding: .2rem .5rem;
+    padding: .2rem var(--space-2);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: var(--bs-white);

@@ -32,7 +32,7 @@
     background-color: var(--bs-white);
     box-shadow: $card-box-shadow;
     + .accordion-item {
-        margin-top: .5rem;
+        margin-top: var(--space-2);
     }
     .accordion-button,
     .accordion-title-link {

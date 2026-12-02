@@ -12,7 +12,7 @@
 //
 .toc-layout {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--space-6);
     align-items: start;
     @include media-breakpoint-up(lg) {
         grid-template-columns: 15rem minmax(0, 1fr);
@@ -21,14 +21,14 @@
 .toc-layout-main {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: var(--space-5);
     min-width: 0;
     [id] {
         scroll-margin-top: 1.5rem;
     }
 }
 .toc {
-    padding: .75rem;
+    padding: var(--space-3);
     border: 1px solid var(--bs-gray-100);
     border-radius: $card-border-radius;
     background: var(--bs-white);
@@ -43,7 +43,7 @@
 // A small label in capitals, so it does not read as one of the links
 .toc-title {
     margin: 0;
-    padding: .25rem .6rem .5rem;
+    padding: var(--space-1) .6rem var(--space-2);
     color: var(--bs-gray-600);
     font-size: var(--text-2xs);
     font-weight: var(--weight-bold);

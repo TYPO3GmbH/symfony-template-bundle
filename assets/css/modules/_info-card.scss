@@ -8,8 +8,8 @@
 .info-card {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
-    padding: 1.25rem 1.5rem;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-6);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-lg);
     background: var(--bs-white);
@@ -39,7 +39,7 @@ a.info-card {
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
     border-radius: var(--radius-md);
     background: var(--tone-orange);
     color: var(--tone-orange-text);
@@ -67,10 +67,10 @@ a.info-card {
 }
 .info-card-link {
     display: flex;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
     margin-top: auto;
-    padding-top: .875rem;
+    padding-top: var(--space-3-5);
     border-top: 1px solid $gray-50;
     color: $body-color;
     font-weight: var(--weight-semibold);
@@ -110,7 +110,7 @@ a.info-card {
 .info-card-head {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: center;
     min-width: 0;
     > .tag-label,
@@ -166,18 +166,18 @@ a.info-card:focus-visible .info-card-clamp {
 }
 .info-card-foot {
     display: flex;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: center;
     justify-content: space-between;
     margin-top: auto;
-    padding-top: .75rem;
+    padding-top: var(--space-3);
     border-top: 1px solid $gray-50;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
 }
 .info-card-foot-start {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     min-width: 0;
     // What does not fit is cut off, it never lies over the end of the foot
@@ -191,6 +191,6 @@ a.info-card:focus-visible .info-card-clamp {
 .info-card-foot-end {
     display: flex;
     flex: none;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
 }

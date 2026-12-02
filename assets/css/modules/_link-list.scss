@@ -9,7 +9,7 @@
 //
 .link-list {
     display: grid;
-    gap: .625rem;
+    gap: var(--space-2-5);
     margin: 0;
     padding: 0;
     overflow-wrap: anywhere;
@@ -38,7 +38,7 @@
     font-size: var(--text-sm);
 }
 .link-list-more {
-    margin: .75rem 0 0;
+    margin: var(--space-3) 0 0;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
 }

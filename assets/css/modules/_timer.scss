@@ -10,7 +10,7 @@
 .timer {
     display: inline-flex;
     flex-direction: column;
-    gap: .125rem;
+    gap: var(--space-0);
     line-height: 1.15;
 }
 .timer-label {
@@ -39,9 +39,9 @@
     top: 0;
     left: 50%;
     flex-direction: row;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: baseline;
-    padding: .5rem 1rem;
+    padding: var(--space-2) var(--space-4);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: var(--bs-primary);
     box-shadow: var(--elev-3);

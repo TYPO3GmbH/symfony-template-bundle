@@ -72,8 +72,8 @@
         }
     }
     .nav-item-divider {
-        margin-left: .5rem;
-        margin-right: .5rem;
+        margin-left: var(--space-2);
+        margin-right: var(--space-2);
         &:before {
             height: 1.5em !important;
             width: 1px !important;
@@ -115,7 +115,7 @@
         border-radius: var(--radius-sm);
     }
     .dropdown-divider {
-        margin-left: 1rem;
+        margin-left: var(--space-4);
     }
 }
 .navbar-breakpoint-md {
@@ -282,7 +282,7 @@
         max-width: 100%;
         border: none;
         margin: 0;
-        padding: .5rem 0;
+        padding: var(--space-2) 0;
         color: rgba(0, 0, 0, .9);
         text-transform: none;
         box-shadow: none;
@@ -302,8 +302,8 @@
 // Item
 //
 .nav-item-divider {
-    margin-top: .5rem;
-    margin-bottom: .5rem;
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-2);
     &:before {
         content: "";
         display: block;

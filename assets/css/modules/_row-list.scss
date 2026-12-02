@@ -34,7 +34,7 @@
 }
 .row-list-item {
     display: flex;
-    gap: .875rem;
+    gap: var(--space-3-5);
     align-items: center;
     padding: 1rem var(--row-edge, 1rem);
     font-size: var(--text-base);
@@ -76,7 +76,7 @@ a.row-list-item {
 .row-list-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .75rem;
+    gap: var(--space-1) var(--space-3);
     align-items: center;
     color: var(--bs-gray-600);
     font-size: var(--text-sm);
@@ -84,7 +84,7 @@ a.row-list-item {
 // The number of a row before its title, followed by a space: muted, in
 // figures of one width
 .row-list-id {
-    margin-right: .25rem;
+    margin-right: var(--space-1);
     color: var(--bs-gray-600);
     font-variant-numeric: tabular-nums;
 }
@@ -94,7 +94,7 @@ a.row-list-item {
     text-align: right;
 }
 .row-list-panel {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-6);
     border-radius: var(--radius-lg);
     box-shadow: var(--elev-1);
     .row-list-item {
@@ -111,7 +111,7 @@ a.row-list-item {
     --row-line-gap: .375rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--row-aside-width, 15rem);
-    gap: .5rem 1.5rem;
+    gap: var(--space-2) var(--space-6);
     align-items: start;
     padding: 1.5rem var(--row-edge, 1.5rem);
     font-size: var(--text-base);
@@ -126,7 +126,7 @@ a.row-list-item {
         white-space: normal;
     }
     .row-list-meta {
-        gap: 0 .75rem;
+        gap: 0 var(--space-3);
         min-height: var(--row-line);
         font-size: var(--text-base);
         line-height: var(--row-line);
@@ -154,7 +154,7 @@ a.row-list-item {
     text-align: right;
     > * {
         display: flex;
-        gap: 0 .5rem;
+        gap: 0 var(--space-2);
         align-items: center;
         justify-content: flex-end;
         max-width: 100%;
@@ -185,7 +185,7 @@ a.row-list-item {
         border-top-color: $gray-50;
     }
     .row-list-item {
-        padding: .625rem 0;
+        padding: var(--space-2-5) 0;
     }
     a.row-list-item:hover,
     a.row-list-item:focus-visible {
@@ -328,11 +328,11 @@ a.row-list-item.is-current:focus-visible {
     @include row-list-lead-space(1rem);
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--space-2);
     min-width: 0;
     @include media-breakpoint-down(sm) {
         flex-flow: row wrap;
-        gap: .25rem 1rem;
+        gap: var(--space-1) var(--space-4);
         align-items: center;
         &:empty {
             display: none;
@@ -359,7 +359,7 @@ a.row-list-item.is-current:focus-visible {
 .row-list-sub {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     padding: 0 var(--row-edge, 1rem) 1rem;
     font-size: var(--text-sm);
@@ -372,7 +372,7 @@ a.row-list-item.is-current:focus-visible {
 }
 .row-list > li > .row-list-item:has(+ .row-list-sub),
 .row-list-nested > .row-list-item:has(+ .row-list-sub) {
-    padding-bottom: .5rem;
+    padding-bottom: var(--space-2);
 }
 
 //
@@ -436,15 +436,15 @@ a.row-list-path:hover {
 .row-list-path-facts {
     display: inline-flex;
     flex-shrink: 0;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     margin-left: auto;
-    padding-left: 1rem;
+    padding-left: var(--space-4);
     color: var(--bs-gray-600);
     font-family: var(--font);
     > * {
         display: inline-flex;
-        gap: .125rem;
+        gap: var(--space-0);
         align-items: center;
     }
     // A fact to see to, such as unresolved comments or a conflict, in the
@@ -459,7 +459,7 @@ a.row-list-path:hover {
     @include media-breakpoint-down(sm) {
         flex-basis: 100%;
         margin-left: 0;
-        padding-top: .125rem;
+        padding-top: var(--space-0);
         padding-left: 0;
     }
 }
@@ -480,7 +480,7 @@ a.row-list-path:hover {
     display: flex;
     flex: none;
     align-items: center;
-    padding: .5rem .75rem;
+    padding: var(--space-2) var(--space-3);
     border-left: 1px solid $gray-50;
     color: var(--bs-gray-600);
     &:hover,

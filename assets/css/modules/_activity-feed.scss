@@ -13,14 +13,14 @@ $activity-change: map-get($chart-colors, 1);
 .activity-days {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
     &:last-child {
         margin-bottom: 0;
     }
 }
 .activity-day-title {
-    margin: 0 0 .5rem;
+    margin: 0 0 var(--space-2);
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
@@ -39,9 +39,9 @@ $activity-change: map-get($chart-colors, 1);
 }
 .activity-event {
     display: flex;
-    gap: .625rem;
+    gap: var(--space-2-5);
     align-items: center;
-    padding: .5rem 1rem;
+    padding: var(--space-2) var(--space-4);
     font-size: var(--text-base);
     white-space: nowrap;
     transition: background-color 1.5s;
@@ -64,7 +64,7 @@ $activity-change: map-get($chart-colors, 1);
     @include media-breakpoint-down(sm) {
         flex-wrap: wrap;
         row-gap: .2rem;
-        padding: .625rem .75rem;
+        padding: var(--space-2-5) var(--space-3);
     }
 }
 .activity-event-icon {
@@ -191,7 +191,7 @@ $activity-change: map-get($chart-colors, 1);
 .activity-row {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr) auto;
-    gap: .625rem;
+    gap: var(--space-2-5);
     align-items: center;
     padding: .6rem 0;
     font-size: var(--text-sm);
@@ -207,7 +207,7 @@ $activity-change: map-get($chart-colors, 1);
         .activity-row-side {
             flex-flow: row wrap;
             grid-column: 3;
-            gap: .2rem .5rem;
+            gap: .2rem var(--space-2);
             align-items: center;
             white-space: normal;
         }
@@ -219,7 +219,7 @@ $activity-change: map-get($chart-colors, 1);
     @container widget-grid (min-width: 51rem) {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 2rem;
+        column-gap: var(--space-8);
         // The first row of the right column starts at the top as the left
         > .activity-row:nth-child(2) {
             border-top: 0;

@@ -14,7 +14,7 @@
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: start;
     @include media-breakpoint-down(xl) {
         grid-auto-columns: 15rem;
@@ -27,7 +27,7 @@
     }
 }
 .kanban-column {
-    padding: .75rem;
+    padding: var(--space-3);
     border-radius: var(--radius-lg);
     background: #f4f5f7;
     scroll-snap-align: start;
@@ -38,10 +38,10 @@
     z-index: 1;
     top: 0;
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
-    margin: -.75rem -.75rem .75rem;
-    padding: .75rem 1rem;
+    margin: -.75rem -.75rem var(--space-3);
+    padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
     background: #f4f5f7;
     font-size: var(--text-base);
@@ -56,7 +56,7 @@
 }
 .kanban-column-count {
     margin-left: auto;
-    padding: .0625rem .5rem;
+    padding: .0625rem var(--space-2);
     border-radius: var(--radius-full);
     background: var(--bs-gray-100);
     color: var(--bs-gray-800);
@@ -65,7 +65,7 @@
 }
 .kanban-column-empty {
     margin: 0;
-    padding: 1.5rem .5rem;
+    padding: var(--space-6) var(--space-2);
     border: 1px dashed #d1d5db;
     border-radius: var(--radius-lg);
     color: var(--bs-gray-600);
@@ -75,7 +75,7 @@
 .kanban-cards {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--space-2);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -83,8 +83,8 @@
 .kanban-card {
     display: flex;
     flex-direction: column;
-    gap: .375rem;
-    padding: .75rem .875rem;
+    gap: var(--space-1-5);
+    padding: var(--space-3) var(--space-3-5);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-md);
     background: var(--bs-white);
@@ -99,7 +99,7 @@
 }
 .kanban-card-head {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     min-width: 0;
     color: var(--bs-gray-600);
@@ -150,7 +150,7 @@
 .kanban-card-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .375rem;
+    gap: var(--space-1) var(--space-1-5);
     align-items: center;
 }
 // A person as a face on the right, the name in its title: the columns are narrow
@@ -163,7 +163,7 @@
 }
 .kanban-card-foot {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     justify-content: space-between;
     min-width: 0;
@@ -174,10 +174,10 @@
 .kanban-card-strip {
     display: flex;
     flex-wrap: wrap;
-    gap: .25rem .375rem;
+    gap: var(--space-1) var(--space-1-5);
     align-items: center;
-    margin: .125rem -.875rem -.75rem;
-    padding: .5rem .875rem;
+    margin: var(--space-0) -.875rem -.75rem;
+    padding: var(--space-2) var(--space-3-5);
     border-top: 1px solid var(--bs-gray-100);
     border-radius: 0 0 var(--radius-md) var(--radius-md);
     background: #f7f8fa;
@@ -192,7 +192,7 @@
 }
 .kanban-card-strip-state {
     display: inline-flex;
-    gap: .375rem;
+    gap: var(--space-1-5);
     align-items: center;
     color: $body-color;
     font-weight: var(--weight-bold);
@@ -217,20 +217,20 @@
     width: 100vw;
     max-width: 100vw;
     margin-left: calc(50% - 50vw);
-    padding-right: 1.25rem;
-    padding-left: 1.25rem;
+    padding-right: var(--space-5);
+    padding-left: var(--space-5);
 }
 // While the board scrolls sideways it runs to the edges of the window, and
 // its first and last column keep the space of the page from them
 .kanban-page .kanban {
     @include media-breakpoint-down(xl) {
         margin-inline: -1.25rem;
-        padding-inline: 1.25rem;
+        padding-inline: var(--space-5);
     }
 }
 .kanban-page {
-    padding-top: 1.5rem;
-    padding-bottom: 2rem;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-8);
     background: var(--bs-white);
 }
 // The board in full screen, on a shared screen to look at: the page scrolls
@@ -238,7 +238,7 @@
 // Its own space to the edges of the screen, also where the page has taken
 // the upper one away with .pt-0 below a breadcrumb
 .kanban-page:fullscreen {
-    padding: 1.5rem !important;
+    padding: var(--space-6) !important;
     overflow-y: auto;
     .kanban-page-manage {
         display: none;

@@ -8,10 +8,10 @@
 .list-toolbar {
     display: flex;
     flex-wrap: wrap;
-    gap: .75rem 1.5rem;
+    gap: var(--space-3) var(--space-6);
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     > :last-child {
         margin-left: auto;
     }
@@ -28,12 +28,12 @@
 .list-toolbar-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem 1rem;
+    gap: var(--space-2) var(--space-4);
     align-items: center;
 }
 .list-sort {
     display: inline-flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
     margin: 0;
 }

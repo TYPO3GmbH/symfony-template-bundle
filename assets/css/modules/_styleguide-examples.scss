@@ -10,7 +10,7 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
 .styleguide-examples {
     display: grid;
     grid-template-columns: repeat(auto-fill, $styleguide-example-width);
-    gap: 1.25rem;
+    gap: var(--space-5);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -46,9 +46,9 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
 .styleguide-example-body {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: flex-start;
-    padding: 1rem 1.25rem 1.25rem;
+    padding: var(--space-4) var(--space-5) var(--space-5);
 }
 .styleguide-example-title {
     margin: 0;
@@ -72,6 +72,6 @@ $styleguide-example-scale: .1778; // 16rem (256px) of 1440px
     width: 100%;
     font-size: var(--text-sm);
     .chips {
-        margin: .5rem 0 0;
+        margin: var(--space-2) 0 0;
     }
 }

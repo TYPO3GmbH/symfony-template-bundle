@@ -28,7 +28,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
     background-position: 0 0, 100%, 0 0, 100%;
     background-attachment: local, local, scroll, scroll;
-    margin-bottom: $spacer;
+    margin-bottom: var(--space-4);
 }
 .datatable-table {
     min-width: 100%;
@@ -36,10 +36,10 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     th,
     td {
         &:first-child {
-            padding-left: 1.25rem;
+            padding-left: var(--space-5);
         }
         &:last-child {
-            padding-right: 1.25rem;
+            padding-right: var(--space-5);
         }
         padding: $table-cell-padding;
         white-space: nowrap;
@@ -192,7 +192,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     height: 1.5rem;
     width: 1.5rem;
     vertical-align: middle;
-    margin-left: .25rem;
+    margin-left: var(--space-1);
     border: none !important;
 }
 .datatable-sorting-icon {
@@ -220,7 +220,7 @@ $table-sorting-icon-descending: '<svg viewBox="0 0 16 16"><g fill="#{$table-high
     line-height: 1.5;
     vertical-align: center;
     & + & {
-        margin-left: .25rem;
+        margin-left: var(--space-1);
     }
 }
 .datatable-fill-doubleheight {

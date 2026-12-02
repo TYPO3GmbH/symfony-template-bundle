@@ -36,7 +36,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 .daypicker-ends {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5rem;
+    gap: var(--space-2);
     margin-bottom: .6rem;
 }
 .daypicker-end {
@@ -110,10 +110,10 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
     button {
         display: inline-flex;
-        gap: .25rem;
+        gap: var(--space-1);
         align-items: center;
         justify-content: center;
         height: var(--day);
@@ -141,7 +141,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
 }
 // The month shown: it opens the months and the years
 .daypicker-title {
-    padding: 0 .75rem;
+    padding: 0 var(--space-3);
     color: $body-color;
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
@@ -161,7 +161,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     row-gap: 2px;
 }
 .daypicker-weekday {
-    padding-bottom: .25rem;
+    padding-bottom: var(--space-1);
     color: var(--bs-gray-700);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
@@ -233,7 +233,7 @@ $daypicker-between: nth(map-get($tones, "info"), 2);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-auto-rows: 1fr;
-    gap: .25rem;
+    gap: var(--space-1);
     // As high as the weekdays and the six weeks of the days
     height: calc(6 * var(--day) + 12px + 1.5rem);
     overflow-y: auto;

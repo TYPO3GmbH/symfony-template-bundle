@@ -12,7 +12,7 @@
     z-index: 1080;
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--space-2);
     max-width: min(28rem, calc(100% - 3rem));
     &.is-inline {
         position: static;
@@ -26,9 +26,9 @@
     --toast-color: var(--tone-neutral-text);
     --toast-background: var(--tone-neutral);
     display: flex;
-    gap: .625rem;
+    gap: var(--space-2-5);
     align-items: flex-start;
-    padding: .625rem .625rem .625rem .875rem;
+    padding: var(--space-2-5) var(--space-2-5) var(--space-2-5) var(--space-3-5);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-md);
     background: var(--bs-white);
@@ -70,7 +70,7 @@
 .toast-note-close {
     flex-shrink: 0;
     margin: -.125rem 0;
-    padding: .25rem;
+    padding: var(--space-1);
     border: 0;
     border-radius: var(--radius-md);
     background: none;

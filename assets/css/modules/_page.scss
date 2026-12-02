@@ -66,7 +66,7 @@
     list-style: none;
     padding: 0;
     font-size: 1.25em;
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     li {
         display: inline-block;
         margin: 0 1px;
@@ -93,7 +93,7 @@
 .page-footer-menu {
     display: inline-block;
     vertical-align: middle;
-    padding: .25rem .5rem;
+    padding: var(--space-1) var(--space-2);
 }
 .page-footer-copyright {
     a {
@@ -106,7 +106,7 @@
     }
     .nav-item {
         display: inline-block;
-        padding: 0 .5rem;
+        padding: 0 var(--space-2);
     }
     .nav-link {
         opacity: .5;

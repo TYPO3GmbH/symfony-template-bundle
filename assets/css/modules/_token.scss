@@ -7,6 +7,7 @@
 //   --text-<step>      font sizes, 3xs to 4xl, and h1 to h6 for headlines
 //   --weight-<name>    font weights: regular, medium, semibold, bold
 //   --font, --font-mono  font families
+//   --space-<step>     paddings, margins and gaps, 0 to 16
 //   --radius-<step>    radii: sm, md, lg, full
 //   --elev-<level>     shadows, 1 (a card) to 4 (a dialog)
 //
@@ -23,6 +24,9 @@
     }
     @each $name, $weight in $font-weight-steps {
         --weight-#{$name}: #{$weight};
+    }
+    @each $name, $space in $space-steps {
+        --space-#{$name}: #{$space};
     }
     --font: #{inspect($font-family-sans-serif)};
     --font-mono: #{inspect($font-family-monospace)};
@@ -69,7 +73,7 @@
     }
     @include media-breakpoint-down('md') {
         grid-template-columns: minmax(0, 1fr);
-        gap: .125rem;
+        gap: var(--space-0);
         dd {
             margin-bottom: calc(#{$spacer} * .75);
         }
@@ -78,6 +82,14 @@
 .token-list-name {
     font-size: var(--text-sm);
     overflow-wrap: anywhere;
+}
+// A bar as long as a space
+.token-list-bar {
+    display: block;
+    width: var(--token-list-bar, 0);
+    height: var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--tone-info-text);
 }
 .token-list-value {
     display: block;

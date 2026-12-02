@@ -11,10 +11,10 @@
 //
 .fact-list {
     display: grid;
-    gap: 1rem;
+    gap: var(--space-4);
     margin: 0;
     dt {
-        margin-bottom: .25rem;
+        margin-bottom: var(--space-1);
         color: var(--bs-gray-700);
         font-size: var(--text-base);
         font-weight: var(--weight-semibold);
@@ -53,16 +53,16 @@
 .fact-list-columns {
     @include media-breakpoint-up(md) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem 1.5rem;
+        gap: var(--space-4) var(--space-6);
     }
     &.is-small {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: .75rem 1.5rem;
+        gap: var(--space-3) var(--space-6);
     }
 }
 // Small labels and values, for example in a card
 .fact-list.is-small {
-    gap: .75rem;
+    gap: var(--space-3);
     dt {
         margin-bottom: 0;
         font-size: var(--text-2xs);
@@ -76,11 +76,11 @@
 // The labels in a column of their own, the values beside them; on phones
 // each value below its label
 .fact-list.is-aligned {
-    gap: .5rem;
+    gap: var(--space-2);
     > div {
         display: grid;
         grid-template-columns: 8rem minmax(0, 1fr);
-        gap: .75rem;
+        gap: var(--space-3);
         @include media-breakpoint-down(sm) {
             grid-template-columns: minmax(0, 1fr);
             gap: .1rem;
@@ -107,10 +107,10 @@
 .fact-tiles {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-    gap: .75rem;
+    gap: var(--space-3);
     margin: 0;
     > div {
-        padding: .9rem 1rem;
+        padding: .9rem var(--space-4);
         border-radius: var(--radius-md);
         background: #f7f8fa;
     }

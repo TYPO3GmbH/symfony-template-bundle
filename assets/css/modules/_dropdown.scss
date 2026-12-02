@@ -11,13 +11,13 @@
     // active one next to it.
     .dropdown-item + .dropdown-item,
     > li + li > .dropdown-item {
-        margin-top: .125rem;
+        margin-top: var(--space-0);
     }
 }
 .dropdown-item {
     display: flex;
     align-items: center;
-    gap: .625rem;
+    gap: var(--space-2-5);
     line-height: 1.25;
     @include transition($btn-transition);
     .icon {
@@ -51,13 +51,13 @@
 }
 // A group heading in a dropdown, a line above every group but the first.
 .dropdown-menu > .dropdown-header {
-    padding-top: .5rem;
-    padding-bottom: .25rem;
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-1);
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     &:not(:first-child) {
-        margin-top: .25rem;
-        padding-top: .75rem;
+        margin-top: var(--space-1);
+        padding-top: var(--space-3);
         margin-inline: calc(-1 * var(--bs-dropdown-padding-x));
         padding-inline: calc(var(--bs-dropdown-header-padding-x) + var(--bs-dropdown-padding-x));
         border-top: var(--bs-border-width) solid var(--bs-dropdown-divider-bg);

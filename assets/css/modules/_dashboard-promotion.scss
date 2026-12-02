@@ -33,7 +33,7 @@
     padding: var(--dashboard-padding);
 }
 .dashboard-promotion-eyebrow {
-    margin: 0 0 .125rem;
+    margin: 0 0 var(--space-0);
     color: rgba($white, .72);
     font-size: var(--text-sm);
     font-weight: var(--weight-bold);
@@ -41,21 +41,21 @@
     text-transform: uppercase;
 }
 .dashboard-promotion-title {
-    margin: 0 0 .5rem;
+    margin: 0 0 var(--space-2);
     color: inherit;
 }
 .dashboard-promotion-subline {
-    margin: 0 0 .75rem;
+    margin: 0 0 var(--space-3);
     color: inherit;
     font-weight: var(--weight-bold);
 }
 .dashboard-promotion-copy {
-    margin: 0 0 1rem;
+    margin: 0 0 var(--space-4);
     color: rgba($white, .9);
 }
 .dashboard-promotion-actions {
     margin-top: auto;
-    padding-top: .5rem;
+    padding-top: var(--space-2);
 }
 .dashboard-promotion-image {
     grid-column: 1 / -1;

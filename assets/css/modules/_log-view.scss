@@ -26,7 +26,7 @@
 .log-view-entry {
     display: grid;
     grid-template-columns: 4.5rem 4.75rem minmax(0, 1fr);
-    gap: .75rem;
+    gap: var(--space-3);
     align-items: baseline;
     padding: .3rem .85rem;
     & + & {
@@ -66,7 +66,7 @@ $log-view-levels: (
 }
 .log-view-ref,
 .log-view-step {
-    margin-left: .5rem;
+    margin-left: var(--space-2);
     font-size: var(--text-2xs);
 }
 .log-view-step {
@@ -89,7 +89,7 @@ $log-view-levels: (
     pre {
         max-height: 20rem;
         margin: .35rem 0 0;
-        padding: .6rem .75rem;
+        padding: .6rem var(--space-3);
         overflow: auto;
         border-radius: var(--radius-md);
         background: var(--bs-gray-900);

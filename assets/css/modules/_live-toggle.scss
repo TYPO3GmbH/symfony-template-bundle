@@ -15,7 +15,7 @@ $live-toggle-color: $component-active-bg;
     gap: .55rem;
     align-items: center;
     margin: 0;
-    padding: .3rem .4rem .3rem .75rem;
+    padding: .3rem .4rem .3rem var(--space-3);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: var(--bs-white);

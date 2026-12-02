@@ -13,7 +13,7 @@
     display: inline-flex;
     gap: .4rem;
     align-items: center;
-    padding: .3rem .75rem;
+    padding: .3rem var(--space-3);
     border: 1px solid $input-border-color;
     border-radius: var(--radius-full);
     background: #ffffff;
@@ -112,7 +112,7 @@ label.chip {
 //   <span class="chip is-meta is-time">2 hours</span>
 //   <span class="chip is-meta">PHP</span>
 .chip.is-meta {
-    padding: .125rem .5rem;
+    padding: var(--space-0) var(--space-2);
     border-color: transparent;
     background: $gray-50;
     color: var(--bs-gray-800);
@@ -192,7 +192,7 @@ label.chip {
 // them; screen readers still read them.
 //
 .chip-filter {
-    margin-bottom: 1rem;
+    margin-bottom: var(--space-4);
     .form-group {
         margin: 0;
     }
@@ -203,16 +203,16 @@ label.chip {
 .chip-filter-head {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem .75rem;
+    gap: var(--space-2) var(--space-3);
     align-items: center;
-    margin-bottom: .5rem;
+    margin-bottom: var(--space-2);
 }
 .chip-filter-label {
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
 }
 .chip-filter-summary {
-    margin: .5rem 0 0;
+    margin: var(--space-2) 0 0;
     color: var(--bs-gray-800);
     font-size: var(--text-sm);
     &:empty {

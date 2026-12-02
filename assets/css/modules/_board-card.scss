@@ -36,8 +36,8 @@ $board-state-colors: (
 .board-card {
     display: flex;
     flex-direction: column;
-    gap: .625rem;
-    padding: 1.125rem 1.25rem 1rem;
+    gap: var(--space-2-5);
+    padding: 1.125rem var(--space-5) var(--space-4);
     border: 1px solid var(--bs-gray-100);
     border-radius: var(--radius-lg);
     background: var(--bs-white);
@@ -50,7 +50,7 @@ $board-state-colors: (
         flex-shrink: 0;
     }
     > .segment-bar {
-        margin: .125rem 0;
+        margin: var(--space-0) 0;
     }
     > .notice {
         margin-top: auto;
@@ -67,7 +67,7 @@ a.board-card {
 }
 .board-card-head {
     display: flex;
-    gap: 1rem;
+    gap: var(--space-4);
     align-items: baseline;
     justify-content: space-between;
 }
@@ -96,8 +96,8 @@ a.board-card {
     // At most four in a row, fewer where a name would not fit; four still
     // fit on a phone
     grid-template-columns: repeat(auto-fill, minmax(max(3.5rem, calc((100% - 1.5rem) / 4)), 1fr));
-    gap: .5rem;
-    padding-top: .625rem;
+    gap: var(--space-2);
+    padding-top: var(--space-2-5);
     border-top: 1px solid $gray-50;
     color: var(--bs-gray-600);
     font-size: var(--text-2xs);
@@ -105,10 +105,10 @@ a.board-card {
 .board-card-state {
     display: flex;
     flex-direction: column;
-    gap: .125rem;
+    gap: var(--space-0);
     strong {
         display: inline-flex;
-        gap: .375rem;
+        gap: var(--space-1-5);
         align-items: center;
         color: $body-color;
         font-size: $font-size-base * .9375;
@@ -125,10 +125,10 @@ a.board-card {
 // The boards of a category: its name with its icon and the number of its
 // boards in a `.section-heading`, its cards below
 .board-category + .board-category {
-    margin-top: 2.5rem;
+    margin-top: var(--space-10);
 }
 .board-category-title {
     display: flex;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
 }

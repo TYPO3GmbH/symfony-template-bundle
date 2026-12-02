@@ -54,7 +54,7 @@
     justify-content: center;
     min-width: 1.5rem;
     height: 1.5rem;
-    padding: 0 .25rem;
+    padding: 0 var(--space-1);
     border: 2px solid var(--bs-white);
     border-radius: var(--radius-full);
     background: $gray-50;
@@ -74,6 +74,6 @@
     .avatar-stack-more {
         min-width: 2.5rem;
         height: 2.5rem;
-        padding: 0 .5rem;
+        padding: 0 var(--space-2);
     }
 }

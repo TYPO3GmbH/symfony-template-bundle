@@ -14,7 +14,7 @@ button.show-more {
     // Room around the text for the hover and the focus ring; the text
     // stays in line with what stands above it
     margin: 0 -.5rem;
-    padding: .35rem .5rem;
+    padding: .35rem var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
     background: none;
@@ -63,7 +63,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
     > summary {
         display: flex;
         margin: 0;
-        padding: .5rem 1rem;
+        padding: var(--space-2) var(--space-4);
         border-radius: 0;
         &:hover,
         &:focus-visible {
@@ -97,7 +97,7 @@ button.show-more:not([aria-expanded="true"]) .show-more-open {
 }
 // A link below a list to more of it, for example the latest 200 runs
 .show-more-link {
-    margin: 1rem 0 0;
+    margin: var(--space-4) 0 0;
     font-size: var(--text-sm);
     text-align: center;
 }

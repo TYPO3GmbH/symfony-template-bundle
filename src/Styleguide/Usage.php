@@ -42,7 +42,7 @@ final class Usage
         'text' => ['bundle' => ['text-pre-wrap', 'text-inherit', 'text-underline'], 'own' => ['timeline-comment-text']],
         'heading' => ['bundle' => ['section-heading', 'section-title', 'hero', 'hero-layout', 'page-intro', 'page-section'], 'own' => ['runs-heading', 'runs-intro', 'runs-section', 'runs-list-header', 'people-person'], 'patterns' => ['/{%\s*block\s+page_title\b/']],
         'color' => ['bundle' => ['color-swatches', 'color-swatch'], 'patterns' => ['/var\(--(color|tone)-[a-z-]+\)/']],
-        'token' => ['bundle' => ['token-list', 'token-boxes'], 'patterns' => ['/var\(--(text|weight|radius|elev|font)[a-z0-9-]*\)/']],
+        'token' => ['bundle' => ['token-list', 'token-boxes'], 'patterns' => ['/var\(--(text|weight|space|radius|elev|font)[a-z0-9-]*\)/']],
         'frame' => ['patterns' => ['/{%\s*frame\b/']],
         'contentsection' => ['bundle' => ['content-section']],
         'navigation' => ['patterns' => ['/extends\s+[\\\\\w]*\\\\TemplateBundle\\\\Menu\\\\MenuBuilder|use T3G\\\\Bundle\\\\TemplateBundle\\\\Menu\\\\MenuBuilder/']],

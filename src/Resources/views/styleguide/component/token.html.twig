@@ -1,6 +1,6 @@
 {% extends '@Template/styleguide/layout.html.twig' %}
 {% block title %}Tokens{% endblock %}
-{% block page_summary %}The tokens of the font, the radii and the shadows: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
+{% block page_summary %}The tokens of the font, the spacing, the radii and the shadows: custom properties the components take their values from, named as in bk2k-ui. The components of Bootstrap take them too.{% endblock %}
 
 {% block content %}
     {{ styleguide_demo('token/font-size', {
@@ -18,6 +18,10 @@
     {{ styleguide_demo('token/font-family', {
         title: 'Font families',
         description: '<code>--font</code> for text, <code>--font-mono</code> for code.',
+    }) }}
+    {{ styleguide_demo('token/space', {
+        title: 'Spacing',
+        description: '<code>--space-&lt;step&gt;</code> for paddings, margins and gaps. A step is four pixels: <code>--space-4</code> is 1rem, <code>--space-1-5</code> lies between 1 and 2. <code>.token-list-bar</code> shows a length.',
     }) }}
     {{ styleguide_demo('token/radius', {
         title: 'Radii',

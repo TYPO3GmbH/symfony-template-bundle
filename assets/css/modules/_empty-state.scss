@@ -7,9 +7,9 @@
 .empty-state {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
+    gap: var(--space-2);
     align-items: center;
-    padding: 2rem;
+    padding: var(--space-8);
     border: 1px dashed var(--bs-gray-200);
     border-radius: var(--radius-lg);
     color: var(--bs-gray-600);

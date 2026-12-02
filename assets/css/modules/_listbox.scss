@@ -44,7 +44,7 @@
 .listbox-header-count {
     opacity: .5;
     flex-shrink: 0;
-    margin-left: .25rem;
+    margin-left: var(--space-1);
 }
 .listbox-entries {
     flex-grow: 1;
@@ -74,5 +74,5 @@
 }
 .listbox-item-badge {
     flex-shrink: 0;
-    margin-left: .25rem;
+    margin-left: var(--space-1);
 }

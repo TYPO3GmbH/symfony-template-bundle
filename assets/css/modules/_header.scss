@@ -11,7 +11,7 @@
 .header-headline {
     font-size: var(--text-2xl);
     line-height: 1.2em;
-    margin-bottom: .25rem;
+    margin-bottom: var(--space-1);
     a {
         color: inherit;
     }
@@ -24,7 +24,7 @@
     .btn {
         text-align: left;
         display: block;
-        margin-top: .5rem;
+        margin-top: var(--space-2);
         @media (min-width: 350px) {
             display: inline-block;
         }
