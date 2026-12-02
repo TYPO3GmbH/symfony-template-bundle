@@ -215,33 +215,6 @@ $card-link-hover-color: $link-hover-color !default;
 }
 
 //
-// Badge
-//
-.card-badge {
-    font-size: var(--text-sm);
-    line-height: var(--leading-solid);
-    padding: calc(#{$spacer-responsive} / 2) $spacer-responsive;
-    text-transform: uppercase;
-    border-bottom: var(--bs-border-width) solid var(--line-overlay);
-}
-.card-badge-top {
-    margin: 0 auto;
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-}
-.card-badge-bottom {
-    margin: 0 auto;
-    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-    border-top: var(--bs-border-width) solid var(--line-overlay);
-    border-bottom: 0;
-}
-@each $color, $value in $theme-colors {
-    .card-badge-#{$color} {
-        background-color: $value;
-        color: color-contrast($value);
-    }
-}
-
-//
 // Sidepanel
 //
 .card-hassidebar {
