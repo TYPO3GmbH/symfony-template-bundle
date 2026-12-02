@@ -80,6 +80,7 @@ $frame-outer-spacing-scaling:  map-merge(
         'secondary-button-hover-border-color': $gray-600
     );
 }
+$frame-background-gradient-amount: 6% !default;
 $frame-backgrounds: () !default;
 $frame-backgrounds: map-merge(
     (
@@ -91,24 +92,8 @@ $frame-backgrounds: map-merge(
             'link-decoration-color': $white,
             'link-decoration-hover-color': color-contrast($primary)
         ),
-        'primary-gradient': (
-            'background':       linear-gradient(135deg, shade-color($primary, 15%) 15%, tint-color($primary, 15%)  85%),
-            'color':            color-contrast($primary),
-            'link-color':       color-contrast($primary),
-            'link-hover-color': color-contrast($primary),
-            'link-decoration-color': $white,
-            'link-decoration-hover-color': color-contrast($primary)
-        ),
         'secondary': (
             'background':       $secondary,
-            'color':            color-contrast($secondary),
-            'link-color':       color-contrast($secondary),
-            'link-hover-color': color-contrast($secondary),
-            'link-decoration-color': $primary-light,
-            'link-decoration-hover-color': color-contrast($secondary)
-        ),
-        'secondary-gradient': (
-            'background':       linear-gradient(135deg, shade-color($secondary, 15%) 15%, tint-color($secondary, 15%)  85%),
             'color':            color-contrast($secondary),
             'link-color':       color-contrast($secondary),
             'link-hover-color': color-contrast($secondary),
@@ -173,14 +158,6 @@ $frame-backgrounds: map-merge(
         'stone': (
             'background':       $stone,
             'color':            color-contrast($stone),
-            'link-color':       $link-color,
-            'link-hover-color': $link-hover-color,
-            'link-decoration-color': $primary,
-            'link-decoration-hover-color': $link-hover-color
-        ),
-        'gradient': (
-            'background':       linear-gradient(180deg, $white 0%, $stone 100%),
-            'color':            color-contrast($white),
             'link-color':       $link-color,
             'link-hover-color': $link-hover-color,
             'link-decoration-color': $primary,
@@ -479,6 +456,16 @@ $frame-background-button-properties: (
     .frame-size-default.frame-background-#{$name}.frame-space-after-none:not(.frame-ruler-after):not(.frame-has-backgroundimage):not(.frame-layout-embedded) +
     .frame-size-default.frame-background-#{$name}.frame-space-before-none:not(.frame-ruler-before):not(.frame-has-backgroundimage):not(.frame-layout-embedded) {
         @extend %frame-collapsible;
+    }
+}
+// A gradient instead of the plain background: from its color a small
+// step towards the color of the text, mixed in the browser. White runs
+// into stone, as on typo3.com.
+.frame.frame-gradient {
+    --frame-background-gradient: linear-gradient(180deg, var(--frame-background) 0%, color-mix(in srgb, currentcolor #{$frame-background-gradient-amount}, var(--frame-background)) 100%);
+    &:not(.frame-layout-embedded),
+    &.frame-layout-embedded > .frame-group-container > .frame-group-inner {
+        background: var(--frame-background-gradient);
     }
 }
 .frame-layout-embedded.frame-space-after-none:not(.frame-ruler-after) + .frame-layout-embedded.frame-space-before-none:not(.frame-ruler-before) {

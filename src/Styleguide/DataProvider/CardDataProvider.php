@@ -37,7 +37,6 @@ final class CardDataProvider implements DemoDataProviderInterface
                 ['color' => 'white', 'label' => 'White', 'title' => 'Simple & Clear', 'text' => 'A white background gives your content maximum <a href="#">focus</a>.', 'action' => 'Read more'],
                 ['color' => 'stone', 'label' => 'Stone', 'title' => 'Background Info', 'text' => '<strong>TYPO3</strong> is maintained by an active open-source <a href="#">community</a>.', 'action' => 'See community'],
                 ['color' => 'secondary', 'label' => 'Secondary', 'title' => 'Spotlight', 'text' => '<strong>TYPO3</strong> is trusted by leading organizations <a href="#">worldwide</a>.', 'action' => 'Explore references'],
-                ['color' => 'gradient', 'label' => 'Gradient', 'title' => 'TYPO3 in Action', 'text' => 'Create <a href="#">seamless digital experiences</a> with <strong>TYPO3</strong> across industries.', 'action' => 'See use cases'],
             ],
             'cards' => [
                 [

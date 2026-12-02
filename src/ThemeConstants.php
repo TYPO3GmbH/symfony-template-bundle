@@ -45,8 +45,7 @@ class ThemeConstants
 
     /**
      * The colors of typo3.com: frames and cards take them as background,
-     * buttons as color (orange is the primary button, white and gradient
-     * are backgrounds only).
+     * buttons as color (orange is the primary button).
      */
     public static function getBackgroundColors(): array
     {
@@ -62,7 +61,6 @@ class ThemeConstants
             'violet',
             'violet-light',
             'stone',
-            'gradient',
         ];
     }
 

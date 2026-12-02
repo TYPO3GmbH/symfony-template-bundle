@@ -56,6 +56,7 @@ class BlockExtension extends AbstractExtension
 
         $attributes['size'] = $attributes['size'] ?? 'default';
         $attributes['color'] = $attributes['color'] ?? 'default';
+        $attributes['gradient'] = (bool) ($attributes['gradient'] ?? false);
         $attributes['indent'] = $attributes['indent'] ?? false;
         $attributes['rulerBefore'] = $attributes['rulerBefore'] ?? false;
         $attributes['rulerAfter'] = $attributes['rulerAfter'] ?? false;
@@ -87,6 +88,9 @@ class BlockExtension extends AbstractExtension
         }
 
         $classesOuter[] = 'frame-background-' . $attributes['color'];
+        if ($attributes['gradient']) {
+            $classesOuter[] = 'frame-gradient';
+        }
         $classesOuter[] = $attributes['backgroundImage'] ? 'frame-has-backgroundimage' : 'frame-no-backgroundimage';
         if ($attributes['rulerBefore']) {
             $classesOuter[] = 'frame-ruler-before';

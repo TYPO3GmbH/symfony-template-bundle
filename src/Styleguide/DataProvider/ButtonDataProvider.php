@@ -23,7 +23,7 @@ final class ButtonDataProvider implements DemoDataProviderInterface
     {
         return [
             'colors' => ThemeConstants::getThemeColors(),
-            'backgroundColors' => array_values(array_diff(ThemeConstants::getBackgroundColors(), ['orange', 'gradient'])),
+            'backgroundColors' => array_values(array_diff(ThemeConstants::getBackgroundColors(), ['orange'])),
             'backgroundOutlineColors' => ['blue', 'red', 'green', 'violet'],
             'busy' => [
                 'action' => 'Run now',
