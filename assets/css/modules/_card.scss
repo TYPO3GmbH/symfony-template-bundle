@@ -568,6 +568,41 @@ $card-link-hover-color: $link-hover-color !default;
 }
 
 //
+// Inactive
+//
+// `.is-inactive` lets a card step back among active ones, for example an
+// expired plan in a list of plans: it lies flat on a gray ground, and its
+// title, its text and a datatable in it are muted. All of it stays
+// readable, and alerts, links and buttons keep their colors: what the
+// card offers can still be used.
+//
+.card.is-inactive {
+    --#{$prefix}card-bg: var(--surface-2);
+    --#{$prefix}card-color: var(--text-muted);
+    box-shadow: none;
+    color: var(--text-muted);
+    .card-header {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            color: var(--text-muted);
+            .icon {
+                color: inherit;
+            }
+        }
+    }
+    .card-title {
+        color: var(--text-muted);
+    }
+    .datatable {
+        background: none;
+        color: var(--text-muted);
+    }
+}
+
+//
 // Background
 //
 // A card on one of the frame backgrounds: its text, links and buttons take

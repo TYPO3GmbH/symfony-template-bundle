@@ -51,7 +51,8 @@
 
         <div>
             {% for plan in plans %}
-                <div class="card">
+                {# An expired plan, the one with the red alert, steps back #}
+                <div class="card{% if plan.alert and plan.alert[0] == 'danger' %} is-inactive{% endif %}">
                     {% if plan.alert %}
                         <div class="card-alerts">
                             <div class="alert alert-{{ plan.alert[0] }}">
@@ -82,8 +83,7 @@
                                 <thead>
                                     <tr>
                                         <th data-type="title" colspan="2">Instance ({{ plan.totalInstances }}/{{ plan.licenses }})</th>
-                                        <th class="d-none d-sm-table-cell">Technical Contacts on this instance</th>
-                                        <td data-type="fill"></td>
+                                        <th data-type="text" class="d-none d-sm-table-cell">Technical Contacts on this instance</th>
                                         <th data-type="actions"></th>
                                     </tr>
                                 </thead>
@@ -96,8 +96,7 @@
                                             <th data-type="title">
                                                 {% if plan.manage %}<a href="#" title="View Instance: {{ instance.name }}">{{ instance.name }}</a>{% else %}{{ instance.name }}{% endif %}
                                             </th>
-                                            <td class="d-none d-sm-table-cell">{{ instance.contacts }}</td>
-                                            <td data-type="fill"></td>
+                                            <td data-type="text" class="d-none d-sm-table-cell">{{ instance.contacts }}</td>
                                             <td data-type="actions">
                                                 {% if plan.manage %}
                                                     <a class="datatable-action" title="View Instance: {{ instance.name }}" href="#">

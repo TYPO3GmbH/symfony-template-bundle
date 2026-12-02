@@ -23,6 +23,15 @@ final class CardDataProvider implements DemoDataProviderInterface
     {
         return [
             'colors' => ThemeConstants::getThemeColors(),
+            'plans' => [
+                ['title' => 'ELTS 10.4 Single Site', 'expired' => false, 'from' => '1 Mar 2026', 'to' => '28 Feb 2027', 'order' => 'STR-2026-10482', 'instances' => [
+                    ['name' => 'intranet.example.test', 'contacts' => 'Mira Svensson, Aiko Tanaka'],
+                    ['name' => 'shop.example.test', 'contacts' => 'Noor Haddad'],
+                ]],
+                ['title' => 'ELTS 8.7 Single Site', 'expired' => true, 'from' => '1 Nov 2025', 'to' => '31 Oct 2026', 'order' => 'STR-2025-9877', 'instances' => [
+                    ['name' => 'archive.example.test', 'contacts' => 'Lukas Berger'],
+                ]],
+            ],
             'backgrounds' => [
                 ['color' => 'orange', 'label' => 'Orange', 'title' => 'Accessibility note', 'text' => 'Orange may only be used for large text such as headings and buttons, not for body text or small <a href="#">links</a>.', 'action' => 'Discover more'],
                 ['color' => 'orange-soft', 'label' => 'Orange Soft', 'title' => 'Did you know?', 'text' => 'More than <a href="#">500,000 websites</a> are powered by <strong>TYPO3</strong> worldwide.', 'action' => 'Explore stories'],
