@@ -505,6 +505,7 @@ $card-background-border-width: .375rem !default;
     @if (length($settings) > 0) {
         .card.card-background-#{$name} {
             @include frame-background-variables($settings);
+            --#{$prefix}card-bg: var(--frame-background);
             --#{$prefix}card-color: var(--frame-color);
             --#{$prefix}card-cap-bg: transparent;
             --#{$prefix}card-border-color: transparent;
@@ -513,8 +514,18 @@ $card-background-border-width: .375rem !default;
                 --#{$prefix}card-border-width: #{$card-background-border-width};
                 --#{$prefix}card-inner-border-radius: #{subtract($card-border-radius, $card-background-border-width)};
             }
-            background: var(--frame-background);
             color: var(--frame-color);
         }
     }
+}
+
+//
+// Gradient
+//
+// The gradient of the background of a card instead of its plain color, as
+// a frame shows it with the option `gradient`: a white card runs into
+// stone.
+//
+.card.card-gradient {
+    background: frame-background-gradient(var(--#{$prefix}card-bg));
 }

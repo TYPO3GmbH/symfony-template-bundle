@@ -199,6 +199,15 @@ $frame-background-button-properties: (
     'secondary-button-hover-background',
     'secondary-button-hover-border-color'
 );
+// The gradient of a background: from the color a small step towards the
+// color of the text, mixed in the browser. White runs into stone, as on
+// typo3.com. --frame-background-gradient-amount is the share of the text
+// color: each background sets its own ('gradient-amount' in
+// $frame-backgrounds, else $frame-background-gradient-amount), and a frame
+// or a card can set it itself.
+@function frame-background-gradient($background) {
+    @return linear-gradient(180deg, $background 0%, color-mix(in srgb, currentcolor var(--frame-background-gradient-amount), $background) 100%);
+}
 @mixin frame-background-reset-buttons() {
     @each $property in $frame-background-button-properties {
         --frame-#{$property}: initial;
@@ -462,17 +471,11 @@ $frame-background-button-properties: (
         @extend %frame-collapsible;
     }
 }
-// A gradient instead of the plain background: from its color a small
-// step towards the color of the text, mixed in the browser. White runs
-// into stone, as on typo3.com. --frame-background-gradient-amount is the
-// share of the text color: each background sets its own ('gradient-amount'
-// in $frame-backgrounds, else $frame-background-gradient-amount), and a
-// frame can set it itself.
+// A gradient instead of the plain background
 .frame.frame-gradient {
-    --frame-background-gradient: linear-gradient(180deg, var(--frame-background) 0%, color-mix(in srgb, currentcolor var(--frame-background-gradient-amount), var(--frame-background)) 100%);
     &:not(.frame-layout-embedded),
     &.frame-layout-embedded > .frame-group-container > .frame-group-inner {
-        background: var(--frame-background-gradient);
+        background: frame-background-gradient(var(--frame-background));
     }
 }
 .frame-layout-embedded.frame-space-after-none:not(.frame-ruler-after) + .frame-layout-embedded.frame-space-before-none:not(.frame-ruler-before) {

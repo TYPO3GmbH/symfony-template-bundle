@@ -13,7 +13,11 @@
     }) }}
     {{ styleguide_demo('card/background', {
         title: 'Background',
-        description: '<code>.card-background-&lt;color&gt;</code> puts a card on a frame background, here the colors of typo3.com: its text, links, <code>.btn-primary</code> and default button take the colors that go with it, a light color frames the card with its border. Every color of a frame works.',
+        description: '<code>.card-background-&lt;color&gt;</code> puts a card on a frame background, here the colors of typo3.com: its text, links, <code>.btn-primary</code> and default button take the colors that go with it, a light color frames the card with its border. Every color of a frame works. The last card adds <code>.card-gradient</code> to white, the gradient of typo3.com.',
+    }) }}
+    {{ styleguide_demo('card/gradient', {
+        title: 'Gradient',
+        description: '<code>.card-gradient</code> shows the gradient of the background of a card instead of its plain color, as a frame does with <code>gradient: true</code>: from the color a small step towards the color of its text. It works with every <code>.card-background-&lt;color&gt;</code> and on a card without one, which runs from white into stone. <code>--frame-background-gradient-amount</code> sets the share of the text color.',
     }) }}
     {{ styleguide_demo('card/sidebar', {
         title: 'Sidebar',

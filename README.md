@@ -770,14 +770,14 @@ Returns a string representing the difference between a date and now() such as "1
 | titleAnchor               | bool                                                            | true    |
 
 `color` is one of `default`, `primary`, `secondary`, `white`, `lighter`,
-`light`, `dark`, `darker`, or one of the colors of typo3.com: `orange`, `blue`, `red`, `green`, `violet`, each also
-as `<color>-light`, and `stone`. With `gradient` the frame shows the
-gradient of its color instead: from the color a step towards the color of
-its text, so white runs into stone. The custom property
-`--frame-background-gradient-amount` is the share of the text color
-(`6%` unless the color sets its own). A card takes the same
-backgrounds with `.card-background-<color>`, a button the colors with
-`.btn-<color>`.
+`light`, `dark`, `darker`, or one of the colors of typo3.com: `orange`,
+`blue`, `red`, `green`, `violet`, each also as `<color>-light`, and
+`stone`. With `gradient` the frame shows the gradient of its color
+instead: from the color a step towards the color of its text, so white
+runs into stone. The custom property `--frame-background-gradient-amount`
+is the share of the text color (`6%` unless the color sets its own). A
+card takes the same backgrounds with `.card-background-<color>` and the
+gradient with `.card-gradient`, a button the colors with `.btn-<color>`.
 
 ### Usage
 
