@@ -28,6 +28,10 @@
 }
 input.form-control:not(.input-group .form-control) {
     height: $input-height;
+    // A chip select keeps its own field
+    &.form-control-sm:not(.chip-select-field) {
+        height: $input-height-sm;
+    }
 }
 .input-group-text {
     .form-check {

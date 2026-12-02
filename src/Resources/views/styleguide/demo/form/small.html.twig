@@ -1,0 +1,33 @@
+<form class="form-compact d-flex flex-column gap-3" action="#" style="max-width: 20rem">
+    <div>
+        <label class="form-label" for="form-small-title">Title</label>
+        <input type="text" id="form-small-title" class="form-control form-control-sm" value="Extension scanner">
+    </div>
+    <div>
+        <label class="form-label" for="form-small-type">Type</label>
+        <select id="form-small-type" class="form-select form-select-sm">
+            <option>Feature</option>
+            <option>Deprecation</option>
+            <option>Breaking</option>
+        </select>
+    </div>
+    <div>
+        <label class="form-label" for="form-small-issue">Issue</label>
+        <div class="input-group input-group-sm">
+            <span class="input-group-text">#</span>
+            <input type="text" id="form-small-issue" class="form-control" value="91089" inputmode="numeric">
+            <button type="button" class="btn btn-default btn-sm" title="Load the issue">{{ icon('actions-search') }}</button>
+        </div>
+    </div>
+    <div>
+        <label class="form-label" for="form-small-text">Description</label>
+        <textarea id="form-small-text" class="form-control form-control-sm" rows="3">Scans the code of an extension for calls of removed methods.</textarea>
+    </div>
+    <div class="d-flex gap-2">
+        <input type="text" class="form-control form-control-sm" value="Field" aria-label="Field beside a select and a button">
+        <select class="form-select form-select-sm" aria-label="Select beside a field and a button">
+            <option>Select</option>
+        </select>
+        <button type="button" class="btn btn-primary btn-sm flex-shrink-0">Save</button>
+    </div>
+</form>

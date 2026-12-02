@@ -38,6 +38,8 @@
         height: calc(#{$input-height} - #{.5rem + $input-border-width * 2});
         min-height: 0;
         padding: var(--space-1) var(--space-2);
+        // The frame is a normal field: its text keeps the size of one
+        font-size: var(--text-base);
         border: 0;
         background: transparent;
         box-shadow: none;

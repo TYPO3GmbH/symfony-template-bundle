@@ -101,16 +101,18 @@
     }
 }
 
-// Quieter fields, labels and help texts
+// Quieter fields, labels and help texts. A small field or select
+// (`.form-control-sm`, `.form-select-sm`, in an `.input-group-sm`) keeps
+// its own size.
 .form-compact {
-    .form-control,
-    .form-select {
+    .form-control:not(.form-control-sm, .input-group-sm > .form-control),
+    .form-select:not(.form-select-sm, .input-group-sm > .form-select) {
         min-height: 2.5rem;
         padding-top: var(--space-1-5);
         padding-bottom: var(--space-1-5);
     }
     // A chip select keeps its own field
-    input.form-control:not(.input-group .form-control, .chip-select-field) {
+    input.form-control:not(.form-control-sm, .input-group .form-control, .chip-select-field) {
         height: 2.5rem;
     }
     .form-label,

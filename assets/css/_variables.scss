@@ -349,10 +349,14 @@ $input-btn-padding-x: 1rem;
 $input-btn-font-size: 1.1875rem;
 $input-btn-line-height: 1.2;
 $input-btn-border-width: .0625rem;
-$input-btn-padding-y-sm: .4375rem;
-$input-btn-padding-x-sm: .75rem;
-$input-btn-font-size-sm: var(--text-base);
+// The small size, for dense panels and beside other small controls: the
+// small text, 14px, and 2rem high. Small fields, selects, input groups and
+// buttons share the height, so they line up in a row. The token --text-sm
+// is $font-size-sm; Sass calculates with the latter.
+$input-btn-font-size-sm: var(--text-sm);
 $input-btn-line-height-sm: 1.2;
+$input-btn-padding-y-sm: (2rem - $font-size-sm * $input-btn-line-height-sm - $input-btn-border-width * 2) * .5;
+$input-btn-padding-x-sm: .75rem;
 $input-btn-padding-y-lg: .625rem;
 $input-btn-padding-x-lg: 1.25rem;
 $input-btn-font-size-lg: 1.375rem;
@@ -365,7 +369,7 @@ $btn-line-height: $input-btn-line-height;
 $btn-border-width: $input-btn-border-width;
 $btn-padding-y-sm: $input-btn-padding-y-sm;
 $btn-padding-x-sm: $input-btn-padding-x-sm;
-$btn-font-size-sm: 1.0625rem;
+$btn-font-size-sm: $input-btn-font-size-sm;
 $btn-line-height-sm: $input-btn-line-height-sm;
 $btn-padding-y-lg: $input-btn-padding-y-lg;
 $btn-padding-x-lg: $input-btn-padding-x-lg;
@@ -396,6 +400,7 @@ $input-padding-x: $input-btn-padding-x;
 // default of Bootstrap counts in the em of the element.
 $input-height: add($btn-font-size * $btn-line-height, add($btn-padding-y * 2, $input-btn-border-width * 2, false));
 $input-line-height: $input-btn-line-height;
+$input-height-sm: 2rem;
 $input-padding-y-sm: $input-btn-padding-y-sm;
 $input-padding-x-sm: $input-btn-padding-x-sm;
 $input-font-size-sm: $input-btn-font-size-sm;
