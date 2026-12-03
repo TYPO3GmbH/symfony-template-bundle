@@ -38,6 +38,11 @@ _template_styleguide_component_form:
   path: /styleguide/component/form
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentForm
 
+# The source of the RemoteDatalistType of the form demos
+_template_styleguide_component_form_search:
+  path: /styleguide/component/form/search
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentFormSearch
+
 _template_styleguide_component_navigation:
   path: /styleguide/component/navigation
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentNavigation

@@ -9,10 +9,42 @@
 
 namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
 
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
 
 final class FormDataProvider implements DemoDataProviderInterface
 {
+    /**
+     * The organizations the RemoteDatalistType of the demos finds.
+     */
+    private const array ORGANIZATIONS = [
+        ['value' => '1f0c5a8e-3b7d-4e2a-9c61-7d2b8e4f0a13', 'label' => 'TYPO3 GmbH - info@typo3.com - DE815428935'],
+        ['value' => '6b2e9d41-8c3a-4f57-b1e0-2a9c7d5e3f86', 'label' => 'TYPO3 Association - info@typo3.org - CHE-113.937.627'],
+        ['value' => '9d4a7c12-5e8b-4b3f-a6d2-1c8e0f7b9a54', 'label' => 'Example Agency GmbH - hello@example.com - DE123456789'],
+        ['value' => '3e8f1b6c-7a2d-4c95-8b4e-6f0d2a1c7e39', 'label' => 'Example Hosting AG - support@example.org - CHE-987.654.321'],
+    ];
+
+    public function __construct(
+        private readonly ?UrlGeneratorInterface $urlGenerator = null,
+    ) {
+    }
+
+    /**
+     * @return list<array{value: string, label: string}>
+     */
+    public function searchOrganizations(string $term): array
+    {
+        $term = trim($term);
+        if (mb_strlen($term) < 3) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            self::ORGANIZATIONS,
+            static fn (array $organization): bool => false !== mb_stripos($organization['label'], $term)
+        ));
+    }
+
     public static function getKey(): string
     {
         return 'form';
@@ -20,6 +52,8 @@ final class FormDataProvider implements DemoDataProviderInterface
 
     public function getData(): array
     {
+        $searchUrl = $this->urlGenerator?->generate('_template_styleguide_component_form_search') ?? '#';
+
         return [
             'linkTypes' => [
                 ['value' => 'web', 'label' => 'Website', 'icon' => 'actions-globe', 'prefix' => 'https://'],
@@ -108,67 +142,67 @@ final class FormDataProvider implements DemoDataProviderInterface
             // and options that change the markup, see FormThemeTest.
             'symfonyText' => [
                 ['name' => 'title', 'type' => 'Text', 'data' => 'TYPO3 Developer Days', 'options' => ['label' => 'Text']],
-                ['name' => 'email', 'type' => 'Email', 'data' => 'jane.doe@example.com', 'options' => ['label' => 'Email']],
-                ['name' => 'website', 'type' => 'Url', 'data' => 'https://typo3.org', 'options' => ['label' => 'Url', 'default_protocol' => null]],
-                ['name' => 'phone', 'type' => 'Tel', 'data' => '+49 211 20 54 36 0', 'options' => ['label' => 'Tel']],
+                ['name' => 'email', 'type' => 'Email', 'data' => 'jane.doe@example.com', 'options' => ['help' => 'An address with an @ and a domain, such as jane.doe@example.com.', 'label' => 'Email']],
+                ['name' => 'website', 'type' => 'Url', 'data' => 'https://typo3.org', 'options' => ['help' => 'A full address with https://.', 'label' => 'Url', 'default_protocol' => null]],
+                ['name' => 'phone', 'type' => 'Tel', 'data' => '+49 211 20 54 36 0', 'options' => ['help' => 'With the country code, such as +49.', 'label' => 'Tel']],
                 ['name' => 'query', 'type' => 'Search', 'data' => 'Extbase', 'options' => ['label' => 'Search']],
                 ['name' => 'password', 'type' => 'Password', 'options' => ['label' => 'Password']],
-                ['name' => 'participants', 'type' => 'Integer', 'data' => 12, 'options' => ['label' => 'Integer']],
-                ['name' => 'rating', 'type' => 'Number', 'data' => 4.5, 'options' => ['label' => 'Number', 'scale' => 1]],
-                ['name' => 'ratingHtml5', 'type' => 'Number', 'data' => 4.5, 'options' => ['label' => 'Number, html5', 'html5' => true, 'scale' => 1]],
-                ['name' => 'volume', 'type' => 'Range', 'data' => 40, 'options' => ['label' => 'Range', 'attr' => ['min' => 0, 'max' => 100]]],
+                ['name' => 'participants', 'type' => 'Integer', 'data' => 12, 'options' => ['help' => 'A whole number; the arrows of the browser count up and down.', 'label' => 'Integer']],
+                ['name' => 'rating', 'type' => 'Number', 'data' => 4.5, 'options' => ['help' => 'Decimals with a point, one decimal place.', 'label' => 'Number', 'scale' => 1]],
+                ['name' => 'ratingHtml5', 'type' => 'Number', 'data' => 4.5, 'options' => ['help' => 'The browser checks the number and offers arrows.', 'label' => 'Number, html5', 'html5' => true, 'scale' => 1]],
+                ['name' => 'volume', 'type' => 'Range', 'data' => 40, 'options' => ['help' => 'From 0 to 100.', 'label' => 'Range', 'attr' => ['min' => 0, 'max' => 100]]],
                 ['name' => 'color', 'type' => 'Color', 'data' => '#ed6d05', 'options' => ['label' => 'Color']],
                 ['name' => 'description', 'type' => 'Textarea', 'data' => 'Three days of talks and workshops.', 'options' => ['label' => 'Textarea']],
                 ['name' => 'token', 'type' => 'Hidden', 'data' => 'a1b2c3'],
             ],
             'symfonyAddons' => [
-                ['name' => 'estimatedCost', 'type' => 'Money', 'data' => 250, 'options' => ['label' => 'Money, EUR', 'currency' => 'EUR']],
-                ['name' => 'fee', 'type' => 'Money', 'data' => 99, 'options' => ['label' => 'Money, USD', 'currency' => 'USD']],
-                ['name' => 'costHtml5', 'type' => 'Money', 'data' => 250, 'options' => ['label' => 'Money, html5', 'currency' => 'EUR', 'html5' => true]],
+                ['name' => 'estimatedCost', 'type' => 'Money', 'data' => 250, 'options' => ['help' => 'The amount in euros, with two decimal places.', 'label' => 'Money, EUR', 'currency' => 'EUR']],
+                ['name' => 'fee', 'type' => 'Money', 'data' => 99, 'options' => ['help' => 'The amount in US dollars.', 'label' => 'Money, USD', 'currency' => 'USD']],
+                ['name' => 'costHtml5', 'type' => 'Money', 'data' => 250, 'options' => ['help' => 'The browser checks the number and offers arrows.', 'label' => 'Money, html5', 'currency' => 'EUR', 'html5' => true]],
                 ['name' => 'plainCost', 'type' => 'Money', 'data' => 40, 'options' => ['label' => 'Money without a currency', 'currency' => false]],
-                ['name' => 'share', 'type' => 'Percent', 'data' => 0.25, 'options' => ['label' => 'Percent']],
-                ['name' => 'shareInteger', 'type' => 'Percent', 'data' => 25, 'options' => ['label' => 'Percent, integer, html5', 'type' => 'integer', 'html5' => true]],
+                ['name' => 'share', 'type' => 'Percent', 'data' => 0.25, 'options' => ['help' => 'Stored from 0 to 1, shown from 0 to 100: 25 is a quarter.', 'label' => 'Percent']],
+                ['name' => 'shareInteger', 'type' => 'Percent', 'data' => 25, 'options' => ['help' => 'A whole number from 0 to 100.', 'label' => 'Percent, integer, html5', 'type' => 'integer', 'html5' => true]],
                 ['name' => 'plainShare', 'type' => 'Percent', 'data' => 0.25, 'options' => ['label' => 'Percent without a symbol', 'symbol' => false]],
             ],
             'symfonyChoices' => [
                 ['name' => 'country', 'type' => 'Choice', 'data' => 'DE', 'options' => ['label' => 'Choice', 'choices' => ['Germany' => 'DE', 'Austria' => 'AT', 'Switzerland' => 'CH']]],
-                ['name' => 'countryPlaceholder', 'type' => 'Choice', 'options' => ['label' => 'Choice with a placeholder', 'placeholder' => 'Choose a country', 'required' => false, 'choices' => ['Germany' => 'DE', 'Austria' => 'AT', 'Switzerland' => 'CH']]],
-                ['name' => 'countryGroups', 'type' => 'Choice', 'data' => 'AT', 'options' => ['label' => 'Choice with groups and preferred choices', 'preferred_choices' => ['DE'], 'choices' => ['Europe' => ['Germany' => 'DE', 'Austria' => 'AT'], 'America' => ['Canada' => 'CA', 'United States' => 'US']]]],
-                ['name' => 'topicsSelect', 'type' => 'Choice', 'data' => ['fluid', 'sites'], 'options' => ['label' => 'Choice, multiple', 'multiple' => true, 'choices' => ['Fluid' => 'fluid', 'Extbase' => 'extbase', 'Site handling' => 'sites']]],
+                ['name' => 'countryPlaceholder', 'type' => 'Choice', 'options' => ['help' => 'Optional: the placeholder stands for no choice.', 'label' => 'Choice with a placeholder', 'placeholder' => 'Choose a country', 'required' => false, 'choices' => ['Germany' => 'DE', 'Austria' => 'AT', 'Switzerland' => 'CH']]],
+                ['name' => 'countryGroups', 'type' => 'Choice', 'data' => 'AT', 'options' => ['help' => 'The preferred choice stands above the groups.', 'label' => 'Choice with groups and preferred choices', 'preferred_choices' => ['DE'], 'choices' => ['Europe' => ['Germany' => 'DE', 'Austria' => 'AT'], 'America' => ['Canada' => 'CA', 'United States' => 'US']]]],
+                ['name' => 'topicsSelect', 'type' => 'Choice', 'data' => ['fluid', 'sites'], 'options' => ['help' => 'Hold Ctrl or Cmd to pick more than one.', 'label' => 'Choice, multiple', 'multiple' => true, 'choices' => ['Fluid' => 'fluid', 'Extbase' => 'extbase', 'Site handling' => 'sites']]],
                 ['name' => 'role', 'type' => 'Choice', 'data' => 'member', 'options' => ['label' => 'Choice, expanded', 'expanded' => true, 'choices' => ['Administrator' => 'admin', 'Member' => 'member']]],
                 ['name' => 'topics', 'type' => 'Choice', 'data' => ['fluid'], 'options' => ['label' => 'Choice, expanded and multiple', 'expanded' => true, 'multiple' => true, 'choices' => ['Fluid' => 'fluid', 'Extbase' => 'extbase', 'Site handling' => 'sites']]],
                 ['name' => 'timezone', 'type' => 'Timezone', 'data' => 'Europe/Berlin', 'options' => ['label' => 'Timezone']],
             ],
             'symfonyDates' => [
                 ['name' => 'date', 'type' => 'Date', 'data' => '2026-03-12', 'options' => ['label' => 'Date', 'widget' => 'single_text', 'input' => 'string']],
-                ['name' => 'dateChoice', 'type' => 'Date', 'data' => '2026-03-12', 'options' => ['label' => 'Date, choice', 'widget' => 'choice', 'input' => 'string', 'years' => [2026, 2027]]],
-                ['name' => 'dateText', 'type' => 'Date', 'data' => '2026-03-12', 'options' => ['label' => 'Date, text', 'widget' => 'text', 'input' => 'string']],
+                ['name' => 'dateChoice', 'type' => 'Date', 'data' => '2026-03-12', 'options' => ['help' => 'The years 2026 and 2027 only.', 'label' => 'Date, choice', 'widget' => 'choice', 'input' => 'string', 'years' => [2026, 2027]]],
+                ['name' => 'dateText', 'type' => 'Date', 'data' => '2026-03-12', 'options' => ['help' => 'Month, day and year as numbers.', 'label' => 'Date, text', 'widget' => 'text', 'input' => 'string']],
                 ['name' => 'birthday', 'type' => 'Birthday', 'data' => '1990-05-17', 'options' => ['label' => 'Birthday', 'widget' => 'single_text', 'input' => 'string']],
                 ['name' => 'time', 'type' => 'Time', 'data' => '09:30:00', 'options' => ['label' => 'Time', 'widget' => 'single_text', 'input' => 'string']],
                 ['name' => 'timeChoice', 'type' => 'Time', 'data' => '09:30:00', 'options' => ['label' => 'Time, choice', 'widget' => 'choice', 'input' => 'string']],
                 ['name' => 'timeSeconds', 'type' => 'Time', 'data' => '09:30:15', 'options' => ['label' => 'Time, choice with seconds', 'widget' => 'choice', 'input' => 'string', 'with_seconds' => true]],
                 ['name' => 'timeHours', 'type' => 'Time', 'data' => '09:00:00', 'options' => ['label' => 'Time, choice of hours only', 'widget' => 'choice', 'input' => 'string', 'with_minutes' => false]],
-                ['name' => 'timeText', 'type' => 'Time', 'data' => '09:30:00', 'options' => ['label' => 'Time, text', 'widget' => 'text', 'input' => 'string']],
+                ['name' => 'timeText', 'type' => 'Time', 'data' => '09:30:00', 'options' => ['help' => 'Hours from 0 to 23, minutes from 0 to 59.', 'label' => 'Time, text', 'widget' => 'text', 'input' => 'string']],
                 ['name' => 'start', 'type' => 'DateTime', 'data' => '2026-03-12 09:30:00', 'options' => ['label' => 'DateTime', 'widget' => 'single_text', 'input' => 'string']],
                 ['name' => 'startChoice', 'type' => 'DateTime', 'data' => '2026-03-12 09:30:00', 'options' => ['label' => 'DateTime, choice', 'widget' => 'choice', 'input' => 'string', 'years' => [2026, 2027]]],
-                ['name' => 'startText', 'type' => 'DateTime', 'data' => '2026-03-12 09:30:00', 'options' => ['label' => 'DateTime, text', 'date_widget' => 'text', 'time_widget' => 'text', 'input' => 'string']],
-                ['name' => 'week', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['label' => 'Week', 'widget' => 'single_text', 'input' => 'string']],
-                ['name' => 'weekChoice', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['label' => 'Week, choice', 'widget' => 'choice', 'input' => 'string', 'years' => [2026, 2027]]],
-                ['name' => 'weekText', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['label' => 'Week, text', 'widget' => 'text', 'input' => 'string']],
-                ['name' => 'duration', 'type' => 'DateInterval', 'data' => 'P1M14D', 'options' => ['label' => 'DateInterval', 'input' => 'string', 'with_years' => false, 'with_days' => true]],
+                ['name' => 'startText', 'type' => 'DateTime', 'data' => '2026-03-12 09:30:00', 'options' => ['help' => 'The date as numbers, the time from 00:00 to 23:59.', 'label' => 'DateTime, text', 'date_widget' => 'text', 'time_widget' => 'text', 'input' => 'string']],
+                ['name' => 'week', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['help' => 'An ISO week: week 1 holds the first Thursday of the year.', 'label' => 'Week', 'widget' => 'single_text', 'input' => 'string']],
+                ['name' => 'weekChoice', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['help' => 'The years 2026 and 2027, weeks 1 to 53.', 'label' => 'Week, choice', 'widget' => 'choice', 'input' => 'string', 'years' => [2026, 2027]]],
+                ['name' => 'weekText', 'type' => 'Week', 'data' => '2026-W11', 'options' => ['help' => 'The year and the week from 1 to 53.', 'label' => 'Week, text', 'widget' => 'text', 'input' => 'string']],
+                ['name' => 'duration', 'type' => 'DateInterval', 'data' => 'P1M14D', 'options' => ['help' => 'Months and days; the form stores them as P1M14D.', 'label' => 'DateInterval', 'input' => 'string', 'with_years' => false, 'with_days' => true]],
                 ['name' => 'durationInteger', 'type' => 'DateInterval', 'data' => 'P1M14D', 'options' => ['label' => 'DateInterval, integer', 'widget' => 'integer', 'input' => 'string', 'with_years' => false, 'with_days' => true]],
-                ['name' => 'durationText', 'type' => 'DateInterval', 'data' => 'P1Y2M0D', 'options' => ['label' => 'DateInterval, text', 'widget' => 'text', 'input' => 'string']],
-                ['name' => 'durationSingle', 'type' => 'DateInterval', 'data' => 'P0Y1M14D', 'options' => ['label' => 'DateInterval, single_text', 'widget' => 'single_text', 'input' => 'string']],
+                ['name' => 'durationText', 'type' => 'DateInterval', 'data' => 'P1Y2M0D', 'options' => ['help' => 'Years, months and days as numbers.', 'label' => 'DateInterval, text', 'widget' => 'text', 'input' => 'string']],
+                ['name' => 'durationSingle', 'type' => 'DateInterval', 'data' => 'P0Y1M14D', 'options' => ['help' => 'An ISO 8601 duration, such as P1M14D for one month and 14 days.', 'label' => 'DateInterval, single_text', 'widget' => 'single_text', 'input' => 'string']],
             ],
             'symfonyChecks' => [
                 ['name' => 'accept', 'type' => 'Checkbox', 'data' => true, 'options' => ['label' => 'Checkbox']],
                 ['name' => 'single', 'type' => 'Radio', 'data' => true, 'options' => ['label' => 'Radio']],
                 ['name' => 'receipt', 'type' => 'File', 'options' => ['label' => 'File', 'required' => false]],
-                ['name' => 'attachments', 'type' => 'File', 'options' => ['label' => 'File, multiple', 'required' => false, 'multiple' => true]],
+                ['name' => 'attachments', 'type' => 'File', 'options' => ['help' => 'Hold Ctrl or Cmd to pick more than one file.', 'label' => 'File, multiple', 'required' => false, 'multiple' => true]],
             ],
             'symfonyCompound' => [
-                ['name' => 'newPassword', 'type' => 'Repeated', 'options' => ['type' => 'Symfony\Component\Form\Extension\Core\Type\PasswordType', 'first_options' => ['label' => 'Repeated: password'], 'second_options' => ['label' => 'Repeat the password']]],
-                ['name' => 'tags', 'type' => 'Collection', 'data' => ['Fluid', 'Extbase'], 'options' => ['label' => 'Collection', 'allow_add' => true, 'allow_delete' => true, 'entry_options' => ['label' => false]]],
+                ['name' => 'newPassword', 'type' => 'Repeated', 'options' => ['help' => 'Type the same password twice.', 'type' => 'Symfony\Component\Form\Extension\Core\Type\PasswordType', 'first_options' => ['label' => 'Repeated: password'], 'second_options' => ['label' => 'Repeat the password']]],
+                ['name' => 'tags', 'type' => 'Collection', 'data' => ['Fluid', 'Extbase'], 'options' => ['help' => 'Add and Remove change the entries; the new entry comes from the prototype.', 'label' => 'Collection', 'allow_add' => true, 'allow_delete' => true, 'entry_options' => ['label' => false]]],
             ],
             'symfonyButtons' => [
                 ['name' => 'save', 'type' => 'Submit', 'options' => ['label' => 'Submit']],
@@ -178,10 +212,10 @@ final class FormDataProvider implements DemoDataProviderInterface
             ],
             'bundleTypes' => [
                 ['name' => 'logo', 'type' => 'FileUpload', 'options' => ['label' => 'FileUpload', 'hint' => 'JPG, PNG or SVG, 2 MB at most.', 'max_size' => 2097152, 'required' => false]],
-                ['name' => 'photo', 'type' => 'FileUpload', 'options' => ['label' => 'FileUpload, avatar', 'variant' => 'avatar', 'required' => false]],
-                ['name' => 'extension', 'type' => 'Datalist', 'data' => 'powermail', 'options' => ['label' => 'Datalist', 'required' => false, 'choices' => ['news', 'powermail', 'solr', 'container', 'mask']]],
-                ['name' => 'organization', 'type' => 'RemoteDatalist', 'options' => ['label' => 'RemoteDatalist', 'required' => false, 'source_url' => '#', 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
-                ['name' => 'targetOrganization', 'type' => 'RemoteDatalist', 'data' => '1f0c5a8e-3b7d-4e2a-9c61-7d2b8e4f0a13', 'options' => ['label' => 'RemoteDatalist, picked', 'required' => false, 'source_url' => '#', 'preview_value' => 'TYPO3 GmbH - info@typo3.com - DE815428935', 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
+                ['name' => 'photo', 'type' => 'FileUpload', 'options' => ['help' => 'The script shows the picked image in the circle.', 'label' => 'FileUpload, avatar', 'variant' => 'avatar', 'required' => false]],
+                ['name' => 'extension', 'type' => 'Datalist', 'data' => 'powermail', 'options' => ['help' => 'Type to see the suggestions: news, powermail, solr, container or mask. Any other word is valid, too.', 'label' => 'Datalist', 'required' => false, 'choices' => ['news', 'powermail', 'solr', 'container', 'mask']]],
+                ['name' => 'organization', 'type' => 'RemoteDatalist', 'options' => ['help' => 'Type at least 3 letters, such as "typo3" or "example": the results come from the search of the styleguide. Pick one to see it below.', 'label' => 'RemoteDatalist', 'required' => false, 'source_url' => $searchUrl, 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
+                ['name' => 'targetOrganization', 'type' => 'RemoteDatalist', 'data' => '1f0c5a8e-3b7d-4e2a-9c61-7d2b8e4f0a13', 'options' => ['help' => 'An organization is picked: the cross clears it.', 'label' => 'RemoteDatalist, picked', 'required' => false, 'source_url' => $searchUrl, 'preview_value' => 'TYPO3 GmbH - info@typo3.com - DE815428935', 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
                 ['name' => 'cancel', 'type' => 'LinkButton', 'options' => ['label' => 'LinkButton', 'url' => '#']],
             ],
             'symfonyStates' => [

@@ -10,11 +10,14 @@
 namespace T3G\Bundle\TemplateBundle\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use T3G\Bundle\TemplateBundle\Pdf\AssociationLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\GmbhLayoutPdf;
 use T3G\Bundle\TemplateBundle\Pdf\SimplePdf;
+use T3G\Bundle\TemplateBundle\Styleguide\DataProvider\FormDataProvider;
 use T3G\Bundle\TemplateBundle\Styleguide\Navigation;
 use T3G\Bundle\TemplateBundle\Styleguide\Status;
 use T3G\Bundle\TemplateBundle\Styleguide\Usage;
@@ -159,6 +162,16 @@ class StyleguideController extends AbstractController
     public function componentForm(): Response
     {
         return $this->render('@Template/styleguide/component/form.html.twig');
+    }
+
+    /**
+     * The search of the RemoteDatalistType in the form demos: the
+     * organizations whose label holds the words, as the script of the
+     * bundle expects them.
+     */
+    public function componentFormSearch(Request $request, FormDataProvider $provider): JsonResponse
+    {
+        return new JsonResponse($provider->searchOrganizations((string) $request->query->get('term', '')));
     }
 
     /**
