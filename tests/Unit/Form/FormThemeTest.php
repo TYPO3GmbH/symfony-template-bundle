@@ -1,0 +1,155 @@
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+namespace T3G\Bundle\TemplateBundle\Tests\Unit\Form;
+
+use PHPUnit\Framework\TestCase;
+use Symfony\Bridge\Twig\Extension\FormExtension;
+use Symfony\Bridge\Twig\Extension\TranslationExtension;
+use Symfony\Bridge\Twig\Form\TwigRendererEngine;
+use Symfony\Component\DependencyInjection\ServiceLocator;
+use Symfony\Component\Form\FormRenderer;
+use Symfony\Component\Form\Forms;
+use T3G\Bundle\TemplateBundle\Styleguide\DataProvider\FormDataProvider;
+use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Twig\TwigFunction;
+
+/**
+ * The form theme of the bundle renders the fields of the form demos in the
+ * styleguide (every core type of Symfony and every type of the bundle) with
+ * the markup of Bootstrap 5, not with the classes of Bootstrap 4, which have
+ * no styles in the bundle.
+ */
+class FormThemeTest extends TestCase
+{
+    /**
+     * Classes of Bootstrap 4 that Bootstrap 5 dropped.
+     */
+    private const BOOTSTRAP_4_CLASSES = [
+        'input-group-prepend',
+        'input-group-append',
+        'sr-only',
+        'form-inline',
+        'form-row',
+        'form-control-range',
+        'custom-file',
+        'custom-control',
+        'custom-select',
+        'badge-danger',
+    ];
+
+    /**
+     * Types without a demo of their own, and why.
+     */
+    private const TYPES_WITHOUT_DEMO = [
+        'Base' => 'abstract',
+        'Form' => 'the form itself',
+        'Country' => 'the select of ChoiceType, needs symfony/intl',
+        'Currency' => 'the select of ChoiceType, needs symfony/intl',
+        'Language' => 'the select of ChoiceType, needs symfony/intl',
+        'Locale' => 'the select of ChoiceType, needs symfony/intl',
+        'Enum' => 'the select of ChoiceType for the cases of an enum',
+        'Uuid' => 'a text field, needs symfony/uid',
+        'Ulid' => 'a text field, needs symfony/uid',
+    ];
+
+    /**
+     * @return iterable<string, array{string, list<array{name: string, type: string, data?: mixed, error?: string, options?: array<string, mixed>}>}>
+     */
+    public static function demoForms(): iterable
+    {
+        foreach ((new FormDataProvider())->getData() as $key => $fields) {
+            if (str_starts_with($key, 'symfony') || 'bundleTypes' === $key) {
+                yield $key => [$key, $fields];
+            }
+        }
+    }
+
+    /**
+     * @dataProvider demoForms
+     *
+     * @param list<array{name: string, type: string, data?: mixed, error?: string, options?: array<string, mixed>}> $fields
+     */
+    public function testDemoHasNoBootstrap4Markup(string $key, array $fields): void
+    {
+        $html = $this->render($key, $fields);
+
+        foreach (self::BOOTSTRAP_4_CLASSES as $class) {
+            self::assertDoesNotMatchRegularExpression('/class="[^"]*\b' . preg_quote($class, '/') . '\b/', $html, sprintf('The demo "%s" renders "%s".', $key, $class));
+        }
+    }
+
+    public function testEveryTypeHasADemo(): void
+    {
+        $demoed = [];
+        foreach (self::demoForms() as [, $fields]) {
+            foreach ($fields as $field) {
+                $demoed[$field['type']] = true;
+            }
+        }
+        $types = [];
+        foreach ([
+            dirname((string) (new \ReflectionClass(Forms::class))->getFileName()) . '/Extension/Core/Type',
+            dirname(__DIR__, 3) . '/src/Form/Extension/Type',
+        ] as $directory) {
+            foreach (glob($directory . '/*Type.php') ?: [] as $file) {
+                $types[] = basename($file, 'Type.php');
+            }
+        }
+
+        foreach ($types as $type) {
+            if (!isset(self::TYPES_WITHOUT_DEMO[$type])) {
+                self::assertArrayHasKey($type, $demoed, sprintf('The type "%s" has no demo in FormDataProvider.', $type));
+            }
+        }
+    }
+
+    public function testMoneyPutsTheSymbolRightIntoTheInputGroup(): void
+    {
+        $html = $this->render('money', [['name' => 'cost', 'type' => 'Money', 'options' => ['currency' => 'EUR']]]);
+
+        self::assertMatchesRegularExpression('#<div class="input-group\s*"><span class="input-group-text">€\s*</span><input#u', $html);
+    }
+
+    public function testPercentPutsTheSymbolAfterTheField(): void
+    {
+        $html = $this->render('percent', [['name' => 'share', 'type' => 'Percent']]);
+
+        self::assertMatchesRegularExpression('#<input[^>]*class="form-control"[^>]*/><span class="input-group-text">%</span>\s*</div>#', $html);
+    }
+
+    public function testAnInvalidFieldIsMarkedInvalid(): void
+    {
+        $html = $this->render('invalid', [['name' => 'title', 'type' => 'Text', 'error' => 'This value should not be blank.']]);
+
+        self::assertStringContainsString('class="form-control is-invalid"', $html);
+        self::assertStringContainsString('<div class="invalid-feedback d-block" id="invalid_title_error1">This value should not be blank.</div>', $html);
+    }
+
+    /**
+     * @param list<array{name: string, type: string, data?: mixed, error?: string, options?: array<string, mixed>}> $fields
+     */
+    private function render(string $name, array $fields): string
+    {
+        $bridge = dirname((string) (new \ReflectionClass(FormExtension::class))->getFileName(), 2) . '/Resources/views/Form';
+        $loader = new FilesystemLoader([dirname(__DIR__, 3) . '/src/Resources/overrides/TwigBundle/Form', $bridge]);
+        $environment = new Environment($loader, ['strict_variables' => true]);
+        $environment->addExtension(new FormExtension());
+        $environment->addExtension(new TranslationExtension());
+        $environment->addFunction(new TwigFunction('icon', static fn (string $identifier): string => '<svg data-icon="' . $identifier . '"></svg>', ['is_safe' => ['html']]));
+        $engine = new TwigRendererEngine(['custom_theme.html.twig'], $environment);
+        $environment->addRuntimeLoader(new FactoryRuntimeLoader([FormRenderer::class => static fn (): FormRenderer => new FormRenderer($engine)]));
+        $view = (new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory()))->createForm($name, $fields);
+
+        return $environment->createTemplate('{{ form(form) }}')->render(['form' => $view]);
+    }
+}

@@ -719,6 +719,20 @@ HTML and the data. The provider is the `DemoDataProviderInterface` whose
 Options: `title`, `description`, `plain` (on the background of the page),
 `variables` (data for this demo only), `code` (false hides the code).
 
+### `styleguide_form`
+
+Builds a real Symfony form for a demo, so that the demo shows what the form
+theme renders for the core types. It takes the name of the form and its
+fields, each with a `name`, a `type` (a core type without `Type`, for example
+`Money` or `DateInterval`) and optionally `data` and `options`. The form has
+no CSRF token.
+
+```twig
+{{ form(styleguide_form('purpose', [
+    {name: 'estimatedCost', type: 'Money', data: 250, options: {label: 'Estimated cost', currency: 'EUR'}},
+])) }}
+```
+
 ### `styleguide_data`, `styleguide_navigation`, `styleguide_current_version`
 
 The data of a provider, the pages of the styleguide in groups and the

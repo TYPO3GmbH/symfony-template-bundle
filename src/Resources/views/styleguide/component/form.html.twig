@@ -71,4 +71,48 @@
         title: 'Field frame',
         description: '<code>.form-frame</code> gives a field that is no input of its own, for example a code editor a script builds in it, the frame of a <code>.form-control</code>: the same border, corners and background, and the same focus while the field in it has the focus. It cuts off what reaches beyond its corners. Name the field with <code>aria-labelledby</code>, as an editor has no label of its own.',
     }) }}
+    <h2>Form types</h2>
+    <p>
+        These demos render real Symfony forms with <code>form()</code> through the form theme of the bundle:
+        every core type of Symfony and every type of the bundle, with each widget and option that changes the markup.
+        They show what the applications get, and a unit test renders the same fields and fails on markup of Bootstrap 4.
+        The types of <code>symfony/intl</code> (<code>CountryType</code>, <code>LanguageType</code>, <code>LocaleType</code>,
+        <code>CurrencyType</code>) and <code>EnumType</code> render as the select of <code>ChoiceType</code>.
+    </p>
+    {{ styleguide_demo('form/symfony-text', {
+        title: 'Text fields',
+        description: 'The types with one <code>input.form-control</code> or <code>textarea.form-control</code>. <code>HiddenType</code> renders nothing visible.',
+    }) }}
+    {{ styleguide_demo('form/symfony-addons', {
+        title: 'Money and percent',
+        description: '<code>MoneyType</code> and <code>PercentType</code> put their symbol as a <code>span.input-group-text</code> right into the <code>.input-group</code>, before or after the field, as Bootstrap 5 wants it. Without a currency or symbol the field stays alone.',
+    }) }}
+    {{ styleguide_demo('form/symfony-choices', {
+        title: 'Choices',
+        description: '<code>ChoiceType</code> as a <code>select.form-select</code>, single or multiple, with a placeholder, groups and preferred choices; expanded as radios or checkboxes in <code>.form-check</code>. <code>TimezoneType</code> is a choice, too.',
+    }) }}
+    {{ styleguide_demo('form/symfony-dates', {
+        title: 'Dates and times',
+        description: '<code>DateType</code>, <code>TimeType</code>, <code>DateTimeType</code> and <code>WeekType</code> with each widget: <code>single_text</code> gives one field, <code>choice</code> and <code>text</code> join their parts in an <code>.input-group</code> with <code>.visually-hidden</code> labels. <code>DateTimeType</code> sets the date above the time. <code>DateIntervalType</code> sets its parts side by side, each with its label.',
+    }) }}
+    {{ styleguide_demo('form/symfony-checks', {
+        title: 'Checkbox, radio and file',
+        description: '<code>CheckboxType</code> and <code>RadioType</code> on their own in a <code>.form-check</code>; <code>FileType</code> as an <code>input.form-control</code> of the type file, single or multiple.',
+    }) }}
+    {{ styleguide_demo('form/symfony-compound', {
+        title: 'Repeated and collection',
+        description: '<code>RepeatedType</code> renders two rows. <code>CollectionType</code> renders its entries and keeps the prototype for the script of the bundle, see <a href="#demo-form-collection">Collection</a>.',
+    }) }}
+    {{ styleguide_demo('form/symfony-buttons', {
+        title: 'Buttons',
+        description: '<code>SubmitType</code> is a <code>.btn-primary</code>, <code>ResetType</code> and <code>ButtonType</code> a <code>.btn-secondary</code>; a class in <code>attr</code> replaces the colour.',
+    }) }}
+    {{ styleguide_demo('form/bundle-types', {
+        title: 'Types of the bundle',
+        description: '<code>FileUploadType</code> (see <a href="' ~ path('_template_styleguide_component_fileupload') ~ '">File upload</a>), <code>DatalistType</code>, <code>RemoteDatalistType</code> and <code>LinkButtonType</code>.',
+    }) }}
+    {{ styleguide_demo('form/symfony-states', {
+        title: 'States',
+        description: 'Required and optional fields, help, disabled fields and errors on each kind of widget: the error goes below the field as <code>.invalid-feedback</code> and the field gets <code>.is-invalid</code>.',
+    }) }}
 {% endblock %}

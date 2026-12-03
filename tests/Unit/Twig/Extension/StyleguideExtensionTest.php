@@ -10,6 +10,8 @@
 namespace T3G\Bundle\TemplateBundle\Tests\Unit\Twig\Extension;
 
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\DependencyInjection\ServiceLocator;
+use Symfony\Component\Form\Forms;
 use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
 
 class StyleguideExtensionTest extends TestCase
@@ -26,5 +28,28 @@ class StyleguideExtensionTest extends TestCase
         $code = "\n\n        <div>\n\n\n            <span>a</span>   \n        </div>\n\n";
 
         self::assertSame("<div>\n\n    <span>a</span>\n</div>", StyleguideExtension::formatCode($code));
+    }
+
+    public function testFormHasTheFieldsWithTheirTypesAndData(): void
+    {
+        $extension = new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory());
+
+        $view = $extension->createForm('purpose', [
+            ['name' => 'estimatedCost', 'type' => 'Money', 'data' => 250, 'options' => ['currency' => 'EUR']],
+            ['name' => 'share', 'type' => 'Percent'],
+        ]);
+
+        self::assertSame('purpose', $view->vars['name']);
+        self::assertContains('money', $view['estimatedCost']->vars['block_prefixes']);
+        self::assertSame('250.00', $view['estimatedCost']->vars['value']);
+        self::assertContains('percent', $view['share']->vars['block_prefixes']);
+    }
+
+    public function testFormRejectsAnUnknownType(): void
+    {
+        $extension = new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory());
+
+        $this->expectException(\InvalidArgumentException::class);
+        $extension->createForm('demo', [['name' => 'field', 'type' => 'Unknown']]);
     }
 }
