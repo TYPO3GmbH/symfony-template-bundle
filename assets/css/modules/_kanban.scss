@@ -29,8 +29,9 @@
 .kanban-column {
     padding: var(--space-3);
     // The border keeps the lanes apart also on a page as grey as they are,
-    // such as a board in a .frame of a page in grey
-    border: var(--bs-border-width) solid var(--line-strong);
+    // such as a board in a .frame of a page in grey. Soft on purpose: it
+    // frames a group, it is no control; the titles and cards name the lanes
+    border: var(--bs-border-width) solid var(--bs-gray-300);
     border-radius: var(--radius-lg);
     // The title takes it, too: set it to tint the whole column
     --kanban-column-bg: var(--bs-lighter);
