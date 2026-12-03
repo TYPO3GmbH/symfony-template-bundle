@@ -137,6 +137,8 @@ final class FormDataProvider implements DemoDataProviderInterface
                 ['value' => 'CH', 'label' => 'Switzerland'],
             ],
             'topics' => ['Fluid', 'Extbase', 'Site handling'],
+            // The tag inputs side by side: one tag, and so many that they wrap
+            'topicsMany' => ['Fluid', 'Extbase', 'Site handling', 'Backend', 'Frontend', 'Install Tool', 'Indexed Search', 'Workspaces', 'Scheduler', 'Redirects'],
             // The core types of Symfony, rendered as real forms through the
             // form theme of the bundle: every type with each of its widgets
             // and options that change the markup, see FormThemeTest.
