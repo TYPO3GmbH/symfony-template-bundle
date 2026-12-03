@@ -238,8 +238,9 @@ function cardBelow(column, y) {
     }) || null;
 }
 
-function target(column) {
-    document.querySelectorAll('.kanban-column.is-drop-target').forEach((other) => {
+// The column of the board a card would land in, or none
+function target(board, column) {
+    board.querySelectorAll('.kanban-column.is-drop-target').forEach((other) => {
         if (other !== column) {
             other.classList.remove('is-drop-target');
         }
@@ -249,12 +250,25 @@ function target(column) {
     }
 }
 
+// The board shows its columns as drop zones while one of its cards moves
+function carrying(card, on) {
+    const board = card.closest(BOARD);
+    if (!board) {
+        return;
+    }
+    board.classList.toggle('is-carrying', on);
+    if (!on) {
+        target(board, null);
+    }
+}
+
 document.addEventListener('dragstart', (event) => {
     const card = event.target instanceof Element ? event.target.closest(CARD) : null;
     if (!card || !columnOf(card) || card.classList.contains('is-moving')) {
         return;
     }
     drag = { card, origin: remember(card), dropped: false };
+    carrying(card, true);
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', titleOf(card));
     // After the browser took the picture of the card
@@ -271,12 +285,12 @@ document.addEventListener('dragover', (event) => {
     }
     const column = event.target instanceof Element ? columnOf(event.target) : null;
     if (!column || column.closest(BOARD) !== drag.card.closest(BOARD)) {
-        target(null);
+        target(drag.card.closest(BOARD), null);
         return;
     }
     event.preventDefault();
     event.dataTransfer.dropEffect = 'move';
-    target(column);
+    target(column.closest(BOARD), column);
     const before = cardBelow(column, event.clientY);
     if (drag.card.parentElement !== listOf(column) || drag.card.nextElementSibling !== before) {
         place(drag.card, column, before);
@@ -297,7 +311,7 @@ document.addEventListener('dragend', () => {
     }
     const { card, origin, dropped } = drag;
     drag = null;
-    target(null);
+    carrying(card, false);
     card.classList.remove('is-dragging');
     if (dropped) {
         commit(card, origin);
@@ -310,6 +324,8 @@ document.addEventListener('dragend', () => {
 function lift(card) {
     grab = { card, origin: remember(card) };
     card.classList.add('is-grabbed');
+    carrying(card, true);
+    target(card.closest(BOARD), grab.origin.column);
     announce(card.closest(BOARD), `${titleOf(card)} lifted in ${nameOf(grab.origin.column)}. Left and right arrow to move, Space to drop, Escape to cancel.`);
 }
 
@@ -317,6 +333,7 @@ function release(card, keep) {
     const { origin } = grab;
     grab = null;
     card.classList.remove('is-grabbed');
+    carrying(card, false);
     if (keep) {
         commit(card, origin);
     } else {
@@ -334,6 +351,7 @@ function carry(card, step) {
         return;
     }
     place(card, next, listOf(next) ? listOf(next).firstElementChild : null);
+    target(board, next);
     card.focus();
     next.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     announce(board, `In ${nameOf(next)}.`);

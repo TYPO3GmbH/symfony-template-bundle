@@ -1,0 +1,28 @@
+{# The states of a move at rest, without the script: a card lifted in Draft on its way to Ready #}
+{% frame with { color: 'lighter', innerWidth: 'full' } %}
+    <div class="kanban is-carrying">
+        {% for column in move %}
+            <section class="kanban-column is-{{ column.tone }}{% if loop.index == 2 %} is-drop-target{% endif %}" aria-label="{{ column.title }}">
+                <h3 class="kanban-column-title">
+                    {{ column.title }}
+                    <span class="kanban-column-count">{{ column.cards|length }}</span>
+                </h3>
+                {% if column.cards is empty %}
+                    <p class="kanban-column-empty">Nothing here yet</p>
+                {% else %}
+                    <ul class="kanban-cards">
+                        {% for card in column.cards %}
+                            <li class="kanban-card{% if loop.parent.loop.index == 1 and loop.first %} is-grabbed{% endif %}">
+                                <div class="kanban-card-head">
+                                    <span class="kanban-card-id">#{{ card.id }}</span>
+                                    <span class="kanban-card-category">{{ card.category }}</span>
+                                </div>
+                                <h4 class="kanban-card-title"><a href="#">{{ card.title }}</a></h4>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+        {% endfor %}
+    </div>
+{% endframe %}

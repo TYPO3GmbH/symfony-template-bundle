@@ -12,6 +12,11 @@
         description: 'Drag a card to another column, or focus it and press Space, the left and right arrows and Space again (Escape puts it back). Moving is an opt-in: only a <code>.kanban</code> with <code>data-kanban-move</code> moves its cards. Put <code>data-kanban-column</code> with the value for the server on each <code>.kanban-column</code> and <code>data-kanban-move-url</code> on each <code>.kanban-card</code>; the board can carry a <code>data-kanban-csrf</code> token and a <code>data-kanban-move-error</code> text. Render both <code>ul.kanban-cards</code> and <code>.kanban-column-empty</code>, the one that does not fit <code>hidden</code>. A move sends <code>POST</code> to the URL of the card with the form fields <code>column</code> and <code>_token</code>; a 2xx answer keeps the card, any other answer puts it back, with its counts, and shows a <code>.toast-note-danger</code>. The card fires <code>kanban:move</code> (cancelable), <code>kanban:moved</code> and <code>kanban:move-failed</code>. The second card of Draft gets an error from the server. The board stands in a <code>frame</code> in grey, as on a page of an admin area.',
         plain: true,
     }) }}
+    {{ styleguide_demo('kanban/move-states', {
+        title: 'States of a move',
+        description: 'While a card is on its way the script puts <code>.is-carrying</code> on the <code>.kanban</code>: every column gets a dashed border to show that it takes cards. The column the card would land in is <code>.is-drop-target</code>, with a blue border and tint. A card lifted with the keyboard is <code>.is-grabbed</code>: it rises with a shadow and keeps the focus ring of the bundle as its only line; under the mouse it is <code>.is-dragging</code>, and <code>.is-moving</code> while the server has not answered.',
+        plain: true,
+    }) }}
     {{ styleguide_demo('kanban/card', {
         title: 'Card parts',
         description: 'The <code>.kanban-card-foot</code> carries the assignee and a time; <code>.kanban-card-strip</code> replaces it with the state of a linked change, with <code>.kanban-card-strip-state</code> and <code>.kanban-card-strip-id</code>.',

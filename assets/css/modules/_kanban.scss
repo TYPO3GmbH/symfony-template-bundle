@@ -32,8 +32,11 @@
     // such as a board in a .frame of a page in grey
     border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-lg);
-    background: var(--bs-lighter);
+    // The title takes it, too: set it to tint the whole column
+    --kanban-column-bg: var(--bs-lighter);
+    background: var(--kanban-column-bg);
     scroll-snap-align: start;
+    transition: background-color var(--duration-fast), border-color var(--duration-fast);
 }
 // The head of a column stays at the top while its cards scroll by
 .kanban-column-title {
@@ -46,7 +49,7 @@
     margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-radius: calc(var(--radius-lg) - var(--bs-border-width)) calc(var(--radius-lg) - var(--bs-border-width)) 0 0;
-    background: var(--bs-lighter);
+    background: var(--kanban-column-bg, var(--bs-lighter));
     font-size: var(--text-base);
     font-weight: var(--weight-bold);
     transition: box-shadow var(--duration-fast), border-radius var(--duration-fast);
@@ -103,9 +106,9 @@
 // Cards that move (libs/kanban-move.js, see there for the markup and the
 // request), an opt-in: data-kanban-move on the .kanban, data-kanban-column
 // on its columns and data-kanban-move-url on the cards. The card takes the
-// focus; lifted with the keyboard it is .is-grabbed, under the mouse
-// .is-dragging, and .is-moving while the server has not answered. The
-// column it would land in is .is-drop-target.
+// focus with the ring of the bundle; lifted with the keyboard it is
+// .is-grabbed, under the mouse .is-dragging, and .is-moving while the
+// server has not answered.
 .kanban[data-kanban-move] [data-kanban-column] .kanban-card[data-kanban-move-url] {
     cursor: grab;
     &:focus-visible {
@@ -115,18 +118,26 @@
 .kanban-card.is-dragging {
     opacity: .5;
 }
+// Lifted: it stands out from the column with a shadow; the focus ring
+// stays its only line
 .kanban-card.is-grabbed {
-    outline: var(--focus-width) dashed var(--active);
-    outline-offset: var(--focus-offset);
     box-shadow: var(--elev-3);
+    transform: translateY(-2px);
 }
 .kanban-card.is-moving {
     cursor: progress;
     opacity: .6;
 }
-.kanban-column.is-drop-target {
+// While a card is on its way (.is-carrying on the board) every column shows
+// with a dashed border that it takes cards; the one it would land in,
+// .is-drop-target, turns blue. The border stays as thin as at rest.
+.kanban.is-carrying .kanban-column {
+    border-style: dashed;
+}
+.kanban .kanban-column.is-drop-target {
+    --kanban-column-bg: var(--active-soft);
+    border-style: solid;
     border-color: var(--active);
-    box-shadow: inset 0 0 0 var(--bs-border-width) var(--active);
 }
 .kanban-card-head {
     display: flex;
