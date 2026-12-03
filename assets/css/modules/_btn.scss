@@ -122,6 +122,13 @@ $btn-default-selector: ".btn";
         display: none;
     }
 }
+// While the clear button is hidden, the field ends the group: it keeps the
+// corners on its right, which Bootstrap takes from a field that is not the
+// last child of an .input-group
+.input-group:not(.has-validation) > .form-control:placeholder-shown:not(:last-child):has(+ .btn-input-group-clear:last-child) {
+    border-top-right-radius: $input-border-radius;
+    border-bottom-right-radius: $input-border-radius;
+}
 
 // A compact button for actions inside table rows, row lists and toolbars,
 // as high as a .status beside it: small text of normal weight
