@@ -7,6 +7,11 @@
         title: 'Board',
         description: '<code>.kanban</code> holds a <code>.kanban-column</code> per state: its <code>.kanban-column-title</code> with a <code>.kanban-column-count</code> and a <code>ul.kanban-cards</code> of <code>.kanban-card</code>. A card has a <code>.kanban-card-head</code>, a <code>.kanban-card-title</code> and a <code>.kanban-card-meta</code> line. Below a laptop the board scrolls sideways. A border keeps the columns apart, also on a page in grey.',
     }) }}
+    {{ styleguide_demo('kanban/move', {
+        title: 'Cards that move',
+        description: 'Drag a card to another column, or focus it and press Space, the left and right arrows and Space again (Escape puts it back). Put <code>data-kanban-column</code> with the value for the server on each <code>.kanban-column</code> and <code>data-kanban-move-url</code> on each <code>.kanban-card</code>; the board can carry a <code>data-kanban-csrf</code> token and a <code>data-kanban-move-error</code> text. Render both <code>ul.kanban-cards</code> and <code>.kanban-column-empty</code>, the one that does not fit <code>hidden</code>. A move sends <code>POST</code> to the URL of the card with the form fields <code>column</code> and <code>_token</code>; a 2xx answer keeps the card, any other answer puts it back, with its counts, and shows a <code>.toast-note-danger</code>. The card fires <code>kanban:move</code> (cancelable), <code>kanban:moved</code> and <code>kanban:move-failed</code>. The second card of Draft gets an error from the server. The board stands in a <code>frame</code> in grey, as on a page of an admin area.',
+        plain: true,
+    }) }}
     {{ styleguide_demo('kanban/card', {
         title: 'Card parts',
         description: 'The <code>.kanban-card-foot</code> carries the assignee and a time; <code>.kanban-card-strip</code> replaces it with the state of a linked change, with <code>.kanban-card-strip-state</code> and <code>.kanban-card-strip-id</code>.',

@@ -687,6 +687,19 @@ class StyleguideController extends AbstractController
     }
 
     /**
+     * The server of the kanban demo that moves cards (libs/kanban-move.js):
+     * "ok" takes any move to a column, "fail" answers with an error.
+     */
+    public function componentKanbanMove(Request $request, string $result): Response
+    {
+        if ('fail' === $result || '' === (string) $request->request->get('column', '')) {
+            return new Response('', Response::HTTP_CONFLICT);
+        }
+
+        return new Response('', Response::HTTP_NO_CONTENT);
+    }
+
+    /**
      * @return Response
      */
     public function componentActivityfeed(): Response

@@ -67,6 +67,18 @@ final class KanbanDataProvider implements DemoDataProviderInterface
                 ['id' => 105366, 'category' => 'Indexed Search', 'title' => 'Migrate the search form to Fluid components', 'tracker' => 'Task', 'status' => 'Under review', 'tone' => 'warning', 'assignee' => 'Tomas Novak', 'updated' => 'yesterday', 'change' => ['state' => 'Ready to merge', 'tone' => 'info', 'id' => '#88214']],
                 ['id' => 105201, 'category' => 'Frontend', 'title' => 'Fix the sitemap priority for hidden pages', 'tracker' => 'Bug', 'status' => 'Needs feedback', 'tone' => 'purple', 'assignee' => 'Anna Keller', 'updated' => '3 days ago', 'change' => ['state' => 'Conflict', 'tone' => 'danger', 'id' => '#88107']],
             ],
+            // The cards that move: "fails" sends them to the address that
+            // answers with an error, to show what happens then
+            'move' => [
+                ['key' => 'DRAFT', 'title' => 'Draft', 'tone' => 'warning', 'cards' => [
+                    ['id' => 105432, 'category' => 'Backend', 'title' => 'Record list shows no pagination for translated records', 'fails' => false],
+                    ['id' => 105471, 'category' => 'Frontend', 'title' => 'Add a content block for accessible image galleries with captions and a lightbox', 'fails' => true],
+                ]],
+                ['key' => 'READY', 'title' => 'Ready', 'tone' => 'info', 'cards' => [
+                    ['id' => 105298, 'category' => 'DataHandler', 'title' => 'Copying a page with workspaces keeps the wrong language overlay', 'fails' => false],
+                ]],
+                ['key' => 'DONE', 'title' => 'Done', 'tone' => 'success', 'cards' => []],
+            ],
             'head' => [
                 'title' => 'Sprint 2026-48',
                 'tools' => [

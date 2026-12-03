@@ -112,7 +112,7 @@ final class Usage
         'showmore' => ['bundle' => ['show-more', 'show-more-rows', 'show-more-link'], 'own' => ['runs-more']],
         'user' => ['bundle' => ['user', 'user-large']],
         'avatar' => ['bundle' => ['avatar', 'avatar-stack', 'avatar-stack-lg', 'avatar-stack-more'], 'own' => ['stream-person-header-avatars'], 'patterns' => ['/{{\s*avatar\(/']],
-        'kanban' => ['bundle' => ['kanban', 'kanban-page', 'kanban-page-manage'], 'own' => ['sprint-board', 'sprint-board-page', 'sprint-board-card', 'board', 'sprint-board-manage']],
+        'kanban' => ['bundle' => ['kanban', 'kanban-page', 'kanban-page-manage'], 'own' => ['sprint-board', 'sprint-board-page', 'sprint-board-card', 'board', 'sprint-board-manage'], 'patterns' => ['/\bdata-kanban-move-url\b/']],
         'activityfeed' => ['bundle' => ['activity-events', 'activity-rows'], 'own' => ['stream-row', 'stream-rows', 'stream-events']],
         'identity' => ['bundle' => ['identity', 'identity-note', 'rank-move'], 'own' => ['leaderboard-person', 'leaderboard-move', 'people-who', 'people-match-same', 'people-match-other', 'people-did', 'people-source-link']],
         'trend' => ['bundle' => ['sparkline', 'stat-tile-delta'], 'own' => ['stream-balance', 'stream-sparkline', 'stream-figure-delta']],

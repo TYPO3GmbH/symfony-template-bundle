@@ -100,6 +100,33 @@
         margin: 0;
     }
 }
+// Cards that move (libs/kanban-move.js, see there for the markup and the
+// request): data-kanban-move-url on the card, data-kanban-column on its
+// column. The card takes the focus; lifted with the keyboard it is
+// .is-grabbed, under the mouse .is-dragging, and .is-moving while the
+// server has not answered. The column it would land in is .is-drop-target.
+.kanban-card[data-kanban-move-url] {
+    cursor: grab;
+    &:focus-visible {
+        @include focus-ring();
+    }
+}
+.kanban-card.is-dragging {
+    opacity: .5;
+}
+.kanban-card.is-grabbed {
+    outline: var(--focus-width) dashed var(--active);
+    outline-offset: var(--focus-offset);
+    box-shadow: var(--elev-3);
+}
+.kanban-card.is-moving {
+    cursor: progress;
+    opacity: .6;
+}
+.kanban-column.is-drop-target {
+    border-color: var(--active);
+    box-shadow: inset 0 0 0 var(--bs-border-width) var(--active);
+}
 .kanban-card-head {
     display: flex;
     gap: var(--space-2);
