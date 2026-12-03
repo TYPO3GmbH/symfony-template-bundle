@@ -371,7 +371,25 @@
     {%- endif -%}
 {%- endblock checkbox_radio_label %}
 
-{% block datalist_widget %}
+{#
+ # DatalistType: a text field with the choices as suggestions of the browser.
+ #}
+{% block datalist_widget -%}
+    {%- set attr = attr|merge({list: id ~ '_list'}) -%}
+    {{- block('form_widget_simple') -}}
+    <datalist id="{{ id }}_list">
+        {%- for choice in choices %}
+            <option value="{{ choice }}"></option>
+        {%- endfor %}
+    </datalist>
+{%- endblock datalist_widget %}
+
+{#
+ # RemoteDatalistType: the words search the source, the script of the bundle
+ # fills the list with the results. A picked entry goes into the preview
+ # below and its value into the hidden field that is sent.
+ #}
+{% block remote_datalist_widget %}
     <div class="input-group">
         <input class="form-control" list="{{ id }}_list" data-preview-field="{{ id }}_preview" data-value-field="{{ id }}_value" {{ block('attributes') }}>
         <datalist id="{{ id }}_list">
@@ -389,7 +407,7 @@
         <button class="btn btn-input-group-clear" type="button" onclick="document.getElementById('{{ id }}_preview').value = ''; document.getElementById('{{ id }}_value').value = '';">{{ icon('actions-close') }}</button>
     </div>
     <input type="hidden" readonly="true" id="{{ id }}_value" name="{{ full_name }}"{%- if disabled %} disabled="disabled"{% endif -%}{%- if required %} required="required"{% endif -%} {% if value is not empty %}value="{{ value }}"{% endif %}>
-{% endblock %}
+{% endblock remote_datalist_widget %}
 
 {% block navigator_row -%}
     <div class="d-flex justify-content-end gap-2">

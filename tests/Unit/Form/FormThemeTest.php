@@ -135,6 +135,22 @@ class FormThemeTest extends TestCase
         self::assertStringContainsString('<div class="invalid-feedback d-block" id="invalid_title_error1">This value should not be blank.</div>', $html);
     }
 
+    public function testDatalistIsATextFieldWithSuggestions(): void
+    {
+        $html = $this->render('demo', [['name' => 'extension', 'type' => 'Datalist', 'data' => 'news', 'options' => ['choices' => ['news', 'solr']]]]);
+
+        self::assertMatchesRegularExpression('#<input type="text" id="demo_extension" name="demo\[extension\]"[^>]* list="demo_extension_list"[^>]* value="news" />#', $html);
+        self::assertStringContainsString('<datalist id="demo_extension_list">', $html);
+    }
+
+    public function testRemoteDatalistSendsTheValueOfThePickedEntry(): void
+    {
+        $html = $this->render('demo', [['name' => 'organization', 'type' => 'RemoteDatalist', 'data' => 'a1', 'options' => ['source_url' => '/search', 'preview_value' => 'TYPO3 GmbH']]]);
+
+        self::assertStringContainsString('value="TYPO3 GmbH"', $html);
+        self::assertMatchesRegularExpression('#<input type="hidden" readonly="true" id="demo_organization_value" name="demo\[organization\]"[^>]*value="a1">#', $html);
+    }
+
     /**
      * @param list<array{name: string, type: string, data?: mixed, error?: string, options?: array<string, mixed>}> $fields
      */

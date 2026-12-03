@@ -179,8 +179,9 @@ final class FormDataProvider implements DemoDataProviderInterface
             'bundleTypes' => [
                 ['name' => 'logo', 'type' => 'FileUpload', 'options' => ['label' => 'FileUpload', 'hint' => 'JPG, PNG or SVG, 2 MB at most.', 'max_size' => 2097152, 'required' => false]],
                 ['name' => 'photo', 'type' => 'FileUpload', 'options' => ['label' => 'FileUpload, avatar', 'variant' => 'avatar', 'required' => false]],
-                ['name' => 'extension', 'type' => 'Datalist', 'options' => ['label' => 'Datalist', 'required' => false, 'choices' => ['news', 'powermail', 'solr']]],
-                ['name' => 'member', 'type' => 'RemoteDatalist', 'options' => ['label' => 'RemoteDatalist', 'required' => false, 'source_url' => '#']],
+                ['name' => 'extension', 'type' => 'Datalist', 'data' => 'powermail', 'options' => ['label' => 'Datalist', 'required' => false, 'choices' => ['news', 'powermail', 'solr', 'container', 'mask']]],
+                ['name' => 'organization', 'type' => 'RemoteDatalist', 'options' => ['label' => 'RemoteDatalist', 'required' => false, 'source_url' => '#', 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
+                ['name' => 'targetOrganization', 'type' => 'RemoteDatalist', 'data' => '1f0c5a8e-3b7d-4e2a-9c61-7d2b8e4f0a13', 'options' => ['label' => 'RemoteDatalist, picked', 'required' => false, 'source_url' => '#', 'preview_value' => 'TYPO3 GmbH - info@typo3.com - DE815428935', 'search_placeholder' => 'Enter any term to search for title, VAT ID, or domain of all organizations.']],
                 ['name' => 'cancel', 'type' => 'LinkButton', 'options' => ['label' => 'LinkButton', 'url' => '#']],
             ],
             'symfonyStates' => [
