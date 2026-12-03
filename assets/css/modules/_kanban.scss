@@ -28,6 +28,9 @@
 }
 .kanban-column {
     padding: var(--space-3);
+    // The border keeps the lanes apart also on a page as grey as they are,
+    // such as a board in a .frame of a page in grey
+    border: var(--bs-border-width) solid var(--line-strong);
     border-radius: var(--radius-lg);
     background: var(--bs-lighter);
     scroll-snap-align: start;
@@ -42,7 +45,7 @@
     align-items: center;
     margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) var(--space-3);
     padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: calc(var(--radius-lg) - var(--bs-border-width)) calc(var(--radius-lg) - var(--bs-border-width)) 0 0;
     background: var(--bs-lighter);
     font-size: var(--text-base);
     font-weight: var(--weight-bold);
