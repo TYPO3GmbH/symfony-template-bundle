@@ -179,7 +179,6 @@ async function commit(card, origin) {
     count(from, -1);
     card.classList.add('is-moving');
     card.setAttribute('aria-busy', 'true');
-    announce(board, `${titleOf(card)} moved to ${nameOf(to)}.`);
 
     const body = new URLSearchParams({ column: detail.column });
     if (board.dataset.kanbanCsrf) {
@@ -204,9 +203,12 @@ async function commit(card, origin) {
     card.removeAttribute('aria-busy');
 
     if (!error) {
+        announce(board, `${titleOf(card)} moved to ${nameOf(to)}.`);
         emit(card, 'kanban:moved', { ...detail, response });
         return;
     }
+    // The note of the error (role="alert") tells that the card is back
+    announce(board, '');
     const focused = document.activeElement === card;
     restore(card, origin);
     count(to, -1);
