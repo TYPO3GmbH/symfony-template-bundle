@@ -1,5 +1,5 @@
 {% frame with { color: 'lighter', innerWidth: 'full' } %}
-    <div class="kanban" data-kanban-csrf="demo-token">
+    <div class="kanban" data-kanban-move data-kanban-csrf="demo-token">
         {% for column in move %}
             <section class="kanban-column is-{{ column.tone }}" data-kanban-column="{{ column.key }}" aria-label="{{ column.title }}">
                 <h3 class="kanban-column-title">

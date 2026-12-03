@@ -3,7 +3,10 @@
  * the keyboard. The board says what the server needs, the script does the
  * rest: no own script in the application.
  *
- *   <div class="kanban" data-kanban-csrf="{{ csrf_token('kanban-move') }}">
+ * Opt-in: only a board with data-kanban-move moves its cards. Without it
+ * the script leaves the board alone, also when its cards carry a URL.
+ *
+ *   <div class="kanban" data-kanban-move data-kanban-csrf="{{ csrf_token('kanban-move') }}">
  *       <section class="kanban-column" data-kanban-column="READY" aria-label="Ready">
  *           <h3 class="kanban-column-title">Ready <span class="kanban-column-count">2</span></h3>
  *           <p class="kanban-column-empty" hidden>Nothing here yet</p>
@@ -37,7 +40,7 @@
  * The order in a column is not sent: a card dropped on its own column goes
  * back to where it was.
  */
-const BOARD = '.kanban';
+const BOARD = '.kanban[data-kanban-move]';
 const COLUMN = '[data-kanban-column]';
 const CARD = '[data-kanban-move-url]';
 const ERROR = 'The card could not be moved. It is back in “%from%”.';
@@ -45,8 +48,11 @@ const ERROR = 'The card could not be moved. It is back in “%from%”.';
 let drag = null;
 let grab = null;
 
+// The column of a board that moves its cards, or null
 function columnOf(element) {
-    return element.closest(COLUMN);
+    const column = element.closest(COLUMN);
+
+    return column && column.closest(BOARD) ? column : null;
 }
 
 function listOf(column) {
@@ -370,7 +376,7 @@ document.addEventListener('focusout', (event) => {
 
 // The cards take the mouse and the focus, and say how they move
 function setup(root) {
-    root.querySelectorAll(`${COLUMN} ${CARD}`).forEach((card) => {
+    root.querySelectorAll(`${BOARD} ${COLUMN} ${CARD}`).forEach((card) => {
         if (card.dataset.kanbanReady !== undefined) {
             return;
         }
@@ -382,7 +388,7 @@ function setup(root) {
         card.setAttribute('aria-roledescription', 'movable card');
         card.setAttribute('aria-keyshortcuts', 'Space');
     });
-    root.querySelectorAll(COLUMN).forEach(refresh);
+    root.querySelectorAll(`${BOARD} ${COLUMN}`).forEach(refresh);
 }
 
 if (document.readyState === 'loading') {

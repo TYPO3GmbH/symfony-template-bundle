@@ -101,11 +101,12 @@
     }
 }
 // Cards that move (libs/kanban-move.js, see there for the markup and the
-// request): data-kanban-move-url on the card, data-kanban-column on its
-// column. The card takes the focus; lifted with the keyboard it is
-// .is-grabbed, under the mouse .is-dragging, and .is-moving while the
-// server has not answered. The column it would land in is .is-drop-target.
-.kanban-card[data-kanban-move-url] {
+// request), an opt-in: data-kanban-move on the .kanban, data-kanban-column
+// on its columns and data-kanban-move-url on the cards. The card takes the
+// focus; lifted with the keyboard it is .is-grabbed, under the mouse
+// .is-dragging, and .is-moving while the server has not answered. The
+// column it would land in is .is-drop-target.
+.kanban[data-kanban-move] [data-kanban-column] .kanban-card[data-kanban-move-url] {
     cursor: grab;
     &:focus-visible {
         @include focus-ring();
