@@ -385,7 +385,7 @@
         </div>
     </div>
     <div class="input-group mt-1">
-        <input placeholder="Nothing selected" value="{{ preview_value }}" class="form-control" type="text" readonly="true" id="{{ id }}_preview">
+        <input placeholder="Nothing selected" value="{{ preview_value|default('') }}" class="form-control" type="text" readonly="true" id="{{ id }}_preview">
         <button class="btn btn-input-group-clear" type="button" onclick="document.getElementById('{{ id }}_preview').value = ''; document.getElementById('{{ id }}_value').value = '';">{{ icon('actions-close') }}</button>
     </div>
     <input type="hidden" readonly="true" id="{{ id }}_value" name="{{ full_name }}"{%- if disabled %} disabled="disabled"{% endif -%}{%- if required %} required="required"{% endif -%} {% if value is not empty %}value="{{ value }}"{% endif %}>
