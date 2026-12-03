@@ -148,6 +148,8 @@ class FormThemeTest extends TestCase
         $html = $this->render('demo', [['name' => 'organization', 'type' => 'RemoteDatalist', 'data' => 'a1', 'options' => ['source_url' => '/search', 'preview_value' => 'TYPO3 GmbH']]]);
 
         self::assertStringContainsString('value="TYPO3 GmbH"', $html);
+        self::assertMatchesRegularExpression('#<label[^>]* for="demo_organization"#', $html);
+        self::assertStringContainsString('<input class="form-control" id="demo_organization" list="demo_organization_list"', $html);
         self::assertMatchesRegularExpression('#<input type="hidden" readonly="true" id="demo_organization_value" name="demo\[organization\]"[^>]*value="a1">#', $html);
     }
 

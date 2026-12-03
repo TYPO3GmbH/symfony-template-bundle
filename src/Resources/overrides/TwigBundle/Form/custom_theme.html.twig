@@ -391,7 +391,7 @@
  #}
 {% block remote_datalist_widget %}
     <div class="input-group">
-        <input class="form-control" list="{{ id }}_list" data-preview-field="{{ id }}_preview" data-value-field="{{ id }}_value" {{ block('attributes') }}>
+        <input class="form-control" id="{{ id }}" list="{{ id }}_list" data-preview-field="{{ id }}_preview" data-value-field="{{ id }}_value" {{ block('attributes') }}>
         <datalist id="{{ id }}_list">
             {% for choice in choices %}
                 <option value="{{ choice }}"></option>
