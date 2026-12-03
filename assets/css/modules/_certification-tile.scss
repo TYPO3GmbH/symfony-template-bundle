@@ -3,16 +3,35 @@
 //
 // A certification someone earned or can take: its badge, a title, a line
 // about its validity and a status. Grey until it is earned; `.is-active`
-// shows it in color. Put them into `.certification-tiles`: as many in a
-// row as fit, each at least 9rem wide.
+// shows it in color. Put them into `.certification-tiles`, each in an li:
+// as many in a row as fit, each at least 9rem wide. A few tiles share the
+// whole row, so four fill a wide box; a tile grows to at most
+// --certification-tile-max (20rem) and stands in the middle of its share,
+// so one or two tiles are not blown up. On a phone they wrap.
+//
+//   <ul class="certification-tiles">
+//       <li><div class="certification-tile is-active">...</div></li>
+//   </ul>
 //
 .certification-tiles {
+    --certification-tile-max: 20rem;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    // auto-fit: no empty tracks after the last tile. The cap is on the
+    // tile, not the track: a capped track would make auto-fit count fewer
+    // columns and wrap too soon
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: var(--space-4);
     margin: 0;
     padding: 0;
     list-style: none;
+    > li {
+        display: flex;
+        justify-content: center;
+    }
+    .certification-tile {
+        width: 100%;
+        max-width: var(--certification-tile-max);
+    }
 }
 .certification-tile {
     display: flex;
