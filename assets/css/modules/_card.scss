@@ -330,16 +330,19 @@ img.card-ribbon {
         left: 0;
         bottom: 0;
         width: 2em;
+        // The label runs down the sidebar, 1em from its ends, and ends in
+        // an ellipsis where it is longer than the card is high. Put the
+        // whole text into a title for a label that may be cut.
         span {
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            backface-visibility: hidden;
-            white-space: nowrap;
-            left: 1.8em;
-            top: 1em;
             position: absolute;
-            transform: rotate(90deg);
-            transform-origin: left top 0;
+            inset: 1em 0;
+            overflow: hidden;
+            letter-spacing: 1px;
+            line-height: 2em;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+            white-space: nowrap;
+            writing-mode: vertical-rl;
         }
     }
     @each $color, $value in $theme-colors {
