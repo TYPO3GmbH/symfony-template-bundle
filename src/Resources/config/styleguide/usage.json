@@ -8146,25 +8146,6 @@
                 }
             ]
         },
-        "detailsmenu": {
-            "Forger": [
-                {
-                    "file": "assets/ts/activity/menu.ts",
-                    "via": "bundle",
-                    "matches": [
-                        "details-menu"
-                    ]
-                },
-                {
-                    "file": "assets/ts/activity/patterns.ts",
-                    "via": "bundle",
-                    "matches": [
-                        "details-menu-picks",
-                        "details-menu-pick"
-                    ]
-                }
-            ]
-        },
         "dialog": {
             "Forger": [
                 {
@@ -8288,6 +8269,21 @@
         },
         "dropdown": {
             "Forger": [
+                {
+                    "file": "assets/ts/activity/filter.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "dropdown-item-count",
+                        "dropdown-item-body"
+                    ]
+                },
+                {
+                    "file": "assets/ts/activity/patterns.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "dropdown-picks"
+                    ]
+                },
                 {
                     "file": "templates/_partials/pin_to_board.html.twig",
                     "via": "bundle",
