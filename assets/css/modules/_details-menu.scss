@@ -1,6 +1,14 @@
 //
 // Details menu
 //
+// Deprecated since 8.2.1, it goes with 9.0: use a dropdown, see
+// _dropdown.scss. `.details-menu-button` becomes `.dropdown-button`,
+// `.details-menu-item` a `.dropdown-item`, `.details-menu-count`
+// `.dropdown-item-count`, `.details-menu-text` `.dropdown-item-body`,
+// `.details-menu-picks` `.dropdown-picks`, `.is-wide` and `.is-fit`
+// `.dropdown-menu-wide` and `.dropdown-menu-fit`. A choice of several gets
+// `data-dropdown-keep`.
+//
 // A menu on a native details element: the summary is a gray pill like a
 // toggle, the panel holds links or checkable choices. The button turns dark
 // (.is-active) while the menu has a choice other than its default. The panel

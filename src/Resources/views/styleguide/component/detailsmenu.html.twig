@@ -3,6 +3,9 @@
 {% block page_summary %}A menu on a native details element: a gray pill as the button, a panel of links or checkable choices.{% endblock %}
 
 {% block content %}
+    <div class="alert alert-warning">
+        Deprecated since 8.2.1, it goes with 9.0. Use a <a href="{{ path('_template_styleguide_component_dropdown') }}">dropdown</a>: <code>.dropdown-button</code>, <code>.dropdown-item-count</code>, <code>.dropdown-item-body</code>, <code>.dropdown-picks</code>, <code>.dropdown-menu-wide</code>, <code>.dropdown-menu-fit</code> and <code>data-dropdown-keep</code> do what the details menu did.
+    </div>
     {{ styleguide_demo('detailsmenu/links', {
         title: 'Links with a hint',
         description: '<code>details.details-menu</code> with <code>summary.details-menu-button</code> and a <code>.details-menu-panel</code>. The script of the bundle closes an open menu on a click outside it, on Escape and when another menu opens, like a dropdown. <code>.is-active</code> on the button marks a choice other than the default, on an item the current one. <code>.details-menu-text small</code> explains a choice.',

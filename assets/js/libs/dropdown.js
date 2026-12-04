@@ -30,3 +30,18 @@ window.addEventListener('click', function (event) {
     button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     menu?.classList.toggle('is-expanded', expanded);
 }, true);
+
+// A click on a part of a menu with `data-dropdown-keep`, such as a choice
+// of several or a daypicker, leaves the menu open. The part handles the
+// click first; the menu then stops it before Bootstrap, which listens on
+// the document, closes the menu. The path of a click is fixed when it
+// starts, so this also works when the part draws itself anew.
+window.addEventListener('click', function (event) {
+    const menu = event.target.closest?.('[data-dropdown-keep]')?.closest('.dropdown-menu');
+    if (!menu) {
+        return;
+    }
+    const stop = (bubbling) => bubbling.stopPropagation();
+    menu.addEventListener('click', stop, { once: true });
+    setTimeout(() => menu.removeEventListener('click', stop));
+}, true);

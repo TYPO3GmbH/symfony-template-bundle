@@ -32,20 +32,19 @@
                 <a href="#example-open">{{ icon('actions-exclamation-triangle-alt') }} {{ exampleOpen|length }} open</a>
             {% endif %}
             <a href="#example-source">{{ icon('actions-code') }} Source</a>
-            <details class="details-menu details-menu-end">
-                <summary class="details-menu-button">{{ icon('actions-list') }} Examples</summary>
-                <div class="details-menu-panel" role="group" aria-label="All examples">
+            <div class="dropdown">
+                <button type="button" class="dropdown-button dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">{{ icon('actions-list') }} Examples</button>
+                <div class="dropdown-menu dropdown-menu-end dropdown-menu-scroll" aria-label="All examples" style="--dropdown-menu-max-height: min(34rem, 80vh)">
                     {% for application, examples in styleguide_examples() %}
-                        <span class="details-menu-label">{{ application }}</span>
+                        <h6 class="dropdown-header">{{ application }}</h6>
                         {% for example in examples %}
-                            <a class="details-menu-item{{ example.key == exampleName ? ' is-active' }}" href="{{ path(example.route, example.parameters) }}"{% if example.key == exampleName %} aria-current="page"{% endif %}>
-                                <span class="details-menu-text">{{ example.label }}</span>
-                            </a>
+                            <a class="dropdown-item{{ example.key == exampleName ? ' active' }}" href="{{ path(example.route, example.parameters) }}"{% if example.key == exampleName %} aria-current="page"{% endif %}>{{ example.label }}</a>
                         {% endfor %}
                     {% endfor %}
-                    <a class="details-menu-item" href="{{ path('_template_styleguide_examples') }}"><span class="details-menu-text"><strong>All examples</strong></span></a>
+                    <hr class="dropdown-divider">
+                    <a class="dropdown-item fw-semibold" href="{{ path('_template_styleguide_examples') }}">All examples</a>
                 </div>
-            </details>
+            </div>
             <a href="{{ path('_template_styleguide_examples') }}">{{ icon('actions-viewmode-tiles') }} All examples</a>
             {% if pager %}
                 <nav class="styleguide-example-pager" aria-label="Examples">

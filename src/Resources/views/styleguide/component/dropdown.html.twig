@@ -19,4 +19,24 @@
         title: 'Long entries',
         description: 'A menu is 280px wide at most, and no entry leaves it. Left: the text of an entry in a <code>.nav-item-label</code> is cut with an ellipsis, the entry has the full text as <code>title</code>. Right: a text that stands in the entry without an element goes on in the next line. The avatar and the icon keep their size, a long <code>.dropdown-header</code> is cut.',
     }) }}
+    {{ styleguide_demo('dropdown/buttons', {
+        title: 'Filter buttons',
+        description: '<code>button.dropdown-button.dropdown-toggle</code> is a gray pill that opens a menu of choices, like a filter or an order. <code>.is-active</code> makes it dark while its menu has a choice other than the default. An <code>img.avatar</code> of 20px takes the place of its icon. <code>.dropdown-button-sm</code> is smaller and lighter, for the head of a chart card. <code>.dropdown-item-body</code> holds the label of an item and a <code>small</code> line that explains it.',
+    }) }}
+    {{ styleguide_demo('dropdown/choices', {
+        title: 'Several choices',
+        description: 'In a <code>.dropdown-menu-check</code> an item with <code>data-dropdown-keep</code> leaves the menu open after a click, so the reader picks several. An item without it closes the menu. <code>.dropdown-item-count</code> puts a number at the end of an item. The menu is shown open here.',
+    }) }}
+    {{ styleguide_demo('dropdown/people', {
+        title: 'A search in the menu',
+        description: '<code>.dropdown-menu-wide</code> is 18rem wide, so the menu does not grow with what the <a href="' ~ path('_template_styleguide_component_personsearch') ~ '">person search</a> finds. Bootstrap leaves the menu open while someone types in it.',
+    }) }}
+    {{ styleguide_demo('dropdown/picks', {
+        title: 'Picks in a grid',
+        description: '<code>.dropdown-picks</code> sets short items such as years four in a row, with tabular numbers.',
+    }) }}
+    {{ styleguide_demo('dropdown/segment', {
+        title: 'A part of a switch',
+        description: 'A <code>.toggle-item</code> with <code>data-bs-toggle="dropdown"</code> opens a menu from a <code>.toggle-group</code>, like "Custom" beside the time windows. <code>.dropdown-menu-fit</code> is as large as what it holds, for a <a href="' ~ path('_template_styleguide_component_daypicker') ~ '">daypicker</a>. The daypicker has <code>data-dropdown-keep</code>: a click on a day leaves the menu open.',
+    }) }}
 {% endblock %}

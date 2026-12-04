@@ -65,12 +65,10 @@
                 {% for range in window.ranges %}
                     <a class="toggle-item{{ range.active ? ' is-active' }}" href="#" title="{{ range.title }}"{% if range.active %} aria-current="true"{% endif %}>{{ range.label }}</a>
                 {% endfor %}
-                <details class="details-menu details-menu-end">
-                    <summary class="toggle-item" title="Pick the days">{{ icon('actions-calendar') }}<span>Custom</span></summary>
-                    <div class="details-menu-panel is-fit" role="group" aria-label="Days of the time window">
-                        <div class="daypicker" data-daypicker data-from="{{ window.from }}" data-to="{{ window.to }}" data-max="{{ window.to }}"></div>
-                    </div>
-                </details>
+                <button type="button" class="toggle-item" data-bs-toggle="dropdown" aria-expanded="false" title="Pick the days">{{ icon('actions-calendar') }}<span>Custom</span></button>
+                <div class="dropdown-menu dropdown-menu-fit" aria-label="Days of the time window">
+                    <div class="daypicker" data-daypicker data-dropdown-keep data-from="{{ window.from }}" data-to="{{ window.to }}" data-max="{{ window.to }}"></div>
+                </div>
             </nav>
             <p class="m-0 text-muted small"><strong class="text-body">{{ window.label }}</strong> · {{ window.compared }}</p>
         </div>
@@ -339,17 +337,17 @@
                             <p class="chart-card-note">Events per day, in Europe/Berlin</p>
                         </div>
                         <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <details class="details-menu details-menu-end">
-                                <summary class="details-menu-button details-menu-button-sm" title="Pick a year"><span>Last 12 months</span>{{ icon('actions-chevron-down') }}</summary>
-                                <div class="details-menu-panel" role="group" aria-label="Year">
-                                    <a class="details-menu-item is-active" href="#" aria-current="true">Last 12 months</a>
-                                    <div class="details-menu-picks">
+                            <div class="dropdown">
+                                <button type="button" class="dropdown-button dropdown-button-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Pick a year"><span>Last 12 months</span></button>
+                                <div class="dropdown-menu dropdown-menu-end" aria-label="Year">
+                                    <a class="dropdown-item active" href="#" aria-current="true">Last 12 months</a>
+                                    <div class="dropdown-picks">
                                         {% for item in 2026..2023 %}
-                                            <a class="details-menu-pick" href="#">{{ item }}</a>
+                                            <a class="dropdown-item" href="#">{{ item }}</a>
                                         {% endfor %}
                                     </div>
                                 </div>
-                            </details>
+                            </div>
                             {{ statistics.view('Over the year') }}
                         </div>
                     </header>

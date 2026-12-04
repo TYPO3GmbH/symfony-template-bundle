@@ -1,0 +1,14 @@
+<div class="dropdown">
+    <button type="button" class="dropdown-button dropdown-button-sm dropdown-toggle is-active" data-bs-toggle="dropdown" aria-expanded="false" title="Pick a year">
+        <span>{{ year.label }}</span>
+    </button>
+    <div class="dropdown-menu show position-static d-block mt-2" aria-label="Year">
+        <a class="dropdown-item" href="#">Last 12 months</a>
+        <div class="dropdown-picks">
+            {% for item in year.years %}
+                {% set active = item ~ '' == year.label %}
+                <a class="dropdown-item{{ active ? ' active' }}" href="#"{% if active %} aria-current="true"{% endif %}>{{ item }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>

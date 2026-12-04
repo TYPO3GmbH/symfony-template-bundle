@@ -1,0 +1,41 @@
+<div class="d-flex flex-wrap gap-2 align-items-center" style="min-height: 15rem; align-content: flex-start">
+    <div class="dropdown">
+        <button type="button" class="dropdown-button dropdown-toggle{{ sort.active ? ' is-active' }}" data-bs-toggle="dropdown" aria-expanded="false">
+            <span>{{ sort.label }}</span>
+        </button>
+        <div class="dropdown-menu">
+            {% for option in sort.options %}
+                <a class="dropdown-item{{ option.active ? ' active' }}" href="#"{% if option.active %} aria-current="true"{% endif %}>
+                    <span class="dropdown-item-body">
+                        {{ option.label }}
+                        {% if option.hint %}<small>{{ option.hint }}</small>{% endif %}
+                    </span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="dropdown">
+        <button type="button" class="dropdown-button dropdown-toggle is-active" data-bs-toggle="dropdown" aria-expanded="false">
+            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+            <span>{{ people.picked }}</span>
+        </button>
+        <div class="dropdown-menu">
+            {% for person in people.followed %}
+                <a class="dropdown-item{{ person.active ? ' active' }}" href="#"{% if person.active %} aria-current="true"{% endif %}>
+                    <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="20" height="20" alt="">
+                    {{ person.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="dropdown">
+        <button type="button" class="dropdown-button dropdown-button-sm dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+            <span>{{ window.label }}</span>
+        </button>
+        <div class="dropdown-menu">
+            {% for option in window.options %}
+                <a class="dropdown-item{{ option.active ? ' active' }}" href="#">{{ icon(option.icon) }} {{ option.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>

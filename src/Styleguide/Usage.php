@@ -49,7 +49,7 @@ final class Usage
         'breadcrumb' => ['bundle' => ['breadcrumb-trail'], 'own' => ['breadcrumb-nav'], 'patterns' => ['/breadcrumb\.trail\(|template_breadcrumb\(/']],
         'viewtabs' => ['bundle' => ['view-tabs', 'view-tab', 'view-tab-count'], 'own' => ['search-tabs']],
         'steps' => ['bundle' => ['step-cards', 'steps'], 'own' => ['get-involved-steps', 'report-issue-steps']],
-        'dropdown' => ['bundle' => ['dropdown-menu', 'dropdown-toggle']],
+        'dropdown' => ['bundle' => ['dropdown-menu', 'dropdown-toggle', 'dropdown-button', 'dropdown-item-count', 'dropdown-item-body', 'dropdown-picks', 'dropdown-menu-wide', 'dropdown-menu-fit']],
         'toggle' => ['bundle' => ['toggle-group', 'toggle-item'], 'own' => ['stream-segmented', 'overview-view-toggle', 'runs-filters', 'rst-segmented', 'rst-switch', 'review-board-types']],
         'detailsmenu' => ['bundle' => ['details-menu', 'details-menu-picks', 'details-menu-pick'], 'own' => ['stream-menu', 'stream-people-panel', 'stream-menu-person', 'stream-daypicker-panel', 'stream-year-panel', 'stream-year-choices', 'stream-year-choice']],
         'button' => ['bundle' => ['btn', 'btn-default', 'btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-light', 'btn-xs', 'btn-pill', 'btn-toggle', 'btn-when-busy', 'btn-when-idle', 'btn-group', 'dropdown-toggle-split'], 'own' => ['stream-follow']],

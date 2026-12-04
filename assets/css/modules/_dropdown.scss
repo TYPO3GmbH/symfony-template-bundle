@@ -7,6 +7,12 @@
 .dropdown-menu {
     --bs-dropdown-item-border-radius: #{$dropdown-item-border-radius};
     max-width: 280px;
+    // As wide as its widest item, up to the 280px: not as narrow as the
+    // box around the button, which Popper places it in. A menu of the
+    // navbar keeps its own width.
+    &:not([data-bs-popper="static"]) {
+        width: max-content;
+    }
     // A small gap between the rows keeps a highlighted row apart from the
     // active one next to it.
     .dropdown-item + .dropdown-item,
@@ -36,6 +42,11 @@
     > .avatar-initials,
     > img {
         flex: none;
+    }
+    // As wide as an avatar of 20px, when a menu has both: the icons and the
+    // avatars stand in one column, their labels line up
+    .dropdown-menu:has(> .dropdown-item > .avatar) > & > .icon {
+        margin-inline: .125rem;
     }
     // The ring of the bundle on the edge of the row; the panel's inset
     // leaves room for it.
@@ -159,4 +170,143 @@ $dropdown-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
         background-color: var(--bs-dropdown-link-hover-bg);
         color: var(--bs-dropdown-link-hover-color);
     }
+}
+
+//
+// Filter button
+//
+// A gray pill that opens a menu of choices, like a filter or the time
+// window of a chart: `button.dropdown-button.dropdown-toggle`. It turns
+// dark with `.is-active` while its menu has a choice other than the
+// default. `.dropdown-button-sm` is smaller and lighter, like a
+// `.toggle-group-sm` beside it in a `.chart-card-header`. An `.avatar` of
+// 20px takes the place of its icon. A `.toggle-item` opens a menu too, as
+// a part of a `.toggle-group`.
+//
+.dropdown-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: var(--space-1-5);
+    align-items: center;
+    padding: var(--space-2) var(--space-3-5);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--surface-3);
+    color: var(--bs-gray-800);
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+    &:hover {
+        background: #d8dbe0;
+        color: var(--text);
+    }
+    &.is-active {
+        background: var(--bs-gray-900);
+        color: var(--bs-white);
+        &:hover {
+            background: var(--bs-gray-800);
+        }
+    }
+    &:focus-visible {
+        @include focus-ring(1px);
+    }
+    .icon {
+        width: .875rem;
+        height: .875rem;
+    }
+    &.dropdown-toggle:after {
+        width: .875rem;
+        height: .875rem;
+        mask-size: .875rem;
+        -webkit-mask-size: .875rem;
+    }
+    // In the place of the icon, as close to the edge as the curve allows;
+    // it reaches into the padding, so the button keeps its height
+    > .avatar {
+        flex: none;
+        margin: calc(var(--space-1) * -1) 0 calc(var(--space-1) * -1) calc(var(--space-1-5) * -1);
+    }
+}
+// The small text in the middle: the line as high as the text, a pixel more
+// above than below, as its capitals are 9px high
+.dropdown-button-sm {
+    padding: calc(var(--space-2) + 1px) var(--space-3) var(--space-2);
+    background: var(--surface-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-solid);
+    &:hover {
+        background: var(--surface-3);
+    }
+    .icon,
+    &.dropdown-toggle:after {
+        width: .75rem;
+        height: .75rem;
+    }
+    &.dropdown-toggle:after {
+        mask-size: .75rem;
+        -webkit-mask-size: .75rem;
+    }
+}
+
+//
+// Parts of an item
+//
+// `.dropdown-item-count` puts a number at the end of an item.
+// `.dropdown-item-body` holds a label and a `small` line that explains it.
+//
+.dropdown-item-count {
+    margin-left: auto;
+    padding-left: var(--space-3);
+    color: var(--text-faint);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: tabular-nums;
+}
+.dropdown-item-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0);
+    small {
+        color: var(--text-faint);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-regular);
+    }
+}
+
+//
+// Sizes of the menu
+//
+// `.dropdown-menu-wide` is 18rem wide, for example with a search in it: the
+// menu does not grow with what the search finds. `.dropdown-menu-fit` is
+// as wide and as high as what it holds and a little roomier, for a
+// daypicker.
+//
+.dropdown-menu-wide {
+    width: min(18rem, calc(100vw - 1.5rem));
+    max-width: none;
+}
+.dropdown-menu-fit {
+    max-width: none;
+    padding: var(--space-3);
+}
+
+//
+// Picks
+//
+// `.dropdown-picks` sets short items such as years four in a row.
+//
+.dropdown-picks {
+    display: grid;
+    grid-template-columns: repeat(4, 3.25rem);
+    gap: var(--space-0);
+    margin-top: var(--space-0);
+}
+.dropdown-menu .dropdown-picks > .dropdown-item {
+    justify-content: center;
+    margin-top: 0;
+    padding-inline: var(--space-1);
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
 }

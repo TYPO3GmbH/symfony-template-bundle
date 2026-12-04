@@ -1,30 +1,24 @@
-<div style="min-height: 19rem">
-    <details class="details-menu" open>
-        <summary class="details-menu-button">
-            {{ icon('actions-users') }}
-            <span>All people</span>
-            {{ icon('actions-chevron-down') }}
-        </summary>
-        <div class="details-menu-panel is-wide" role="group" aria-label="People">
-            <div class="search-field is-embedded">
-                <div class="search-field-box">
-                    <span class="search-field-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
-                    <input type="search" class="form-control form-control-sm search-field-input" value="Ben" aria-label="Search people" readonly>
-                </div>
-                <ul class="search-field-results" role="listbox" aria-label="Search people">
-                    {% for person in results %}
-                        <li class="search-field-option{{ person.active ? ' is-active' }}" role="option" aria-selected="{{ person.active ? 'true' : 'false' }}">
-                            <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="28" height="28" alt="">
-                            <span class="search-field-label">{{ person.before }}<mark>{{ person.match }}</mark>{{ person.after }}</span>
-                        </li>
-                    {% endfor %}
-                </ul>
+<div class="dropdown">
+    <button type="button" class="dropdown-button dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        {{ icon('actions-users') }}
+        <span>All people</span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-wide show position-static d-block mt-2" aria-label="People">
+        <div class="search-field is-embedded">
+            <div class="search-field-box">
+                <span class="search-field-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+                <input type="search" class="form-control form-control-sm search-field-input" value="Ben" aria-label="Search people" readonly>
             </div>
-            <hr class="details-menu-divider">
-            <a class="details-menu-item is-active" href="#" aria-current="true">
-                <span class="details-menu-icon" aria-hidden="true">{{ icon('actions-users') }}</span>
-                Everybody
-            </a>
+            <ul class="search-field-results" role="listbox" aria-label="Search people">
+                {% for person in results %}
+                    <li class="search-field-option{{ person.active ? ' is-active' }}" role="option" aria-selected="{{ person.active ? 'true' : 'false' }}">
+                        <img class="avatar" src="{{ asset('bundles/template/icons/svgs/avatar/avatar-default.svg', 'template') }}" width="28" height="28" alt="">
+                        <span class="search-field-label">{{ person.before }}<mark>{{ person.match }}</mark>{{ person.after }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
         </div>
-    </details>
+        <hr class="dropdown-divider">
+        <a class="dropdown-item active" href="#" aria-current="true">{{ icon('actions-users') }} Everybody</a>
+    </div>
 </div>
