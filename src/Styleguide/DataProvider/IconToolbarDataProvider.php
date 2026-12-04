@@ -26,6 +26,7 @@ final class IconToolbarDataProvider implements DemoDataProviderInterface
                 ['icon' => 'actions-open', 'title' => 'Edit the board', 'danger' => false, 'manage' => true],
                 ['icon' => 'actions-delete', 'title' => 'Delete the board', 'danger' => true, 'manage' => true],
             ],
+            'labelled' => ['icon' => 'actions-bookmark-add', 'label' => 'Pin', 'title' => 'Pin an issue or a review to this board'],
             'category' => [
                 'name' => 'Core Team',
                 'icon' => 'actions-folder',

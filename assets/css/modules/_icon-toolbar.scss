@@ -9,7 +9,8 @@
 // shows once it can, stays out of sight.
 //
 // `.is-text` makes a tool as wide as its short label instead of an icon,
-// for example B, I or Link in the toolbar of an editor; add
+// for example B, I or Link in the toolbar of an editor, or a word after an
+// icon, such as "Pin" beside the tools of a board; add
 // `.font-monospace` for a label that stands for code. A `.form-select`
 // in the bar is as high as a tool and has no frame of its own.
 // `.icon-toolbar-group` (`role="group"` with an `aria-label`) holds tools
@@ -74,6 +75,7 @@
         display: none;
     }
     &.is-text {
+        gap: var(--space-1-5);
         width: auto;
         min-width: 2rem;
         padding: 0 var(--space-2);
