@@ -13,6 +13,11 @@
         description: 'Counts open changes by what they still need, six states in rows of four. The icon in the name says the figures are changes, not issues. The changes take the colors unchecked, open, wip, done, conflict and blocked.',
         plain: true,
     }) }}
+    {{ styleguide_demo('boardcard/links', {
+        title: 'Figures that are links',
+        description: 'A card with links of its own is a <code>div.board-card</code>. <code>a.board-card-link</code> on the name leads to the board over the whole card, an <code>a.board-card-state</code> in the legend to a part of it, for example the column of its state on the board. A state without any stays a <code>span</code>. Hover a figure, or move the focus with the keyboard: the name and each figure take it in turn.',
+        plain: true,
+    }) }}
     {{ styleguide_demo('boardcard/states', {
         title: 'Without figures and restricted',
         description: 'Without matching issues or with a query that cannot be read, only the note is left. A <code>.notice.is-compact</code> at the end tells that the board is restricted.',

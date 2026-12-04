@@ -9,6 +9,10 @@
 // card. `.board-cards` puts three in a row, two on tablets, one on phones;
 // `.board-category` heads them with the name of their category.
 //
+// A card with links of its own is a `<div>`: `a.board-card-link` on its name
+// leads to the board over the whole card, and an `a.board-card-state` in the
+// legend leads to a part of it, such as the column of the state.
+//
 // `.board-state-<state>` colors a segment or a swatch in the color of a
 // state of a board, as Forger shows it on its boards. Issues are blocked,
 // open, wip (in progress), review or done; the open changes of a board of
@@ -51,6 +55,51 @@ $board-state-colors: (
     }
     > .notice {
         margin-top: auto;
+    }
+}
+// The name leads to the board over the whole card, the figures that are
+// links lie above it
+.board-card:has(.board-card-link) {
+    position: relative;
+    transition: box-shadow var(--duration-fast), transform var(--duration-fast);
+    &:hover,
+    &:has(.board-card-link:focus-visible) {
+        transform: translateY(-1px);
+        box-shadow: var(--panel-shadow-hover);
+    }
+    &:has(.board-card-link:focus-visible) {
+        @include focus-ring();
+    }
+}
+.board-card-link {
+    color: inherit;
+    text-decoration: none;
+    &:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+    &:hover,
+    &:focus-visible {
+        outline: none;
+        color: var(--text);
+    }
+}
+a.board-card-state {
+    position: relative;
+    z-index: 1;
+    margin: calc(var(--space-1) * -1);
+    padding: var(--space-1);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+        background: var(--bs-lighter);
+        color: var(--text);
+    }
+    &:focus-visible {
+        @include focus-ring(0);
     }
 }
 a.board-card {
