@@ -291,27 +291,27 @@
 //
 //   <section class="kanban-column is-warning">
 //       <h2 class="kanban-column-title">In review ...</h2>
-@each $name, $tone in $tones {
-    .kanban-column.is-#{$name},
-    .kanban-card-strip.is-#{$name} {
-        --kanban-accent: var(--tone-#{$name}-text);
-    }
-}
-.kanban-column[class*="is-"] {
-    .kanban-column-title:before {
-        flex: none;
-        width: .65rem;
-        height: .65rem;
-        border-radius: 50%;
-        background: var(--kanban-accent, $gray-600);
-        content: "";
-    }
-}
-// The state of the linked change gets the dot, too
-.kanban-card-strip[class*="is-"] .kanban-card-strip-state:before {
+//
+// Only the classes of the tones draw the dot: a state of a move, like
+// .is-drop-target, is no tone.
+%kanban-dot {
     width: .65rem;
     height: .65rem;
     border-radius: 50%;
     background: var(--kanban-accent, $gray-600);
     content: "";
+}
+@each $name, $tone in $tones {
+    .kanban-column.is-#{$name},
+    .kanban-card-strip.is-#{$name} {
+        --kanban-accent: var(--tone-#{$name}-text);
+    }
+    .kanban-column.is-#{$name} .kanban-column-title:before {
+        @extend %kanban-dot;
+        flex: none;
+    }
+    // The state of the linked change gets the dot, too
+    .kanban-card-strip.is-#{$name} .kanban-card-strip-state:before {
+        @extend %kanban-dot;
+    }
 }
