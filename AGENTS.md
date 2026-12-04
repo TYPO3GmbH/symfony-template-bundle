@@ -139,6 +139,18 @@ npm run stylelint                 # lint SCSS
   `Com\Tecnick\Pdf\Font\Import` into `src/Resources/fonts/` (see the README
   there), so consuming apps need no font generation step.
 
+## Releases
+
+- **Patch version** (`8.1.2`) for fixes and for small additions to what is
+  there: a new modifier or variant of a component, a new class of a
+  component, a demo, styling. Most releases are patch releases.
+- **Minor version** (`8.2.0`) only for a significant change: a new
+  component, a new script or Twig function, or a change that the
+  applications have to follow in their markup.
+- **Major version** (`9.0.0`) for a change that breaks the applications.
+- Tag the commit annotated, with the version as its message:
+  `git tag -a 8.1.2 -m 8.1.2`. Release only when you are asked to.
+
 ## Commits
 
 Format:
