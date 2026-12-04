@@ -9,6 +9,7 @@ import 'bootstrap';
 import './libs/alert';
 import './libs/popover';
 import './libs/dropdown';
+import './libs/details-menu';
 import './libs/navbar';
 import './libs/aggregations';
 import './libs/charts';
