@@ -79,6 +79,20 @@ final class KanbanDataProvider implements DemoDataProviderInterface
                 ]],
                 ['key' => 'DONE', 'title' => 'Done', 'tone' => 'success', 'cards' => []],
             ],
+            // The cards in an order: the columns follow the state of the
+            // issue, the people set the order in each column
+            'sort' => [
+                ['key' => 'OPEN', 'title' => 'Open', 'tone' => 'info', 'cards' => [
+                    ['id' => 105432, 'category' => 'Backend', 'title' => 'Record list shows no pagination for translated records', 'fails' => false],
+                    ['id' => 105471, 'category' => 'Frontend', 'title' => 'Add a content block for accessible image galleries with captions and a lightbox', 'fails' => true],
+                    ['id' => 105366, 'category' => 'Indexed Search', 'title' => 'Migrate the search form to Fluid components', 'fails' => false],
+                ]],
+                ['key' => 'REVIEW', 'title' => 'In review', 'tone' => 'warning', 'cards' => [
+                    ['id' => 105298, 'category' => 'DataHandler', 'title' => 'Copying a page with workspaces keeps the wrong language overlay', 'fails' => false],
+                    ['id' => 105201, 'category' => 'Frontend', 'title' => 'Fix the sitemap priority for hidden pages', 'fails' => false],
+                ]],
+                ['key' => 'DONE', 'title' => 'Done', 'tone' => 'success', 'cards' => []],
+            ],
             'head' => [
                 'title' => 'Sprint 2026-48',
                 'tools' => [

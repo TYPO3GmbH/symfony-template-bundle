@@ -504,13 +504,6 @@
                     ]
                 },
                 {
-                    "file": "templates/exam/processing.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "alert"
-                    ]
-                },
-                {
                     "file": "templates/examination/finish.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -1256,20 +1249,6 @@
                     ]
                 },
                 {
-                    "file": "templates/admin/certificate/index.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "badge"
-                    ]
-                },
-                {
-                    "file": "templates/admin/certificate/show.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "badge"
-                    ]
-                },
-                {
                     "file": "templates/admin/event/index.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -1932,7 +1911,6 @@
                     "matches": [
                         "btn",
                         "btn-default",
-                        "btn-primary",
                         "btn-xs"
                     ]
                 },
@@ -2074,6 +2052,14 @@
                     "matches": [
                         "btn",
                         "btn-default"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "btn",
+                        "btn-primary"
                     ]
                 },
                 {
@@ -3320,6 +3306,14 @@
                     ]
                 },
                 {
+                    "file": "src/Form/EditUserExamType.php",
+                    "via": "bundle",
+                    "matches": [
+                        "btn",
+                        "btn-primary"
+                    ]
+                },
+                {
                     "file": "src/Form/EventType.php",
                     "via": "bundle",
                     "matches": [
@@ -3648,6 +3642,13 @@
                     ]
                 },
                 {
+                    "file": "templates/admin/user-exam/edit.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "btn"
+                    ]
+                },
+                {
                     "file": "templates/admin/user-exam/index.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -3762,13 +3763,6 @@
                 },
                 {
                     "file": "templates/exam/nda.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "btn"
-                    ]
-                },
-                {
-                    "file": "templates/exam/processing.html.twig",
                     "via": "bundle",
                     "matches": [
                         "btn"
@@ -5561,6 +5555,14 @@
                 },
                 {
                     "file": "templates/admin/user-exam/delete.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "card",
+                        "card-body"
+                    ]
+                },
+                {
+                    "file": "templates/admin/user-exam/edit.html.twig",
                     "via": "bundle",
                     "matches": [
                         "card",
@@ -8158,6 +8160,20 @@
                         "details-menu-picks",
                         "details-menu-pick"
                     ]
+                },
+                {
+                    "file": "templates/_partials/pin_to_board.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "details-menu"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "details-menu"
+                    ]
                 }
             ]
         },
@@ -8842,6 +8858,14 @@
                     "file": "templates/sprint/_board_header.html.twig",
                     "via": "bundle",
                     "matches": [
+                        "form-select"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "form-control",
                         "form-select"
                     ]
                 },
@@ -9551,6 +9575,13 @@
                 },
                 {
                     "file": "templates/admin/user-exam/delete.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{{ form("
+                    ]
+                },
+                {
+                    "file": "templates/admin/user-exam/edit.html.twig",
                     "via": "bundle",
                     "matches": [
                         "{{ form("
@@ -11112,6 +11143,13 @@
                     ]
                 },
                 {
+                    "file": "templates/admin/user-exam/edit.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "{% frame"
+                    ]
+                },
+                {
                     "file": "templates/admin/user-exam/index.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -11211,13 +11249,6 @@
                 },
                 {
                     "file": "templates/exam/nda.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "{% frame"
-                    ]
-                },
-                {
-                    "file": "templates/exam/processing.html.twig",
                     "via": "bundle",
                     "matches": [
                         "{% frame"
@@ -12554,6 +12585,13 @@
                     ]
                 },
                 {
+                    "file": "templates/sprint/_pinned_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "icon-tool"
+                    ]
+                },
+                {
                     "file": "templates/sprint/overview.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -12777,6 +12815,13 @@
                     ]
                 },
                 {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "kanban"
+                    ]
+                },
+                {
                     "file": "templates/sprint/_review_parts.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -12959,6 +13004,13 @@
                 },
                 {
                     "file": "templates/sprint/_overview_board.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "segment-bar"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
                     "via": "bundle",
                     "matches": [
                         "segment-bar"
@@ -14373,6 +14425,14 @@
             "Forger": [
                 {
                     "file": "assets/js/command-runs.js",
+                    "via": "bundle",
+                    "matches": [
+                        "toast-stack",
+                        "toast-note"
+                    ]
+                },
+                {
+                    "file": "assets/ts/sprint/pin-order.ts",
                     "via": "bundle",
                     "matches": [
                         "toast-stack",

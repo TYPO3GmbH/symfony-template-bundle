@@ -688,7 +688,9 @@ class StyleguideController extends AbstractController
 
     /**
      * The server of the kanban demo that moves cards (libs/kanban-move.js):
-     * "ok" takes any move to a column, "fail" answers with an error.
+     * "ok" takes any move to a column, also to a place in it (the field
+     * "position" of a board with data-kanban-sort), "fail" answers with an
+     * error.
      */
     public function componentKanbanMove(Request $request, string $result): Response
     {

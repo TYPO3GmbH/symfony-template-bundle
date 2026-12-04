@@ -37,8 +37,17 @@
  *   and right arrows carry it to the next column, Space or Enter drops it,
  *   Escape puts it back. A live region tells a screen reader each step.
  *
- * The order in a column is not sent: a card dropped on its own column goes
- * back to where it was.
+ * The order in a column is an opt-in, too: without it a card dropped on
+ * its own column goes back to where it was.
+ *
+ * - data-kanban-sort on the board: a card also takes a new place in its
+ *   own column, and every move sends `position` as well, the place of the
+ *   card in its column after the move, counted from 0. The arrows up and
+ *   down move a lifted card in its column.
+ * - data-kanban-sort="only": the cards keep their column and only change
+ *   their place in it, for a board whose columns follow a state the server
+ *   sets. The column of the card is the only drop target.
+ * - event.detail also holds the `position` on such a board.
  */
 const BOARD = '.kanban[data-kanban-move]';
 const COLUMN = '[data-kanban-column]';
@@ -47,6 +56,16 @@ const ERROR = 'The card could not be moved. It is back in “%from%”.';
 
 let drag = null;
 let grab = null;
+
+// How the board orders its cards: null, "sort" (in and between the
+// columns) or "only" (in their own column only)
+function sortingOf(board) {
+    if (!board || !board.hasAttribute('data-kanban-sort')) {
+        return null;
+    }
+
+    return board.dataset.kanbanSort === 'only' ? 'only' : 'sort';
+}
 
 // The column of a board that moves its cards, or null
 function columnOf(element) {
@@ -120,9 +139,14 @@ function place(card, column, before = null) {
     }
 }
 
+// The place of a card in its column, counted from 0
+function positionOf(card) {
+    return cardsOf(columnOf(card)).indexOf(card);
+}
+
 // Where a card was, to put it back
 function remember(card) {
-    return { column: columnOf(card), next: card.nextElementSibling };
+    return { column: columnOf(card), next: card.nextElementSibling, position: positionOf(card) };
 }
 
 function restore(card, origin) {
@@ -170,23 +194,34 @@ function emit(card, name, detail, cancelable = false) {
 // The card stands in its new column: tell the server, or put it back
 async function commit(card, origin) {
     const board = card.closest(BOARD);
+    const sorting = sortingOf(board);
     const from = origin.column;
     const to = columnOf(card);
-    if (!to || to === from) {
+    const position = to ? positionOf(card) : -1;
+    const stays = to === from;
+    if (!to || (stays && (!sorting || position === origin.position)) || (!stays && sorting === 'only')) {
         restore(card, origin);
         return;
     }
     const detail = { card, from, to, column: to.dataset.kanbanColumn };
+    if (sorting) {
+        detail.position = position;
+    }
     if (!emit(card, 'kanban:move', detail, true)) {
         restore(card, origin);
         return;
     }
-    count(to, 1);
-    count(from, -1);
+    if (!stays) {
+        count(to, 1);
+        count(from, -1);
+    }
     card.classList.add('is-moving');
     card.setAttribute('aria-busy', 'true');
 
     const body = new URLSearchParams({ column: detail.column });
+    if (sorting) {
+        body.set('position', String(position));
+    }
     if (board.dataset.kanbanCsrf) {
         body.set('_token', board.dataset.kanbanCsrf);
     }
@@ -209,7 +244,8 @@ async function commit(card, origin) {
     card.removeAttribute('aria-busy');
 
     if (!error) {
-        announce(board, `${titleOf(card)} moved to ${nameOf(to)}.`);
+        const place = sorting ? `place ${position + 1} of ` : '';
+        announce(board, `${titleOf(card)} moved to ${place}${nameOf(to)}.`);
         emit(card, 'kanban:moved', { ...detail, response });
         return;
     }
@@ -217,8 +253,10 @@ async function commit(card, origin) {
     announce(board, '');
     const focused = document.activeElement === card;
     restore(card, origin);
-    count(to, -1);
-    count(from, 1);
+    if (!stays) {
+        count(to, -1);
+        count(from, 1);
+    }
     if (focused) {
         card.focus();
     }
@@ -250,16 +288,16 @@ function target(board, column) {
     }
 }
 
-// The board shows its columns as drop zones while one of its cards moves
+// The board shows its columns as drop zones while one of its cards moves.
+// A card that keeps its column has that column as its only one.
 function carrying(card, on) {
     const board = card.closest(BOARD);
     if (!board) {
         return;
     }
-    board.classList.toggle('is-carrying', on);
-    if (!on) {
-        target(board, null);
-    }
+    const only = sortingOf(board) === 'only';
+    board.classList.toggle('is-carrying', on && !only);
+    target(board, on && only ? columnOf(card) : null);
 }
 
 document.addEventListener('dragstart', (event) => {
@@ -283,9 +321,15 @@ document.addEventListener('dragover', (event) => {
     if (!drag) {
         return;
     }
+    const board = drag.card.closest(BOARD);
     const column = event.target instanceof Element ? columnOf(event.target) : null;
-    if (!column || column.closest(BOARD) !== drag.card.closest(BOARD)) {
-        target(drag.card.closest(BOARD), null);
+    if (sortingOf(board) === 'only') {
+        // The card stays in its column: no other one takes it
+        if (column !== drag.origin.column) {
+            return;
+        }
+    } else if (!column || column.closest(BOARD) !== board) {
+        target(board, null);
         return;
     }
     event.preventDefault();
@@ -322,11 +366,19 @@ document.addEventListener('dragend', () => {
 
 // Keyboard: lift, carry, drop
 function lift(card) {
+    const board = card.closest(BOARD);
+    const sorting = sortingOf(board);
     grab = { card, origin: remember(card) };
     card.classList.add('is-grabbed');
     carrying(card, true);
-    target(card.closest(BOARD), grab.origin.column);
-    announce(card.closest(BOARD), `${titleOf(card)} lifted in ${nameOf(grab.origin.column)}. Left and right arrow to move, Space to drop, Escape to cancel.`);
+    target(board, grab.origin.column);
+    let arrows = 'Left and right arrow to move';
+    if (sorting === 'only') {
+        arrows = 'Up and down arrow to move';
+    } else if (sorting === 'sort') {
+        arrows = 'Arrows to move';
+    }
+    announce(board, `${titleOf(card)} lifted in ${nameOf(grab.origin.column)}. ${arrows}, Space to drop, Escape to cancel.`);
 }
 
 function release(card, keep) {
@@ -357,6 +409,18 @@ function carry(card, step) {
     announce(board, `In ${nameOf(next)}.`);
 }
 
+// One place up or down in its column
+function shift(card, step) {
+    const sibling = step < 0 ? card.previousElementSibling : card.nextElementSibling;
+    if (!sibling) {
+        return;
+    }
+    card.parentElement.insertBefore(card, step < 0 ? sibling : sibling.nextElementSibling);
+    card.focus();
+    card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    announce(card.closest(BOARD), `Place ${positionOf(card) + 1} of ${nameOf(columnOf(card))}.`);
+}
+
 document.addEventListener('keydown', (event) => {
     const card = event.target instanceof Element ? event.target : null;
     if (!card || !card.matches(CARD) || !columnOf(card) || card.classList.contains('is-moving')) {
@@ -370,9 +434,13 @@ document.addEventListener('keydown', (event) => {
         } else if (!grab) {
             lift(card);
         }
-    } else if (lifted && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    } else if (lifted && sortingOf(card.closest(BOARD)) !== 'only'
+        && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
         event.preventDefault();
         carry(card, event.key === 'ArrowLeft' ? -1 : 1);
+    } else if (lifted && sortingOf(card.closest(BOARD)) && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+        event.preventDefault();
+        shift(card, event.key === 'ArrowUp' ? -1 : 1);
     } else if (lifted && event.key === 'Escape') {
         event.preventDefault();
         release(card, false);
