@@ -4,7 +4,13 @@
 // Native <dialog> elements: a search centered like a command palette and
 // a confirmation before something is deleted.
 //
+// A dialog is a light ground of its own, also when it sits in a frame
+// background, such as a confirmation next to a dropdown in a green head.
 %dialog-base {
+    @include frame-light-ground();
+    --frame-color: initial;
+    --frame-background: #{$frame-background};
+    --frame-border-color: initial;
     border: var(--bs-border-width) solid var(--line);
     box-shadow: var(--elev-4);
     &::backdrop {

@@ -17,15 +17,7 @@ $card-link-hover-color: $link-hover-color !default;
     --card-inset-x: #{$spacer-responsive};
     // A card is a ground of its own: its links and buttons don't take the
     // colors of a frame background around it
-    --frame-color-muted: var(--text-muted);
-    --frame-color-strong: var(--text);
-    --frame-link-color: #{$card-link-color};
-    --frame-link-hover-color: #{$card-link-hover-color};
-    --frame-link-decoration-color: #{$primary};
-    --frame-link-decoration-hover-color: #{$card-link-hover-color};
-    @include frame-background-reset-buttons();
-    --focus-color: var(--focus-default);
-    --frame-focus-color: initial;
+    @include frame-light-ground($card-link-color, $card-link-hover-color);
     --focus-inset-radius: var(--#{$prefix}card-inner-border-radius);
     box-shadow: $card-box-shadow;
     margin-bottom: var(--space-8);

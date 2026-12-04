@@ -229,6 +229,21 @@ $frame-background-button-properties: (
         --frame-#{$property}: initial;
     }
 }
+// A light ground of its own inside a frame background, such as a card
+// or a dialog: its text, links, buttons and focus don't take the colors
+// of a frame background around it, as custom properties still inherit
+// through the DOM (also into a dialog in the top layer)
+@mixin frame-light-ground($link-color: $link-color, $link-hover-color: $link-hover-color) {
+    --frame-color-muted: var(--text-muted);
+    --frame-color-strong: var(--text);
+    --frame-link-color: #{$link-color};
+    --frame-link-hover-color: #{$link-hover-color};
+    --frame-link-decoration-color: #{$primary};
+    --frame-link-decoration-hover-color: #{$link-hover-color};
+    @include frame-background-reset-buttons();
+    --focus-color: var(--focus-default);
+    --frame-focus-color: initial;
+}
 // The border of a card on a background (--frame-border-color): its own
 // ('border-color', the tint of a soft color), else a background with
 // dark text takes a tenth of the text color, which on white is the gray
