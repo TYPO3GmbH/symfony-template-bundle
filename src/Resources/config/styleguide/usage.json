@@ -1667,7 +1667,8 @@
                     "file": "templates/sprint/_overview_board.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "board-card"
+                        "board-card",
+                        "board-card-link"
                     ]
                 },
                 {
@@ -1906,6 +1907,15 @@
                     ]
                 },
                 {
+                    "file": "templates/_partials/pin_to_board.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "btn",
+                        "btn-default",
+                        "btn-xs"
+                    ]
+                },
+                {
                     "file": "templates/change/show.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -2052,14 +2062,6 @@
                     "matches": [
                         "btn",
                         "btn-default"
-                    ]
-                },
-                {
-                    "file": "templates/sprint/_pinned_parts.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "btn",
-                        "btn-primary"
                     ]
                 },
                 {
@@ -8160,20 +8162,6 @@
                         "details-menu-picks",
                         "details-menu-pick"
                     ]
-                },
-                {
-                    "file": "templates/_partials/pin_to_board.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "details-menu"
-                    ]
-                },
-                {
-                    "file": "templates/sprint/_pinned_card.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "details-menu"
-                    ]
                 }
             ]
         },
@@ -8191,6 +8179,14 @@
                     "via": "bundle",
                     "matches": [
                         "confirm-dialog"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "search-dialog",
+                        "search-dialog-results"
                     ]
                 }
             ],
@@ -8291,6 +8287,23 @@
             ]
         },
         "dropdown": {
+            "Forger": [
+                {
+                    "file": "templates/_partials/pin_to_board.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "dropdown-menu",
+                        "dropdown-toggle"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_menu.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "dropdown-menu"
+                    ]
+                }
+            ],
             "my.typo3.org": [
                 {
                     "file": "assets/js/ajax/privacy-settings.js",
@@ -8858,14 +8871,6 @@
                     "file": "templates/sprint/_board_header.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "form-select"
-                    ]
-                },
-                {
-                    "file": "templates/sprint/_pinned_parts.html.twig",
-                    "via": "bundle",
-                    "matches": [
-                        "form-control",
                         "form-select"
                     ]
                 },
@@ -12577,6 +12582,13 @@
         "icontoolbar": {
             "Forger": [
                 {
+                    "file": "templates/_macros/board_column.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "icon-tool"
+                    ]
+                },
+                {
                     "file": "templates/sprint/_board_header.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -12585,7 +12597,14 @@
                     ]
                 },
                 {
-                    "file": "templates/sprint/_pinned_card.html.twig",
+                    "file": "templates/sprint/_pinned_menu.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "icon-tool"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_pinned_parts.html.twig",
                     "via": "bundle",
                     "matches": [
                         "icon-tool"
@@ -12794,10 +12813,24 @@
         "kanban": {
             "Forger": [
                 {
+                    "file": "src/Controller/PinnedBoardController.php",
+                    "via": "bundle",
+                    "matches": [
+                        "data-kanban-sort"
+                    ]
+                },
+                {
                     "file": "templates/my/interest_board.html.twig",
                     "via": "bundle",
                     "matches": [
                         "kanban-page"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_board_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "data-kanban-move-url"
                     ]
                 },
                 {
@@ -12815,10 +12848,25 @@
                     ]
                 },
                 {
+                    "file": "templates/sprint/_pinned_missing.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "data-kanban-move-url"
+                    ]
+                },
+                {
                     "file": "templates/sprint/_pinned_parts.html.twig",
                     "via": "bundle",
                     "matches": [
-                        "kanban"
+                        "kanban",
+                        "data-kanban-sort"
+                    ]
+                },
+                {
+                    "file": "templates/sprint/_review_card.html.twig",
+                    "via": "bundle",
+                    "matches": [
+                        "data-kanban-move-url"
                     ]
                 },
                 {
@@ -13733,6 +13781,13 @@
                     ]
                 },
                 {
+                    "file": "assets/ts/sprint/pin-search.ts",
+                    "via": "bundle",
+                    "matches": [
+                        "search-field-option"
+                    ]
+                },
+                {
                     "file": "templates/_macros/search.html.twig",
                     "via": "bundle",
                     "matches": [
@@ -14425,14 +14480,6 @@
             "Forger": [
                 {
                     "file": "assets/js/command-runs.js",
-                    "via": "bundle",
-                    "matches": [
-                        "toast-stack",
-                        "toast-note"
-                    ]
-                },
-                {
-                    "file": "assets/ts/sprint/pin-order.ts",
                     "via": "bundle",
                     "matches": [
                         "toast-stack",
