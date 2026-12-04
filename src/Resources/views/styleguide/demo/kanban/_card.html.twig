@@ -1,0 +1,11 @@
+<li class="kanban-card">
+    <div class="kanban-card-head">
+        <span class="kanban-card-id">#{{ card.id }}</span>
+        <span class="kanban-card-category">{{ card.category }}</span>
+    </div>
+    <h4 class="kanban-card-title"><a href="#">{{ card.title }}</a></h4>
+    <div class="kanban-card-meta">
+        <span class="tag-label tag-label-{{ card.tracker|lower }}">{{ card.tracker }}</span>
+        {% if card.version %}<span class="tag-label">{{ card.version }}</span>{% endif %}
+    </div>
+</li>

@@ -61,6 +61,37 @@
         box-shadow: 0 6px 8px -6px rgba(16, 24, 40, .25);
     }
 }
+// The title as a link, for example one that shows the column alone, and an
+// .icon-tool at the end of the head, after the count: small, so the head
+// keeps its height
+.kanban-column-title {
+    > a {
+        color: inherit;
+        text-decoration: none;
+        &:hover,
+        &:focus-visible {
+            color: inherit;
+            text-decoration: underline;
+        }
+    }
+    > .icon-tool {
+        width: 1.75rem;
+        height: 1.75rem;
+        margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1) calc(var(--space-1) * -1) 0;
+    }
+}
+// One column alone, for example the one a link of an overview names: it
+// takes the width of the board and puts its cards side by side, also below
+// a laptop
+.kanban.is-focused {
+    grid-auto-columns: minmax(0, 1fr);
+    overflow-x: visible;
+    .kanban-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+        align-items: start;
+    }
+}
 .kanban-column-count {
     margin-left: auto;
     padding: .0625rem var(--space-2);

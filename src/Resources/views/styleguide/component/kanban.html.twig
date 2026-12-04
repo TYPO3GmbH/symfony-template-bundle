@@ -44,6 +44,14 @@
         title: 'Column states',
         description: '<code>.is-&lt;tone&gt;</code> on a <code>.kanban-column</code> puts a dot in the color of a $tones tone before its title; on <code>.kanban-card-strip</code> it does the same for the state of the change. For a board as wide as the window, put <code>.kanban-page</code> around its head and the board, or <code>.is-wide</code> on <code>.kanban</code>; see the sprint board example.',
     }) }}
+    {{ styleguide_demo('kanban/focus', {
+        title: 'Columns that show alone',
+        description: 'A link as the <code>.kanban-column-title</code> and an <code>.icon-tool</code> at the end of the title, after the <code>.kanban-column-count</code>, can show a column alone, for example with a parameter of the address that a link of an overview can name, too. The tool is small, so the title keeps its height; give it a title and a <code>.visually-hidden</code> text. The board leaves out the columns without cards here: the others share the room.',
+    }) }}
+    {{ styleguide_demo('kanban/focused', {
+        title: 'One column alone',
+        description: '<code>.is-focused</code> on the <code>.kanban</code> lets its one column take the width of the board and puts its cards side by side, also below a laptop. The tool of the column then leads back to the full board.',
+    }) }}
     {{ styleguide_demo('kanban/fullscreen', {
         title: 'Full screen',
         description: 'In full screen, for example on a shared screen, a <code>.kanban-page</code> scrolls and hides what has <code>.kanban-page-manage</code>, like the tools that edit or delete the board. The button for the full screen is an <code>.icon-tool</code>; the script stays in the application.',
