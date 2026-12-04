@@ -72,6 +72,24 @@
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
 }
+// What a search dialog suggests while the user types, between the field and
+// the help: `ul.search-dialog-results` of `li.search-field-option`, for
+// example with a preview, or `p.search-dialog-message` when nothing matches
+.search-dialog-results {
+    max-height: min(60vh, 28rem);
+    margin: 0;
+    padding: var(--space-2);
+    overflow-y: auto;
+    border-top: var(--bs-border-width) solid var(--line);
+    list-style: none;
+}
+.search-dialog-message {
+    margin: 0;
+    padding: var(--space-3) var(--space-5);
+    border-top: var(--bs-border-width) solid var(--line);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
 .search-dialog-help {
     margin: 0;
     padding: var(--space-2-5) var(--space-5);

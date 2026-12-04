@@ -1,0 +1,10 @@
+<div class="search-field" style="max-width: 36rem">
+    <label class="visually-hidden" for="searchfield-preview">Find an issue or a review</label>
+    <div class="search-field-box">
+        <span class="search-field-icon" aria-hidden="true">{{ icon('actions-search') }}</span>
+        <input type="search" id="searchfield-preview" class="form-control search-field-input" value="{{ previews.term }}" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="searchfield-preview-results">
+    </div>
+    <ul class="search-field-results" id="searchfield-preview-results" role="listbox" aria-label="Issues and reviews">
+        {% include '@Template/styleguide/demo/searchfield/_previews.html.twig' with {previews: previews, id: 'searchfield-preview'} only %}
+    </ul>
+</div>

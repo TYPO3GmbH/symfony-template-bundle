@@ -27,6 +27,10 @@
         title: 'Search dialog, modal',
         description: 'Opened with <code>showModal()</code>, the form submits with <code>method="dialog"</code>.',
     }) }}
+    {{ styleguide_demo('dialog/search-results', {
+        title: 'Search dialog with suggestions',
+        description: '<code>ul.search-dialog-results</code> between the field and the help lists what the search finds while the user types, each a <code>li.search-field-option</code>, here with a preview of an issue or a change (see the <a href="' ~ path('_template_styleguide_component_searchfield') ~ '">search field</a>). <code>p.search-dialog-message</code> takes its place when nothing matches. A script of the application fills both; the arrow keys move through the suggestions, Enter picks one.',
+    }) }}
     {{ styleguide_demo('dialog/modal-static', {
         title: 'Modal, static preview',
         description: 'The Bootstrap <code>.modal</code> with <code>.modal-header</code>, <code>.modal-body</code> and <code>.modal-footer</code>. my.typo3.org and Exam use it, for example to confirm the rotation of an access token. The preview is placed in the flow with <code>.position-static.d-block.overflow-visible</code>; do not copy these classes.',

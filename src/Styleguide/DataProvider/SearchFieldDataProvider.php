@@ -13,6 +13,20 @@ use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
 
 final class SearchFieldDataProvider implements DemoDataProviderInterface
 {
+    /**
+     * Suggestions with a preview: issues and changes for the words "workspace", see the search dialog, too.
+     */
+    public const array PREVIEWS = [
+        'term' => 'workspace',
+        'items' => [
+            ['kind' => 'issue', 'key' => '#111492', 'title' => 'Saving nested inline records in a workspace breaks the parent relation', 'state' => 'open', 'meta' => 'Open · Bug · DataHandler aka TCEmain', 'selected' => false],
+            ['kind' => 'issue', 'key' => '#107915', 'title' => 'Workspace switching bridged to all sessions of the current user', 'state' => 'blocked', 'meta' => 'Blocked · Bug · Workspaces', 'selected' => false],
+            ['kind' => 'issue', 'key' => '#107154', 'title' => 'No way to review workspace changes from all sites', 'state' => 'review', 'meta' => 'In review · Bug · Workspaces', 'selected' => true],
+            ['kind' => 'change', 'key' => 'Review 97547', 'title' => 'Workspace dependencies', 'state' => 'wip', 'meta' => 'In progress · TASK · main', 'selected' => false],
+            ['kind' => 'change', 'key' => 'Review 86991', 'title' => 'Add a workspace overview dashboard widget', 'state' => 'done', 'meta' => 'Done · FEATURE · main', 'selected' => false],
+        ],
+    ];
+
     public static function getKey(): string
     {
         return 'searchfield';
@@ -34,6 +48,7 @@ final class SearchFieldDataProvider implements DemoDataProviderInterface
         ];
 
         return [
+            'previews' => self::PREVIEWS,
             'categoriesJson' => json_encode($categories, JSON_THROW_ON_ERROR),
             'placeholder' => 'Issue or change number, or search words',
             'advanced' => [

@@ -25,6 +25,7 @@ final class DialogDataProvider implements DemoDataProviderInterface
                 'label' => 'Search reviews and issues',
                 'help' => 'Words find the open ones, a number the issue and the change with it.',
             ],
+            'previews' => SearchFieldDataProvider::PREVIEWS,
             'confirm' => [
                 'title' => 'Delete the sprint "Code Sprint 2026"?',
                 'text' => 'The sprint and its board are gone for good.',

@@ -74,6 +74,13 @@
 // (gray, with a check). `.is-loading` on the `.search-field` shows the
 // spinner.
 //
+// A suggestion with a preview, for example an issue or a change: an icon
+// of its kind in `.search-field-option-icon`, then `.search-field-option-body`
+// with the `.search-field-label` on top, which can start with a
+// `.search-field-key` such as its number, and a `.search-field-meta` line
+// below it, for example its state with a `.legend-swatch` and where it
+// belongs. `.is-selected` marks one that is there already.
+//
 // The suggestions open in the flow of the page: a filter clips what sticks
 // out. `.is-overlay` opens them and the message over what follows, for a
 // search that stands alone, for example one that adds a person.
@@ -226,6 +233,53 @@
             mask-repeat: no-repeat;
             mask-size: 1rem 1rem;
         }
+    }
+}
+// A suggestion with a preview, see above: its icon in the line of the label
+.search-field-option:has(> .search-field-option-body) {
+    align-items: flex-start;
+    &.is-selected {
+        cursor: default;
+        &:after {
+            align-self: center;
+        }
+    }
+}
+.search-field-option-icon {
+    display: flex;
+    flex: none;
+    margin-top: .125rem;
+    color: var(--text-faint);
+    svg,
+    img {
+        width: 1rem;
+        height: 1rem;
+    }
+}
+.search-field-option-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: .125rem;
+    min-width: 0;
+}
+.search-field-key {
+    color: var(--text-muted);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+.search-field-meta {
+    display: flex;
+    gap: var(--space-1-5);
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    .legend-swatch {
+        flex: none;
+        margin-right: 0;
     }
 }
 .search-field-label {
