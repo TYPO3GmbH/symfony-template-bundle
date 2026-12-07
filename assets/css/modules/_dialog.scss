@@ -11,6 +11,10 @@
     --frame-color: initial;
     --frame-background: #{$frame-background};
     --frame-border-color: initial;
+    // The text of a page: also where the trigger sits in a cell of a
+    // table that aligns its content right and does not wrap it
+    text-align: start;
+    white-space: normal;
     border: var(--bs-border-width) solid var(--line);
     box-shadow: var(--elev-4);
     &::backdrop {

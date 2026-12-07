@@ -64,6 +64,14 @@ final class DetailDataProvider implements DemoDataProviderInterface
                     ['id' => 'c2', 'author' => 'Jörg Velletti', 'time' => '2 hours ago', 'text' => 'Rebased onto the service, the tests pass again.', 'open' => false],
                 ],
             ],
+            'expenses' => [
+                'rows' => [
+                    ['id' => 1, 'icon' => 'actions-receipt', 'title' => 'Train ticket Düsseldorf – Berlin', 'date' => '12 Nov 2026', 'amount' => '89.90 EUR', 'eur' => '89.90'],
+                    ['id' => 2, 'icon' => 'actions-receipt', 'title' => 'Hotel, two nights', 'date' => '13 Nov 2026', 'amount' => '240.00 EUR', 'eur' => '240.00'],
+                ],
+                'total' => '329.90',
+                'note' => 'Amounts in other currencies are converted at the rate of the European Central Bank on the day of the expense.',
+            ],
         ];
     }
 }

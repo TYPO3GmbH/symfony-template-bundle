@@ -18,4 +18,9 @@
         description: 'Anything directly in <code>.detail</code> besides its header, body and sections, such as a <code>.notice</code> above the header, stands inset like the content of the sections. <code>.detail-section.is-flush</code> lets its content reach the edges of the panel, a framed content such as a <code>.row-list</code> loses its frame at the edges. The lines and the hover of its rows span the panel, their content begins and ends at the inset of the title (<code>--row-edge</code>). <code>.detail-count</code> in a <code>.btn</code> takes the color of the button. A <code>.timeline-comment</code> that a link leads to keeps the line with the name above it in view; here the notice leads to the open comment. Status pills and tags are <code>$font-size-sm</code> everywhere, in the panel as well.',
         plain: true,
     }) }}
+    {{ styleguide_demo('detail/flush', {
+        title: 'Notes in a flush section',
+        description: 'In a <code>.detail-section.is-flush</code> a <code>.detail-empty</code> keeps the inset of the title: below a table as its footnote, or alone when the section has nothing to show. A <code>.confirm-dialog</code> opened from a cell of the table has the left-aligned, wrapping text of a page.',
+        plain: true,
+    }) }}
 {% endblock %}

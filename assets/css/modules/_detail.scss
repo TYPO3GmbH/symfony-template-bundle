@@ -34,7 +34,8 @@
 //
 // .detail-kind takes its color from a .row-accent-* class, .detail-tags holds the tags in a line and
 // in a fact as well, .detail-fact-note is a gray note after a value. .detail-section.is-flush lets
-// its content reach the edges of the panel, for example a list. Anything else directly in .detail,
+// its content reach the edges of the panel, for example a list; only its title and a .detail-empty
+// (nothing to show, or a footnote below a table) keep the inset. Anything else directly in .detail,
 // such as a .notice above the header, stands inset like the content of the sections.
 // --detail-inset is that inset; the rows of a list in a flush section begin there, too.
 //
@@ -176,6 +177,14 @@
         }
         > .detail-section-title {
             margin-inline: var(--detail-inset);
+        }
+        // An empty note or a footnote below a table keeps the inset and
+        // the space at the end of the section
+        > .detail-empty {
+            margin: 0 var(--detail-inset) var(--space-6);
+        }
+        > :not(.detail-section-title) + .detail-empty {
+            margin-top: var(--space-3);
         }
     }
 }
