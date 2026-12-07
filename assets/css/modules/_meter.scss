@@ -2,7 +2,8 @@
 // Meter
 //
 // A thin bar that shows a share, in one size: the fill takes its width
-// inline and the current text color, so a text color class tints it.
+// inline and the current text color, so a text color class tints it;
+// `.text-<tone>` takes the text color of the tone.
 //
 .meter {
     display: block;
@@ -15,7 +16,16 @@
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: currentcolor;
+        background: var(--meter-color, currentcolor);
+    }
+}
+// A meter tinted in a tone, `.meter.text-<tone>`, fills in the text color
+// of the tone, as the status pill and the history bars do: the theme
+// colors themselves, such as the yellow of warning, are too light on the
+// track (3:1)
+@each $name, $tone in $tones {
+    .meter.text-#{$name} {
+        --meter-color: var(--tone-#{$name}-text);
     }
 }
 
