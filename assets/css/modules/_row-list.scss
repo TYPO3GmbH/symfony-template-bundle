@@ -3,7 +3,8 @@
 //
 // A framed list with lines between its rows. .row-list-panel sets it on
 // its own on a page, with round corners and a shadow. .is-flush sets it
-// inside a card: no frame, the rows in the width of the card.
+// inside a card: no frame, the rows in the width of its padded content
+// (an .info-card, the .card-body of a .card).
 // .row-list-empty says that a list has no rows, in its place.
 // A container whose content stands inset, such as a flush section of a
 // .detail, sets --row-edge: the rows then begin and end where its other
