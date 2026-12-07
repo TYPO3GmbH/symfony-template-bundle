@@ -2,11 +2,12 @@
 // Link tile
 //
 // A grid of tiles that lead to pages, each with an icon, a title and a
-// line about it. A tile that is no link does not move on hover.
+// line about it. A tile that is no link does not move on hover. A few
+// tiles share the whole row, with no empty columns at its end.
 //
 .link-tiles {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: var(--space-3);
 }
 .link-tile {
