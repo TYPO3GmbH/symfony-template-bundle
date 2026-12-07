@@ -5,7 +5,7 @@
 {% block content %}
     {{ styleguide_demo('datatable/default', {
         title: 'DataTable',
-        description: '<code>.datatable</code> wraps <code>.datatable-table</code>. Column types are set with <code>data-type</code> (<code>icon</code>, <code>title</code>, <code>badge</code>, <code>fill</code>, <code>number</code>, <code>actions</code>); sorting links use <code>.datatable-sorting</code> with <code>.sortable</code>, <code>.asc</code> or <code>.desc</code>.',
+        description: '<code>.datatable</code> wraps <code>.datatable-table</code>. Column types are set with <code>data-type</code> (<code>icon</code>, <code>title</code>, <code>badge</code>, <code>fill</code>, <code>number</code>, <code>actions</code>). <code>badge</code> is a badge that belongs to the title right before it, under the same head cell (<code>colspan</code>), so it follows the title without a gap; a state in a column of its own with its own head cell, such as a <code>.status</code> pill, is a plain cell. Set <code>number</code> on the head cell as well, so the head is right-aligned above the figures. Sorting links use <code>.datatable-sorting</code> with <code>.sortable</code>, <code>.asc</code> or <code>.desc</code>.',
     }) }}
     {{ styleguide_demo('datatable/severity', {
         title: 'Severity',
