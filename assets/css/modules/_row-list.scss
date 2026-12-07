@@ -191,6 +191,16 @@ a.row-list-item {
     .row-list-item {
         padding: var(--space-2-5) 0;
     }
+    // The padding of the card stands around the list: the first row
+    // starts and the last one ends there, without the space of a row
+    > li:first-child > .row-list-item,
+    > .row-list-item:first-child {
+        padding-top: 0;
+    }
+    > li:last-child > .row-list-item,
+    > .row-list-item:last-child {
+        padding-bottom: 0;
+    }
     a.row-list-item:hover,
     a.row-list-item:focus-visible {
         background: none;
