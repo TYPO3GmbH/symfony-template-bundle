@@ -89,7 +89,12 @@ $text-link-not: "";
 @each $class in $text-link-exclude {
     $text-link-not: "#{$text-link-not}:not(.#{$class})";
 }
-.page-main p a#{$text-link-not},
+// Running text: a paragraph and an item of a plain list (a list without
+// a class; the lists of components such as navs and menus have one)
+$text-link-p: "p a#{$text-link-not}";
+$text-link-li: ":is(ul, ol):not([class]) > li > a#{$text-link-not}";
+.page-main #{$text-link-p},
+.page-main #{$text-link-li},
 .modal-body a#{$text-link-not},
 .dashboard-item-body a#{$text-link-not} {
     text-decoration-line: underline;
@@ -104,8 +109,10 @@ $text-link-not: "";
         text-decoration-color: currentColor;
     }
 }
-.page-main .frame[class*="frame-background-"] p a#{$text-link-not}:not(.card *),
-.page-main .card[class*="card-background-"] p a#{$text-link-not} {
+.page-main .frame[class*="frame-background-"] #{$text-link-p}:not(.card *),
+.page-main .frame[class*="frame-background-"] #{$text-link-li}:not(.card *),
+.page-main .card[class*="card-background-"] #{$text-link-p},
+.page-main .card[class*="card-background-"] #{$text-link-li} {
     color: var(--frame-link-color);
     text-decoration-line: underline;
     text-decoration-color: var(--frame-link-decoration-color);
@@ -116,8 +123,10 @@ $text-link-not: "";
         text-decoration-color: var(--frame-link-decoration-hover-color);
     }
 }
-.page-main .frame[class*="frame-background-"] .card-inverse p a#{$text-link-not},
-.page-main .card-inverse p a#{$text-link-not} {
+.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-p},
+.page-main .frame[class*="frame-background-"] .card-inverse #{$text-link-li},
+.page-main .card-inverse #{$text-link-p},
+.page-main .card-inverse #{$text-link-li} {
     color: var(--bs-white);
     text-decoration-color: var(--bs-white);
     border-bottom: 0;
