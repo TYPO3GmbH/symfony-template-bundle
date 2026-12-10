@@ -38,7 +38,8 @@
         "symfony/console": "^6.4 || ^7.4",
         "symfony/phpunit-bridge": "^6.4 || ^7.4 || ^8.0",
         "symfony/validator": "^6.4 || ^7.4",
-        "symfony/webpack-encore-bundle": "^2.4"
+        "symfony/webpack-encore-bundle": "^2.4",
+        "t3g/hottie-ui": "^0.2.1"
     },
     "suggest": {
         "symfony/webpack-encore-bundle": "Needed to support encore entrypoints."
@@ -69,6 +70,9 @@
         ],
         "t3g:dev:assets": [
             "@php dev/bin/console assets:install dev/public --symlink --relative"
+        ],
+        "t3g:hottie-ui": [
+            "@php dev/bin/update-hottie-ui"
         ]
     },
     "autoload": {
