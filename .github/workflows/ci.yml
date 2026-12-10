@@ -73,40 +73,25 @@ jobs:
           git status
           git status | grep -q "nothing to commit, working tree clean"
 
-  build-frontend:
-    name: Build Frontend
+  copy-hottie-ui:
+    name: Copy hottie-ui
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup node from .nvmrc
-        uses: actions/setup-node@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
         with:
-          node-version-file: '.nvmrc'
+          php-version: '8.4'
+          extensions: mbstring, xml, ctype, iconv
+          coverage: none
 
-      - name: Setup npm cache
-        id: npm-cache-dir
-        shell: bash
-        run: |
-          echo "dir=$(npm config get cache)" >> ${GITHUB_OUTPUT}
+      - name: Install dependencies (Composer)
+        run: composer update --prefer-dist --no-progress
 
-      - name: Recover npm caches
-        uses: actions/cache@v6
-        with:
-          path: ${{ steps.npm-cache-dir.outputs.dir }}
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Install dependencies (npm)
-        run: npm ci
-
-      - name: Build frontend artifacts
-        run: npm run build
-
-      - name: Stylelint
-        run: npm run stylelint
+      - name: Copy the dist of t3g/hottie-ui
+        run: composer t3g:hottie-ui
 
       - name: Git Status
         run: |
