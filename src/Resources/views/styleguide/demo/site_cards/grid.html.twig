@@ -1,0 +1,23 @@
+<div class="type-fluid">
+    <div class="card-grid" data-grid-columns="3">
+        {% for card in [
+            {title: 'TYPO3 Suite', subtitle: 'Early Access to What’s Next', text: 'TYPO3 Suite is a commercial repository with early access to selected TYPO3 features and extensions, for TYPO3 Solution and Technology Partners.'},
+            {title: 'TYPO3 Analytics', subtitle: 'Cookieless Tracking Extension', text: 'TYPO3 Analytics is a cookieless, privacy-first analytics extension for TYPO3.'},
+            {title: 'Extended Long Term Support', subtitle: 'Stay Secure Beyond Upgrades', text: 'Get up to four years of extended official support for your TYPO3 instance.'},
+        ] %}
+            <div class="card card-linked">
+                <div class="card-img-top">
+                    <img loading="lazy" src="{{ asset('bundles/template/images/placeholder.png', 'template') }}" width="346" height="195" alt="">
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title">{{ card.title }}</h2>
+                    <h3 class="card-subtitle">{{ card.subtitle }}</h3>
+                    <p class="card-text">{{ card.text }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="card-link" title="{{ card.title }}">Read more</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

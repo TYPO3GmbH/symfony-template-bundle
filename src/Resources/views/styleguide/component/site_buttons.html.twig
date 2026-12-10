@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/site_layout.html.twig' %}
+{% block title %}Buttons & icon group{% endblock %}
+{% block page_summary %}The content elements buttons and icon group of site-typo3. From <code>site.css</code> of hottie-ui.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('site_buttons/horizontal', {
+        title: 'Buttons in a row',
+        description: '<code>.buttons-group.buttons-horizontal</code> sets its buttons side by side; <code>.buttons-center</code> and <code>.buttons-right</code> align them. The editors\' orange button is <code>.btn-primary</code>, the white one <code>.btn-default</code> with a softer border.',
+    }) }}
+    {{ styleguide_demo('site_buttons/vertical', {
+        title: 'Buttons in a column',
+        description: '<code>.buttons-vertical</code> stacks them; <code>.buttons-block</code> makes them as wide as the column. A long label wraps beside its icon: <code>.btn > .btn-text</code> starts at the icon.',
+    }) }}
+    {{ styleguide_demo('site_buttons/icongroup', {
+        title: 'Icon group',
+        description: 'The icon colours and sizes the icon group offers on top of <code>.icongroup</code>: <code>.icongroup-item-icon-color-&lt;color&gt;</code> takes the strong colour or the accent of a soft one; without a colour the icon takes the text colour. <code>.icongroup-item-icon-size-medium</code> and <code>-large</code> make it larger.',
+    }) }}
+{% endblock %}

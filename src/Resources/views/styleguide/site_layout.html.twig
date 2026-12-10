@@ -1,0 +1,6 @@
+{% extends '@Template/styleguide/layout.html.twig' %}
+{# The pages of the site-typo3 group: they load site.css of t3g/hottie-ui, which styles the content site-typo3 renders on top of the Unified UI. Each demo sits in .type-fluid, as the content of site-typo3 does. #}
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('bundles/template/site.css', 'template') }}">
+{% endblock %}

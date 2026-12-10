@@ -1,0 +1,19 @@
+<div class="type-fluid">
+    <div class="icongroup icongroup-align-left icongroup-columns-2 icongroup-iconposition-left-center">
+        {% for item in [
+            {label: 'Website', icon: 'actions-globe', color: 'blue', size: 'small'},
+            {label: 'Newsletter', icon: 'actions-envelope', color: 'red', size: 'small'},
+            {label: 'Links', icon: 'actions-link', color: 'violet', size: 'medium'},
+            {label: 'Without a colour', icon: 'actions-link', color: null, size: 'large'},
+        ] %}
+            <div class="icongroup-item">
+                <div class="icongroup-item-icon{{ item.color ? ' icongroup-item-icon-color-' ~ item.color }} icongroup-item-icon-size-{{ item.size }}">
+                    {{ icon(item.icon) }}
+                </div>
+                <div class="icongroup-item-text">
+                    <h2 class="icongroup-item-text-header"><a href="#" title="{{ item.label }}">{{ item.label }}</a></h2>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

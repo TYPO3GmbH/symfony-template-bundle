@@ -351,3 +351,19 @@ _template_styleguide_component_fileupload:
 _template_styleguide_component_chipselect:
   path: /styleguide/component/chipselect
   controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentChipSelect
+
+_template_styleguide_component_site_links:
+  path: /styleguide/component/site_links
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSiteLinks
+
+_template_styleguide_component_site_quote:
+  path: /styleguide/component/site_quote
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSiteQuote
+
+_template_styleguide_component_site_buttons:
+  path: /styleguide/component/site_buttons
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSiteButtons
+
+_template_styleguide_component_site_cards:
+  path: /styleguide/component/site_cards
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::componentSiteCards

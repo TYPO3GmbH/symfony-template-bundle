@@ -95,6 +95,38 @@ class StyleguideController extends AbstractController
     /**
      * @return Response
      */
+    public function componentSiteLinks(): Response
+    {
+        return $this->render('@Template/styleguide/component/site_links.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSiteQuote(): Response
+    {
+        return $this->render('@Template/styleguide/component/site_quote.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSiteButtons(): Response
+    {
+        return $this->render('@Template/styleguide/component/site_buttons.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
+    public function componentSiteCards(): Response
+    {
+        return $this->render('@Template/styleguide/component/site_cards.html.twig');
+    }
+
+    /**
+     * @return Response
+     */
     public function componentAccordion(): Response
     {
         return $this->render('@Template/styleguide/component/accordion.html.twig');

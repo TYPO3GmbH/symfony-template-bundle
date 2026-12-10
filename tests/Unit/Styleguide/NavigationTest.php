@@ -36,7 +36,7 @@ class NavigationTest extends TestCase
     {
         $sections = Navigation::getSections();
 
-        self::assertSame(['Basics', 'Feedback', 'Cards', 'Data', 'Examples'], array_keys($sections));
+        self::assertSame(['Basics', 'Feedback', 'Cards', 'Data', 'site-typo3', 'Examples'], array_keys($sections));
         self::assertArrayHasKey('Forger', $sections['Examples']);
     }
 }

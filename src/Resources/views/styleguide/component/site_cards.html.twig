@@ -1,0 +1,10 @@
+{% extends '@Template/styleguide/site_layout.html.twig' %}
+{% block title %}Cards{% endblock %}
+{% block page_summary %}The card menus of site-typo3 (menu_card_list, menu_card_dir): linked cards in a <code>.card-grid</code>. From <code>site.css</code> of hottie-ui.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('site_cards/grid', {
+        title: 'Linked cards',
+        description: '<code>.card-linked</code> makes the whole card follow the link of its <code>.card-link</code>; image on top, title, subtitle and text, the link in the footer.',
+    }) }}
+{% endblock %}

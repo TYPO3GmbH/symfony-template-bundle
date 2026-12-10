@@ -1,0 +1,22 @@
+{% extends '@Template/styleguide/site_layout.html.twig' %}
+{% block title %}Links & lists{% endblock %}
+{% block page_summary %}The link and list styles editors pick in the rich text editor of site-typo3, and the lists of the subpage menu and of file downloads. From <code>site.css</code> of hottie-ui.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('site_links/links', {
+        title: 'Links with an icon',
+        description: '<code>.link-arrow</code>, <code>.link-chevron</code>, <code>.link-external</code> and <code>.link-mail</code> put a 1em icon after the link in its text colour, joined to the last word so a wrapped label keeps it.',
+    }) }}
+    {{ styleguide_demo('site_links/lists', {
+        title: 'Lists with an icon',
+        description: '<code>ul.list-chevron</code>, <code>ul.list-warning</code> and <code>ul.list-ban</code> in the box of <code>ul.list-check</code>. The chevron takes the link colour of the frame (<code>--frame-link-color</code>).',
+    }) }}
+    {{ styleguide_demo('site_links/subpages', {
+        title: 'Subpage menu',
+        description: 'The content element menu_subpages: <code>ul.list-chevron.menu-subpages</code>, its links medium.',
+    }) }}
+    {{ styleguide_demo('site_links/uploads', {
+        title: 'File downloads',
+        description: 'The content element uploads as a <code>.list-group</code> with <code>.filelink-list</code>: one row per file with a download icon in the link colour; size and description stand small below the name.',
+    }) }}
+{% endblock %}

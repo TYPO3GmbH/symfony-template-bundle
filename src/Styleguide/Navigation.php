@@ -125,6 +125,12 @@ final class Navigation
             'pdf_gmbh' => ['label' => 'PDF GmbH'],
             'pdf_assoc' => ['label' => 'PDF Assoc'],
         ],
+        'site-typo3' => [
+            'site_links' => ['label' => 'Links & lists', 'since' => '8.3'],
+            'site_quote' => ['label' => 'Quote & code', 'since' => '8.3'],
+            'site_buttons' => ['label' => 'Buttons & icon group', 'since' => '8.3'],
+            'site_cards' => ['label' => 'Cards', 'since' => '8.3'],
+        ],
     ];
 
     /**
@@ -138,6 +144,7 @@ final class Navigation
         'Feedback' => ['Status & feedback'],
         'Cards' => ['Cards & tiles'],
         'Data' => ['Lists & data', 'Charts', 'TYPO3', 'PDF'],
+        'site-typo3' => ['site-typo3'],
     ];
 
     /**

@@ -1,0 +1,12 @@
+<div class="type-fluid">
+    <ul class="list-group filelink-list">
+        {% for file in ['GA_2019.pdf', 'Protocol_GA_2019.pdf', 'Voting_authorization_2019.pdf'] %}
+            <li class="list-group-item filelink-item">
+                {{ icon('actions-download') }}
+                <div class="filelink-body">
+                    <a href="#" title="{{ file }}">{{ file }}</a>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+</div>

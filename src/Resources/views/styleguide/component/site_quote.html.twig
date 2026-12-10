@@ -1,0 +1,18 @@
+{% extends '@Template/styleguide/site_layout.html.twig' %}
+{% block title %}Quote & code{% endblock %}
+{% block page_summary %}The content elements quote and syntax of site-typo3. From <code>site.css</code> of hottie-ui.{% endblock %}
+
+{% block content %}
+    {{ styleguide_demo('site_quote/quote', {
+        title: 'Quote',
+        description: 'In <code>.frame-type-quote</code>, a <code>blockquote</code> gets a 4px bar on the left, the quote in <code>--text-lg</code> and its <code>footer</code> small after a dash.',
+    }) }}
+    {{ styleguide_demo('site_quote/quote-card', {
+        title: 'Quote in a dark card',
+        description: 'The bar keeps its translucent border colour, so it reads on any card background.',
+    }) }}
+    {{ styleguide_demo('site_quote/syntax', {
+        title: 'Code block',
+        description: 'Code in a <code>pre[class*="language-"]</code> keeps the size of its <code>pre</code>; without this it shrinks twice by <code>.875em</code>.',
+    }) }}
+{% endblock %}
