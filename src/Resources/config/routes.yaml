@@ -1,8 +1,19 @@
-# The styleguide moved to the Storybook of t3g/hottie-ui. Applications that
-# import these routes keep /styleguide/, which now leads there.
+# The styleguide checks the PHP side of the bundle: Twig functions, the form
+# theme and the PDF layouts. How things look is shown in the Storybook of
+# t3g/hottie-ui: https://typo3gmbh.github.io/hottie-ui/
 _template_styleguide:
   path: /styleguide/
-  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
-  defaults:
-    path: 'https://typo3gmbh.github.io/hottie-ui/'
-    permanent: false
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::index
+
+# The source of the RemoteDatalistType of the forms
+_template_styleguide_form_search:
+  path: /styleguide/form/search
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::formSearch
+
+_template_styleguide_pdf_gmbh:
+  path: /styleguide/pdf/gmbh
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::pdfGmbH
+
+_template_styleguide_pdf_assoc:
+  path: /styleguide/pdf/assoc
+  controller: T3G\Bundle\TemplateBundle\Controller\StyleguideController::pdfAssoc

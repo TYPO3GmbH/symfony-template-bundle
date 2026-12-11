@@ -701,6 +701,22 @@ context of a `BreadcrumbContextProviderInterface` of the application, else the
 route `routes.home` labeled `breadcrumb.home_label`. The macro `trail` uses it
 when it gets no second argument.
 
+## StyleguideExtension
+
+### `styleguide_form`
+
+Builds a real Symfony form for the styleguide (`/styleguide/`), so that it
+shows what the form theme renders for the core types of Symfony and the types
+of the bundle. It takes the name of the form and its fields, each with a
+`name`, a `type` (a type without `Type`, for example `Money` or `FileUpload`)
+and optionally `data`, `error` and `options`. The form has no CSRF token.
+
+```twig
+{{ form(styleguide_form('purpose', [
+    {name: 'estimatedCost', type: 'Money', data: 250, options: {label: 'Estimated cost', currency: 'EUR'}},
+])) }}
+```
+
 ## IconExtension
 
 ### `icon`

@@ -7,17 +7,46 @@
  * LICENSE file that was distributed with this source code.
  */
 
-namespace T3G\Bundle\TemplateBundle\Tests\Unit\Form\Fixtures;
+namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
 
-/**
- * The fields of the form demos, now in the Storybook of t3g/hottie-ui: every
- * core type of Symfony and every type of the bundle, by demo.
- */
-final class FormFields
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+
+final class FormDataProvider
 {
-    public static function get(): array
+    /**
+     * The organizations the RemoteDatalistType of the demos finds.
+     */
+    private const array ORGANIZATIONS = [
+        ['value' => '1f0c5a8e-3b7d-4e2a-9c61-7d2b8e4f0a13', 'label' => 'TYPO3 GmbH - info@typo3.com - DE815428935'],
+        ['value' => '6b2e9d41-8c3a-4f57-b1e0-2a9c7d5e3f86', 'label' => 'TYPO3 Association - info@typo3.org - CHE-113.937.627'],
+        ['value' => '9d4a7c12-5e8b-4b3f-a6d2-1c8e0f7b9a54', 'label' => 'Example Agency GmbH - hello@example.com - DE123456789'],
+        ['value' => '3e8f1b6c-7a2d-4c95-8b4e-6f0d2a1c7e39', 'label' => 'Example Hosting AG - support@example.org - CHE-987.654.321'],
+    ];
+
+    public function __construct(
+        private readonly ?UrlGeneratorInterface $urlGenerator = null,
+    ) {
+    }
+
+    /**
+     * @return list<array{value: string, label: string}>
+     */
+    public function searchOrganizations(string $term): array
     {
-        $searchUrl = '#';
+        $term = trim($term);
+        if (mb_strlen($term) < 3) {
+            return [];
+        }
+
+        return array_values(array_filter(
+            self::ORGANIZATIONS,
+            static fn (array $organization): bool => false !== mb_stripos($organization['label'], $term)
+        ));
+    }
+
+    public function getData(): array
+    {
+        $searchUrl = $this->urlGenerator?->generate('_template_styleguide_form_search') ?? '#';
 
         return [
             'linkTypes' => [

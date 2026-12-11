@@ -22,7 +22,7 @@ without a fallback.
 | --- | --- |
 | `src/` | Bundle code (namespace `T3G\Bundle\TemplateBundle\`) |
 | `src/DependencyInjection/` | `Configuration` (root key `template`) and `TemplateExtension` (also prepends framework/twig/knp config) |
-| `src/Resources/config/` | `services.yaml`, `routes.yaml` (`/styleguide/` leads to the Storybook of hottie-ui) |
+| `src/Resources/config/` | `services.yaml`, `routes.yaml` (`/styleguide/`, the check of the PHP side) |
 | `src/Resources/views/` | Twig templates (`@Template/...`) |
 | `src/Resources/overrides/` | Twig/form theme overrides that the extension registers |
 | `src/Resources/public/` | **Copied** frontend assets: the dist of `t3g/hottie-ui` (committed, written by `composer t3g:hottie-ui`) |
@@ -34,10 +34,15 @@ without a fallback.
 
 ## The styleguide
 
-The styleguide is the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/):
+How things look is shown in the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/):
 every component with its HTML, the Twig call of this bundle and its data, the
 pages of the applications, the open items (Status) and where the applications
 use each component. Demos, status and the usage search live there.
+
+`/styleguide/` of this bundle checks its PHP side instead: every Twig function,
+filter and tag, the form theme with real Symfony forms of every core type and
+every type of the bundle (`Styleguide\DataProvider\FormDataProvider`), and the
+PDF layouts. A new Twig function, form type or PDF layout gets a check there.
 
 The dev app (`ddev start`, `dev/`) only runs the bundle on its own; its
 configuration lives in `dev/config/`. Keep it minimal; it is not shipped.

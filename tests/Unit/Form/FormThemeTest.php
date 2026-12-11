@@ -13,21 +13,18 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Extension\FormExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Bridge\Twig\Form\TwigRendererEngine;
-use Symfony\Component\Form\Extension\Core\Type\FormType;
-use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormRenderer;
 use Symfony\Component\Form\Forms;
-use Symfony\Component\Form\FormTypeInterface;
-use Symfony\Component\Form\FormView;
-use T3G\Bundle\TemplateBundle\Tests\Unit\Form\Fixtures\FormFields;
+use T3G\Bundle\TemplateBundle\Styleguide\DataProvider\FormDataProvider;
+use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 use Twig\TwigFunction;
 
 /**
- * The form theme of the bundle renders the fields of the form demos
- * (every core type of Symfony and every type of the bundle) with
+ * The form theme of the bundle renders the fields of the form demos in the
+ * styleguide (every core type of Symfony and every type of the bundle) with
  * the markup of Bootstrap 5, not with the classes of Bootstrap 4, which have
  * no styles in the bundle.
  */
@@ -69,7 +66,7 @@ class FormThemeTest extends TestCase
      */
     public static function demoForms(): iterable
     {
-        foreach (FormFields::get() as $key => $fields) {
+        foreach ((new FormDataProvider())->getData() as $key => $fields) {
             if (str_starts_with($key, 'symfony') || 'bundleTypes' === $key) {
                 yield $key => [$key, $fields];
             }
@@ -110,7 +107,7 @@ class FormThemeTest extends TestCase
 
         foreach ($types as $type) {
             if (!isset(self::TYPES_WITHOUT_DEMO[$type])) {
-                self::assertArrayHasKey($type, $demoed, sprintf('The type "%s" has no demo in FormFields.', $type));
+                self::assertArrayHasKey($type, $demoed, sprintf('The type "%s" has no demo in FormDataProvider.', $type));
             }
         }
     }
@@ -168,60 +165,8 @@ class FormThemeTest extends TestCase
         $environment->addFunction(new TwigFunction('icon', static fn (string $identifier): string => '<svg data-icon="' . $identifier . '"></svg>', ['is_safe' => ['html']]));
         $engine = new TwigRendererEngine(['custom_theme.html.twig'], $environment);
         $environment->addRuntimeLoader(new FactoryRuntimeLoader([FormRenderer::class => static fn (): FormRenderer => new FormRenderer($engine)]));
-        $view = self::createForm($name, $fields);
+        $view = (new StyleguideExtension(Forms::createFormFactory()))->createForm($name, $fields);
 
         return $environment->createTemplate('{{ form(form) }}')->render(['form' => $view]);
-    }
-    /**
-     * A form of the given fields, the errors marked as on a sent form.
-     *
-     * @param list<array{name: string, type: string, data?: mixed, error?: string, options?: array<string, mixed>}> $fields
-     */
-    private static function createForm(string $name, array $fields): FormView
-    {
-        $builder = Forms::createFormFactory()->createNamedBuilder($name, FormType::class);
-        foreach ($fields as $field) {
-            $options = $field['options'] ?? [];
-            if (array_key_exists('data', $field)) {
-                $options['data'] = $field['data'];
-            }
-            $builder->add($field['name'], self::getFormType($field['type']), $options);
-        }
-        $form = $builder->getForm();
-        foreach ($fields as $field) {
-            if (isset($field['error'])) {
-                $form->get($field['name'])->addError(new FormError($field['error']));
-            }
-        }
-        $view = $form->createView();
-        foreach ($fields as $field) {
-            if (isset($field['error'])) {
-                self::markInvalid($view[$field['name']]);
-            }
-        }
-
-        return $view;
-    }
-
-    /**
-     * @return class-string<FormTypeInterface>
-     */
-    private static function getFormType(string $type): string
-    {
-        foreach (['Symfony\\Component\\Form\\Extension\\Core\\Type\\', 'T3G\\Bundle\\TemplateBundle\\Form\\Extension\\Type\\'] as $namespace) {
-            $class = $namespace . $type . 'Type';
-            if (class_exists($class) && is_subclass_of($class, FormTypeInterface::class)) {
-                return $class;
-            }
-        }
-        throw new \InvalidArgumentException(sprintf('There is no form type "%s" in Symfony or the bundle.', $type));
-    }
-
-    private static function markInvalid(FormView $view): void
-    {
-        $view->vars['valid'] = false;
-        foreach ($view->children as $child) {
-            self::markInvalid($child);
-        }
     }
 }
