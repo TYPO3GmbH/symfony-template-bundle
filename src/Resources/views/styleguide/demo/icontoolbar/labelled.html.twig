@@ -1,6 +1,0 @@
-<div class="icon-toolbar">
-    <button type="button" class="icon-tool is-text" title="{{ labelled.title }}">{{ icon(labelled.icon) }}<span>{{ labelled.label }}</span></button>
-    {% for tool in tools %}
-        <a class="icon-tool{{ tool.danger ? ' is-danger' }}" href="#" title="{{ tool.title }}">{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></a>
-    {% endfor %}
-</div>

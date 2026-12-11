@@ -22,9 +22,8 @@ without a fallback.
 | --- | --- |
 | `src/` | Bundle code (namespace `T3G\Bundle\TemplateBundle\`) |
 | `src/DependencyInjection/` | `Configuration` (root key `template`) and `TemplateExtension` (also prepends framework/twig/knp config) |
-| `src/Controller/StyleguideController.php` | Styleguide pages |
-| `src/Resources/config/` | `services.yaml`, `routes.yaml` (styleguide routes) |
-| `src/Resources/views/` | Twig templates (`@Template/...`); `styleguide/` holds the styleguide |
+| `src/Resources/config/` | `services.yaml`, `routes.yaml` (`/styleguide/` leads to the Storybook of hottie-ui) |
+| `src/Resources/views/` | Twig templates (`@Template/...`) |
 | `src/Resources/overrides/` | Twig/form theme overrides that the extension registers |
 | `src/Resources/public/` | **Copied** frontend assets: the dist of `t3g/hottie-ui` (committed, written by `composer t3g:hottie-ui`) |
 | `src/Pdf/` | PDF layouts on TCPDF 7 (`AbstractLayoutPdf`, `SimplePdf`) |
@@ -33,20 +32,15 @@ without a fallback.
 | `tests/Unit/` | PHPUnit unit tests (namespace `...\Tests\`) |
 | `dev/` | Standalone dev app (namespace `...\Dev\`), excluded from the dist via `.gitattributes` |
 
-## Running the styleguide locally
+## The styleguide
 
-```console
-ddev start
-```
+The styleguide is the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/):
+every component with its HTML, the Twig call of this bundle and its data, the
+pages of the applications, the open items (Status) and where the applications
+use each component. Demos, status and the usage search live there.
 
-The `post-start` hook runs `composer install` and `composer t3g:dev:assets`,
-which symlinks `src/Resources/public` to `dev/public/bundles/template`.
-
-- Styleguide: https://symfony-template-bundle.ddev.site/styleguide/ (`/` redirects there)
-- Console: `ddev exec dev/bin/console <command>`, for example `cache:clear` or `debug:router`
-
-The dev app configuration lives in `dev/config/` (bundles, packages, routes).
-Keep it minimal; it is not shipped.
+The dev app (`ddev start`, `dev/`) only runs the bundle on its own; its
+configuration lives in `dev/config/`. Keep it minimal; it is not shipped.
 
 ## Checks
 
@@ -73,45 +67,14 @@ ddev composer t3g:hottie-ui       # copy t3g/hottie-ui's dist to src/Resources/p
   it for the contrast, and don't take it as a reason for exceptions
   with other colours. A darker shade is for its states only, such as a
   pressed button.
-- **Demos:** every new class or modifier gets a demo in the styleguide,
-  not just a mention in a description.
+- **Demos:** every new class or modifier gets a story in the Storybook of
+  hottie-ui, with the Twig call of this bundle, not just a mention in a
+  description.
 - **Frontend changes:** CSS and JS are made in `t3g/hottie-ui`, not here.
   To take a new version, raise `t3g/hottie-ui` in `require-dev`, run
   `composer update t3g/hottie-ui` and `composer t3g:hottie-ui`, and commit
   `src/Resources/public/` with `composer.json`. Never edit copied files by
   hand. CI copies them again and fails on any diff.
-- **New styleguide component:** add a route in `src/Resources/config/routes.yaml`
-  (`_template_styleguide_component_<key>`), an action in
-  `StyleguideController`, and an entry in its group in
-  `src/Styleguide/Navigation.php` with `since` set to the version it comes
-  with (the styleguide marks entries of `Navigation::CURRENT_VERSION` as new;
-  raise it after a release). The page
-  `src/Resources/views/styleguide/component/<key>.html.twig` shows its demos
-  with `styleguide_demo('<key>/<variant>')`: each demo is a template in
-  `styleguide/demo/<key>/`, its data comes from a
-  `DemoDataProviderInterface` in `src/Styleguide/DataProvider/` with the key
-  `<key>`. See the chip page as reference. Example pages work the same under
-  `styleguide/example/` with the key `example/<name>`.
-- **Example pages mirror the live app:** an example page (for example the
-  Forger dashboard) must look exactly like the page of the live app it
-  shows, with no differences in layout, components, colors, tones, icons,
-  font sizes, or the elements in the headers. Before you change one, read
-  how the live app renders it (its templates and frontend code) and copy
-  that. Font sizes may use the nearest Bootstrap font size variable
-  (`$font-size-sm`, `$font-size-base`) instead of odd values. Keep the data as it is: don't change, shorten, or invent
-  content in the data provider. Derive presentation, such as an icon from
-  the kind of an entry, in the template.
-- **Styleguide status:** `/styleguide/status` shows which pages still lack
-  demos or a data provider; keep `Styleguide\Status::OPEN` up to date. Give
-  each item a `type` (bug, check, task) and, where it belongs to one page,
-  its `page` ("kanban", "example/sprintboard"): the page then shows it.
-- **Usage in the applications:** every component has a signature in
-  `Styleguide\Usage::SIGNATURES` (its classes, the own classes the
-  applications build it with, Twig/PHP patterns). After a change, run
-  `php dev/bin/styleguide-usage` on the host (the applications are folders
-  beside the bundle) and commit `src/Resources/config/styleguide/usage.json`.
-- **Styleguide pages** fill `{% block content %}`, never `body`. Their title
-  comes from the `title` and `page_summary` blocks.
 - **UI styling:** colours, font sizes, radii and shadows use the Bootstrap
   variables set in hottie-ui's `assets/css/_variables.scss` (`$gray-*`, `$primary`,
   `$font-size-sm`, `$border-radius-*`, `$box-shadow-*`). Tinted elements

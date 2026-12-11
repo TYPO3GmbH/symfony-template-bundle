@@ -1,9 +1,0 @@
-<div class="d-flex flex-wrap gap-2 align-items-center">
-    <strong>#{{ issue.number }}</strong>
-    <span>{{ issue.title }}</span>
-    <span class="tag-label tag-label-{{ issue.type }}">{{ issue.typeLabel }}</span>
-    <a class="tag-label" href="#">{{ issue.category }}</a>
-    {% for branch in issue.backports %}
-        <span class="tag-label is-backport">{{ branch }}</span>
-    {% endfor %}
-</div>

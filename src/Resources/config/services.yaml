@@ -32,10 +32,6 @@ services:
     tags:
       - name: twig.extension
 
-  T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension:
-    tags:
-      - name: twig.extension
-
   T3G\Bundle\TemplateBundle\Twig\Extension\AutolinkExtension:
     tags:
       - name: twig.extension

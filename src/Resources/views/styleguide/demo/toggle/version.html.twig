@@ -1,8 +1,0 @@
-<div class="d-flex align-items-center justify-content-between">
-    <h3 class="h5 mb-0">Open issues</h3>
-    <nav class="toggle-group" aria-label="TYPO3 version">
-        {% for version in versions %}
-            <a class="toggle-item{{ version.active ? ' is-active' }}" href="{{ version.url }}"{% if version.active %} aria-current="page"{% endif %}>{{ version.label }}</a>
-        {% endfor %}
-    </nav>
-</div>

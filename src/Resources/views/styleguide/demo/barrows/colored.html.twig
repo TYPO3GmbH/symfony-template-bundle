@@ -1,9 +1,0 @@
-<ol class="bar-rows">
-    {% for category in categories %}
-        <li class="bar-row" style="--bar-color: {{ category.color }}">
-            <span class="bar-row-name"><span>{{ category.name }}</span></span>
-            <span class="bar-row-track" aria-hidden="true"><span style="width: {{ category.share }}%"></span></span>
-            <span class="bar-row-count">{{ category.count }}</span>
-        </li>
-    {% endfor %}
-</ol>

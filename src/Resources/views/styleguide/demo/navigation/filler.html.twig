@@ -1,8 +1,0 @@
-<div class="d-flex flex-wrap gap-2">
-    {% for count in fillerCounts %}
-        {% set current = app.request.query.getInt('navbar-items') == count %}
-        <a class="btn {{ current ? 'btn-primary' : 'btn-outline-primary' }}" href="{{ path('_template_styleguide_component_navigation', count ? {'navbar-items': count} : {}) }}"{% if current %} aria-current="page"{% endif %}>
-            {{ count ? count ~ ' filler items' : 'No filler items' }}
-        </a>
-    {% endfor %}
-</div>
