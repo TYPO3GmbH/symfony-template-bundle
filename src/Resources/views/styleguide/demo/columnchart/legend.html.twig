@@ -1,9 +1,0 @@
-<ul class="chart-legend">
-    {% for series in stacked.series %}
-        <li>
-            <button type="button" class="chart-legend-toggle{{ series.off ? ' is-off' }}" aria-pressed="{{ series.off ? 'false' : 'true' }}" style="--swatch: {{ series.color }}">
-                <span class="chart-legend-swatch"></span>{{ series.label }}
-            </button>
-        </li>
-    {% endfor %}
-</ul>

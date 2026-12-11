@@ -1,9 +1,0 @@
-<div class="d-flex flex-column gap-2 align-items-start">
-    {% for match in matches %}
-        <span class="d-inline-flex gap-3 align-items-center">
-            <span>{{ match.left }}</span>
-            <span class="match-badge is-{{ match.same ? 'same' : 'other' }}" title="{{ match.same ? 'The names match' : 'The names differ' }}">{{ match.same ? '=' : '≠' }}</span>
-            <span>{{ match.right }}</span>
-        </span>
-    {% endfor %}
-</div>

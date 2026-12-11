@@ -424,8 +424,8 @@ such as boards, set `pageIntroWidth` to one of the frame widths (`default`,
 The page intro sits outside the content of the page. A page that goes full
 screen, such as a board in `.kanban-page:fullscreen`, leaves out
 `page_title` and keeps its head inside the element that goes full screen,
-so the title and live state stay in sight; see the example "Sprint board"
-of the styleguide.
+so the title and live state stay in sight; see the page "Sprint board"
+of Forger in the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/).
 
 ### `body`
 
@@ -703,40 +703,19 @@ when it gets no second argument.
 
 ## StyleguideExtension
 
-Functions for the styleguide of the bundle (`/styleguide/`).
-
-### `styleguide_demo`
-
-Renders the demo template `@Template/styleguide/demo/<name>.html.twig` with
-the data of its provider and shows it with its Twig source, the rendered
-HTML and the data. The provider is the `DemoDataProviderInterface` whose
-`getKey()` is the name without its last part.
-
-```twig
-{{ styleguide_demo('chip/filter', {title: 'Filter with counts', description: 'Uses <code>.is-active</code>.'}) }}
-```
-
-Options: `title`, `description`, `plain` (on the background of the page),
-`variables` (data for this demo only), `code` (false hides the code).
-
 ### `styleguide_form`
 
-Builds a real Symfony form for a demo, so that the demo shows what the form
-theme renders for the core types. It takes the name of the form and its
-fields, each with a `name`, a `type` (a core type without `Type`, for example
-`Money` or `DateInterval`) and optionally `data` and `options`. The form has
-no CSRF token.
+Builds a real Symfony form for the styleguide (`/styleguide/`), so that it
+shows what the form theme renders for the core types of Symfony and the types
+of the bundle. It takes the name of the form and its fields, each with a
+`name`, a `type` (a type without `Type`, for example `Money` or `FileUpload`)
+and optionally `data`, `error` and `options`. The form has no CSRF token.
 
 ```twig
 {{ form(styleguide_form('purpose', [
     {name: 'estimatedCost', type: 'Money', data: 250, options: {label: 'Estimated cost', currency: 'EUR'}},
 ])) }}
 ```
-
-### `styleguide_data`, `styleguide_navigation`, `styleguide_current_version`
-
-The data of a provider, the pages of the styleguide in groups and the
-version the styleguide marks as new, see `Styleguide\Navigation`.
 
 ## IconExtension
 
@@ -896,7 +875,7 @@ and `--text-faint`, `--link`, `--surface` to `--surface-3`, `--line`,
 `--line-strong` and `--line-overlay`, and `--active` for a state that is on, with its shades `--on-active`,
 `--active-hover`, `--active-strong`, `--active-line`, `--active-soft` and
 `--active-soft-hover`: set `--active` to change every highlight; a checked checkbox, radio or switch is neutral, `--checked`. The
-styleguide page "Colors" shows them all.
+page "Color swatches" of the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/) shows them all.
 
 The font, the spacing, the radii and the shadows have tokens too, named as in bk2k-ui:
 `--text-<step>` from `3xs` to `5xl` and `--text-h1` to `--text-h6` for the
@@ -1121,6 +1100,6 @@ $builder->add('logo', FileUploadType::class, [
 ```
 
 The markup is `.file-upload` with `data-file-upload`, see the component "File
-upload" of the styleguide. `data-error-type` and `data-error-size` on it set the
+upload" in the [Storybook of t3g/hottie-ui](https://typo3gmbh.github.io/hottie-ui/). `data-error-type` and `data-error-size` on it set the
 messages of the script (`%size%` and `%max%` stand for the sizes). It fires
 `fileupload:pick`, with the file in `detail.file`, and `fileupload:reset`.

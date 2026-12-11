@@ -1,0 +1,12 @@
+{% extends '@Template/layout.html.twig' %}
+
+{# A SimplePdf in one of the layouts, embedded with the filter "inlinePdf". #}
+{% block title %}PDF {{ title }}{% endblock %}
+{% block page_title %}PDF {{ title }}{% endblock %}
+{% block page_summary %}<a href="{{ path('_template_styleguide') }}#pdf">Styleguide</a>{% endblock %}
+
+{% block body %}
+    {% frame %}
+        {{ pdf|inlinePdf }}
+    {% endframe %}
+{% endblock %}

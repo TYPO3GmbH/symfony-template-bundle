@@ -1,9 +1,0 @@
-{% for color in gradientColors %}
-    {% frame with { color: color, gradient: true, title: color|replace({'-': ' '})|title, titleSize: 3 } %}
-        <p>The frame shows the gradient of its background, with its <a href="#">links</a> and buttons as on the plain color.</p>
-        <p class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary" href="#">Discover more</a>
-            <a class="btn btn-default" href="#">Another Button</a>
-        </p>
-    {% endframe %}
-{% endfor %}

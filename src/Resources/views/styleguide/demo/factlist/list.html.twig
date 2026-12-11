@@ -1,6 +1,0 @@
-<dl class="fact-list">
-    <div><dt>Status</dt><dd><span class="status status-{{ status.tone }}">{{ status.label }}</span></dd></div>
-    {% for fact in facts %}
-        <div><dt>{{ fact.label }}</dt><dd>{% if fact.url %}<a href="{{ fact.url }}">{{ fact.value }}</a>{% else %}{{ fact.value }}{% endif %}</dd></div>
-    {% endfor %}
-</dl>
