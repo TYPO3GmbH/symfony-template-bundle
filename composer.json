@@ -17,7 +17,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "erusev/parsedown": "^1.7 || 2.*.*@dev",
+        "erusev/parsedown": "^1.7",
         "knplabs/knp-menu-bundle": "^3.0",
         "knplabs/knp-paginator-bundle": "^5.0 || ^6.0",
         "symfony/asset": "^6.4 || ^7.4",
