@@ -39,7 +39,7 @@
         "symfony/phpunit-bridge": "^6.4 || ^7.4 || ^8.0",
         "symfony/validator": "^6.4 || ^7.4",
         "symfony/webpack-encore-bundle": "^2.4",
-        "t3g/hottie-ui": "^0.2.8"
+        "t3g/hottie-ui": "^0.2.9"
     },
     "suggest": {
         "symfony/webpack-encore-bundle": "Needed to support encore entrypoints."
