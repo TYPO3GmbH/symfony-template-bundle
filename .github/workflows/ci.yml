@@ -74,7 +74,7 @@ jobs:
           git status | grep -q "nothing to commit, working tree clean"
 
   copy-hottie-ui:
-    name: Copy hottie-ui
+    name: Build Frontend
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
