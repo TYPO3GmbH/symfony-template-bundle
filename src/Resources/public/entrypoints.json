@@ -2,20 +2,30 @@
   "entrypoints": {
     "app": {
       "css": [
-        "/bundles/template/app.ba0c854a.css"
+        "/app.css"
       ],
       "js": [
-        "/bundles/template/app.1ec2ab44.js"
+        "/app.js"
       ]
     },
     "navbar": {
       "js": [
-        "/bundles/template/navbar.30e3b43a.js"
+        "/navbar.js"
+      ]
+    },
+    "site-navbar": {
+      "js": [
+        "/site-navbar.js"
       ]
     },
     "webfont": {
       "css": [
-        "/bundles/template/webfont.d4626740.css"
+        "/webfont.css"
+      ]
+    },
+    "site": {
+      "css": [
+        "/site.css"
       ]
     }
   }

@@ -36,7 +36,10 @@ class SimplePdfTest extends TestCase
     {
         $pdf = new SimplePdf(new $layout());
         $pdf->addPage();
-        $pdf->setBadge(__DIR__ . '/../../../assets/images/badges/certifications/tcce.svg');
+        // The badge as copied from t3g/hottie-ui, with the hash in its name
+        $badge = glob(__DIR__ . '/../../../src/Resources/public/images/badges/certifications/tcce.*.svg');
+        self::assertNotEmpty($badge);
+        $pdf->setBadge($badge[0]);
         $pdf->addAddressBlock("Jane Doe\nExample Street 1\n12345 Sample City");
         $pdf->addDate(new \DateTimeImmutable('2026-01-01'));
         $pdf->addHTML('<p>Text with <b>bold</b> and <i>italic</i> äöü €</p>');

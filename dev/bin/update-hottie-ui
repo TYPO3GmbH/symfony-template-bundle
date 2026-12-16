@@ -1,0 +1,80 @@
+#!/usr/bin/env php
+<?php declare(strict_types=1);
+
+/*
+ * This file is part of the package t3g/symfony-template-bundle.
+ *
+ * For the full copyright and license information, please read the
+ * LICENSE file that was distributed with this source code.
+ */
+
+/*
+ * Copies the dist of t3g/hottie-ui into src/Resources/public, the files the
+ * applications serve through assets:install. Images, icons, fonts and chunks
+ * carry a hash in their names already; the entries (app.css, app.js, ...)
+ * get the hash of their content as a query in manifest.json, so the asset
+ * package `template` busts their caches.
+ *
+ * Usage: composer t3g:hottie-ui (after composer install or update)
+ */
+
+$root = dirname(__DIR__, 2);
+$source = $root . '/vendor/t3g/hottie-ui/dist';
+$target = $root . '/src/Resources/public';
+
+if (!is_file($source . '/manifest.json')) {
+    fwrite(STDERR, "No hottie-ui dist at $source: run composer install first.\n");
+    exit(1);
+}
+
+removeDirectory($target);
+copyDirectory($source, $target);
+
+$manifest = [];
+foreach (json_decode((string)file_get_contents($source . '/manifest.json'), true, 512, JSON_THROW_ON_ERROR) as $name => $file) {
+    $url = '/bundles/template/' . $file;
+    if ($name === $file) {
+        $url .= '?v=' . substr(hash_file('sha256', $source . '/' . $file), 0, 8);
+    }
+    $manifest['bundles/template/' . $name] = $url;
+}
+ksort($manifest);
+file_put_contents(
+    $target . '/manifest.json',
+    json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n"
+);
+
+$version = json_decode((string)file_get_contents($root . '/vendor/composer/installed.json'), true, 512, JSON_THROW_ON_ERROR);
+foreach ($version['packages'] ?? $version as $package) {
+    if (($package['name'] ?? '') === 't3g/hottie-ui') {
+        echo 'Copied t3g/hottie-ui ' . $package['version'] . " to src/Resources/public.\n";
+    }
+}
+
+function removeDirectory(string $path): void
+{
+    if (!is_dir($path)) {
+        return;
+    }
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($path, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
+    );
+    foreach ($items as $item) {
+        $item->isDir() && !$item->isLink() ? rmdir($item->getPathname()) : unlink($item->getPathname());
+    }
+    rmdir($path);
+}
+
+function copyDirectory(string $from, string $to): void
+{
+    mkdir($to, 0777, true);
+    $items = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($from, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+    foreach ($items as $item) {
+        $destination = $to . '/' . substr($item->getPathname(), strlen($from) + 1);
+        $item->isDir() ? mkdir($destination, 0777, true) : copy($item->getPathname(), $destination);
+    }
+}
