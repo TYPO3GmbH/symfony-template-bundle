@@ -1,9 +1,0 @@
-<nav class="view-tabs" aria-label="Views">
-    {% for tab in tabs %}
-        <a class="view-tab view-tab-{{ tab.accent }}{{ loop.first ? ' is-active' }}" href="#"{% if loop.first %} aria-current="page"{% endif %}>
-            {{ icon(tab.icon) }}
-            <span class="view-tab-long">{{ tab.long }}</span><span class="view-tab-short">{{ tab.short }}</span>
-            {% if tab.count is not null %}<span class="view-tab-count">{{ tab.count }}</span>{% endif %}
-        </a>
-    {% endfor %}
-</nav>

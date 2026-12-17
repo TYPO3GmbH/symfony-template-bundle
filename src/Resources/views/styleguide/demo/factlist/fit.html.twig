@@ -1,5 +1,0 @@
-<dl class="fact-list is-small fact-list-fit">
-    {% for fact in fitFacts %}
-        <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}{% if fact.note is defined %} <span class="text-muted">{{ fact.note }}</span>{% endif %}</dd></div>
-    {% endfor %}
-</dl>

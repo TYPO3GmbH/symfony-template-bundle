@@ -1,7 +1,0 @@
-{% for size in sizes %}
-    <section class="content-section {{ size.class }}{{ loop.index is odd ? ' bg-light' }}">
-        <div class="container">
-            <p><strong>{{ size.label }}</strong>{% if size.class %} <code>.{{ size.class }}</code>{% endif %}</p>
-        </div>
-    </section>
-{% endfor %}

@@ -1,68 +1,75 @@
-{% extends '@Template/styleguide/layout.html.twig' %}
+{% extends '@Template/layout.html.twig' %}
+
+{#
+ # The styleguide checks the PHP side of the bundle: every Twig function,
+ # filter and tag, the form theme with real Symfony forms and the PDF
+ # layouts. How things look is shown in the Storybook of t3g/hottie-ui.
+ #}
 {% block title %}Styleguide{% endblock %}
-{% block page_summary %}The components of the template bundle, each with demos, their Twig source, the HTML and the data, and whole example pages built from them.{% endblock %}
+{% block page_title %}Styleguide{% endblock %}
+{% block page_summary %}Checks that the Twig extensions, the form theme and the PDF layouts of the bundle work. How things look is shown in the <a href="https://typo3gmbh.github.io/hottie-ui/">Storybook of hottie-ui</a>.{% endblock %}
 
-{% block content %}
-    {% set groups = styleguide_navigation() %}
-    {#
-     # The search of the dialog in the navigation: only the pages whose name
-     # contains the search words.
-     #}
-    {% set query = app.request.query.get('query', '')|trim|lower %}
-    {% if query is not empty %}
-        {% set groups = groups|map(entries => entries|filter(entry => query in entry.label|lower or query in entry.key|lower)) %}
-        {% set found = groups|reduce((carry, entries) => carry + entries|length, 0) %}
-        <header class="section-heading has-action mb-4">
-            <div>
-                <h2 class="section-title">Search results</h2>
-                <p class="section-lead">{{ found }} {{ found == 1 ? 'page' : 'pages' }} for “{{ app.request.query.get('query')|trim }}”</p>
-            </div>
-            <a class="section-action" href="{{ path('_template_styleguide') }}">All pages {{ icon('actions-arrow-right') }}</a>
-        </header>
-        {% if found == 0 %}
-            <div class="empty-state">
-                <p class="empty-state-title">No page matches</p>
-                <p class="empty-state-hint">Search for the name of a component, like “card” or “toast”.</p>
-            </div>
-        {% endif %}
-    {% endif %}
-    {% set new = groups|reduce((carry, entries) => carry|merge(entries), [])|filter(entry => entry.isNew) %}
-    {% if new is not empty and query is empty %}
-        <section class="mb-5">
-            <header class="section-heading has-action">
-                <div>
-                    <h2 class="section-title">New in {{ styleguide_current_version() }}</h2>
-                    <p class="section-lead">{{ new|length }} pages come with the upcoming release.</p>
-                </div>
-                <a class="section-action" href="{{ path('_template_styleguide_status') }}">Status {{ icon('actions-arrow-right') }}</a>
-            </header>
-            <div class="chips">
-                {% for entry in new %}
-                    <a class="chip" href="{{ path(entry.route, entry.parameters) }}">{{ entry.label }}</a>
-                {% endfor %}
-            </div>
-        </section>
-    {% endif %}
+{# The results come from the calls of this template only, so they are shown as HTML. #}
+{% macro check(call, result, note = null) %}
+    <tr>
+        <td><code>{{ call }}</code></td>
+        <td>{{ result is empty and note ? ('<span class="text-muted">' ~ note ~ '</span>')|raw : result|raw }}</td>
+    </tr>
+{% endmacro %}
 
-    {% for group, entries in groups %}
-        {% if entries is not empty %}
-            <section class="mb-5">
-                <h2 class="section-title mb-3">{{ group }}</h2>
-                <div class="link-tiles">
-                    {% for entry in entries %}
-                        <a class="link-tile" href="{{ path(entry.route, entry.parameters) }}">
-                            <span class="link-tile-body">
-                                <span class="link-tile-title">{{ entry.label }}</span>
-                                <span class="link-tile-text">
-                                    {%- if entry.isNew %}<span class="status status-success is-plain">New in {{ entry.since }}</span>
-                                    {%- elseif entry.since %}Since {{ entry.since }}
-                                    {%- else %}{{ entry.isExample ? 'Example page' : 'Component' }}{% endif -%}
-                                </span>
-                            </span>
-                        </a>
-                    {% endfor %}
-                </div>
-            </section>
-        {% endif %}
-    {% endfor %}
+{% block body %}
+    {% from _self import check %}
+
+    {% frame with { title: 'Twig functions and filters', id: 'twig' } %}
+        <table class="table">
+            <thead><tr><th>Call</th><th>Result</th></tr></thead>
+            <tbody>
+                {{ check("icon('actions-check')", icon('actions-check')) }}
+                {{ check("avatar('jane.doe@example.com', 36)", avatar('jane.doe@example.com', 36)) }}
+                {{ check("avatarUrl('jane.doe@example.com')", avatarUrl('jane.doe@example.com')) }}
+                {{ check("to_datetime('2026/12/11 14:30:00')", to_datetime('2026/12/11 14:30:00')|date('Y-m-d H:i')) }}
+                {{ check('localtime(date)', localtime(date)) }}
+                {{ check('localdate(date)', localdate(date)) }}
+                {{ check('localdatetime(date)', localdatetime(date)) }}
+                {{ check('relativetime(date)', relativetime(date)) }}
+                {{ check('timediff(date)', timediff(date)) }}
+                {{ check("linkTypeIdentifier('github')", linkTypeIdentifier('github'), 'Empty without t3g/datahub-api-library.') }}
+                {{ check("linkTypeName('github')", linkTypeName('github'), 'Empty without t3g/datahub-api-library.') }}
+                {{ check("linkTypePrefix('github')", linkTypePrefix('github'), 'Empty without t3g/datahub-api-library.') }}
+                {{ check("template_function_exist('icon')", template_function_exist('icon') ? 'true' : 'false') }}
+                {{ check("template_function_call('icon', 'actions-star')", template_function_call('icon', 'actions-star')) }}
+                {{ check('template_breadcrumb_home()', template_breadcrumb_home()|json_encode) }}
+                {{ check("'See https://typo3.org'|autolink", 'See https://typo3.org'|autolink) }}
+                {% if parsedown %}
+                    {{ check("'**Bold** and `code`'|markdown", '**Bold** and `code`'|markdown) }}
+                {% else %}
+                    {{ check("'**Bold** and `code`'|markdown", '<span class="text-danger">Fails: the class Parsedown of erusev/parsedown 1 is missing.</span>'|raw) }}
+                {% endif %}
+                {{ check("text_expand('…')", text_expand('<p>A long text that opens on a click.</p>')) }}
+            </tbody>
+        </table>
+    {% endframe %}
+
+    {% frame with { title: 'Twig tags', id: 'tags', color: 'light' } %}
+        {% frame with { title: '{% frame %}', titleSize: 3, color: 'white' } %}
+            <p>A frame inside a frame, rendered by the tag.</p>
+        {% endframe %}
+        {% example with { language: 'twig' } %}<p>{% verbatim %}{{ icon('actions-check') }}{% endverbatim %}</p>{% endexample %}
+        {% expand %}<p>The content of <code>{% verbatim %}{% expand %}{% endverbatim %}</code>, shown on a click.</p>{% endexpand %}
+    {% endframe %}
+
+    {% frame with { title: 'Form theme', id: 'forms' } %}
+        <p>Real Symfony forms with every core type of Symfony and every type of the bundle.</p>
+        {% for name, fields in forms %}
+            <h3 class="h4 mt-5">{{ name }}</h3>
+            {{ form(styleguide_form(name, fields)) }}
+        {% endfor %}
+    {% endframe %}
+
+    {% frame with { title: 'PDF layouts', id: 'pdf', color: 'light' } %}
+        <ul>
+            <li><a href="{{ path('_template_styleguide_pdf_gmbh') }}">TYPO3 GmbH</a></li>
+            <li><a href="{{ path('_template_styleguide_pdf_assoc') }}">TYPO3 Association</a></li>
+        </ul>
+    {% endframe %}
 {% endblock %}

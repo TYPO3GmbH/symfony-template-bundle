@@ -1,8 +1,0 @@
-<header class="section-heading has-action mb-0">
-    <h2 class="section-title d-flex gap-2 align-items-center">{{ icon(category.icon) }} {{ category.name }}</h2>
-    <div class="d-flex gap-1">
-        {% for tool in category.tools %}
-            <button type="button" class="icon-tool{{ tool.danger ? ' is-danger' }}" title="{{ tool.title }}">{{ icon(tool.icon) }}<span class="visually-hidden">{{ tool.title }}</span></button>
-        {% endfor %}
-    </div>
-</header>

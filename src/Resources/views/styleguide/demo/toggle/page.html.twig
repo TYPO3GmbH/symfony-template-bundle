@@ -1,6 +1,0 @@
-<nav class="toggle-group toggle-group-page toggle-group-sm" aria-label="Year">
-    {% for period in periods %}
-        <a class="toggle-item{{ period.active ? ' is-active' }}" href="#"{% if period.active %} aria-current="page"{% endif %}>{{ period.label }}</a>
-    {% endfor %}
-    <a class="toggle-item" href="#" title="Older" aria-label="Older">{{ icon('actions-arrow-right') }}</a>
-</nav>

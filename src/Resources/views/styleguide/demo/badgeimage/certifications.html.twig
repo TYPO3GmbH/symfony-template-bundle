@@ -1,9 +1,0 @@
-<ul class="styleguide-assets">
-    {% for type, title in certifications %}
-        <li class="styleguide-asset">
-            <img class="styleguide-asset-image" src="{{ asset('bundles/template/images/badges/certifications/' ~ type ~ '.svg', 'template') }}" alt="">
-            <span class="styleguide-asset-name">{{ title }}</span>
-            <code class="styleguide-asset-file">certifications/{{ type }}.svg</code>
-        </li>
-    {% endfor %}
-</ul>

@@ -1,5 +1,0 @@
-<ol class="history-bars" aria-label="Latest runs, oldest first">
-    {% for run in history %}
-        <li class="history-bar history-bar-{{ run.tone }}{{ run.skipped ? ' is-low' }}" title="{{ run.at }}: {{ run.label }}"><span class="visually-hidden">{{ run.at }}: {{ run.label }}</span></li>
-    {% endfor %}
-</ol>

@@ -10,9 +10,8 @@
 namespace T3G\Bundle\TemplateBundle\Styleguide\DataProvider;
 
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
-use T3G\Bundle\TemplateBundle\Styleguide\DemoDataProviderInterface;
 
-final class FormDataProvider implements DemoDataProviderInterface
+final class FormDataProvider
 {
     /**
      * The organizations the RemoteDatalistType of the demos finds.
@@ -45,14 +44,9 @@ final class FormDataProvider implements DemoDataProviderInterface
         ));
     }
 
-    public static function getKey(): string
-    {
-        return 'form';
-    }
-
     public function getData(): array
     {
-        $searchUrl = $this->urlGenerator?->generate('_template_styleguide_component_form_search') ?? '#';
+        $searchUrl = $this->urlGenerator?->generate('_template_styleguide_form_search') ?? '#';
 
         return [
             'linkTypes' => [

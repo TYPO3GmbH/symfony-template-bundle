@@ -1,6 +1,0 @@
-<pre class="code-box is-plain">{{ message.text }}</pre>
-<pre class="code-box is-plain border-top pt-3 mt-3">
-    {%- for line in message.footer -%}
-        {{ line.label }}: {% if line.issue is defined %}<a href="#">#{{ line.issue }}</a>{% else %}{{ line.text }}{% endif %}{{ loop.last ? '' : "\n" }}
-    {%- endfor -%}
-</pre>

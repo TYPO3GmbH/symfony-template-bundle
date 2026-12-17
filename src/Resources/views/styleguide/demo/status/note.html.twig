@@ -1,8 +1,0 @@
-<div class="d-flex flex-column gap-3">
-    {% for run in notedRuns %}
-        <div>
-            <span class="status status-{{ run.tone }}">{{ run.label }}</span>
-            <span class="status-note{{ run.block ? ' is-block' }}">{{ run.note }}</span>
-        </div>
-    {% endfor %}
-</div>

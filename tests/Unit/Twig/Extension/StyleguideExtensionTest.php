@@ -10,29 +10,14 @@
 namespace T3G\Bundle\TemplateBundle\Tests\Unit\Twig\Extension;
 
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Form\Forms;
 use T3G\Bundle\TemplateBundle\Twig\Extension\StyleguideExtension;
 
 class StyleguideExtensionTest extends TestCase
 {
-    public function testKeyIsTheNameWithoutItsLastPart(): void
-    {
-        self::assertSame('chip', StyleguideExtension::getKey('chip/filter'));
-        self::assertSame('example/dashboard', StyleguideExtension::getKey('example/dashboard/page'));
-        self::assertSame('chip', StyleguideExtension::getKey('chip'));
-    }
-
-    public function testFormatCodeRemovesTheSharedIndentationAndBlankLines(): void
-    {
-        $code = "\n\n        <div>\n\n\n            <span>a</span>   \n        </div>\n\n";
-
-        self::assertSame("<div>\n\n    <span>a</span>\n</div>", StyleguideExtension::formatCode($code));
-    }
-
     public function testFormHasTheFieldsWithTheirTypesAndData(): void
     {
-        $extension = new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory());
+        $extension = new StyleguideExtension(Forms::createFormFactory());
 
         $view = $extension->createForm('purpose', [
             ['name' => 'estimatedCost', 'type' => 'Money', 'data' => 250, 'options' => ['currency' => 'EUR']],
@@ -47,7 +32,7 @@ class StyleguideExtensionTest extends TestCase
 
     public function testFormRejectsAnUnknownType(): void
     {
-        $extension = new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory());
+        $extension = new StyleguideExtension(Forms::createFormFactory());
 
         $this->expectException(\InvalidArgumentException::class);
         $extension->createForm('demo', [['name' => 'field', 'type' => 'Unknown']]);

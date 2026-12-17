@@ -17,7 +17,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "erusev/parsedown": "^1.7 || 2.*.*@dev",
+        "erusev/parsedown": "^1.7",
         "knplabs/knp-menu-bundle": "^3.0",
         "knplabs/knp-paginator-bundle": "^5.0 || ^6.0",
         "symfony/asset": "^6.4 || ^7.4",
@@ -39,7 +39,7 @@
         "symfony/phpunit-bridge": "^6.4 || ^7.4 || ^8.0",
         "symfony/validator": "^6.4 || ^7.4",
         "symfony/webpack-encore-bundle": "^2.4",
-        "t3g/hottie-ui": "0.2.1"
+        "t3g/hottie-ui": "^1.0"
     },
     "suggest": {
         "symfony/webpack-encore-bundle": "Needed to support encore entrypoints."

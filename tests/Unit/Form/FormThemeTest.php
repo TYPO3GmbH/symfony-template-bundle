@@ -13,7 +13,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Bridge\Twig\Extension\FormExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Bridge\Twig\Form\TwigRendererEngine;
-use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Component\Form\FormRenderer;
 use Symfony\Component\Form\Forms;
 use T3G\Bundle\TemplateBundle\Styleguide\DataProvider\FormDataProvider;
@@ -166,7 +165,7 @@ class FormThemeTest extends TestCase
         $environment->addFunction(new TwigFunction('icon', static fn (string $identifier): string => '<svg data-icon="' . $identifier . '"></svg>', ['is_safe' => ['html']]));
         $engine = new TwigRendererEngine(['custom_theme.html.twig'], $environment);
         $environment->addRuntimeLoader(new FactoryRuntimeLoader([FormRenderer::class => static fn (): FormRenderer => new FormRenderer($engine)]));
-        $view = (new StyleguideExtension(new ServiceLocator([]), Forms::createFormFactory()))->createForm($name, $fields);
+        $view = (new StyleguideExtension(Forms::createFormFactory()))->createForm($name, $fields);
 
         return $environment->createTemplate('{{ form(form) }}')->render(['form' => $view]);
     }

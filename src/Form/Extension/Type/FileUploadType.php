@@ -18,7 +18,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 /**
  * A file field that shows the image it holds: the current one and, once
  * the user picked a file, the new one. See the block "file_upload_widget"
- * of the form theme and the component "File upload" of the styleguide.
+ * of the form theme and the component "File upload" in the Storybook of t3g/hottie-ui.
  */
 class FileUploadType extends AbstractType
 {
