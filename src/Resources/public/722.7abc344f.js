@@ -1,1 +1,0 @@
-(Array.isArray(globalThis.webpackChunkhottie_ui)?globalThis.webpackChunkhottie_ui:globalThis.webpackChunkhottie_ui=[]).push([[722],{31722(e,a,t){t(18111),t(7588),document.querySelectorAll('.alert-pagegroup-container [role="alert"]').forEach(e=>{"danger"!==e.dataset.severity&&setTimeout(()=>e.querySelector('[data-bs-dismiss="alert"]')?.click(),5e3)})}}]);
